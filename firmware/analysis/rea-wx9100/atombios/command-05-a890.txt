@@ -1,0 +1,67 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000a890:
+
+  Size         00e4
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        02 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 03010100          MOVE   work[01]   [XXXX]  <-  param[00]  [XXXX]
+  000d: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  0011: 553801            CLEAR  param[01]  [X...]
+  0014: 5210              CALL_TABLE  10  (MemoryPLLInit)
+  0016: 01050000912d0100  MOVE   reg[0000]  [XXXX]  <-  00012d91
+  001e: 010501000f000080  MOVE   reg[0001]  [XXXX]  <-  8000000f
+  0026: 01050000912d0100  MOVE   reg[0000]  [XXXX]  <-  00012d91
+  002e: 3c0501000f000080  COMP   reg[0001]  [XXXX]  <-  8000000f
+  0036: 492600            JUMP_NotEqual  0026
+  0039: 661c              SET_DATA_BLOCK  1c  (VRAM_Info)
+  003b: 2d0c420a00        ADD    WS_DATAPTR [..XX]  <-  data[000a] [..XX]
+  0040: 550001            CLEAR  param[01]  [XXXX]
+  0043: 5212              CALL_TABLE  12  (AdjustMemoryController)
+  0045: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  0049: 521e              CALL_TABLE  1e  (TMDSAEncoderControl)
+  004b: 02050108000000    MOVE   param[01]  [XXXX]  <-  00000008
+  0052: 521f              CALL_TABLE  1f  (LVDSEncoderControl)
+  0054: 0205010a000000    MOVE   param[01]  [XXXX]  <-  0000000a
+  005b: 521f              CALL_TABLE  1f  (LVDSEncoderControl)
+  005d: 4ce50120          TEST   work[01]   [X...]  <-  20
+  0061: 447100            JUMP_Equal  0071
+  0064: 010500004f5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c4f
+  006c: 0d25010020        OR     reg[0001]  [...X]  <-  20
+  0071: 022501ff          MOVE   param[01]  [...X]  <-  ff
+  0075: 5240              CALL_TABLE  40  (MemoryTraining)
+  0077: 523e              CALL_TABLE  3e  (VRAM_GetCurrentInfoBlock)
+  0079: 0324411c00        MOVE   WS_REMIND/HI32 [...X]  <-  data[001c] [...X]
+  007e: 3e254100          COMP   WS_REMIND/HI32 [...X]  <-  00
+  0082: 49ce00            JUMP_NotEqual  00ce
+  0085: 5203              CALL_TABLE  03  (VRAM_BlockVenderDetection)
+  0087: 010500004f5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c4f
+  008f: 0300000100        MOVE   work[00]   [XXXX]  <-  reg[0001]  [XXXX]
+  0094: 090500c0000000    AND    work[00]   [XXXX]  <-  000000c0
+  009b: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  009f: 521e              CALL_TABLE  1e  (TMDSAEncoderControl)
+  00a1: 02050108000000    MOVE   param[01]  [XXXX]  <-  00000008
+  00a8: 521f              CALL_TABLE  1f  (LVDSEncoderControl)
+  00aa: 010500004f5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c4f
+  00b2: 5c2201003f00      MASK   reg[0001]  [...X]  &  3f  |  work[00]   [...X]
+  00b8: 523e              CALL_TABLE  3e  (VRAM_GetCurrentInfoBlock)
+  00ba: 028c011200        MOVE   param[01]  [XX..]  <-  data[0012] [..XX]
+  00bf: 3d8d010000        COMP   param[01]  [XX..]  <-  0000
+  00c4: 44ce00            JUMP_Equal  00ce
+  00c7: 020d010200        MOVE   param[01]  [..XX]  <-  0002
+  00cc: 5243              CALL_TABLE  43  (SetVoltage)
+  00ce: 0225010f          MOVE   param[01]  [...X]  <-  0f
+  00d2: 5240              CALL_TABLE  40  (MemoryTraining)
+  00d4: 02250100          MOVE   param[01]  [...X]  <-  00
+  00d8: 5240              CALL_TABLE  40  (MemoryTraining)
+  00da: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  00de: 553801            CLEAR  param[01]  [X...]
+  00e1: 523b              CALL_TABLE  3b  (MC_Synchronization)
+  00e3: 5b                EOT
+

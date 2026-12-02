@@ -1,0 +1,69 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000d7ae:
+
+  Size         0112
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        03 longs
+               Parameter space size   02 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 661c              SET_DATA_BLOCK  1c  (VRAM_Info)
+  000b: 2d0c420600        ADD    WS_DATAPTR [..XX]  <-  data[0006] [..XX]
+  0010: 02010200          MOVE   param[02]  [XXXX]  <-  param[00]  [XXXX]
+  0014: 02f0025000        MOVE   param[02]  [X...]  <-  reg[0050]  [.X..]
+  0019: 3de50003          COMP   param[00]  [X...]  <-  03
+  001d: 442100            JUMP_Equal  0021
+  0020: 5b                EOT
+  0021: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  0024: 200d012000        MUL    param[01]  [..XX]  <-  0020
+  0029: 03050000010000    MOVE   work[00]   [XXXX]  <-  00000100
+  0030: 33020040          SUB    work[00]   [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0034: 0ee50280          OR     param[02]  [X...]  <-  80
+  0038: 5212              CALL_TABLE  12  (AdjustMemoryController)
+  003a: 553800            CLEAR  param[00]  [X...]
+  003d: 20050003000000    MUL    param[00]  [XXXX]  <-  00000003
+  0044: 27054010270000    DIV    WS_QUOT/LOW32 [XXXX]  <-  00002710
+  004b: 01050000885c0100  MOVE   reg[0000]  [XXXX]  <-  00015c88
+  0053: 0102010000        MOVE   reg[0001]  [XXXX]  <-  work[00]   [XXXX]
+  0058: 01050000895c0100  MOVE   reg[0000]  [XXXX]  <-  00015c89
+  0060: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0065: 2d050001000000    ADD    work[00]   [XXXX]  <-  00000001
+  006c: 560046            CLEAR  WS_FB_WIN [XXXX]
+  006f: 01050000885c0100  MOVE   reg[0000]  [XXXX]  <-  00015c88
+  0077: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  007f: 01050000895c0100  MOVE   reg[0000]  [XXXX]  <-  00015c89
+  0087: 0300010100        MOVE   work[01]   [XXXX]  <-  reg[0001]  [XXXX]
+  008c: 0304020000        MOVE   work[02]   [XXXX]  <-  data[0000] [XXXX]
+  0091: 563802            CLEAR  work[02]   [X...]
+  0094: 01050000885c0100  MOVE   reg[0000]  [XXXX]  <-  00015c88
+  009c: 0102010000        MOVE   reg[0001]  [XXXX]  <-  work[00]   [XXXX]
+  00a1: 3e25460a          COMP   WS_FB_WIN [...X]  <-  0a
+  00a5: 49c100            JUMP_NotEqual  00c1
+  00a8: 2004000400        MUL    param[00]  [XXXX]  <-  data[0004] [XXXX]
+  00ad: 27024002          DIV    WS_QUOT/LOW32 [XXXX]  <-  work[02]   [XXXX]
+  00b1: 01050000895c0100  MOVE   reg[0000]  [XXXX]  <-  00015c89
+  00b9: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  00be: 43fa00            JUMP   00fa
+  00c1: 3e254612          COMP   WS_FB_WIN [...X]  <-  12
+  00c5: 49ec00            JUMP_NotEqual  00ec
+  00c8: 3ee50100          COMP   work[01]   [X...]  <-  00
+  00cc: 44ec00            JUMP_Equal  00ec
+  00cf: 2de50107          ADD    work[01]   [X...]  <-  07
+  00d3: 0304400400        MOVE   WS_QUOT/LOW32 [XXXX]  <-  data[0004] [XXXX]
+  00d8: 03ba4001          MOVE   WS_QUOT/LOW32 [.X..]  <-  work[01]   [X...]
+  00dc: 01050000895c0100  MOVE   reg[0000]  [XXXX]  <-  00015c89
+  00e4: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  00e9: 43fa00            JUMP   00fa
+  00ec: 01050000895c0100  MOVE   reg[0000]  [XXXX]  <-  00015c89
+  00f4: 010401000400      MOVE   reg[0001]  [XXXX]  <-  data[0004] [XXXX]
+  00fa: 2d050001000000    ADD    work[00]   [XXXX]  <-  00000001
+  0101: 2d254601          ADD    WS_FB_WIN [...X]  <-  01
+  0105: 2d0d420400        ADD    WS_DATAPTR [..XX]  <-  0004
+  010a: 3e254616          COMP   WS_FB_WIN [...X]  <-  16
+  010e: 459400            JUMP_Below  0094
+  0111: 5b                EOT
+

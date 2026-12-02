@@ -1,0 +1,22 @@
+{
+  "source": "user-supplied target hardware identification",
+  "validation_status": "BLOCKED",
+  "motherboard": "ASRock X99 Extreme4/3.1",
+  "cpu": "Intel Xeon E5-2690 v4",
+  "host_initial_ram_GiB": 32,
+  "os_target": "Ubuntu 24.04 LTS",
+  "gpu_target_count": [1, 2, 3, 4],
+  "diagnostic_gpu": "Nvidia GT 730",
+  "programmer": "CH341A",
+  "first_board": {
+    "model": "AMD Instinct MI25",
+    "part_number": "102D0513300 000001",
+    "pcb": "D05133",
+    "cooling": "original passive assembly and backplate",
+    "mini_displayport": "physically present per operator, signal path unverified",
+    "claimed_vram_per_card_GiB": 16,
+    "original_read_sha256": null,
+    "spi_model": null,
+    "spi_voltage": null
+  }
+}

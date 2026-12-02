@@ -1,0 +1,116 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000e7f2:
+
+  Size         01c9
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        01 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 42210063072900630366006302cd006304f200630c7d01630da0015a5a  
+                          SWITCH  param[00]  [...X]
+        07->0029 03->0066 02->00cd 04->00f2 0c->017d 0d->01a0
+  0026: 43c801            JUMP   01c8
+  0029: 010d5b559f0f      MOVE   reg[555b]  [..XX]  <-  0f9f
+  002f: 01055c5500000000  MOVE   reg[555c]  [XXXX]  <-  00000000
+  0037: 01055d557d000000  MOVE   reg[555d]  [XXXX]  <-  0000007d
+  003f: 6606              SET_DATA_BLOCK  06  (LVDS_Info)
+  0041: 014c5d553100      MOVE   reg[555d]  [.XX.]  <-  data[0031] [..XX]
+  0047: 0324463b00        MOVE   WS_FB_WIN [...X]  <-  data[003b] [...X]
+  004c: 3e254600          COMP   WS_FB_WIN [...X]  <-  00
+  0050: 445800            JUMP_Equal  0058
+  0053: 01255d5500        MOVE   reg[555d]  [...X]  <-  00
+  0058: 4a25595510        TEST   reg[5559]  [...X]  <-  10
+  005d: 49c801            JUMP_NotEqual  01c8
+  0060: 0de5595502        OR     reg[5559]  [X...]  <-  02
+  0065: 5b                EOT
+  0066: 4a25595501        TEST   reg[5559]  [...X]  <-  01
+  006b: 44c801            JUMP_Equal  01c8
+  006e: 4a255a5510        TEST   reg[555a]  [...X]  <-  10
+  0073: 446e00            JUMP_Equal  006e
+  0076: 4ae5595502        TEST   reg[5559]  [X...]  <-  02
+  007b: 498900            JUMP_NotEqual  0089
+  007e: 4a255a5508        TEST   reg[555a]  [...X]  <-  08
+  0083: 49c801            JUMP_NotEqual  01c8
+  0086: 43bd00            JUMP   00bd
+  0089: 4ae5595501        TEST   reg[5559]  [X...]  <-  01
+  008e: 49c801            JUMP_NotEqual  01c8
+  0091: 4a25595510        TEST   reg[5559]  [...X]  <-  10
+  0096: 44bd00            JUMP_Equal  00bd
+  0099: 0da5595503        OR     reg[5559]  [.X..]  <-  03
+  009e: 0d65595503        OR     reg[5559]  [..X.]  <-  03
+  00a3: 010d5b550000      MOVE   reg[555b]  [..XX]  <-  0000
+  00a9: 5c255955ef01      MASK   reg[5559]  [...X]  &  ef  |  01
+  00af: 4a255a5510        TEST   reg[555a]  [...X]  <-  10
+  00b4: 44af00            JUMP_Equal  00af
+  00b7: 010d5b559f0f      MOVE   reg[555b]  [..XX]  <-  0f9f
+  00bd: 07e55955fc        AND    reg[5559]  [X...]  <-  fc
+  00c2: 0de55d5501        OR     reg[555d]  [X...]  <-  01
+  00c7: 0d25595511        OR     reg[5559]  [...X]  <-  11
+  00cc: 5b                EOT
+  00cd: 6606              SET_DATA_BLOCK  06  (LVDS_Info)
+  00cf: 0324463b00        MOVE   WS_FB_WIN [...X]  <-  data[003b] [...X]
+  00d4: 3e254600          COMP   WS_FB_WIN [...X]  <-  00
+  00d8: 49c801            JUMP_NotEqual  01c8
+  00db: 4a25595501        TEST   reg[5559]  [...X]  <-  01
+  00e0: 44c801            JUMP_Equal  01c8
+  00e3: 4a255a5510        TEST   reg[555a]  [...X]  <-  10
+  00e8: 44e300            JUMP_Equal  00e3
+  00eb: 5ce55955fe02      MASK   reg[5559]  [X...]  &  fe  |  02
+  00f1: 5b                EOT
+  00f2: 4a65530002        TEST   reg[0053]  [..X.]  <-  02
+  00f7: 44ff00            JUMP_Equal  00ff
+  00fa: 0d25615501        OR     reg[5561]  [...X]  <-  01
+  00ff: 3d8d000000        COMP   param[00]  [XX..]  <-  0000
+  0104: 447c01            JUMP_Equal  017c
+  0107: 03054660fecd00    MOVE   WS_FB_WIN [XXXX]  <-  00cdfe60
+  010e: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  0111: 03194100          MOVE   WS_REMIND/HI32 [..XX]  <-  param[00]  [XX..]
+  0115: 210541ff0f0000    MUL    WS_REMIND/HI32 [XXXX]  <-  00000fff
+  011c: 27024640          DIV    WS_FB_WIN [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0120: 3e054100000000    COMP   WS_REMIND/HI32 [XXXX]  <-  00000000
+  0127: 442f01            JUMP_Equal  012f
+  012a: 2d0d400100        ADD    WS_QUOT/LOW32 [..XX]  <-  0001
+  012f: 018a5b5540        MOVE   reg[555b]  [XX..]  <-  WS_QUOT/LOW32 [..XX]
+  0134: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  0137: 03194100          MOVE   WS_REMIND/HI32 [..XX]  <-  param[00]  [XX..]
+  013b: 21024041          MUL    WS_QUOT/LOW32 [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  013f: 27024640          DIV    WS_FB_WIN [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0143: 01a560550c        MOVE   reg[5560]  [.X..]  <-  0c
+  0148: 010a605540        MOVE   reg[5560]  [..XX]  <-  WS_QUOT/LOW32 [..XX]
+  014d: 15054004          SHIFT_LEFT  WS_QUOT/LOW32 [XXXX]  by  04
+  0151: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  0154: 03294100          MOVE   WS_REMIND/HI32 [...X]  <-  param[00]  [..X.]
+  0158: 2d0d410100        ADD    WS_REMIND/HI32 [..XX]  <-  0001
+  015d: 21024041          MUL    WS_QUOT/LOW32 [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  0161: 1b054008          SHIFT_RIGHT  WS_QUOT/LOW32 [XXXX]  by  08
+  0165: 010a5e5540        MOVE   reg[555e]  [..XX]  <-  WS_QUOT/LOW32 [..XX]
+  016a: 0de55e55c0        OR     reg[555e]  [X...]  <-  c0
+  016f: 07256155fe        AND    reg[5561]  [...X]  <-  fe
+  0174: 4a65615501        TEST   reg[5561]  [..X.]  <-  01
+  0179: 497401            JUMP_NotEqual  0174
+  017c: 5b                EOT
+  017d: 4a25595501        TEST   reg[5559]  [...X]  <-  01
+  0182: 449501            JUMP_Equal  0195
+  0185: 4a25595510        TEST   reg[5559]  [...X]  <-  10
+  018a: 49c801            JUMP_NotEqual  01c8
+  018d: 4a255a5510        TEST   reg[555a]  [...X]  <-  10
+  0192: 448d01            JUMP_Equal  018d
+  0195: 07e55d55fe        AND    reg[555d]  [X...]  <-  fe
+  019a: 0d25595511        OR     reg[5559]  [...X]  <-  11
+  019f: 5b                EOT
+  01a0: 4a25595501        TEST   reg[5559]  [...X]  <-  01
+  01a5: 44c801            JUMP_Equal  01c8
+  01a8: 4a25595510        TEST   reg[5559]  [...X]  <-  10
+  01ad: 44c801            JUMP_Equal  01c8
+  01b0: 4a255a5510        TEST   reg[555a]  [...X]  <-  10
+  01b5: 44b001            JUMP_Equal  01b0
+  01b8: 07a55955fc        AND    reg[5559]  [.X..]  <-  fc
+  01bd: 07655955fc        AND    reg[5559]  [..X.]  <-  fc
+  01c2: 5c255955ef01      MASK   reg[5559]  [...X]  &  ef  |  01
+  01c8: 5b                EOT
+

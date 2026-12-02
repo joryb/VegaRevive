@@ -1,0 +1,30 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000a974:
+
+  Size         004b
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 42210063001f006301390063033f00630245005a5a  
+                          SWITCH  param[00]  [...X]
+        00->001f 01->0039 03->003f 02->0045
+  001e: 5b                EOT
+  001f: 03054000000504    MOVE   WS_QUOT/LOW32 [XXXX]  <-  04050000
+  0026: 2d194000          ADD    WS_QUOT/LOW32 [..XX]  <-  param[00]  [XX..]
+  002a: 15054002          SHIFT_LEFT  WS_QUOT/LOW32 [XXXX]  by  02
+  002e: 01020c0040        MOVE   reg[000c]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0033: 0200000d00        MOVE   param[00]  [XXXX]  <-  reg[000d]  [XXXX]
+  0038: 5b                EOT
+  0039: 020000e30d        MOVE   param[00]  [XXXX]  <-  reg[0de3]  [XXXX]
+  003e: 5b                EOT
+  003f: 020000e70d        MOVE   param[00]  [XXXX]  <-  reg[0de7]  [XXXX]
+  0044: 5b                EOT
+  0045: 020000e80d        MOVE   param[00]  [XXXX]  <-  reg[0de8]  [XXXX]
+  004a: 5b                EOT
+

@@ -1,0 +1,84 @@
+kind	index	rom_offset	length	format_rev	content_rev	status	file
+command	0x00	0x9c50	377	2	1	disassembled	command-00-9c50.txt
+command	0x02	0xa844	75	1	1	disassembled	command-02-a844.txt
+command	0x03	0xc878	77	1	1	disassembled	command-03-c878.txt
+command	0x04	0xdbec	615	1	5	disassembled	command-04-dbec.txt
+command	0x05	0xa890	228	1	1	disassembled	command-05-a890.txt
+command	0x06	0xa974	75	1	1	disassembled	command-06-a974.txt
+command	0x07	0xc8c6	305	1	1	disassembled	command-07-c8c6.txt
+command	0x08	0xa72a	282	1	1	disassembled	command-08-a72a.txt
+command	0x09	0xb4e0	202	2	1	disassembled	command-09-b4e0.txt
+command	0x0a	0xb5aa	50	2	1	disassembled	command-0a-b5aa.txt
+command	0x0b	0xb5dc	41	1	1	disassembled	command-0b-b5dc.txt
+command	0x0c	0xb606	1359	1	7	disassembled	command-0c-b606.txt
+command	0x0d	0xbc02	305	2	1	disassembled	command-0d-bc02.txt
+command	0x0e	0xbd34	14	2	1	disassembled	command-0e-bd34.txt
+command	0x10	0xd9d8	48	1	3	disassembled	command-10-d9d8.txt
+command	0x12	0xbea6	238	1	1	disassembled	command-12-bea6.txt
+command	0x14	0xbf94	142	1	2	disassembled	command-14-bf94.txt
+command	0x15	0xa9c0	833	2	1	disassembled	command-15-a9c0.txt
+command	0x16	0xad02	1151	1	1	disassembled	command-16-ad02.txt
+command	0x17	0xbb56	172	2	1	disassembled	command-17-bb56.txt
+command	0x18	0xb182	23	2	1	disassembled	command-18-b182.txt
+command	0x19	0xb19a	18	2	1	disassembled	command-19-b19a.txt
+command	0x1a	0xb1ac	142	1	1	disassembled	command-1a-b1ac.txt
+command	0x1b	0xb23a	677	1	1	disassembled	command-1b-b23a.txt
+command	0x1c	0x9dca	2399	1	1	disassembled	command-1c-9dca.txt
+command	0x1e	0xe5a4	120	1	1	disassembled	command-1e-e5a4.txt
+command	0x1f	0xe61c	470	1	1	disassembled	command-1f-e61c.txt
+command	0x21	0xc022	120	1	1	disassembled	command-21-c022.txt
+command	0x22	0xc09a	116	1	1	disassembled	command-22-c09a.txt
+command	0x23	0xc10e	62	1	1	disassembled	command-23-c10e.txt
+command	0x25	0xc14c	44	2	1	disassembled	command-25-c14c.txt
+command	0x29	0xc178	463	3	1	disassembled	command-29-c178.txt
+command	0x2a	0xc348	198	1	3	disassembled	command-2a-c348.txt
+command	0x2b	0xc40e	424	1	4	disassembled	command-2b-c40e.txt
+command	0x2c	0xc5b6	73	1	1	disassembled	command-2c-c5b6.txt
+command	0x2d	0xc600	149	1	3	disassembled	command-2d-c600.txt
+command	0x2e	0xeaee	765	2	1	disassembled	command-2e-eaee.txt
+command	0x2f	0xc696	27	1	1	disassembled	command-2f-c696.txt
+command	0x30	0xc6b2	30	1	1	disassembled	command-30-c6b2.txt
+command	0x31	0xc6d0	339	2	3	disassembled	command-31-c6d0.txt
+command	0x33	0xe7f2	457	2	1	disassembled	command-33-e7f2.txt
+command	0x34	0xc824	84	1	1	disassembled	command-34-c824.txt
+command	0x35	0xea40	174	3	1	disassembled	command-35-ea40.txt
+command	0x36	0xc9f8	561	1	1	disassembled	command-36-c9f8.txt
+command	0x38	0xcc2a	70	2	2	disassembled	command-38-cc2a.txt
+command	0x39	0xcc70	10	1	2	disassembled	command-39-cc70.txt
+command	0x3a	0xcc7a	10	1	1	disassembled	command-3a-cc7a.txt
+command	0x3b	0xcc84	2359	1	1	disassembled	command-3b-cc84.txt
+command	0x3c	0xd5bc	416	1	8	disassembled	command-3c-d5bc.txt
+command	0x3d	0xd75c	81	2	1	disassembled	command-3d-d75c.txt
+command	0x3e	0xde54	41	1	1	disassembled	command-3e-de54.txt
+command	0x3f	0xd7ae	274	2	1	disassembled	command-3f-d7ae.txt
+command	0x40	0xd8c0	279	1	2	disassembled	command-40-d8c0.txt
+command	0x43	0xda08	354	1	4	disassembled	command-43-da08.txt
+command	0x45	0xe9bc	131	3	1	disassembled	command-45-e9bc.txt
+command	0x46	0xdbe4	7	2	2	disassembled	command-46-dbe4.txt
+command	0x47	0xbd42	348	1	1	disassembled	command-47-bd42.txt
+command	0x48	0xbe9e	7	1	1	disassembled	command-48-be9e.txt
+command	0x4c	0xde7e	326	1	6	disassembled	command-4c-de7e.txt
+command	0x4d	0xdfc4	824	2	1	disassembled	command-4d-dfc4.txt
+command	0x4e	0xe2fc	588	1	2	disassembled	command-4e-e2fc.txt
+command	0x4f	0xe548	92	1	2	disassembled	command-4f-e548.txt
+command	0x50	0xdb6a	121	1	3	disassembled	command-50-db6a.txt
+data	0x01	0x9b5c	24	2	1	data_inventory	
+data	0x03	0x8ef8	200	2	1	data_inventory	
+data	0x04	0x8fc0	72	3	1	data_inventory	
+data	0x05	0x9008	52	2	1	data_inventory	
+data	0x06	0x903c	92	2	1	data_inventory	
+data	0x08	0x9b14	28	3	1	data_inventory	
+data	0x09	0x9b74	220	2	2	data_inventory	
+data	0x0b	0x9098	12	2	1	data_inventory	
+data	0x0c	0x90a4	196	2	1	data_inventory	
+data	0x0d	0x9168	116	1	1	data_inventory	
+data	0x0e	0x9b30	44	2	2	data_inventory	
+data	0x0f	0x91dc	681	8	1	data_inventory	
+data	0x11	0x9486	20	2	1	data_inventory	
+data	0x16	0x949a	313	1	4	data_inventory	
+data	0x17	0x95f4	5	1	1	data_inventory	
+data	0x18	0x95d4	32	3	1	data_inventory	
+data	0x1b	0x9adc	56	4	1	data_inventory	
+data	0x1c	0x95fa	816	2	3	data_inventory	
+data	0x1f	0x992a	136	4	1	data_inventory	
+data	0x20	0x99b2	298	4	1	data_inventory	

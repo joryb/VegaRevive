@@ -1,0 +1,12 @@
+type	rom_offset	size	status	file
+0x00	0x20000	576	extracted	images/psp-00-20000.bin
+0x01	0x2d000	40960	PS1_header_encryption_flag_set	images/psp-01-2d000.bin
+0x03	0x20400	832	extracted	images/psp-03-20400.bin
+0x04	0x00000	60928	alias_of_legacy_rom	images/psp-04-00000.bin
+0x05	0x20800	256	extracted	images/psp-05-20800.bin
+0x07	0x21000	4096	extracted	images/psp-07-21000.bin
+0x09	0x09c48	8	extracted	images/psp-09-09c48.bin
+0x11	0x37000	33792	extracted	images/psp-11-37000.bin
+0x14	0x28000	20480	PS1_header_encryption_flag_set	images/psp-14-28000.bin
+0x21	0x20c00	16	extracted	images/psp-21-20c00.bin
+0x23	0x22000	20480	ARM_code_entry_candidate	images/psp-23-22000.bin

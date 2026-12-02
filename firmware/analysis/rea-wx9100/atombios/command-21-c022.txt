@@ -1,0 +1,39 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c022:
+
+  Size         0078
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  000b: 0da56a3b01        OR     reg[3b6a]  [.X..]  <-  01
+  0010: 54206c3b          CLEAR  reg[3b6c]  [...X]
+  0014: 07255e3bfe        AND    reg[3b5e]  [...X]  <-  fe
+  0019: 54205f3b          CLEAR  reg[3b5f]  [...X]
+  001d: 422900630031006301390063024d005a5a  
+                          SWITCH  param[00]  [..X.]
+        00->0031 01->0039 02->004d
+  002e: 437000            JUMP   0070
+  0031: 01255f3b02        MOVE   reg[3b5f]  [...X]  <-  02
+  0036: 433e00            JUMP   003e
+  0039: 01255f3b01        MOVE   reg[3b5f]  [...X]  <-  01
+  003e: 54205c3b          CLEAR  reg[3b5c]  [...X]
+  0042: 54005d3b          CLEAR  reg[3b5d]  [XXXX]
+  0046: 5400613b          CLEAR  reg[3b61]  [XXXX]
+  004a: 437000            JUMP   0070
+  004d: 010d5d3b0101      MOVE   reg[3b5d]  [..XX]  <-  0101
+  0053: 0105613b01000100  MOVE   reg[3b61]  [XXXX]  <-  00010001
+  005b: 0d65623b01        OR     reg[3b62]  [..X.]  <-  01
+  0060: 0d65653b01        OR     reg[3b65]  [..X.]  <-  01
+  0065: 010d6b3b1010      MOVE   reg[3b6b]  [..XX]  <-  1010
+  006b: 01255c3b01        MOVE   reg[3b5c]  [...X]  <-  01
+  0070: 54306a3b          CLEAR  reg[3b6a]  [.X..]
+  0074: 3a0000            SET_REG_BLOCK  0000
+  0077: 5b                EOT
+

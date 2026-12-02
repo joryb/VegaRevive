@@ -1,0 +1,33 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000e548:
+
+  Size         005c
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 02
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 02250104          MOVE   param[01]  [...X]  <-  04
+  000a: 03314100          MOVE   WS_REMIND/HI32 [...X]  <-  param[00]  [.X..]
+  000e: 090d410f00        AND    WS_REMIND/HI32 [..XX]  <-  000f
+  0013: 150d4101          SHIFT_LEFT  WS_REMIND/HI32 [..XX]  by  01
+  0017: 66ff              SET_DATA_BLOCK  ff  (this table)
+  0019: 2d0d425000        ADD    WS_DATAPTR [..XX]  <-  0050
+  001e: 2d0a4241          ADD    WS_DATAPTR [..XX]  <-  WS_REMIND/HI32 [..XX]
+  0022: 030c480000        MOVE   WS_REGPTR [..XX]  <-  data[0000] [..XX]
+  0027: 07a5a655fe        AND    reg[55a6]  [.X..]  <-  fe
+  002c: 010da6551111      MOVE   reg[55a6]  [..XX]  <-  1111
+  0032: 5002              DELAY_MilliSec  02
+  0034: 4a0da9550100      TEST   reg[55a9]  [..XX]  <-  0001
+  003a: 494100            JUMP_NotEqual  0041
+  003d: 02250113          MOVE   param[01]  [...X]  <-  13
+  0041: 5408a655          CLEAR  reg[55a6]  [..XX]
+  0045: 5400a855          CLEAR  reg[55a8]  [XXXX]
+  0049: 3a0000            SET_REG_BLOCK  0000
+  004c: 5b                EOT
+  004d: 7a0c000000040008000c0010001400  
+                          CTB_DS  12 bytes
+

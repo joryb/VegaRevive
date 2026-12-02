@@ -1,0 +1,43 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c09a:
+
+  Size         0074
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 4aa54e0001        TEST   reg[004e]  [.X..]  <-  01
+  000e: 441500            JUMP_Equal  0015
+  0011: 02650001          MOVE   param[00]  [..X.]  <-  01
+  0015: 0e250080          OR     param[00]  [...X]  <-  80
+  0019: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  001b: 030046cc00        MOVE   WS_FB_WIN [XXXX]  <-  reg[00cc]  [XXXX]
+  0020: 0825000f          AND    param[00]  [...X]  <-  0f
+  0024: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  0026: 5430b03b          CLEAR  reg[3bb0]  [.X..]
+  002a: 3c69b03b00        COMP   reg[3bb0]  [..X.]  <-  param[00]  [..X.]
+  002f: 446500            JUMP_Equal  0065
+  0032: 0169b03b00        MOVE   reg[3bb0]  [..X.]  <-  param[00]  [..X.]
+  0037: 3d650000          COMP   param[00]  [..X.]  <-  00
+  003b: 446500            JUMP_Equal  0065
+  003e: 4aa5af3b01        TEST   reg[3baf]  [.X..]  <-  01
+  0043: 446500            JUMP_Equal  0065
+  0046: 4c254601          TEST   WS_FB_WIN [...X]  <-  01
+  004a: 446900            JUMP_Equal  0069
+  004d: 4a25b63b01        TEST   reg[3bb6]  [...X]  <-  01
+  0052: 494d00            JUMP_NotEqual  004d
+  0055: 4a25b63b01        TEST   reg[3bb6]  [...X]  <-  01
+  005a: 445500            JUMP_Equal  0055
+  005d: 4a25b63b01        TEST   reg[3bb6]  [...X]  <-  01
+  0062: 495d00            JUMP_NotEqual  005d
+  0065: 3a0000            SET_REG_BLOCK  0000
+  0068: 5b                EOT
+  0069: 4a25b03b01        TEST   reg[3bb0]  [...X]  <-  01
+  006e: 446900            JUMP_Equal  0069
+  0071: 436500            JUMP   0065
+

@@ -1,0 +1,124 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000b23a:
+
+  Size         02a5
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        02 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 66ff              SET_DATA_BLOCK  ff  (this table)
+  000b: 2d0d422102        ADD    WS_DATAPTR [..XX]  <-  0221
+  0010: 0304400000        MOVE   WS_QUOT/LOW32 [XXXX]  <-  data[0000] [XXXX]
+  0015: 3e054000000000    COMP   WS_QUOT/LOW32 [XXXX]  <-  00000000
+  001c: 443300            JUMP_Equal  0033
+  001f: 010400000000      MOVE   reg[0000]  [XXXX]  <-  data[0000] [XXXX]
+  0025: 010401000400      MOVE   reg[0001]  [XXXX]  <-  data[0004] [XXXX]
+  002b: 2d0d420800        ADD    WS_DATAPTR [..XX]  <-  0008
+  0030: 431000            JUMP   0010
+  0033: 020500c71e0001    MOVE   param[00]  [XXXX]  <-  01001ec7
+  003a: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  003c: 4b250001          TEST   param[00]  [...X]  <-  01
+  0040: 443a01            JUMP_Equal  013a
+  0043: 020500e61e000b    MOVE   param[00]  [XXXX]  <-  0b001ee6
+  004a: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  004c: 14050015          SHIFT_LEFT  param[00]  [XXXX]  by  15
+  0050: 010500005c660100  MOVE   reg[0000]  [XXXX]  <-  0001665c
+  0058: 5c9901001f0000    MASK   reg[0001]  [XX..]  &  001f  |  param[00]  [XX..]
+  005f: 020500c81e000c    MOVE   param[00]  [XXXX]  <-  0c001ec8
+  0066: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  0068: 03010000          MOVE   work[00]   [XXXX]  <-  param[00]  [XXXX]
+  006c: 020500d51e0006    MOVE   param[00]  [XXXX]  <-  06001ed5
+  0073: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  0075: 1405000c          SHIFT_LEFT  param[00]  [XXXX]  by  0c
+  0079: 0f010000          OR     work[00]   [XXXX]  <-  param[00]  [XXXX]
+  007d: 020500db1e000b    MOVE   param[00]  [XXXX]  <-  0b001edb
+  0084: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  0086: 14050012          SHIFT_LEFT  param[00]  [XXXX]  by  12
+  008a: 0f010000          OR     work[00]   [XXXX]  <-  param[00]  [XXXX]
+  008e: 020500d41e0001    MOVE   param[00]  [XXXX]  <-  01001ed4
+  0095: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  0097: 1405001d          SHIFT_LEFT  param[00]  [XXXX]  by  1d
+  009b: 0f010000          OR     work[00]   [XXXX]  <-  param[00]  [XXXX]
+  009f: 010500005d660100  MOVE   reg[0000]  [XXXX]  <-  0001665d
+  00a7: 0102010000        MOVE   reg[0001]  [XXXX]  <-  work[00]   [XXXX]
+  00ac: 020500b71e0008    MOVE   param[00]  [XXXX]  <-  08001eb7
+  00b3: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  00b5: 14050001          SHIFT_LEFT  param[00]  [XXXX]  by  01
+  00b9: 010500002e660100  MOVE   reg[0000]  [XXXX]  <-  0001662e
+  00c1: 5c09010001fe00    MASK   reg[0001]  [..XX]  &  fe01  |  param[00]  [..XX]
+  00c8: 020500bf1e0008    MOVE   param[00]  [XXXX]  <-  08001ebf
+  00cf: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  00d1: 14050001          SHIFT_LEFT  param[00]  [XXXX]  by  01
+  00d5: 0105000052660100  MOVE   reg[0000]  [XXXX]  <-  00016652
+  00dd: 5c09010001fe00    MASK   reg[0001]  [..XX]  &  fe01  |  param[00]  [..XX]
+  00e4: 020500f11e000b    MOVE   param[00]  [XXXX]  <-  0b001ef1
+  00eb: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  00ed: 03010000          MOVE   work[00]   [XXXX]  <-  param[00]  [XXXX]
+  00f1: 020500071f0007    MOVE   param[00]  [XXXX]  <-  07001f07
+  00f8: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  00fa: 1405000b          SHIFT_LEFT  param[00]  [XXXX]  by  0b
+  00fe: 0f010000          OR     work[00]   [XXXX]  <-  param[00]  [XXXX]
+  0102: 010500005e660100  MOVE   reg[0000]  [XXXX]  <-  0001665e
+  010a: 0102010000        MOVE   reg[0001]  [XXXX]  <-  work[00]   [XXXX]
+  010f: 020500fc1e000b    MOVE   param[00]  [XXXX]  <-  0b001efc
+  0116: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  0118: 03010000          MOVE   work[00]   [XXXX]  <-  param[00]  [XXXX]
+  011c: 0205000e1f0007    MOVE   param[00]  [XXXX]  <-  07001f0e
+  0123: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  0125: 1405000b          SHIFT_LEFT  param[00]  [XXXX]  by  0b
+  0129: 0f010000          OR     work[00]   [XXXX]  <-  param[00]  [XXXX]
+  012d: 010500005f660100  MOVE   reg[0000]  [XXXX]  <-  0001665f
+  0135: 0102010000        MOVE   reg[0001]  [XXXX]  <-  work[00]   [XXXX]
+  013a: 0105000000660100  MOVE   reg[0000]  [XXXX]  <-  00016600
+  0142: 0300000100        MOVE   work[00]   [XXXX]  <-  reg[0001]  [XXXX]
+  0147: 5ca50100fc02      MASK   reg[0001]  [.X..]  &  fc  |  02
+  014d: 0105000002660100  MOVE   reg[0000]  [XXXX]  <-  00016602
+  0155: 5c0d01003fc08023  MASK   reg[0001]  [..XX]  &  c03f  |  2380
+  015d: 1b050010          SHIFT_RIGHT  work[00]   [XXXX]  by  10
+  0161: 09250003          AND    work[00]   [...X]  <-  03
+  0165: 0105000000660100  MOVE   reg[0000]  [XXXX]  <-  00016600
+  016d: 5ca20100fc00      MASK   reg[0001]  [.X..]  &  fc  |  work[00]   [...X]
+  0173: 01050000f8740100  MOVE   reg[0000]  [XXXX]  <-  000174f8
+  017b: 0300000100        MOVE   work[00]   [XXXX]  <-  reg[0001]  [XXXX]
+  0180: 15050002          SHIFT_LEFT  work[00]   [XXXX]  by  02
+  0184: 098d007f00        AND    work[00]   [XX..]  <-  007f
+  0189: 151d0003          SHIFT_LEFT  work[00]   [XX..]  by  03
+  018d: 1b0d0009          SHIFT_RIGHT  work[00]   [..XX]  by  09
+  0191: 150d0003          SHIFT_LEFT  work[00]   [..XX]  by  03
+  0195: 010500005e660100  MOVE   reg[0000]  [XXXX]  <-  0001665e
+  019d: 5c4a010007fc00    MASK   reg[0001]  [.XX.]  &  fc07  |  work[00]   [..XX]
+  01a4: 010500005f660100  MOVE   reg[0000]  [XXXX]  <-  0001665f
+  01ac: 5c5a010007fc00    MASK   reg[0001]  [.XX.]  &  fc07  |  work[00]   [XX..]
+  01b3: 010500002f660100  MOVE   reg[0000]  [XXXX]  <-  0001662f
+  01bb: 3c05010000000000  COMP   reg[0001]  [XXXX]  <-  00000000
+  01c3: 44e801            JUMP_Equal  01e8
+  01c6: 010500006f660100  MOVE   reg[0000]  [XXXX]  <-  0001666f
+  01ce: 0d25010001        OR     reg[0001]  [...X]  <-  01
+  01d3: 4a25010010        TEST   reg[0001]  [...X]  <-  10
+  01d8: 44d301            JUMP_Equal  01d3
+  01db: 07250100fe        AND    reg[0001]  [...X]  <-  fe
+  01e0: 4a25010010        TEST   reg[0001]  [...X]  <-  10
+  01e5: 49e001            JUMP_NotEqual  01e0
+  01e8: 0105000053660100  MOVE   reg[0000]  [XXXX]  <-  00016653
+  01f0: 3c05010000000000  COMP   reg[0001]  [XXXX]  <-  00000000
+  01f8: 441d02            JUMP_Equal  021d
+  01fb: 010500006f660100  MOVE   reg[0000]  [XXXX]  <-  0001666f
+  0203: 0d25010002        OR     reg[0001]  [...X]  <-  02
+  0208: 4a25010020        TEST   reg[0001]  [...X]  <-  20
+  020d: 440802            JUMP_Equal  0208
+  0210: 07250100fd        AND    reg[0001]  [...X]  <-  fd
+  0215: 4a25010020        TEST   reg[0001]  [...X]  <-  20
+  021a: 491502            JUMP_NotEqual  0215
+  021d: 5b                EOT
+  021e: 7a840062660100964381016366010087250900646601003514bf025966010001
+        0000006b6601000180000065660100018000009f6601005c4f8a02a066010027
+        690308a166010048e521000b6601007800ffef5c660100450040b55d66010002
+        68bc312e6601000021000052660100002100005e660100000000005f66010000
+        00000000000000  
+                          CTB_DS  132 bytes
+

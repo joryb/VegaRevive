@@ -1,0 +1,72 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000bc02:
+
+  Size         0131
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 3d650002          COMP   param[00]  [..X.]  <-  02
+  000d: 44ee00            JUMP_Equal  00ee
+  0010: 3d650007          COMP   param[00]  [..X.]  <-  07
+  0014: 441e00            JUMP_Equal  001e
+  0017: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  001b: 5217              CALL_TABLE  17  (LCD1OutputControl)
+  001d: 5b                EOT
+  001e: 5c058435ff00fe9f042c0120  MASK   reg[3584]  [XXXX]  &  9ffe00ff  |  20012c04
+  002a: 0105a235000f0020  MOVE   reg[35a2]  [XXXX]  <-  20000f00
+  0032: 01053b011b021200  MOVE   reg[013b]  [XXXX]  <-  0012021b
+  003a: 0105300178691000  MOVE   reg[0130]  [XXXX]  <-  00106978
+  0042: 01058735ad900200  MOVE   reg[3587]  [XXXX]  <-  000290ad
+  004a: 018d7d391b00      MOVE   reg[397d]  [XX..]  <-  001b
+  0050: 01257c3901        MOVE   reg[397c]  [...X]  <-  01
+  0055: 010531013c000108  MOVE   reg[0131]  [XXXX]  <-  0801003c
+  005d: 5c65d400fc02      MASK   reg[00d4]  [..X.]  &  fc  |  02
+  0063: 01056d5500000000  MOVE   reg[556d]  [XXXX]  <-  00000000
+  006b: 0105425500000000  MOVE   reg[5542]  [XXXX]  <-  00000000
+  0073: 010578550f000000  MOVE   reg[5578]  [XXXX]  <-  0000000f
+  007b: 0105684a00000000  MOVE   reg[4a68]  [XXXX]  <-  00000000
+  0083: 0125320100        MOVE   reg[0132]  [...X]  <-  00
+  0088: 5c053e350fffffff70000000  MASK   reg[353e]  [XXXX]  &  ffffff0f  |  00000070
+  0094: 0105293508000000  MOVE   reg[3529]  [XXXX]  <-  00000008
+  009c: 5c05443500c0ce6008603014  MASK   reg[3544]  [XXXX]  &  60cec000  |  14306008
+  00a8: 550001            CLEAR  param[01]  [XXXX]
+  00ab: 5217              CALL_TABLE  17  (LCD1OutputControl)
+  00ad: 5223              CALL_TABLE  23  (EnableCRTC)
+  00af: 2c250101          ADD    param[01]  [...X]  <-  01
+  00b3: 3d250106          COMP   param[01]  [...X]  <-  06
+  00b7: 45ab00            JUMP_Below  00ab
+  00ba: 550001            CLEAR  param[01]  [XXXX]
+  00bd: 524e              CALL_TABLE  4e  (ProcessAuxChannelTransaction)
+  00bf: 02250107          MOVE   param[01]  [...X]  <-  07
+  00c3: 5233              CALL_TABLE  33  (LVTMAOutputControl)
+  00c5: 02050100070000    MOVE   param[01]  [XXXX]  <-  00000700
+  00cc: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  00ce: 2c250101          ADD    param[01]  [...X]  <-  01
+  00d2: 3d250106          COMP   param[01]  [...X]  <-  06
+  00d6: 45cc00            JUMP_Below  00cc
+  00d9: 6616              SET_DATA_BLOCK  16  (Object_Info/Object_Header)
+  00db: 030c410400        MOVE   WS_REMIND/HI32 [..XX]  <-  data[0004] [..XX]
+  00e0: 4c0d410200        TEST   WS_REMIND/HI32 [..XX]  <-  0002
+  00e5: 44ed00            JUMP_Equal  00ed
+  00e8: 0da54c0002        OR     reg[004c]  [.X..]  <-  02
+  00ed: 5b                EOT
+  00ee: 02050101000000    MOVE   param[01]  [XXXX]  <-  00000001
+  00f5: 5206              CALL_TABLE  06  (EnableCRTCMemReq)
+  00f7: 03014001          MOVE   WS_QUOT/LOW32 [XXXX]  <-  param[01]  [XXXX]
+  00fb: 33054001000000    SUB    WS_QUOT/LOW32 [XXXX]  <-  00000001
+  0102: 0105eb3500000000  MOVE   reg[35eb]  [XXXX]  <-  00000000
+  010a: 0102ed3540        MOVE   reg[35ed]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  010f: 1a0d0104          SHIFT_RIGHT  param[01]  [..XX]  by  04
+  0113: 14050110          SHIFT_LEFT  param[01]  [XXXX]  by  10
+  0117: 2c050100f4fff3    ADD    param[01]  [XXXX]  <-  f3fff400
+  011e: 0101e63501        MOVE   reg[35e6]  [XXXX]  <-  param[01]  [XXXX]
+  0123: 0125c900f4        MOVE   reg[00c9]  [...X]  <-  f4
+  0128: 0105c40000000000  MOVE   reg[00c4]  [XXXX]  <-  00000000
+  0130: 5b                EOT
+

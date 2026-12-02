@@ -1,0 +1,32 @@
+{
+  "host_baseline": {
+    "os": "Ubuntu 24.04 LTS",
+    "kernel_policy": "Start with the Ubuntu-provided amdgpu and KFD. Record the exact kernel, linux-firmware and Mesa package versions on the validation host.",
+    "status": "BLOCKED"
+  },
+  "candidates": [
+    {
+      "name": "llama.cpp Vulkan",
+      "repository": "https://github.com/ggml-org/llama.cpp",
+      "commit": "7d58ebd90fb169f49ef5c55c953ef8c8e1413096",
+      "flags": ["-DGGML_VULKAN=ON"],
+      "status": "BLOCKED",
+      "gate": "RADV enumerates the stock MI25 and a fixed GGUF inference case matches a CPU reference"
+    },
+    {
+      "name": "TheRock native gfx900",
+      "repository": "https://github.com/ROCm/TheRock",
+      "commit": "40538993b5132b6a9bf6c395ceba6472fec475e5",
+      "status": "BLOCKED",
+      "gate": "Build or pin an actual gfx900 artifact set. Verify HIP, rocBLAS/Tensile, hipBLAS, MIOpen, RCCL and PyTorch separately on stock hardware."
+    },
+    {
+      "name": "Community Vega llama.cpp ROCm investigation",
+      "repository": "https://github.com/anng-phtk/rocm-vega-llama.cpp",
+      "commit": "602a7b55f53eff26ebbb371269b61aa1cb02ecfc",
+      "status": "NOT_TESTED",
+      "gate": "Review source and package provenance. Require native device target and matched CPU results."
+    }
+  ],
+  "validated_install_manifest": null
+}

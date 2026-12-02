@@ -1,0 +1,33 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000b1ac:
+
+  Size         008e
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        01 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 01050c0040104101  MOVE   reg[000c]  [XXXX]  <-  01411040
+  0011: 01050d0081000000  MOVE   reg[000d]  [XXXX]  <-  00000081
+  0019: 01050c0010034101  MOVE   reg[000c]  [XXXX]  <-  01410310
+  0021: 01050d0081000000  MOVE   reg[000d]  [XXXX]  <-  00000081
+  0029: 01050c0060041811  MOVE   reg[000c]  [XXXX]  <-  11180460
+  0031: 5c050d00b9ffffff463e8000  MASK   reg[000d]  [XXXX]  &  ffffffb9  |  00803e46
+  003d: 01050c005ca01310  MOVE   reg[000c]  [XXXX]  <-  1013a05c
+  0045: 5c050d00feffffff81000000  MASK   reg[000d]  [XXXX]  &  fffffffe  |  00000081
+  0051: 01050c0000004101  MOVE   reg[000c]  [XXXX]  <-  01410000
+  0059: 01050d0000000080  MOVE   reg[000d]  [XXXX]  <-  80000000
+  0061: 01050c0060a01310  MOVE   reg[000c]  [XXXX]  <-  1013a060
+  0069: 01050d0000000001  MOVE   reg[000d]  [XXXX]  <-  01000000
+  0071: 520e              CALL_TABLE  0e  (ResetMemoryDLL)
+  0073: 32050010000000    SUB    param[00]  [XXXX]  <-  00000010
+  007a: 0101e30d00        MOVE   reg[0de3]  [XXXX]  <-  param[00]  [XXXX]
+  007f: 1a05000b          SHIFT_RIGHT  param[00]  [XXXX]  by  0b
+  0083: 0101060000        MOVE   reg[0006]  [XXXX]  <-  param[00]  [XXXX]
+  0088: 0d251f0e03        OR     reg[0e1f]  [...X]  <-  03
+  008d: 5b                EOT
+

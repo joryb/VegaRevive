@@ -1,0 +1,19 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c6b2:
+
+  Size         001e
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 02050002000000    MOVE   param[00]  [XXXX]  <-  00000002
+  0010: 5229              CALL_TABLE  29  (SetCRTC_Replication)
+  0012: 26050010270000    DIV    param[00]  [XXXX]  <-  00002710
+  0019: 02020040          MOVE   param[00]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  001d: 5b                EOT
+

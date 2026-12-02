@@ -1,0 +1,53 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000ea40:
+
+  Size         00ae
+  Format Rev.  03
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   04 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  000c: 4a2500ec01        TEST   reg[ec00]  [...X]  <-  01
+  0011: 443000            JUMP_Equal  0030
+  0014: 4a2505ec1e        TEST   reg[ec05]  [...X]  <-  1e
+  0019: 493000            JUMP_NotEqual  0030
+  001c: 03254001          MOVE   WS_QUOT/LOW32 [...X]  <-  01
+  0020: 010505ec03000000  MOVE   reg[ec05]  [XXXX]  <-  00000003
+  0028: 4a6505ec0f        TEST   reg[ec05]  [..X.]  <-  0f
+  002d: 492800            JUMP_NotEqual  0028
+  0030: 3d650200          COMP   param[02]  [..X.]  <-  00
+  0034: 493b00            JUMP_NotEqual  003b
+  0037: 2c2502f4          ADD    param[02]  [...X]  <-  f4
+  003b: 3de50200          COMP   param[02]  [X...]  <-  00
+  003f: 494600            JUMP_NotEqual  0046
+  0042: 2ca502f4          ADD    param[02]  [.X..]  <-  f4
+  0046: 3d650202          COMP   param[02]  [..X.]  <-  02
+  004a: 496100            JUMP_NotEqual  0061
+  004d: 0105000028680100  MOVE   reg[0000]  [XXXX]  <-  00016828
+  0055: 0101010000        MOVE   reg[0001]  [XXXX]  <-  param[00]  [XXXX]
+  005a: 020500a4a00500    MOVE   param[00]  [XXXX]  <-  0005a0a4
+  0061: 540063c0          CLEAR  reg[c063]  [XXXX]
+  0065: 010164c000        MOVE   reg[c064]  [XXXX]  <-  param[00]  [XXXX]
+  006a: 012165c002        MOVE   reg[c065]  [...X]  <-  param[02]  [...X]
+  006f: 010166c001        MOVE   reg[c066]  [XXXX]  <-  param[01]  [XXXX]
+  0074: 013167c002        MOVE   reg[c067]  [...X]  <-  param[02]  [.X..]
+  0079: 0101e8c003        MOVE   reg[c0e8]  [XXXX]  <-  param[03]  [XXXX]
+  007e: 3d650201          COMP   param[02]  [..X.]  <-  01
+  0082: 448e00            JUMP_Equal  008e
+  0085: 3de50201          COMP   param[02]  [X...]  <-  01
+  0089: 448e00            JUMP_Equal  008e
+  008c: 5102              DELAY_MicroSec  02
+  008e: 4ae5a02180        TEST   reg[21a0]  [X...]  <-  80
+  0093: 498e00            JUMP_NotEqual  008e
+  0096: 3e254001          COMP   WS_QUOT/LOW32 [...X]  <-  01
+  009a: 49ad00            JUMP_NotEqual  00ad
+  009d: 010505ec01000000  MOVE   reg[ec05]  [XXXX]  <-  00000001
+  00a5: 4a6505ec0f        TEST   reg[ec05]  [..X.]  <-  0f
+  00aa: 49a500            JUMP_NotEqual  00a5
+  00ad: 5b                EOT
+

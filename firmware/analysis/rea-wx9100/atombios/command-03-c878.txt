@@ -1,0 +1,32 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c878:
+
+  Size         004d
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 550000            CLEAR  param[00]  [XXXX]
+  000c: 010500004f5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c4f
+  0014: 0300410100        MOVE   WS_REMIND/HI32 [XXXX]  <-  reg[0001]  [XXXX]
+  0019: 09e5410f          AND    WS_REMIND/HI32 [X...]  <-  0f
+  001d: 3ee54101          COMP   WS_REMIND/HI32 [X...]  <-  01
+  0021: 443600            JUMP_Equal  0036
+  0024: 3ee54102          COMP   WS_REMIND/HI32 [X...]  <-  02
+  0028: 443200            JUMP_Equal  0032
+  002b: 03e54106          MOVE   WS_REMIND/HI32 [X...]  <-  06
+  002f: 433600            JUMP   0036
+  0032: 03e5410f          MOVE   WS_REMIND/HI32 [X...]  <-  0f
+  0036: 09a541c0          AND    WS_REMIND/HI32 [.X..]  <-  c0
+  003a: 1b354102          SHIFT_RIGHT  WS_REMIND/HI32 [.X..]  by  02
+  003e: 2da54115          ADD    WS_REMIND/HI32 [.X..]  <-  15
+  0042: 023a0041          MOVE   param[00]  [...X]  <-  WS_REMIND/HI32 [X...]
+  0046: 02720041          MOVE   param[00]  [..X.]  <-  WS_REMIND/HI32 [.X..]
+  004a: 5234              CALL_TABLE  34  (VRAM_BlockDetectionByStrap)
+  004c: 5b                EOT
+

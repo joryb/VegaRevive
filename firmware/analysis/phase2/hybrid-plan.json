@@ -1,0 +1,37 @@
+{
+  "mode": "analysis_only",
+  "branch": "hybrid",
+  "board_label": "D05133",
+  "base_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+  "reference_match": false,
+  "hardware_validation": "BLOCKED",
+  "flashable": false,
+  "modules": [
+    {
+      "id": "gop",
+      "dependencies": [
+        "pci_chain",
+        "pci_identity",
+        "display_phy",
+        "firmware_integrity"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "powerplay",
+      "dependencies": [
+        "smu_abi",
+        "board_power",
+        "thermal_protection",
+        "firmware_integrity"
+      ],
+      "status": "NOT_RUN"
+    }
+  ],
+  "required_before_construction": [
+    "verified physical SPI backup and board revision",
+    "matched capacity and verified integrity coverage",
+    "reviewed module dependencies, byte diff, and hardware compatibility",
+    "recovery rehearsal and explicit authorization"
+  ]
+}

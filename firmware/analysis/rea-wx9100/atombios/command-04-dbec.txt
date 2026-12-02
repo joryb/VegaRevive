@@ -1,0 +1,155 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000dbec:
+
+  Size         0267
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 05
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 0320465200        MOVE   WS_FB_WIN [...X]  <-  reg[0052]  [...X]
+  000e: 0e250060          OR     param[00]  [...X]  <-  60
+  0012: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  0014: 0825000f          AND    param[00]  [...X]  <-  0f
+  0018: 422900630f5800631154016312cc016301240263004d0263081e016309ff0063
+        0a060163130e0163141601630b2601630c1402630d2e01631047015a5a  
+                          SWITCH  param[00]  [..X.]
+        0f->0058 11->0154 12->01cc 01->0224 00->024d 08->011e 09->00ff 0a->0106
+        13->010e 14->0116 0b->0126 0c->0214 0d->012e 10->0147
+  0055: 43fb00            JUMP   00fb
+  0058: 5400b04d          CLEAR  reg[4db0]  [XXXX]
+  005c: 010d414d1f00      MOVE   reg[4d41]  [..XX]  <-  001f
+  0062: 3da50000          COMP   param[00]  [.X..]  <-  00
+  0066: 447700            JUMP_Equal  0077
+  0069: 3da50002          COMP   param[00]  [.X..]  <-  02
+  006d: 44e900            JUMP_Equal  00e9
+  0070: 3da50005          COMP   param[00]  [.X..]  <-  05
+  0074: 49f100            JUMP_NotEqual  00f1
+  0077: 5408df4d          CLEAR  reg[4ddf]  [..XX]
+  007b: 3d250200          COMP   param[02]  [...X]  <-  00
+  007f: 498600            JUMP_NotEqual  0086
+  0082: 02250202          MOVE   param[02]  [...X]  <-  02
+  0086: 32250201          SUB    param[02]  [...X]  <-  01
+  008a: 01e1df4d02        MOVE   reg[4ddf]  [X...]  <-  param[02]  [...X]
+  008f: 4a25e24d01        TEST   reg[4de2]  [...X]  <-  01
+  0094: 49cc00            JUMP_NotEqual  00cc
+  0097: 7b050100800000    MUL32  param[01]  [XXXX]  <-  00008000
+  009e: 7e05408c0a0000    MUL32  WS_QUOT/LOW32 [XXXX]  <-  00000a8c
+  00a5: 560046            CLEAR  WS_FB_WIN [XXXX]
+  00a8: 03294602          MOVE   WS_FB_WIN [...X]  <-  param[02]  [..X.]
+  00ac: 27024046          DIV    WS_QUOT/LOW32 [XXXX]  <-  WS_FB_WIN [XXXX]
+  00b0: 0765e64dfe        AND    reg[4de6]  [..X.]  <-  fe
+  00b5: 0105e74d00800000  MOVE   reg[4de7]  [XXXX]  <-  00008000
+  00bd: 0102e84d40        MOVE   reg[4de8]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  00c2: 0de5e94d10        OR     reg[4de9]  [X...]  <-  10
+  00c7: 0d653e4d04        OR     reg[4d3e]  [..X.]  <-  04
+  00cc: 0220003e4d        MOVE   param[00]  [...X]  <-  reg[4d3e]  [...X]
+  00d1: 08250007          AND    param[00]  [...X]  <-  07
+  00d5: 0e250000          OR     param[00]  [...X]  <-  00
+  00d9: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  00db: 143d0004          SHIFT_LEFT  param[00]  [X...]  by  04
+  00df: 5cb9af3b8f00      MASK   reg[3baf]  [.X..]  &  8f  |  param[00]  [X...]
+  00e5: 3a0000            SET_REG_BLOCK  0000
+  00e8: 5b                EOT
+  00e9: 0105b04d01000000  MOVE   reg[4db0]  [XXXX]  <-  00000001
+  00f1: 07e53e4d2f        AND    reg[4d3e]  [X...]  <-  2f
+  00f6: 0d653e4d04        OR     reg[4d3e]  [..X.]  <-  04
+  00fb: 3a0000            SET_REG_BLOCK  0000
+  00fe: 5b                EOT
+  00ff: 5420ee4d          CLEAR  reg[4dee]  [...X]
+  0103: 43fb00            JUMP   00fb
+  0106: 0125ee4d01        MOVE   reg[4dee]  [...X]  <-  01
+  010b: 43fb00            JUMP   00fb
+  010e: 0125ee4d02        MOVE   reg[4dee]  [...X]  <-  02
+  0113: 43fb00            JUMP   00fb
+  0116: 0125ee4d03        MOVE   reg[4dee]  [...X]  <-  03
+  011b: 43fb00            JUMP   00fb
+  011e: 0725de4def        AND    reg[4dde]  [...X]  <-  ef
+  0123: 43fb00            JUMP   00fb
+  0126: 0d25de4d10        OR     reg[4dde]  [...X]  <-  10
+  012b: 43fb00            JUMP   00fb
+  012e: 0d65e64d01        OR     reg[4de6]  [..X.]  <-  01
+  0133: 510a              DELAY_MicroSec  0a
+  0135: 0725e34dfe        AND    reg[4de3]  [...X]  <-  fe
+  013a: 510a              DELAY_MicroSec  0a
+  013c: 010de24d0102      MOVE   reg[4de2]  [..XX]  <-  0201
+  0142: 51c8              DELAY_MicroSec  c8
+  0144: 43fb00            JUMP   00fb
+  0147: 0d25f44d10        OR     reg[4df4]  [...X]  <-  10
+  014c: 0131e54d00        MOVE   reg[4de5]  [...X]  <-  param[00]  [.X..]
+  0151: 43fb00            JUMP   00fb
+  0154: 0169854d02        MOVE   reg[4d85]  [..X.]  <-  param[02]  [..X.]
+  0159: 4c254610          TEST   WS_FB_WIN [...X]  <-  10
+  015d: 497701            JUMP_NotEqual  0177
+  0160: 3da50003          COMP   param[00]  [.X..]  <-  03
+  0164: 497701            JUMP_NotEqual  0177
+  0167: 4a254b4d10        TEST   reg[4d4b]  [...X]  <-  10
+  016c: 497701            JUMP_NotEqual  0177
+  016f: 01a5854d02        MOVE   reg[4d85]  [.X..]  <-  02
+  0174: 437c01            JUMP   017c
+  0177: 01b1854d00        MOVE   reg[4d85]  [.X..]  <-  param[00]  [.X..]
+  017c: 3d250200          COMP   param[02]  [...X]  <-  00
+  0180: 449101            JUMP_Equal  0191
+  0183: 32250201          SUB    param[02]  [...X]  <-  01
+  0187: 14250204          SHIFT_LEFT  param[02]  [...X]  by  04
+  018b: 5ce1854d8f02      MASK   reg[4d85]  [X...]  &  8f  |  param[02]  [...X]
+  0191: 3de50004          COMP   param[00]  [X...]  <-  04
+  0195: 47a001            JUMP_BelowOrEq  01a0
+  0198: 0d25854d01        OR     reg[4d85]  [...X]  <-  01
+  019d: 43a501            JUMP   01a5
+  01a0: 0725854dfe        AND    reg[4d85]  [...X]  <-  fe
+  01a5: 3da50005          COMP   param[00]  [.X..]  <-  05
+  01a9: 44b301            JUMP_Equal  01b3
+  01ac: 3da50000          COMP   param[00]  [.X..]  <-  00
+  01b0: 49c401            JUMP_NotEqual  01c4
+  01b3: 02a50000          MOVE   param[00]  [.X..]  <-  00
+  01b7: 03394000          MOVE   WS_QUOT/LOW32 [...X]  <-  param[00]  [X...]
+  01bb: 33254001          SUB    WS_QUOT/LOW32 [...X]  <-  01
+  01bf: 0122e14d40        MOVE   reg[4de1]  [...X]  <-  WS_QUOT/LOW32 [...X]
+  01c4: 02e002864d        MOVE   param[02]  [X...]  <-  reg[4d86]  [...X]
+  01c9: 43fb00            JUMP   00fb
+  01cc: 02e002864d        MOVE   param[02]  [X...]  <-  reg[4d86]  [...X]
+  01d1: 4be50201          TEST   param[02]  [X...]  <-  01
+  01d5: 44fb00            JUMP_Equal  00fb
+  01d8: 02b000854d        MOVE   param[00]  [.X..]  <-  reg[4d85]  [.X..]
+  01dd: 02e50004          MOVE   param[00]  [X...]  <-  04
+  01e1: 4a25854d01        TEST   reg[4d85]  [...X]  <-  01
+  01e6: 44ed01            JUMP_Equal  01ed
+  01e9: 02e50008          MOVE   param[00]  [X...]  <-  08
+  01ed: 3da50002          COMP   param[00]  [.X..]  <-  02
+  01f1: 44fb01            JUMP_Equal  01fb
+  01f4: 3da50003          COMP   param[00]  [.X..]  <-  03
+  01f8: 490402            JUMP_NotEqual  0204
+  01fb: 5400864d          CLEAR  reg[4d86]  [XXXX]
+  01ff: 5002              DELAY_MilliSec  02
+  0201: 43fb00            JUMP   00fb
+  0204: 02a50000          MOVE   param[00]  [.X..]  <-  00
+  0208: 03314300          MOVE   WS_SHIFT [...X]  <-  param[00]  [.X..]
+  020c: 4a62854d44        TEST   reg[4d85]  [..X.]  <-  WS_OR_MASK [...X]
+  0211: 44fb00            JUMP_Equal  00fb
+  0214: 5408e24d          CLEAR  reg[4de2]  [..XX]
+  0218: 51c8              DELAY_MicroSec  c8
+  021a: 0d25e34d01        OR     reg[4de3]  [...X]  <-  01
+  021f: 5132              DELAY_MicroSec  32
+  0221: 43fb00            JUMP   00fb
+  0224: 0d25864d01        OR     reg[4d86]  [...X]  <-  01
+  0229: 3da50000          COMP   param[00]  [.X..]  <-  00
+  022d: 443902            JUMP_Equal  0239
+  0230: 010db74d0f01      MOVE   reg[4db7]  [..XX]  <-  010f
+  0236: 43fb00            JUMP   00fb
+  0239: 03394300          MOVE   WS_SHIFT [...X]  <-  param[00]  [X...]
+  023d: 03024044          MOVE   WS_QUOT/LOW32 [XXXX]  <-  WS_OR_MASK [XXXX]
+  0241: 33254001          SUB    WS_QUOT/LOW32 [...X]  <-  01
+  0245: 010ab74d40        MOVE   reg[4db7]  [..XX]  <-  WS_QUOT/LOW32 [..XX]
+  024a: 43fb00            JUMP   00fb
+  024d: 5400b74d          CLEAR  reg[4db7]  [XXXX]
+  0251: 0725864dfe        AND    reg[4d86]  [...X]  <-  fe
+  0256: 070d854dfe80      AND    reg[4d85]  [..XX]  <-  80fe
+  025c: 5420de4d          CLEAR  reg[4dde]  [...X]
+  0260: 5420ee4d          CLEAR  reg[4dee]  [...X]
+  0264: 43fb00            JUMP   00fb
+

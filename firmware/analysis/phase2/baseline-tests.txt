@@ -1,0 +1,19 @@
+test_atom_inventory_matches_rea (test_rom.TestRom.test_atom_inventory_matches_rea) ... ok
+test_backup_manifest_and_refusal_to_overwrite (test_rom.TestRom.test_backup_manifest_and_refusal_to_overwrite) ... ok
+test_backup_rejects_same_file_and_wrong_board (test_rom.TestRom.test_backup_rejects_same_file_and_wrong_board) ... ok
+test_board_differences (test_rom.TestRom.test_board_differences) ... ok
+test_checksum_mutations_are_reported (test_rom.TestRom.test_checksum_mutations_are_reported) ... ok
+test_comparison_partitions_and_reports_relocations (test_rom.TestRom.test_comparison_partitions_and_reports_relocations) ... ok
+test_dry_run_refuses_unapproved_revisions (test_rom.TestRom.test_dry_run_refuses_unapproved_revisions) ... ok
+test_dry_run_reverse_and_checksum_on_synthetic_rom (test_rom.TestRom.test_dry_run_reverse_and_checksum_on_synthetic_rom) ... ok
+test_every_field_reconciles_to_wire_value (test_rom.TestRom.test_every_field_reconciles_to_wire_value) ... ok
+test_extraction_uses_exact_declared_spans (test_rom.TestRom.test_extraction_uses_exact_declared_spans) ... ok
+test_gfxclk_revision_1_uses_v2_record_stride (test_rom.TestRom.test_gfxclk_revision_1_uses_v2_record_stride) ... ok
+test_malformed_pci_and_atom_rejected (test_rom.TestRom.test_malformed_pci_and_atom_rejected) ... ok
+test_mi25_identity_and_integrity (test_rom.TestRom.test_mi25_identity_and_integrity) ... ok
+test_wx_identity_and_integrity (test_rom.TestRom.test_wx_identity_and_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.259s
+
+OK

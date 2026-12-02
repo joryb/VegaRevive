@@ -1,0 +1,16 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000cc70:
+
+  Size         000a
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 02
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 5b                EOT
+  0007: 7a0000            
+                          CTB_DS  0 bytes
+

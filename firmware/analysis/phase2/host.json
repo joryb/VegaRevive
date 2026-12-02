@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "os": {
+    "NAME": "Ubuntu",
+    "ID": "ubuntu",
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "VERSION_ID": "24.04",
+    "VERSION": "24.04.5 LTS (Noble Numbat)",
+    "VERSION_CODENAME": "noble",
+    "ID_LIKE": "debian",
+    "HOME_URL": "https://www.ubuntu.com/",
+    "SUPPORT_URL": "https://help.ubuntu.com/",
+    "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+    "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+    "UBUNTU_CODENAME": "noble",
+    "LOGO": "ubuntu-logo"
+  },
+  "kernel": "7.0.0-31-generic",
+  "tools": {
+    "hipcc": null,
+    "rocminfo": null,
+    "vulkaninfo": null,
+    "clang": "/usr/bin/clang",
+    "cmake": "/usr/bin/cmake",
+    "glslc": null
+  },
+  "amd_gpu_devices": [
+    {
+      "bdf": "0000:09:00.0",
+      "driver": "amdgpu",
+      "iommu_group": "1",
+      "upstream_pci": [
+        "0000:00:08.1"
+      ],
+      "mi25_candidate": false,
+      "pci_amdgpu": {
+        "vendor": "0x1002",
+        "device": "0x15dd",
+        "subsystem_vendor": "0x103c",
+        "subsystem_device": "0x83e9",
+        "class": "0x030000",
+        "numa_node": "-1",
+        "current_link_speed": "8.0 GT/s PCIe",
+        "current_link_width": "16",
+        "max_link_speed": "8.0 GT/s PCIe",
+        "max_link_width": "16",
+        "mem_info_vram_total": "1073741824",
+        "mem_info_vram_used": "16580608",
+        "gpu_busy_percent": "100",
+        "vbios_version": "SWBRT34978.001",
+        "pp_dpm_sclk": "0: 200Mhz \n1: 400Mhz *\n2: 1250Mhz",
+        "pp_dpm_mclk": "0: 400Mhz \n1: 933Mhz *\n2: 1200Mhz \n3: 1333Mhz"
+      },
+      "hwmon": [
+        {
+          "name": "amdgpu",
+          "freq1_input": "400000000",
+          "freq1_label": "sclk",
+          "power1_label": "PPT",
+          "temp1_input": "66000",
+          "temp1_label": "edge"
+        }
+      ]
+    }
+  ],
+  "kfd_present": true,
+  "kfd_read_write_access": false,
+  "validation": {
+    "ubuntu_24_04": "PASS",
+    "mi25_candidate_enumeration": "BLOCKED",
+    "physical_mi25_board_identity": "NOT_TESTED",
+    "native_gfx900_execution": "BLOCKED",
+    "measured_compute_performance": "NOT_TESTED"
+  }
+}

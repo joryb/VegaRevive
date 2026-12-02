@@ -1,0 +1,24 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000d75c:
+
+  Size         0051
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 0105000074210100  MOVE   reg[0000]  [XXXX]  <-  00012174
+  000e: 010501000a00f0ff  MOVE   reg[0001]  [XXXX]  <-  fff0000a
+  0016: 0105000075210100  MOVE   reg[0000]  [XXXX]  <-  00012175
+  001e: 0105010025000000  MOVE   reg[0001]  [XXXX]  <-  00000025
+  0026: 0105000074210100  MOVE   reg[0000]  [XXXX]  <-  00012174
+  002e: 010501000900f0ff  MOVE   reg[0001]  [XXXX]  <-  fff00009
+  0036: 0105000075210100  MOVE   reg[0000]  [XXXX]  <-  00012175
+  003e: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  0046: 0d25b6f001        OR     reg[f0b6]  [...X]  <-  01
+  004b: 0725b6f0fe        AND    reg[f0b6]  [...X]  <-  fe
+  0050: 5b                EOT
+

@@ -1,0 +1,89 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c6d0:
+
+  Size         0153
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 03
+  Attributes:  Work space size        00 longs
+               Parameter space size   06 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 66ff              SET_DATA_BLOCK  ff  (this table)
+  000b: 2d0d424701        ADD    WS_DATAPTR [..XX]  <-  0147
+  0010: 552805            CLEAR  param[05]  [..X.]
+  0013: 2d094205          ADD    WS_DATAPTR [..XX]  <-  param[05]  [..XX]
+  0017: 2d094205          ADD    WS_DATAPTR [..XX]  <-  param[05]  [..XX]
+  001b: 030c480000        MOVE   WS_REGPTR [..XX]  <-  data[0000] [..XX]
+  0020: 03094103          MOVE   WS_REMIND/HI32 [..XX]  <-  param[03]  [..XX]
+  0024: 2d194103          ADD    WS_REMIND/HI32 [..XX]  <-  param[03]  [XX..]
+  0028: 3e0d410300        COMP   WS_REMIND/HI32 [..XX]  <-  0003
+  002d: 463f00            JUMP_Above  003f
+  0030: 5c05c63bfb0ff0ff00300000  MASK   reg[3bc6]  [XXXX]  &  fff00ffb  |  00003000
+  003c: 434b00            JUMP   004b
+  003f: 5c05c63bff0ff0ff04400000  MASK   reg[3bc6]  [XXXX]  &  fff00fff  |  00004004
+  004b: 03094100          MOVE   WS_REMIND/HI32 [..XX]  <-  param[00]  [..XX]
+  004f: 2d194100          ADD    WS_REMIND/HI32 [..XX]  <-  param[00]  [XX..]
+  0053: 330d410100        SUB    WS_REMIND/HI32 [..XX]  <-  0001
+  0058: 010a933b41        MOVE   reg[3b93]  [..XX]  <-  WS_REMIND/HI32 [..XX]
+  005d: 5408953b          CLEAR  reg[3b95]  [..XX]
+  0061: 0199953b02        MOVE   reg[3b95]  [XX..]  <-  param[02]  [XX..]
+  0066: 03194100          MOVE   WS_REMIND/HI32 [..XX]  <-  param[00]  [XX..]
+  006a: 33094102          SUB    WS_REMIND/HI32 [..XX]  <-  param[02]  [..XX]
+  006e: 561841            CLEAR  WS_REMIND/HI32 [XX..]
+  0071: 03b14104          MOVE   WS_REMIND/HI32 [.X..]  <-  param[04]  [.X..]
+  0075: 331a4141          SUB    WS_REMIND/HI32 [..XX]  <-  WS_REMIND/HI32 [XX..]
+  0079: 018a943b41        MOVE   reg[3b94]  [XX..]  <-  WS_REMIND/HI32 [..XX]
+  007e: 03194100          MOVE   WS_REMIND/HI32 [..XX]  <-  param[00]  [XX..]
+  0082: 33094102          SUB    WS_REMIND/HI32 [..XX]  <-  param[02]  [..XX]
+  0086: 2d1a4141          ADD    WS_REMIND/HI32 [..XX]  <-  WS_REMIND/HI32 [XX..]
+  008a: 2d094100          ADD    WS_REMIND/HI32 [..XX]  <-  param[00]  [..XX]
+  008e: 4b250410          TEST   param[04]  [...X]  <-  10
+  0092: 449900            JUMP_Equal  0099
+  0095: 2d094100          ADD    WS_REMIND/HI32 [..XX]  <-  param[00]  [..XX]
+  0099: 010a943b41        MOVE   reg[3b94]  [..XX]  <-  WS_REMIND/HI32 [..XX]
+  009e: 03214104          MOVE   WS_REMIND/HI32 [...X]  <-  param[04]  [...X]
+  00a2: 09254102          AND    WS_REMIND/HI32 [...X]  <-  02
+  00a6: 1b254101          SHIFT_RIGHT  WS_REMIND/HI32 [...X]  by  01
+  00aa: 0122963b41        MOVE   reg[3b96]  [...X]  <-  WS_REMIND/HI32 [...X]
+  00af: 5400713b          CLEAR  reg[3b71]  [XXXX]
+  00b3: 0131713b04        MOVE   reg[3b71]  [...X]  <-  param[04]  [.X..]
+  00b8: 01b1713b04        MOVE   reg[3b71]  [.X..]  <-  param[04]  [.X..]
+  00bd: 03094101          MOVE   WS_REMIND/HI32 [..XX]  <-  param[01]  [..XX]
+  00c1: 2d194101          ADD    WS_REMIND/HI32 [..XX]  <-  param[01]  [XX..]
+  00c5: 330d410100        SUB    WS_REMIND/HI32 [..XX]  <-  0001
+  00ca: 010a9a3b41        MOVE   reg[3b9a]  [..XX]  <-  WS_REMIND/HI32 [..XX]
+  00cf: 5408a13b          CLEAR  reg[3ba1]  [..XX]
+  00d3: 0199a13b03        MOVE   reg[3ba1]  [XX..]  <-  param[03]  [XX..]
+  00d8: 03194101          MOVE   WS_REMIND/HI32 [..XX]  <-  param[01]  [XX..]
+  00dc: 33094103          SUB    WS_REMIND/HI32 [..XX]  <-  param[03]  [..XX]
+  00e0: 561841            CLEAR  WS_REMIND/HI32 [XX..]
+  00e3: 03b94104          MOVE   WS_REMIND/HI32 [.X..]  <-  param[04]  [X...]
+  00e7: 331a4141          SUB    WS_REMIND/HI32 [..XX]  <-  WS_REMIND/HI32 [XX..]
+  00eb: 018aa03b41        MOVE   reg[3ba0]  [XX..]  <-  WS_REMIND/HI32 [..XX]
+  00f0: 03194101          MOVE   WS_REMIND/HI32 [..XX]  <-  param[01]  [XX..]
+  00f4: 33094103          SUB    WS_REMIND/HI32 [..XX]  <-  param[03]  [..XX]
+  00f8: 2d1a4141          ADD    WS_REMIND/HI32 [..XX]  <-  WS_REMIND/HI32 [XX..]
+  00fc: 2d094101          ADD    WS_REMIND/HI32 [..XX]  <-  param[01]  [..XX]
+  0100: 4b250420          TEST   param[04]  [...X]  <-  20
+  0104: 440b01            JUMP_Equal  010b
+  0107: 2d094101          ADD    WS_REMIND/HI32 [..XX]  <-  param[01]  [..XX]
+  010b: 010aa03b41        MOVE   reg[3ba0]  [..XX]  <-  WS_REMIND/HI32 [..XX]
+  0110: 03214104          MOVE   WS_REMIND/HI32 [...X]  <-  param[04]  [...X]
+  0114: 09254104          AND    WS_REMIND/HI32 [...X]  <-  04
+  0118: 1b254102          SHIFT_RIGHT  WS_REMIND/HI32 [...X]  by  02
+  011c: 0122a23b41        MOVE   reg[3ba2]  [...X]  <-  WS_REMIND/HI32 [...X]
+  0121: 5400723b          CLEAR  reg[3b72]  [XXXX]
+  0125: 0139723b04        MOVE   reg[3b72]  [...X]  <-  param[04]  [X...]
+  012a: 01b9723b04        MOVE   reg[3b72]  [.X..]  <-  param[04]  [X...]
+  012f: 03214104          MOVE   WS_REMIND/HI32 [...X]  <-  param[04]  [...X]
+  0133: 09254180          AND    WS_REMIND/HI32 [...X]  <-  80
+  0137: 1b254107          SHIFT_RIGHT  WS_REMIND/HI32 [...X]  by  07
+  013b: 0122b13b41        MOVE   reg[3bb1]  [...X]  <-  WS_REMIND/HI32 [...X]
+  0140: 3a0000            SET_REG_BLOCK  0000
+  0143: 5b                EOT
+  0144: 7a0c0000000002000400060008000a  
+                          CTB_DS  12 bytes
+

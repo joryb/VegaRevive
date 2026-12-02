@@ -1,0 +1,32 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c5b6:
+
+  Size         0049
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  000b: 0765c93bfe        AND    reg[3bc9]  [..X.]  <-  fe
+  0010: 3d650001          COMP   param[00]  [..X.]  <-  01
+  0014: 443700            JUMP_Equal  0037
+  0017: 5430713a          CLEAR  reg[3a71]  [.X..]
+  001b: 54302a3a          CLEAR  reg[3a2a]  [.X..]
+  001f: 5420c83b          CLEAR  reg[3bc8]  [...X]
+  0023: 5420ce3b          CLEAR  reg[3bce]  [...X]
+  0027: 5430ce3b          CLEAR  reg[3bce]  [.X..]
+  002b: 4a25c93b01        TEST   reg[3bc9]  [...X]  <-  01
+  0030: 492b00            JUMP_NotEqual  002b
+  0033: 3a0000            SET_REG_BLOCK  0000
+  0036: 5b                EOT
+  0037: 0d25ce3b01        OR     reg[3bce]  [...X]  <-  01
+  003c: 5400b13b          CLEAR  reg[3bb1]  [XXXX]
+  0040: 0725da3af4        AND    reg[3ada]  [...X]  <-  f4
+  0045: 3a0000            SET_REG_BLOCK  0000
+  0048: 5b                EOT
+

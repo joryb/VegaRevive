@@ -1,0 +1,25 @@
+{
+  "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100",
+  "offset_domain": "extracted_efi_file",
+  "guid_references": [
+    {
+      "offset": 3096,
+      "size": 16,
+      "data_type": "GUID_LE",
+      "value": "9042a9de-23dc-4a38-96fb-7aded080516a",
+      "original_value": "9042a9de-23dc-4a38-96fb-7aded080516a",
+      "proposed_value": null,
+      "unit": null,
+      "structure_owner": "extracted PE/COFF",
+      "source_reference": "https://uefi.org/specs/UEFI/2.11/12_Protocols_Console_Support.html#efi-graphics-output-protocol",
+      "confidence": "high",
+      "validation_status": "VERIFIED",
+      "dependencies": [
+        "firmware loads this PCI image",
+        "GOP installed by driver"
+      ],
+      "potential_consequences": []
+    }
+  ],
+  "display_execution_status": "NOT_RUN"
+}

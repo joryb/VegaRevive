@@ -1,0 +1,23 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000de54:
+
+  Size         0029
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 661c              SET_DATA_BLOCK  1c  (VRAM_Info)
+  000b: 2d0d421800        ADD    WS_DATAPTR [..XX]  <-  0018
+  0010: 0330405000        MOVE   WS_QUOT/LOW32 [...X]  <-  reg[0050]  [.X..]
+  0015: 3e254000          COMP   WS_QUOT/LOW32 [...X]  <-  00
+  0019: 442800            JUMP_Equal  0028
+  001c: 33254001          SUB    WS_QUOT/LOW32 [...X]  <-  01
+  0020: 2d0c421400        ADD    WS_DATAPTR [..XX]  <-  data[0014] [..XX]
+  0025: 431500            JUMP   0015
+  0028: 5b                EOT
+

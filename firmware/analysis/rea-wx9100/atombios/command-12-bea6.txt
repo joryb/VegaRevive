@@ -1,0 +1,68 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000bea6:
+
+  Size         00ee
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 03f94600          MOVE   WS_FB_WIN [X...]  <-  param[00]  [X...]
+  000d: 08e5007f          AND    param[00]  [X...]  <-  7f
+  0011: 030a4142          MOVE   WS_REMIND/HI32 [..XX]  <-  WS_DATAPTR [..XX]
+  0015: 2d0d410400        ADD    WS_REMIND/HI32 [..XX]  <-  0004
+  001a: 030c460000        MOVE   WS_FB_WIN [..XX]  <-  data[0000] [..XX]
+  001f: 3e0d460000        COMP   WS_FB_WIN [..XX]  <-  0000
+  0024: 44ed00            JUMP_Equal  00ed
+  0027: 150d4602          SHIFT_LEFT  WS_FB_WIN [..XX]  by  02
+  002b: 030a4241          MOVE   WS_DATAPTR [..XX]  <-  WS_REMIND/HI32 [..XX]
+  002f: 2d0a4246          ADD    WS_DATAPTR [..XX]  <-  WS_FB_WIN [..XX]
+  0033: 563046            CLEAR  WS_FB_WIN [.X..]
+  0036: 0304400000        MOVE   WS_QUOT/LOW32 [XXXX]  <-  data[0000] [XXXX]
+  003b: 3e054000000000    COMP   WS_QUOT/LOW32 [XXXX]  <-  00000000
+  0042: 445300            JUMP_Equal  0053
+  0045: 3dfa0040          COMP   param[00]  [X...]  <-  WS_QUOT/LOW32 [X...]
+  0049: 445f00            JUMP_Equal  005f
+  004c: 3ea54601          COMP   WS_FB_WIN [.X..]  <-  01
+  0050: 496a00            JUMP_NotEqual  006a
+  0053: 330a4246          SUB    WS_DATAPTR [..XX]  <-  WS_FB_WIN [..XX]
+  0057: 330d420400        SUB    WS_DATAPTR [..XX]  <-  0004
+  005c: 437600            JUMP   0076
+  005f: 03a54601          MOVE   WS_FB_WIN [.X..]  <-  01
+  0063: 3d020040          COMP   param[00]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0067: 477600            JUMP_BelowOrEq  0076
+  006a: 2d0a4246          ADD    WS_DATAPTR [..XX]  <-  WS_FB_WIN [..XX]
+  006e: 2d0d420400        ADD    WS_DATAPTR [..XX]  <-  0004
+  0073: 433600            JUMP   0036
+  0076: 4ce54680          TEST   WS_FB_WIN [X...]  <-  80
+  007a: 447e00            JUMP_Equal  007e
+  007d: 5b                EOT
+  007e: 2d0d420400        ADD    WS_DATAPTR [..XX]  <-  0004
+  0083: 038a4642          MOVE   WS_FB_WIN [XX..]  <-  WS_DATAPTR [..XX]
+  0087: 030a4241          MOVE   WS_DATAPTR [..XX]  <-  WS_REMIND/HI32 [..XX]
+  008b: 0304400000        MOVE   WS_QUOT/LOW32 [XXXX]  <-  data[0000] [XXXX]
+  0090: 031a4246          MOVE   WS_DATAPTR [..XX]  <-  WS_FB_WIN [XX..]
+  0094: 4ce54001          TEST   WS_QUOT/LOW32 [X...]  <-  01
+  0098: 49b800            JUMP_NotEqual  00b8
+  009b: 3e0540005c0100    COMP   WS_QUOT/LOW32 [XXXX]  <-  00015c00
+  00a2: 48aa00            JUMP_AboveOrEq  00aa
+  00a5: 0f0d400004        OR     WS_QUOT/LOW32 [..XX]  <-  0400
+  00aa: 0102000040        MOVE   reg[0000]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  00af: 010401000000      MOVE   reg[0001]  [XXXX]  <-  data[0000] [XXXX]
+  00b5: 43d600            JUMP   00d6
+  00b8: 563840            CLEAR  WS_QUOT/LOW32 [X...]
+  00bb: 01050000885c0100  MOVE   reg[0000]  [XXXX]  <-  00015c88
+  00c3: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  00c8: 01050000895c0100  MOVE   reg[0000]  [XXXX]  <-  00015c89
+  00d0: 010401000000      MOVE   reg[0001]  [XXXX]  <-  data[0000] [XXXX]
+  00d6: 330d460400        SUB    WS_FB_WIN [..XX]  <-  0004
+  00db: 2d8d460400        ADD    WS_FB_WIN [XX..]  <-  0004
+  00e0: 2d0d410400        ADD    WS_REMIND/HI32 [..XX]  <-  0004
+  00e5: 3e0d460000        COMP   WS_FB_WIN [..XX]  <-  0000
+  00ea: 498700            JUMP_NotEqual  0087
+  00ed: 5b                EOT
+

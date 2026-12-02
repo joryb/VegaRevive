@@ -1,0 +1,59 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000b4e0:
+
+  Size         00ca
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        01 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 660c              SET_DATA_BLOCK  0c  (GPIO_Pin_LUT)
+  000b: 030c410000        MOVE   WS_REMIND/HI32 [..XX]  <-  data[0000] [..XX]
+  0010: 2d0a4142          ADD    WS_REMIND/HI32 [..XX]  <-  WS_DATAPTR [..XX]
+  0014: 2d0d420400        ADD    WS_DATAPTR [..XX]  <-  0004
+  0019: 3d24000600        COMP   param[00]  [...X]  <-  data[0006] [...X]
+  001e: 443100            JUMP_Equal  0031
+  0021: 2d0d420800        ADD    WS_DATAPTR [..XX]  <-  0008
+  0026: 3e0a4241          COMP   WS_DATAPTR [..XX]  <-  WS_REMIND/HI32 [..XX]
+  002a: 451900            JUMP_Below  0019
+  002d: 552000            CLEAR  param[00]  [...X]
+  0030: 5b                EOT
+  0031: 560043            CLEAR  WS_SHIFT [XXXX]
+  0034: 0324430500        MOVE   WS_SHIFT [...X]  <-  data[0005] [...X]
+  0039: 0304460000        MOVE   WS_FB_WIN [XXXX]  <-  data[0000] [XXXX]
+  003e: 33054601000000    SUB    WS_FB_WIN [XXXX]  <-  00000001
+  0045: 0102000046        MOVE   reg[0000]  [XXXX]  <-  WS_FB_WIN [XXXX]
+  004a: 0300000100        MOVE   work[00]   [XXXX]  <-  reg[0001]  [XXXX]
+  004f: 0d02010044        OR     reg[0001]  [XXXX]  <-  WS_OR_MASK [XXXX]
+  0054: 2d054602000000    ADD    WS_FB_WIN [XXXX]  <-  00000002
+  005b: 0102000046        MOVE   reg[0000]  [XXXX]  <-  WS_FB_WIN [XXXX]
+  0060: 0324430400        MOVE   WS_SHIFT [...X]  <-  data[0004] [...X]
+  0065: 4be50001          TEST   param[00]  [X...]  <-  01
+  0069: 49aa00            JUMP_NotEqual  00aa
+  006c: 0702010045        AND    reg[0001]  [XXXX]  <-  WS_AND_MASK [XXXX]
+  0071: 2d054601000000    ADD    WS_FB_WIN [XXXX]  <-  00000001
+  0078: 0102000046        MOVE   reg[0000]  [XXXX]  <-  WS_FB_WIN [XXXX]
+  007d: 4a02010044        TEST   reg[0001]  [XXXX]  <-  WS_OR_MASK [XXXX]
+  0082: 449000            JUMP_Equal  0090
+  0085: 03294300          MOVE   WS_SHIFT [...X]  <-  param[00]  [..X.]
+  0089: 0ea20044          OR     param[00]  [.X..]  <-  WS_OR_MASK [...X]
+  008d: 439800            JUMP   0098
+  0090: 03294300          MOVE   WS_SHIFT [...X]  <-  param[00]  [..X.]
+  0094: 08a20045          AND    param[00]  [.X..]  <-  WS_AND_MASK [...X]
+  0098: 33054603000000    SUB    WS_FB_WIN [XXXX]  <-  00000003
+  009f: 0102000046        MOVE   reg[0000]  [XXXX]  <-  WS_FB_WIN [XXXX]
+  00a4: 0102010000        MOVE   reg[0001]  [XXXX]  <-  work[00]   [XXXX]
+  00a9: 5b                EOT
+  00aa: 0d02010044        OR     reg[0001]  [XXXX]  <-  WS_OR_MASK [XXXX]
+  00af: 010400000000      MOVE   reg[0000]  [XXXX]  <-  data[0000] [XXXX]
+  00b5: 3da50001          COMP   param[00]  [.X..]  <-  01
+  00b9: 44c400            JUMP_Equal  00c4
+  00bc: 0702010045        AND    reg[0001]  [XXXX]  <-  WS_AND_MASK [XXXX]
+  00c1: 43c900            JUMP   00c9
+  00c4: 0d02010044        OR     reg[0001]  [XXXX]  <-  WS_OR_MASK [XXXX]
+  00c9: 5b                EOT
+

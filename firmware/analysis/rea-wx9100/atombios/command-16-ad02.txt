@@ -1,0 +1,119 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000ad02:
+
+  Size         047f
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 02050001000000    MOVE   param[00]  [XXXX]  <-  00000001
+  0010: 5206              CALL_TABLE  06  (EnableCRTCMemReq)
+  0012: 010500006ea00100  MOVE   reg[0000]  [XXXX]  <-  0001a06e
+  001a: 0105010003000000  MOVE   reg[0001]  [XXXX]  <-  00000003
+  0022: 01050000eea00100  MOVE   reg[0000]  [XXXX]  <-  0001a0ee
+  002a: 0105010003000000  MOVE   reg[0001]  [XXXX]  <-  00000003
+  0032: 0105802900f40000  MOVE   reg[2980]  [XXXX]  <-  0000f400
+  003a: 010500002ca80100  MOVE   reg[0000]  [XXXX]  <-  0001a82c
+  0042: 0105010000f40000  MOVE   reg[0001]  [XXXX]  <-  0000f400
+  004a: 1a0d0004          SHIFT_RIGHT  param[00]  [..XX]  by  04
+  004e: 2c0500fff30000    ADD    param[00]  [XXXX]  <-  0000f3ff
+  0055: 0101812900        MOVE   reg[2981]  [XXXX]  <-  param[00]  [XXXX]
+  005a: 010500002da80100  MOVE   reg[0000]  [XXXX]  <-  0001a82d
+  0062: 0101010000        MOVE   reg[0001]  [XXXX]  <-  param[00]  [XXXX]
+  0067: 0105852900003d00  MOVE   reg[2985]  [XXXX]  <-  003d0000
+  006f: 0105000031a80100  MOVE   reg[0000]  [XXXX]  <-  0001a831
+  0077: 0105010000003d00  MOVE   reg[0001]  [XXXX]  <-  003d0000
+  007f: 14050006          SHIFT_LEFT  param[00]  [XXXX]  by  06
+  0083: 0e0d003f00        OR     param[00]  [..XX]  <-  003f
+  0088: 0101862900        MOVE   reg[2986]  [XXXX]  <-  param[00]  [XXXX]
+  008d: 0105000032a80100  MOVE   reg[0000]  [XXXX]  <-  0001a832
+  0095: 0101010000        MOVE   reg[0001]  [XXXX]  <-  param[00]  [XXXX]
+  009a: 0105ed2a803f3f3f  MOVE   reg[2aed]  [XXXX]  <-  3f3f3f80
+  00a2: 0105ee2a00102010  MOVE   reg[2aee]  [XXXX]  <-  10201000
+  00aa: 0105ef2a40000000  MOVE   reg[2aef]  [XXXX]  <-  00000040
+  00b2: 0105f02a4010040d  MOVE   reg[2af0]  [XXXX]  <-  0d041040
+  00ba: 0105f12a00000080  MOVE   reg[2af1]  [XXXX]  <-  80000000
+  00c2: 0105082affffdb06  MOVE   reg[2a08]  [XXXX]  <-  06dbffff
+  00ca: 0105092affffdb06  MOVE   reg[2a09]  [XXXX]  <-  06dbffff
+  00d2: 0105e92aff070000  MOVE   reg[2ae9]  [XXXX]  <-  000007ff
+  00da: 0105f52af0bfe00d  MOVE   reg[2af5]  [XXXX]  <-  0de0bff0
+  00e2: 010de72a7f40      MOVE   reg[2ae7]  [..XX]  <-  407f
+  00e8: 01055028eb0fe460  MOVE   reg[2850]  [XXXX]  <-  60e40feb
+  00f0: 0105000090a60100  MOVE   reg[0000]  [XXXX]  <-  0001a690
+  00f8: 01050100eb0fe460  MOVE   reg[0001]  [XXXX]  <-  60e40feb
+  0100: 66ff              SET_DATA_BLOCK  ff  (this table)
+  0102: 2d0d42c302        ADD    WS_DATAPTR [..XX]  <-  02c3
+  0107: 0304400000        MOVE   WS_QUOT/LOW32 [XXXX]  <-  data[0000] [XXXX]
+  010c: 3e054000000000    COMP   WS_QUOT/LOW32 [XXXX]  <-  00000000
+  0113: 442a01            JUMP_Equal  012a
+  0116: 010400000000      MOVE   reg[0000]  [XXXX]  <-  data[0000] [XXXX]
+  011c: 010401000400      MOVE   reg[0001]  [XXXX]  <-  data[0004] [XXXX]
+  0122: 2d0d420800        ADD    WS_DATAPTR [..XX]  <-  0008
+  0127: 430701            JUMP   0107
+  012a: 0300461074        MOVE   WS_FB_WIN [XXXX]  <-  reg[7410]  [XXXX]
+  012f: 0105107401001000  MOVE   reg[7410]  [XXXX]  <-  00100001
+  0137: 66ff              SET_DATA_BLOCK  ff  (this table)
+  0139: 2d0d420f02        ADD    WS_DATAPTR [..XX]  <-  020f
+  013e: 0304400000        MOVE   WS_QUOT/LOW32 [XXXX]  <-  data[0000] [XXXX]
+  0143: 3e054000000000    COMP   WS_QUOT/LOW32 [XXXX]  <-  00000000
+  014a: 449101            JUMP_Equal  0191
+  014d: 010400000000      MOVE   reg[0000]  [XXXX]  <-  data[0000] [XXXX]
+  0153: 0300410100        MOVE   WS_REMIND/HI32 [XXXX]  <-  reg[0001]  [XXXX]
+  0158: 0304400400        MOVE   WS_QUOT/LOW32 [XXXX]  <-  data[0004] [XXXX]
+  015d: 0102000040        MOVE   reg[0000]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0162: 0102010041        MOVE   reg[0001]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  0167: 2d054000770100    ADD    WS_QUOT/LOW32 [XXXX]  <-  00017700
+  016e: 0102000040        MOVE   reg[0000]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0173: 0102010041        MOVE   reg[0001]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  0178: 2d054040010000    ADD    WS_QUOT/LOW32 [XXXX]  <-  00000140
+  017f: 0102000040        MOVE   reg[0000]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0184: 0102010041        MOVE   reg[0001]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  0189: 2d0d420800        ADD    WS_DATAPTR [..XX]  <-  0008
+  018e: 433e01            JUMP   013e
+  0191: 0102107446        MOVE   reg[7410]  [XXXX]  <-  WS_FB_WIN [XXXX]
+  0196: 010500004f5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c4f
+  019e: 4a65010010        TEST   reg[0001]  [..X.]  <-  10
+  01a3: 44cb01            JUMP_Equal  01cb
+  01a6: 0d25432a01        OR     reg[2a43]  [...X]  <-  01
+  01ab: 0105000043a10100  MOVE   reg[0000]  [XXXX]  <-  0001a143
+  01b3: 5c0d0100ff0f0100  MASK   reg[0001]  [..XX]  &  0fff  |  0001
+  01bb: 0105000083a20100  MOVE   reg[0000]  [XXXX]  <-  0001a283
+  01c3: 5c0d0100ff0f0100  MASK   reg[0001]  [..XX]  &  0fff  |  0001
+  01cb: 03054008000000    MOVE   WS_QUOT/LOW32 [XXXX]  <-  00000008
+  01d2: 010500004f5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c4f
+  01da: 4a65010008        TEST   reg[0001]  [..X.]  <-  08
+  01df: 44e601            JUMP_Equal  01e6
+  01e2: 0f654001          OR     WS_QUOT/LOW32 [..X.]  <-  01
+  01e6: 5c4a422ae3fe40    MASK   reg[2a42]  [.XX.]  &  fee3  |  WS_QUOT/LOW32 [..XX]
+  01ed: 0105000042a10100  MOVE   reg[0000]  [XXXX]  <-  0001a142
+  01f5: 5c4a0100e3fe40    MASK   reg[0001]  [.XX.]  &  fee3  |  WS_QUOT/LOW32 [..XX]
+  01fc: 0105000082a20100  MOVE   reg[0000]  [XXXX]  <-  0001a282
+  0204: 5c4a0100e3fe40    MASK   reg[0001]  [.XX.]  &  fee3  |  WS_QUOT/LOW32 [..XX]
+  020b: 5b                EOT
+  020c: 7a700244700000322a000045700000332a000000400100582a00000140010059
+        2a0000044001005c2a0000054001005d2a000008400100602a00000a40010062
+        2a00000c400100642a000010400100662a000014400100682a0000154001006a
+        2a00001c4001006c2a00001e4001006e2a000032400100442a00003340010045
+        2a000034400100462a000035400100472a000036400100482a00003840010049
+        2a0000394001004a2a00003a4001004b2a00000000000000a00100f9e05ffe01
+        a00100f8e05ffe02a00100f8e05ffe03a00100fae05ffe0ea00100f9e05ffe0f
+        a00100f9e05ffe2ca00100f9e05ffe2da00100f8e05ffe2ea00100f8e05ffe2f
+        a00100f9e05ffe30a00100fae05ffe31a00100f9e05ffe3ba00100f9e05ffe9d
+        a0010081f02fffa0a0010081f02fff80a00100f8e05ffe81a00100f8e05ffe82
+        a00100f8e05ffe83a00100f9e05ffe84a00100f9e05ffe8da00100f0e05ffe8e
+        a00100f9e05ffeaca00100f8e05ffeada00100f8e05ffeaea00100f8e05ffeaf
+        a00100f9e05ffeb0a00100f8e05ffeb1a00100f9e05ffeb2a00100f9e05ffeba
+        a00100f9e05ffe24a001000804e10357a0010070605850d7a0010070605850ed
+        a10100bf3f3f002da30100bf3f3f00eea1010001000000f0a1010001000000f2
+        a10100010000002ea301000100000030a301000100000032a3010001000000f1
+        a1010001000080f3a101000100008031a301000100008033a301000100008000
+        a101008155555502a101004156555540a201004055555142a2010040545555ea
+        a10100000000002aa3010000000000e7a101007f401c0027a301007f401c0091
+        a30100000801009aa301000008010000000000  
+                          CTB_DS  624 bytes
+

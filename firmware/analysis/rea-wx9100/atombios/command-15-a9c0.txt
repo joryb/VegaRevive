@@ -1,0 +1,178 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000a9c0:
+
+  Size         0341
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        02 longs
+               Parameter space size   02 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 3d250000          COMP   param[00]  [...X]  <-  00
+  000d: 444c00            JUMP_Equal  004c
+  0010: 660b              SET_DATA_BLOCK  0b  (VRAM_UsageByFirmware)
+  0012: 0304000400        MOVE   work[00]   [XXXX]  <-  data[0004] [XXXX]
+  0017: 1505000a          SHIFT_LEFT  work[00]   [XXXX]  by  0a
+  001b: 0304010400        MOVE   work[01]   [XXXX]  <-  data[0004] [XXXX]
+  0020: 1b050116          SHIFT_RIGHT  work[01]   [XXXX]  by  16
+  0024: 2d0501f4000000    ADD    work[01]   [XXXX]  <-  000000f4
+  002b: 4221006301ca0063021d0263039b02630482006305a700630696005a5a  
+                          SWITCH  param[00]  [...X]
+        01->00ca 02->021d 03->029b 04->0082 05->00a7 06->0096
+  0048: 553800            CLEAR  param[00]  [X...]
+  004b: 5b                EOT
+  004c: 0105000061600100  MOVE   reg[0000]  [XXXX]  <-  00016061
+  0054: 3ce5010080        COMP   reg[0001]  [X...]  <-  80
+  0059: 495400            JUMP_NotEqual  0054
+  005c: 0105000062600100  MOVE   reg[0000]  [XXXX]  <-  00016062
+  0064: 0101010001        MOVE   reg[0001]  [XXXX]  <-  param[01]  [XXXX]
+  0069: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  006c: 03a94000          MOVE   WS_QUOT/LOW32 [.X..]  <-  param[00]  [..X.]
+  0070: 0105000061600100  MOVE   reg[0000]  [XXXX]  <-  00016061
+  0078: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  007d: 02e50001          MOVE   param[00]  [X...]  <-  01
+  0081: 5b                EOT
+  0082: 0105000065600100  MOVE   reg[0000]  [XXXX]  <-  00016065
+  008a: 4a25010001        TEST   reg[0001]  [...X]  <-  01
+  008f: 447d00            JUMP_Equal  007d
+  0092: 553800            CLEAR  param[00]  [X...]
+  0095: 5b                EOT
+  0096: 0105000061600100  MOVE   reg[0000]  [XXXX]  <-  00016061
+  009e: 3ce5010080        COMP   reg[0001]  [X...]  <-  80
+  00a3: 499e00            JUMP_NotEqual  009e
+  00a6: 5b                EOT
+  00a7: 0105000080600100  MOVE   reg[0000]  [XXXX]  <-  00016080
+  00af: 0105010000000300  MOVE   reg[0001]  [XXXX]  <-  00030000
+  00b7: 0105000080600100  MOVE   reg[0000]  [XXXX]  <-  00016080
+  00bf: 4ae5010080        TEST   reg[0001]  [X...]  <-  80
+  00c4: 44b700            JUMP_Equal  00b7
+  00c7: 437d00            JUMP   007d
+  00ca: 560046            CLEAR  WS_FB_WIN [XXXX]
+  00cd: 0105000091600100  MOVE   reg[0000]  [XXXX]  <-  00016091
+  00d5: 0300400100        MOVE   WS_QUOT/LOW32 [XXXX]  <-  reg[0001]  [XXXX]
+  00da: 5002              DELAY_MilliSec  02
+  00dc: 0105000091600100  MOVE   reg[0000]  [XXXX]  <-  00016091
+  00e4: 3c02010040        COMP   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  00e9: 490001            JUMP_NotEqual  0100
+  00ec: 2d054601000000    ADD    WS_FB_WIN [XXXX]  <-  00000001
+  00f3: 3e0546d0070000    COMP   WS_FB_WIN [XXXX]  <-  000007d0
+  00fa: 45cd00            JUMP_Below  00cd
+  00fd: 434800            JUMP   0048
+  0100: 03054600000000    MOVE   WS_FB_WIN [XXXX]  <-  00000000
+  0107: 03024000          MOVE   WS_QUOT/LOW32 [XXXX]  <-  work[00]   [XXXX]
+  010b: 2d054000100000    ADD    WS_QUOT/LOW32 [XXXX]  <-  00001000
+  0112: 04020040          MOVE   fb[00]     [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0116: 04020101          MOVE   fb[01]     [XXXX]  <-  work[01]   [XXXX]
+  011a: 04050200100000    MOVE   fb[02]     [XXXX]  <-  00001000
+  0121: 03024000          MOVE   WS_QUOT/LOW32 [XXXX]  <-  work[00]   [XXXX]
+  0125: 2d054000500000    ADD    WS_QUOT/LOW32 [XXXX]  <-  00005000
+  012c: 04020340          MOVE   fb[03]     [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0130: 04020401          MOVE   fb[04]     [XXXX]  <-  work[01]   [XXXX]
+  0134: 04050578563412    MOVE   fb[05]     [XXXX]  <-  12345678
+  013b: 570006            CLEAR  fb[06]     [XXXX]
+  013e: 570007            CLEAR  fb[07]     [XXXX]
+  0141: 570008            CLEAR  fb[08]     [XXXX]
+  0144: 570009            CLEAR  fb[09]     [XXXX]
+  0147: 57000a            CLEAR  fb[0a]     [XXXX]
+  014a: 57000b            CLEAR  fb[0b]     [XXXX]
+  014d: 57000c            CLEAR  fb[0c]     [XXXX]
+  0150: 57000d            CLEAR  fb[0d]     [XXXX]
+  0153: 57000e            CLEAR  fb[0e]     [XXXX]
+  0156: 57000f            CLEAR  fb[0f]     [XXXX]
+  0159: 2d054640000000    ADD    WS_FB_WIN [XXXX]  <-  00000040
+  0160: 3e054600040000    COMP   WS_FB_WIN [XXXX]  <-  00000400
+  0167: 450701            JUMP_Below  0107
+  016a: 03054600170000    MOVE   WS_FB_WIN [XXXX]  <-  00001700
+  0171: 570000            CLEAR  fb[00]     [XXXX]
+  0174: 02020200          MOVE   param[02]  [XXXX]  <-  work[00]   [XXXX]
+  0178: 2c050200170000    ADD    param[02]  [XXXX]  <-  00001700
+  017f: 02020300          MOVE   param[03]  [XXXX]  <-  work[00]   [XXXX]
+  0183: 2c050300100000    ADD    param[03]  [XXXX]  <-  00001000
+  018a: 02050400000000    MOVE   param[04]  [XXXX]  <-  00000000
+  0191: 03024001          MOVE   WS_QUOT/LOW32 [XXXX]  <-  work[01]   [XXXX]
+  0195: 330540f4000000    SUB    WS_QUOT/LOW32 [XXXX]  <-  000000f4
+  019c: 02220440          MOVE   param[04]  [...X]  <-  WS_QUOT/LOW32 [...X]
+  01a0: 02a20440          MOVE   param[04]  [.X..]  <-  WS_QUOT/LOW32 [...X]
+  01a4: 020505000400d0    MOVE   param[05]  [XXXX]  <-  d0000400
+  01ab: 5235              CALL_TABLE  35  (MemoryCleanUp)
+  01ad: 0105000081600100  MOVE   reg[0000]  [XXXX]  <-  00016081
+  01b5: 54000100          CLEAR  reg[0001]  [XXXX]
+  01b9: 0105000082600100  MOVE   reg[0000]  [XXXX]  <-  00016082
+  01c1: 54000100          CLEAR  reg[0001]  [XXXX]
+  01c5: 03054000000000    MOVE   WS_QUOT/LOW32 [XXXX]  <-  00000000
+  01cc: 2d024000          ADD    WS_QUOT/LOW32 [XXXX]  <-  work[00]   [XXXX]
+  01d0: 0105000085600100  MOVE   reg[0000]  [XXXX]  <-  00016085
+  01d8: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  01dd: 0105000086600100  MOVE   reg[0000]  [XXXX]  <-  00016086
+  01e5: 0102010001        MOVE   reg[0001]  [XXXX]  <-  work[01]   [XXXX]
+  01ea: 0105000087600100  MOVE   reg[0000]  [XXXX]  <-  00016087
+  01f2: 0105010000100000  MOVE   reg[0001]  [XXXX]  <-  00001000
+  01fa: 0105000080600100  MOVE   reg[0000]  [XXXX]  <-  00016080
+  0202: 0105010000000200  MOVE   reg[0001]  [XXXX]  <-  00020000
+  020a: 0105000080600100  MOVE   reg[0000]  [XXXX]  <-  00016080
+  0212: 4ae5010080        TEST   reg[0001]  [X...]  <-  80
+  0217: 440a02            JUMP_Equal  020a
+  021a: 437d00            JUMP   007d
+  021d: 6609              SET_DATA_BLOCK  09  (SupportedDevicesInfo)
+  021f: 3e0d420000        COMP   WS_DATAPTR [..XX]  <-  0000
+  0224: 448100            JUMP_Equal  0081
+  0227: 030c400000        MOVE   WS_QUOT/LOW32 [..XX]  <-  data[0000] [..XX]
+  022c: 2d0a4042          ADD    WS_QUOT/LOW32 [..XX]  <-  WS_DATAPTR [..XX]
+  0230: 2d0d422400        ADD    WS_DATAPTR [..XX]  <-  0024
+  0235: 3d64000000        COMP   param[00]  [..X.]  <-  data[0000] [...X]
+  023a: 444c02            JUMP_Equal  024c
+  023d: 2d0d421000        ADD    WS_DATAPTR [..XX]  <-  0010
+  0242: 3e0a4240          COMP   WS_DATAPTR [..XX]  <-  WS_QUOT/LOW32 [..XX]
+  0246: 453502            JUMP_Below  0235
+  0249: 434800            JUMP   0048
+  024c: 0204020800        MOVE   param[02]  [XXXX]  <-  data[0008] [XXXX]
+  0251: 02020300          MOVE   param[03]  [XXXX]  <-  work[00]   [XXXX]
+  0255: 2c050300800000    ADD    param[03]  [XXXX]  <-  00008000
+  025c: 2c04030800        ADD    param[03]  [XXXX]  <-  data[0008] [XXXX]
+  0261: 02050400020000    MOVE   param[04]  [XXXX]  <-  00000200
+  0268: 02a20401          MOVE   param[04]  [.X..]  <-  work[01]   [...X]
+  026c: 32a504f4          SUB    param[04]  [.X..]  <-  f4
+  0270: 02050500000054    MOVE   param[05]  [XXXX]  <-  54000000
+  0277: 2c04050400        ADD    param[05]  [XXXX]  <-  data[0004] [XXXX]
+  027c: 5235              CALL_TABLE  35  (MemoryCleanUp)
+  027e: 02020100          MOVE   param[01]  [XXXX]  <-  work[00]   [XXXX]
+  0282: 2c050100800000    ADD    param[01]  [XXXX]  <-  00008000
+  0289: 2c04010800        ADD    param[01]  [XXXX]  <-  data[0008] [XXXX]
+  028e: 02020201          MOVE   param[02]  [XXXX]  <-  work[01]   [XXXX]
+  0292: 322502f4          SUB    param[02]  [...X]  <-  f4
+  0296: 0204030400        MOVE   param[03]  [XXXX]  <-  data[0004] [XXXX]
+  029b: 03054600500000    MOVE   WS_FB_WIN [XXXX]  <-  00005000
+  02a2: 570000            CLEAR  fb[00]     [XXXX]
+  02a5: 03054600100000    MOVE   WS_FB_WIN [XXXX]  <-  00001000
+  02ac: 04050000040000    MOVE   fb[00]     [XXXX]  <-  00000400
+  02b3: 04050101000000    MOVE   fb[01]     [XXXX]  <-  00000001
+  02ba: 04050206000000    MOVE   fb[02]     [XXXX]  <-  00000006
+  02c1: 04010701          MOVE   fb[07]     [XXXX]  <-  param[01]  [XXXX]
+  02c5: 03014002          MOVE   WS_QUOT/LOW32 [XXXX]  <-  param[02]  [XXXX]
+  02c9: 2d0540f4000000    ADD    WS_QUOT/LOW32 [XXXX]  <-  000000f4
+  02d0: 04020840          MOVE   fb[08]     [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  02d4: 04010903          MOVE   fb[09]     [XXXX]  <-  param[03]  [XXXX]
+  02d8: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  02db: 03314000          MOVE   WS_QUOT/LOW32 [...X]  <-  param[00]  [.X..]
+  02df: 04020a40          MOVE   fb[0a]     [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  02e3: 03054600500000    MOVE   WS_FB_WIN [XXXX]  <-  00005000
+  02ea: 04050000000000    MOVE   fb[00]     [XXXX]  <-  00000000
+  02f1: 0105000080600100  MOVE   reg[0000]  [XXXX]  <-  00016080
+  02f9: 3c050100ffffffff  COMP   reg[0001]  [XXXX]  <-  ffffffff
+  0301: 444800            JUMP_Equal  0048
+  0304: 0105000083600100  MOVE   reg[0000]  [XXXX]  <-  00016083
+  030c: 0300400100        MOVE   WS_QUOT/LOW32 [XXXX]  <-  reg[0001]  [XXXX]
+  0311: 2d054010000000    ADD    WS_QUOT/LOW32 [XXXX]  <-  00000010
+  0318: 3e054000010000    COMP   WS_QUOT/LOW32 [XXXX]  <-  00000100
+  031f: 452803            JUMP_Below  0328
+  0322: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  0325: 444800            JUMP_Equal  0048
+  0328: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  032d: 03054600500000    MOVE   WS_FB_WIN [XXXX]  <-  00005000
+  0334: 3f050078563412    COMP   fb[00]     [XXXX]  <-  12345678
+  033b: 493403            JUMP_NotEqual  0334
+  033e: 437d00            JUMP   007d
+

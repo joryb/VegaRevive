@@ -1,0 +1,82 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000e61c:
+
+  Size         01d6
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        03 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 01050000912d0100  MOVE   reg[0000]  [XXXX]  <-  00012d91
+  0011: 0300020100        MOVE   work[02]   [XXXX]  <-  reg[0001]  [XXXX]
+  0016: 562000            CLEAR  work[00]   [...X]
+  0019: 03224300          MOVE   WS_SHIFT [...X]  <-  work[00]   [...X]
+  001d: 03024044          MOVE   WS_QUOT/LOW32 [XXXX]  <-  WS_OR_MASK [XXXX]
+  0021: 03a24000          MOVE   WS_QUOT/LOW32 [.X..]  <-  work[00]   [...X]
+  0025: 01050000912d0100  MOVE   reg[0000]  [XXXX]  <-  00012d91
+  002d: 0fe54080          OR     WS_QUOT/LOW32 [X...]  <-  80
+  0031: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0036: 01050000912d0100  MOVE   reg[0000]  [XXXX]  <-  00012d91
+  003e: 0300410100        MOVE   WS_REMIND/HI32 [XXXX]  <-  reg[0001]  [XXXX]
+  0043: 42210063085300630a68005a5a  
+                          SWITCH  param[00]  [...X]
+        08->0053 0a->0068
+  0050: 431401            JUMP   0114
+  0053: 15354006          SHIFT_LEFT  WS_QUOT/LOW32 [.X..]  by  06
+  0057: 01050000525c0100  MOVE   reg[0000]  [XXXX]  <-  00015c52
+  005f: 5cf201003f40      MASK   reg[0001]  [X...]  &  3f  |  WS_QUOT/LOW32 [.X..]
+  0065: 430901            JUMP   0109
+  0068: 66ff              SET_DATA_BLOCK  ff  (this table)
+  006a: 2d0d423201        ADD    WS_DATAPTR [..XX]  <-  0132
+  006f: 03050140010000    MOVE   work[01]   [XXXX]  <-  00000140
+  0076: 0304410000        MOVE   WS_REMIND/HI32 [XXXX]  <-  data[0000] [XXXX]
+  007b: 3e054100000000    COMP   WS_REMIND/HI32 [XXXX]  <-  00000000
+  0082: 440901            JUMP_Equal  0109
+  0085: 0204010400        MOVE   param[01]  [XXXX]  <-  data[0004] [XXXX]
+  008a: 553001            CLEAR  param[01]  [.X..]
+  008d: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  0090: 03224000          MOVE   WS_QUOT/LOW32 [...X]  <-  work[00]   [...X]
+  0094: 21054040010000    MUL    WS_QUOT/LOW32 [XXXX]  <-  00000140
+  009b: 2c0a0140          ADD    param[01]  [..XX]  <-  WS_QUOT/LOW32 [..XX]
+  009f: 5245              CALL_TABLE  45  (DAC2OutputControl)
+  00a1: 0324430700        MOVE   WS_SHIFT [...X]  <-  data[0007] [...X]
+  00a6: 03024144          MOVE   WS_REMIND/HI32 [XXXX]  <-  WS_OR_MASK [XXXX]
+  00aa: 33054101000000    SUB    WS_REMIND/HI32 [XXXX]  <-  00000001
+  00b1: 68020141          XOR    param[01]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  00b5: 01050000885c0100  MOVE   reg[0000]  [XXXX]  <-  00015c88
+  00bd: 0102010001        MOVE   reg[0001]  [XXXX]  <-  work[01]   [XXXX]
+  00c2: 01050000895c0100  MOVE   reg[0000]  [XXXX]  <-  00015c89
+  00ca: 0101010001        MOVE   reg[0001]  [XXXX]  <-  param[01]  [XXXX]
+  00cf: 2d050101000000    ADD    work[01]   [XXXX]  <-  00000001
+  00d6: 0ee50180          OR     param[01]  [X...]  <-  80
+  00da: 010400000000      MOVE   reg[0000]  [XXXX]  <-  data[0000] [XXXX]
+  00e0: 0304400400        MOVE   WS_QUOT/LOW32 [XXXX]  <-  data[0004] [XXXX]
+  00e5: 4ca54001          TEST   WS_QUOT/LOW32 [.X..]  <-  01
+  00e9: 44fc00            JUMP_Equal  00fc
+  00ec: 03214001          MOVE   WS_QUOT/LOW32 [...X]  <-  param[01]  [...X]
+  00f0: 1a250104          SHIFT_RIGHT  param[01]  [...X]  by  04
+  00f4: 15254004          SHIFT_LEFT  WS_QUOT/LOW32 [...X]  by  04
+  00f8: 0e220140          OR     param[01]  [...X]  <-  WS_QUOT/LOW32 [...X]
+  00fc: 0101010001        MOVE   reg[0001]  [XXXX]  <-  param[01]  [XXXX]
+  0101: 2d0d420800        ADD    WS_DATAPTR [..XX]  <-  0008
+  0106: 437600            JUMP   0076
+  0109: 2d250001          ADD    work[00]   [...X]  <-  01
+  010d: 3e250004          COMP   work[00]   [...X]  <-  04
+  0111: 451900            JUMP_Below  0019
+  0114: 01050000912d0100  MOVE   reg[0000]  [XXXX]  <-  00012d91
+  011c: 0102010002        MOVE   reg[0001]  [XXXX]  <-  work[02]   [XXXX]
+  0121: 01050000912d0100  MOVE   reg[0000]  [XXXX]  <-  00012d91
+  0129: 0300410100        MOVE   WS_REMIND/HI32 [XXXX]  <-  reg[0001]  [XXXX]
+  012e: 5b                EOT
+  012f: 7aa40000430100601f001001430100711f001002430100821f00100343010093
+        1f001004430100a41f0108004b0100ad1f0010014b0100be1f0010024b0100cf
+        1f0010034b0100e01f0010044b0100f11f010800530100fa1f0010015301000b
+        200010025301001c200010035301002d200010045301003e200108005b010047
+        200010015b010058200010025b010069200010035b01007a200010045b01008b
+        20010800000000  
+                          CTB_DS  164 bytes
+

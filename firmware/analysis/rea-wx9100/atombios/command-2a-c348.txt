@@ -1,0 +1,65 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c348:
+
+  Size         00c6
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 03
+  Attributes:  Work space size        01 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 560046            CLEAR  WS_FB_WIN [XXXX]
+  000c: 560000            CLEAR  work[00]   [XXXX]
+  000f: 03210000          MOVE   work[00]   [...X]  <-  param[00]  [...X]
+  0013: 552000            CLEAR  param[00]  [...X]
+  0016: 3d650003          COMP   param[00]  [..X.]  <-  03
+  001a: 442c00            JUMP_Equal  002c
+  001d: 3d65000d          COMP   param[00]  [..X.]  <-  0d
+  0021: 46bb00            JUMP_Above  00bb
+  0024: 02290000          MOVE   param[00]  [...X]  <-  param[00]  [..X.]
+  0028: 32250008          SUB    param[00]  [...X]  <-  08
+  002c: 0e250060          OR     param[00]  [...X]  <-  60
+  0030: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  0032: 5c223e4df800      MASK   reg[4d3e]  [...X]  &  f8  |  work[00]   [...X]
+  0038: 02220000          MOVE   param[00]  [...X]  <-  work[00]   [...X]
+  003c: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  003e: 030841da3a        MOVE   WS_REMIND/HI32 [..XX]  <-  reg[3ada]  [..XX]
+  0043: 090d410300        AND    WS_REMIND/HI32 [..XX]  <-  0003
+  0048: 66ff              SET_DATA_BLOCK  ff  (this table)
+  004a: 2d0d42c200        ADD    WS_DATAPTR [..XX]  <-  00c2
+  004f: 2d0a4241          ADD    WS_DATAPTR [..XX]  <-  WS_REMIND/HI32 [..XX]
+  0053: 0324000000        MOVE   work[00]   [...X]  <-  data[0000] [...X]
+  0058: 3de20000          COMP   param[00]  [X...]  <-  work[00]   [...X]
+  005c: 48a700            JUMP_AboveOrEq  00a7
+  005f: 3e250004          COMP   work[00]   [...X]  <-  04
+  0063: 447600            JUMP_Equal  0076
+  0066: 03224600          MOVE   WS_FB_WIN [...X]  <-  work[00]   [...X]
+  006a: 33254601          SUB    WS_FB_WIN [...X]  <-  01
+  006e: 15254604          SHIFT_LEFT  WS_FB_WIN [...X]  by  04
+  0072: 0f254601          OR     WS_FB_WIN [...X]  <-  01
+  0076: 33390000          SUB    work[00]   [...X]  <-  param[00]  [X...]
+  007a: 3e250001          COMP   work[00]   [...X]  <-  01
+  007e: 449300            JUMP_Equal  0093
+  0081: 3e250002          COMP   work[00]   [...X]  <-  02
+  0085: 448c00            JUMP_Equal  008c
+  0088: 03254621          MOVE   WS_FB_WIN [...X]  <-  21
+  008c: 0365002f          MOVE   work[00]   [..X.]  <-  2f
+  0090: 439700            JUMP   0097
+  0093: 03650013          MOVE   work[00]   [..X.]  <-  13
+  0097: 03794600          MOVE   WS_FB_WIN [..X.]  <-  param[00]  [X...]
+  009b: 33654601          SUB    WS_FB_WIN [..X.]  <-  01
+  009f: 152d4603          SHIFT_LEFT  WS_FB_WIN [..X.]  by  03
+  00a3: 0f654601          OR     WS_FB_WIN [..X.]  <-  01
+  00a7: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  00a9: 0102073c46        MOVE   reg[3c07]  [XXXX]  <-  WS_FB_WIN [XXXX]
+  00ae: 0152063c00        MOVE   reg[3c06]  [.XX.]  <-  work[00]   [.XX.]
+  00b3: 54000e3c          CLEAR  reg[3c0e]  [XXXX]
+  00b7: 5400053c          CLEAR  reg[3c05]  [XXXX]
+  00bb: 3a0000            SET_REG_BLOCK  0000
+  00be: 5b                EOT
+  00bf: 7a040003020104    
+                          CTB_DS  4 bytes
+

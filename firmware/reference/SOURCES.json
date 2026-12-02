@@ -1,0 +1,17 @@
+{
+  "mi25_110w_community": {
+    "status": "community reference, original firmware claim unverified",
+    "posted_by": "536k",
+    "posted_at": "2023-08-08T03:58:19.453Z",
+    "claim": "1 MiB MI25 110 W SPI dump",
+    "post": "https://forum.level1techs.com/t/mi25-stable-diffusions-100-hidden-beast/194172/229",
+    "download": "https://forum.level1techs.com/uploads/short-url/jJWEoZPSWN9wqYXnCoBCa792YIv.zip",
+    "archive_sha256": "39469c7a3ad6c6e8088bd2a8325ae1c189a9236422b37acecd4fd584d4f6c63b",
+    "member": "mi25full.rom",
+    "member_bytes": 1048576,
+    "rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "local_path": "mi25-community.local.rom",
+    "redistribution_license": "unverified",
+    "board_recovery_eligible": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "stages": {
+    "VR-0": "Verified original MI25 baseline",
+    "VR-1": "Verified WX 9100 reference bytes",
+    "VR-2": "Experimental MI25-based modifications",
+    "VR-3": "Experimental WX 9100-based modifications",
+    "VR-4": "Individually validated tuning capabilities",
+    "VR-5": "Hybrid candidate",
+    "VR-6": "Hardware-validated AI Compute Edition",
+    "VR-7": "Multi-GPU production release"
+  },
+  "branches": {
+    "stock": {
+      "label": "VegaRevive Stock",
+      "pci_id": "1002:6860",
+      "reference_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "reference_status": "community_comparison",
+      "stage": "VR-0",
+      "stage_status": "BLOCKED"
+    },
+    "pro": {
+      "label": "VegaRevive Pro",
+      "pci_id": "1002:6861",
+      "reference_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "reference_status": "verified_local_bytes",
+      "stage": "VR-1",
+      "stage_status": "VERIFIED"
+    },
+    "hybrid": {
+      "label": "VegaRevive Hybrid",
+      "pci_id": "1002:6860",
+      "reference_sha256": null,
+      "reference_status": "verified_stock_mi25_base_required",
+      "stage": "VR-5",
+      "stage_status": "BLOCKED"
+    }
+  },
+  "modules": {
+    "gop": ["pci_chain", "pci_identity", "display_phy", "firmware_integrity"],
+    "minidp": ["display_objects", "display_phy", "aux_hpd", "asic_init", "pcb_routing"],
+    "powerplay": ["smu_abi", "board_power", "thermal_protection", "firmware_integrity"],
+    "core_clock": ["powerplay", "voltage_dependencies", "smu_abi"],
+    "hbm_clock": ["powerplay", "vram_module", "phy_init", "voltage_dependencies"],
+    "soc_clock": ["powerplay", "smu_abi", "voltage_dependencies"],
+    "voltage": ["powerplay", "vrm", "avfs", "e_fuses"],
+    "fan": ["pcb_routing", "fan_feedback", "verified_external_airflow"],
+    "thermal": ["sensors", "verified_external_airflow", "thermal_protection"],
+    "pcie": ["asic_init", "topology", "bar_resources"],
+    "identity": ["pci_chain", "asic_init", "driver_binding"],
+    "multi_gpu": ["pcie", "operating_system", "verified_external_airflow", "reset_isolation"]
+  },
+  "production_foundation": null
+}

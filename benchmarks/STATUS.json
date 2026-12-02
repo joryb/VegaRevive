@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "allowed_statuses": ["PASS", "FAIL", "BLOCKED", "NOT_TESTED"],
+  "target": "physical MI25 with verified stock firmware on Ubuntu 24.04",
+  "tests": {
+    "native_gfx900_vector_add": {"status": "BLOCKED", "reason": "Physical MI25 and HIP toolchain unavailable"},
+    "fp32_fp16_and_quantized_compute": {"status": "NOT_TESTED"},
+    "hbm2_bandwidth": {"status": "NOT_TESTED"},
+    "host_to_device_and_device_to_host": {"status": "NOT_TESTED"},
+    "gpu_to_gpu_bandwidth_and_rccl": {"status": "BLOCKED", "reason": "Physical MI25 pair required"},
+    "llm_prefill_and_generation": {"status": "NOT_TESTED"},
+    "image_generation": {"status": "NOT_TESTED"},
+    "video_generation": {"status": "NOT_TESTED"},
+    "peak_vram_energy_and_performance_per_watt": {"status": "NOT_TESTED"},
+    "pcie_x16_x8_x4_and_multi_gpu_scaling": {"status": "BLOCKED", "reason": "Physical topology required"},
+    "stock_vs_modified": {"status": "BLOCKED", "reason": "No approved firmware experiment"},
+    "sustained_30m_2h_8h_24h": {"status": "NOT_TESTED"}
+  },
+  "actual_measurements": []
+}

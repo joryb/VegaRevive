@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+*.local.rom
+firmware/reference/wx9100-extracted.local/
+firmware/analysis/rea-wx9100/images/
+firmware/original/*
+!firmware/original/README.md
+firmware/modified/*
+!firmware/modified/README.md

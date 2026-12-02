@@ -1,0 +1,68 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000bd42:
+
+  Size         015c
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 02050000000200    MOVE   param[00]  [XXXX]  <-  00020000
+  0010: 5229              CALL_TABLE  29  (SetCRTC_Replication)
+  0012: 030540407e0500    MOVE   WS_QUOT/LOW32 [XXXX]  <-  00057e40
+  0019: 27014000          DIV    WS_QUOT/LOW32 [XXXX]  <-  param[00]  [XXXX]
+  001d: 01050000156c0100  MOVE   reg[0000]  [XXXX]  <-  00016c15
+  0025: 0102010040        MOVE   reg[0001]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  002a: 5002              DELAY_MilliSec  02
+  002c: 02050050c30000    MOVE   param[00]  [XXXX]  <-  0000c350
+  0033: 523c              CALL_TABLE  3c  (ComputeMemoryEnginePLL)
+  0035: 01050000416c0100  MOVE   reg[0000]  [XXXX]  <-  00016c41
+  003d: 0139010000        MOVE   reg[0001]  [...X]  <-  param[00]  [X...]
+  0042: 02050000770100    MOVE   param[00]  [XXXX]  <-  00017700
+  0049: 523c              CALL_TABLE  3c  (ComputeMemoryEnginePLL)
+  004b: 010500004b6c0100  MOVE   reg[0000]  [XXXX]  <-  00016c4b
+  0053: 0139010000        MOVE   reg[0001]  [...X]  <-  param[00]  [X...]
+  0058: 02050050c30000    MOVE   param[00]  [XXXX]  <-  0000c350
+  005f: 523c              CALL_TABLE  3c  (ComputeMemoryEnginePLL)
+  0061: 01050000556c0100  MOVE   reg[0000]  [XXXX]  <-  00016c55
+  0069: 0139010000        MOVE   reg[0001]  [...X]  <-  param[00]  [X...]
+  006e: 02050050c30000    MOVE   param[00]  [XXXX]  <-  0000c350
+  0075: 523c              CALL_TABLE  3c  (ComputeMemoryEnginePLL)
+  0077: 010500005f6c0100  MOVE   reg[0000]  [XXXX]  <-  00016c5f
+  007f: 0139010000        MOVE   reg[0001]  [...X]  <-  param[00]  [X...]
+  0084: 02050060ea0000    MOVE   param[00]  [XXXX]  <-  0000ea60
+  008b: 523c              CALL_TABLE  3c  (ComputeMemoryEnginePLL)
+  008d: 01050000696c0100  MOVE   reg[0000]  [XXXX]  <-  00016c69
+  0095: 0139010000        MOVE   reg[0001]  [...X]  <-  param[00]  [X...]
+  009a: 020500409c0000    MOVE   param[00]  [XXXX]  <-  00009c40
+  00a1: 523c              CALL_TABLE  3c  (ComputeMemoryEnginePLL)
+  00a3: 01050000916c0100  MOVE   reg[0000]  [XXXX]  <-  00016c91
+  00ab: 0139010000        MOVE   reg[0001]  [...X]  <-  param[00]  [X...]
+  00b0: 0105000083680100  MOVE   reg[0000]  [XXXX]  <-  00016883
+  00b8: 0125010000        MOVE   reg[0001]  [...X]  <-  00
+  00bd: 010500003d7e0100  MOVE   reg[0000]  [XXXX]  <-  00017e3d
+  00c5: 5ca50100fe00      MASK   reg[0001]  [.X..]  &  fe  |  00
+  00cb: 0105000084680100  MOVE   reg[0000]  [XXXX]  <-  00016884
+  00d3: 0105010010000000  MOVE   reg[0001]  [XXXX]  <-  00000010
+  00db: 01050000067f0100  MOVE   reg[0000]  [XXXX]  <-  00017f06
+  00e3: 0105010000002515  MOVE   reg[0001]  [XXXX]  <-  15250000
+  00eb: 01050000077f0100  MOVE   reg[0000]  [XXXX]  <-  00017f07
+  00f3: 010501000000ff00  MOVE   reg[0001]  [XXXX]  <-  00ff0000
+  00fb: 01050000087f0100  MOVE   reg[0000]  [XXXX]  <-  00017f08
+  0103: 0105010017031000  MOVE   reg[0001]  [XXXX]  <-  00100317
+  010b: 01050000097f0100  MOVE   reg[0000]  [XXXX]  <-  00017f09
+  0113: 0105010007000000  MOVE   reg[0001]  [XXXX]  <-  00000007
+  011b: 010500000c7f0100  MOVE   reg[0000]  [XXXX]  <-  00017f0c
+  0123: 0105010010000000  MOVE   reg[0001]  [XXXX]  <-  00000010
+  012b: 010500000d7f0100  MOVE   reg[0000]  [XXXX]  <-  00017f0d
+  0133: 0105010000000020  MOVE   reg[0001]  [XXXX]  <-  20000000
+  013b: 010500000e7f0100  MOVE   reg[0000]  [XXXX]  <-  00017f0e
+  0143: 0105010050928201  MOVE   reg[0001]  [XXXX]  <-  01829250
+  014b: 01050000306b0100  MOVE   reg[0000]  [XXXX]  <-  00016b30
+  0153: 010501001b040000  MOVE   reg[0001]  [XXXX]  <-  0000041b
+  015b: 5b                EOT
+

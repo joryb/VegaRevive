@@ -1,0 +1,44 @@
+test_branch_intake_identity_and_no_flashable_artifact (test_phase2.TestAnalysis.test_branch_intake_identity_and_no_flashable_artifact) ... ok
+test_display_and_gfx_decoder (test_phase2.TestAnalysis.test_display_and_gfx_decoder) ... ok
+test_dry_run_rejects_allowlisted_overlap_with_psp_directory (test_phase2.TestAnalysis.test_dry_run_rejects_allowlisted_overlap_with_psp_directory) ... ok
+test_gop_guid_uses_extracted_file_coordinates (test_phase2.TestAnalysis.test_gop_guid_uses_extracted_file_coordinates) ... ok
+test_powerplay_edit_preview_and_stale_preimage (test_phase2.TestAnalysis.test_powerplay_edit_preview_and_stale_preimage) ... ok
+test_inventory_and_rejects_alternate_host_and_writes (test_phase2.TestDashboard.test_inventory_and_rejects_alternate_host_and_writes) ... 127.0.0.1 - - [02/Dec/2026 17:22:53] "GET /api/devices HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 17:22:53] code 403, message Forbidden
+127.0.0.1 - - [02/Dec/2026 17:22:53] "GET /api/devices HTTP/1.1" 403 -
+127.0.0.1 - - [02/Dec/2026 17:22:53] code 501, message Unsupported method ('POST')
+127.0.0.1 - - [02/Dec/2026 17:22:53] "POST /api/devices HTTP/1.1" 501 -
+ok
+test_autotune_scores_only_matched_certified_and_restored (test_phase2.TestEvidence.test_autotune_scores_only_matched_certified_and_restored) ... ok
+test_cooling_fails_closed_on_missing_sensors_and_tach (test_phase2.TestEvidence.test_cooling_fails_closed_on_missing_sensors_and_tach) ... ok
+test_placement_cannot_merge_or_double_book_devices (test_phase2.TestEvidence.test_placement_cannot_merge_or_double_book_devices) ... ok
+test_profile_rejects_synthetic_incomplete_and_unsupported_evidence (test_phase2.TestEvidence.test_profile_rejects_synthetic_incomplete_and_unsupported_evidence) ... ok
+test_reservation_excludes_busy_gpu_until_explicit_release (test_phase2.TestEvidence.test_reservation_excludes_busy_gpu_until_explicit_release) ... ok
+test_stability_rejects_wrong_output_and_missing_fault_evidence (test_phase2.TestEvidence.test_stability_rejects_wrong_output_and_missing_fault_evidence) ... ok
+test_device_rebind_keeps_recovery_journal (test_phase2.TestRuntime.test_device_rebind_keeps_recovery_journal) ... ok
+test_identity_policy_and_raise_are_rejected (test_phase2.TestRuntime.test_identity_policy_and_raise_are_rejected) ... ok
+test_ignored_cap_write_fails_review (test_phase2.TestRuntime.test_ignored_cap_write_fails_review) ... ok
+test_overheat_rolls_back (test_phase2.TestRuntime.test_overheat_rolls_back) ... ok
+test_pending_trial_is_never_overwritten (test_phase2.TestRuntime.test_pending_trial_is_never_overwritten) ... ok
+test_success_rollback_and_history (test_phase2.TestRuntime.test_success_rollback_and_history) ... ok
+test_telemetry_and_overdrive_ranges (test_phase2.TestRuntime.test_telemetry_and_overdrive_ranges) ... ok
+test_atom_inventory_matches_rea (test_rom.TestRom.test_atom_inventory_matches_rea) ... ok
+test_backup_manifest_and_refusal_to_overwrite (test_rom.TestRom.test_backup_manifest_and_refusal_to_overwrite) ... ok
+test_backup_rejects_same_file_and_wrong_board (test_rom.TestRom.test_backup_rejects_same_file_and_wrong_board) ... ok
+test_board_differences (test_rom.TestRom.test_board_differences) ... ok
+test_checksum_mutations_are_reported (test_rom.TestRom.test_checksum_mutations_are_reported) ... ok
+test_comparison_partitions_and_reports_relocations (test_rom.TestRom.test_comparison_partitions_and_reports_relocations) ... ok
+test_dry_run_refuses_unapproved_revisions (test_rom.TestRom.test_dry_run_refuses_unapproved_revisions) ... ok
+test_dry_run_reverse_and_checksum_on_synthetic_rom (test_rom.TestRom.test_dry_run_reverse_and_checksum_on_synthetic_rom) ... ok
+test_every_field_reconciles_to_wire_value (test_rom.TestRom.test_every_field_reconciles_to_wire_value) ... ok
+test_extraction_uses_exact_declared_spans (test_rom.TestRom.test_extraction_uses_exact_declared_spans) ... ok
+test_gfxclk_revision_1_uses_v2_record_stride (test_rom.TestRom.test_gfxclk_revision_1_uses_v2_record_stride) ... ok
+test_malformed_pci_and_atom_rejected (test_rom.TestRom.test_malformed_pci_and_atom_rejected) ... ok
+test_mi25_identity_and_integrity (test_rom.TestRom.test_mi25_identity_and_integrity) ... ok
+test_wx_identity_and_integrity (test_rom.TestRom.test_wx_identity_and_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.033s
+
+OK
+PASS: Phase 2 firmware reports reproduced byte for byte.

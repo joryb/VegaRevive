@@ -1,0 +1,92 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000da08:
+
+  Size         0162
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 04
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 3d650003          COMP   param[00]  [..X.]  <-  03
+  000d: 440f01            JUMP_Equal  010f
+  0010: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  0014: 02650107          MOVE   param[01]  [..X.]  <-  07
+  0018: 5250              CALL_TABLE  50
+  001a: 3d050200000000    COMP   param[02]  [XXXX]  <-  00000000
+  0021: 440b01            JUMP_Equal  010b
+  0024: 0105000000680100  MOVE   reg[0000]  [XXXX]  <-  00016800
+  002c: 4ae5010080        TEST   reg[0001]  [X...]  <-  80
+  0031: 492400            JUMP_NotEqual  0024
+  0034: 3d250001          COMP   param[00]  [...X]  <-  01
+  0038: 494600            JUMP_NotEqual  0046
+  003b: 0105000001680100  MOVE   reg[0000]  [XXXX]  <-  00016801
+  0043: 434e00            JUMP   004e
+  0046: 0105000000680100  MOVE   reg[0000]  [XXXX]  <-  00016800
+  004e: 0324400400        MOVE   WS_QUOT/LOW32 [...X]  <-  data[0004] [...X]
+  0053: 092540df          AND    WS_QUOT/LOW32 [...X]  <-  df
+  0057: 0122010040        MOVE   reg[0001]  [...X]  <-  WS_QUOT/LOW32 [...X]
+  005c: 0105000000680100  MOVE   reg[0000]  [XXXX]  <-  00016800
+  0064: 4ae5010080        TEST   reg[0001]  [X...]  <-  80
+  0069: 495c00            JUMP_NotEqual  005c
+  006c: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  006f: 3d250001          COMP   param[00]  [...X]  <-  01
+  0073: 499500            JUMP_NotEqual  0095
+  0076: 030c400500        MOVE   WS_QUOT/LOW32 [..XX]  <-  data[0005] [..XX]
+  007b: 150d4007          SHIFT_LEFT  WS_QUOT/LOW32 [..XX]  by  07
+  007f: 0965407f          AND    WS_QUOT/LOW32 [..X.]  <-  7f
+  0083: 0105000009680100  MOVE   reg[0000]  [XXXX]  <-  00016809
+  008b: 5c8a01007f0040    MASK   reg[0001]  [XX..]  &  007f  |  WS_QUOT/LOW32 [..XX]
+  0092: 43b300            JUMP   00b3
+  0095: 0324400500        MOVE   WS_QUOT/LOW32 [...X]  <-  data[0005] [...X]
+  009a: 150d4001          SHIFT_LEFT  WS_QUOT/LOW32 [..XX]  by  01
+  009e: 1b254001          SHIFT_RIGHT  WS_QUOT/LOW32 [...X]  by  01
+  00a2: 0f654040          OR     WS_QUOT/LOW32 [..X.]  <-  40
+  00a6: 010500000a680100  MOVE   reg[0000]  [XXXX]  <-  0001680a
+  00ae: 010a010040        MOVE   reg[0001]  [..XX]  <-  WS_QUOT/LOW32 [..XX]
+  00b3: 010500000b680100  MOVE   reg[0000]  [XXXX]  <-  0001680b
+  00bb: 0300460100        MOVE   WS_FB_WIN [XXXX]  <-  reg[0001]  [XXXX]
+  00c0: 092546fc          AND    WS_FB_WIN [...X]  <-  fc
+  00c4: 3d250001          COMP   param[00]  [...X]  <-  01
+  00c8: 44cf00            JUMP_Equal  00cf
+  00cb: 0f254601          OR     WS_FB_WIN [...X]  <-  01
+  00cf: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  00d2: 03194000          MOVE   WS_QUOT/LOW32 [..XX]  <-  param[00]  [XX..]
+  00d6: 21054064000000    MUL    WS_QUOT/LOW32 [XXXX]  <-  00000064
+  00dd: 030541785d0200    MOVE   WS_REMIND/HI32 [XXXX]  <-  00025d78
+  00e4: 33024140          SUB    WS_REMIND/HI32 [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  00e8: 27054171020000    DIV    WS_REMIND/HI32 [XXXX]  <-  00000271
+  00ef: 03a24640          MOVE   WS_FB_WIN [.X..]  <-  WS_QUOT/LOW32 [...X]
+  00f3: 0102010046        MOVE   reg[0001]  [XXXX]  <-  WS_FB_WIN [XXXX]
+  00f8: 0105000000680100  MOVE   reg[0000]  [XXXX]  <-  00016800
+  0100: 4ae5010080        TEST   reg[0001]  [X...]  <-  80
+  0105: 49f800            JUMP_NotEqual  00f8
+  0108: 5132              DELAY_MicroSec  32
+  010a: 5b                EOT
+  010b: 550000            CLEAR  param[00]  [XXXX]
+  010e: 5b                EOT
+  010f: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  0113: 5250              CALL_TABLE  50
+  0115: 3d050200000000    COMP   param[02]  [XXXX]  <-  00000000
+  011c: 440b01            JUMP_Equal  010b
+  011f: 02e4000500        MOVE   param[00]  [X...]  <-  data[0005] [...X]
+  0124: 02a4000600        MOVE   param[00]  [.X..]  <-  data[0006] [...X]
+  0129: 020d020101        MOVE   param[02]  [..XX]  <-  0101
+  012e: 0324410800        MOVE   WS_REMIND/HI32 [...X]  <-  data[0008] [...X]
+  0133: 4c254101          TEST   WS_REMIND/HI32 [...X]  <-  01
+  0137: 443e01            JUMP_Equal  013e
+  013a: 02650202          MOVE   param[02]  [..X.]  <-  02
+  013e: 0264010c00        MOVE   param[01]  [..X.]  <-  data[000c] [...X]
+  0143: 028c010e00        MOVE   param[01]  [XX..]  <-  data[000e] [..XX]
+  0148: 3d6501ff          COMP   param[01]  [..X.]  <-  ff
+  014c: 446101            JUMP_Equal  0161
+  014f: 02990200          MOVE   param[02]  [XX..]  <-  param[00]  [XX..]
+  0153: 02250132          MOVE   param[01]  [...X]  <-  32
+  0157: 5236              CALL_TABLE  36  (ReadEDIDFromHWAssistedI2C/ProcessI2cChannelTransaction)
+  0159: 2d0d420400        ADD    WS_DATAPTR [..XX]  <-  0004
+  015e: 433e01            JUMP   013e
+  0161: 5b                EOT
+

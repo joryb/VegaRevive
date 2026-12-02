@@ -1,0 +1,41 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000bb56:
+
+  Size         00ac
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 3d650001          COMP   param[00]  [..X.]  <-  01
+  000d: 44ab00            JUMP_Equal  00ab
+  0010: 560848            CLEAR  WS_REGPTR [..XX]
+  0013: 03214800          MOVE   WS_REGPTR [...X]  <-  param[00]  [...X]
+  0017: 010d88350200      MOVE   reg[3588]  [..XX]  <-  0002
+  001d: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  001f: 0105933a00004000  MOVE   reg[3a93]  [XXXX]  <-  00400000
+  0027: 0125cf3b02        MOVE   reg[3bcf]  [...X]  <-  02
+  002c: 01a5e63ac0        MOVE   reg[3ae6]  [.X..]  <-  c0
+  0031: 010d963a4501      MOVE   reg[3a96]  [..XX]  <-  0145
+  0037: 5c05f43af0ffffff02000000  MASK   reg[3af4]  [XXXX]  &  fffffff0  |  00000002
+  0043: 07251d3bfb        AND    reg[3b1d]  [...X]  <-  fb
+  0048: 0d25833a01        OR     reg[3a83]  [...X]  <-  01
+  004d: 5c053c3b8808f8ff00000800  MASK   reg[3b3c]  [XXXX]  &  fff80888  |  00080000
+  0059: 0105413b0380ffff  MOVE   reg[3b41]  [XXXX]  <-  ffff8003
+  0061: 0125423b11        MOVE   reg[3b42]  [...X]  <-  11
+  0066: 010d3d3bff7f      MOVE   reg[3b3d]  [..XX]  <-  7fff
+  006c: 01053e3bff7f0000  MOVE   reg[3b3e]  [XXXX]  <-  00007fff
+  0074: 0105c63b07400000  MOVE   reg[3bc6]  [XXXX]  <-  00004007
+  007c: 0da5c93b01        OR     reg[3bc9]  [.X..]  <-  01
+  0081: 01053b3b00080004  MOVE   reg[3b3b]  [XXXX]  <-  04000800
+  0089: 010d993b0400      MOVE   reg[3b99]  [..XX]  <-  0004
+  008f: 5c051a3bfffffdff00000200  MASK   reg[3b1a]  [XXXX]  &  fffdffff  |  00020000
+  009b: 5c05db3a00e0ffff04140000  MASK   reg[3adb]  [XXXX]  &  ffffe000  |  00001404
+  00a7: 3a0000            SET_REG_BLOCK  0000
+  00aa: 5b                EOT
+  00ab: 5b                EOT
+

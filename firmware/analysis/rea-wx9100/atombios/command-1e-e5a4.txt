@@ -1,0 +1,41 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000e5a4:
+
+  Size         0078
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 550001            CLEAR  param[01]  [XXXX]
+  000c: 523e              CALL_TABLE  3e  (VRAM_GetCurrentInfoBlock)
+  000e: 02e4011b00        MOVE   param[01]  [X...]  <-  data[001b] [...X]
+  0013: 661c              SET_DATA_BLOCK  1c  (VRAM_Info)
+  0015: 2d0c420400        ADD    WS_DATAPTR [..XX]  <-  data[0004] [..XX]
+  001a: 5212              CALL_TABLE  12  (AdjustMemoryController)
+  001c: 4be50002          TEST   param[00]  [X...]  <-  02
+  0020: 443400            JUMP_Equal  0034
+  0023: 010500004f5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c4f
+  002b: 0d0d01000204      OR     reg[0001]  [..XX]  <-  0402
+  0031: 434200            JUMP   0042
+  0034: 010500004f5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c4f
+  003c: 070d0100fdfb      AND    reg[0001]  [..XX]  <-  fbfd
+  0042: 5207              CALL_TABLE  07  (MemoryParamAdjust)
+  0044: 02050124710103    MOVE   param[01]  [XXXX]  <-  03017124
+  004b: 550002            CLEAR  param[02]  [XXXX]
+  004e: 523f              CALL_TABLE  3f  (DynamicMemorySettings)
+  0050: 02050180380103    MOVE   param[01]  [XXXX]  <-  03013880
+  0057: 02250201          MOVE   param[02]  [...X]  <-  01
+  005b: 523f              CALL_TABLE  3f  (DynamicMemorySettings)
+  005d: 02050150c30003    MOVE   param[01]  [XXXX]  <-  0300c350
+  0064: 02250202          MOVE   param[02]  [...X]  <-  02
+  0068: 523f              CALL_TABLE  3f  (DynamicMemorySettings)
+  006a: 0205013c410003    MOVE   param[01]  [XXXX]  <-  0300413c
+  0071: 02250203          MOVE   param[02]  [...X]  <-  03
+  0075: 523f              CALL_TABLE  3f  (DynamicMemorySettings)
+  0077: 5b                EOT
+

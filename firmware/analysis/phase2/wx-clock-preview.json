@@ -1,0 +1,65 @@
+{
+  "patch_id": "pp-gfxclk-0-85200-84000",
+  "source_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+  "status": "EXPERIMENTAL",
+  "flashable": false,
+  "field": {
+    "offset": 37522,
+    "size": 4,
+    "data_type": "u32",
+    "value": 85200,
+    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+    "confidence": "high",
+    "original_value": 85200,
+    "proposed_value": 84000,
+    "structure_owner": "gfxclk/entry[0]/clock",
+    "dependencies": [
+      "clock domain",
+      "voltage and SMU policy"
+    ],
+    "potential_consequences": [
+      "higher power",
+      "throttling",
+      "incorrect computation"
+    ],
+    "validation_status": "NOT_RUN",
+    "unit": "10kHz"
+  },
+  "changes": [
+    {
+      "offset": 37522,
+      "before": 208,
+      "after": 32
+    },
+    {
+      "offset": 37523,
+      "before": 76,
+      "after": 72
+    }
+  ],
+  "reverse": [
+    {
+      "offset": 37523,
+      "before": 72,
+      "after": 76
+    },
+    {
+      "offset": 37522,
+      "before": 32,
+      "after": 208
+    }
+  ],
+  "dependencies": [
+    "per-board physical identity",
+    "SMU policy",
+    "voltage index",
+    "DPM ordering",
+    "validated electrical and thermal envelope"
+  ],
+  "potential_consequences": [
+    "clock request ignored",
+    "throttling",
+    "compute errors",
+    "instability"
+  ]
+}

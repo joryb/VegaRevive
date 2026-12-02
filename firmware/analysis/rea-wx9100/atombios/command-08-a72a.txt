@@ -1,0 +1,43 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000a72a:
+
+  Size         011a
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        01 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 01050c0008001811  MOVE   reg[000c]  [XXXX]  <-  11180008
+  0011: 5c050d00fc7fffff02000000  MASK   reg[000d]  [XXXX]  &  ffff7ffc  |  00000002
+  001d: 01050c0040001811  MOVE   reg[000c]  [XXXX]  <-  11180040
+  0025: 5c050d00ffff9dff0010e380  MASK   reg[000d]  [XXXX]  &  ff9dffff  |  80e31000
+  0031: 01050c0084001811  MOVE   reg[000c]  [XXXX]  <-  11180084
+  0039: 5c050d007fffffff80000000  MASK   reg[000d]  [XXXX]  &  ffffff7f  |  00000080
+  0045: 01050c0000011811  MOVE   reg[000c]  [XXXX]  <-  11180100
+  004d: 5c050d00be3fffff40400100  MASK   reg[000d]  [XXXX]  &  ffff3fbe  |  00014040
+  0059: 01050c00c0011411  MOVE   reg[000c]  [XXXX]  <-  111401c0
+  0061: 01050d0000400001  MOVE   reg[000d]  [XXXX]  <-  01004000
+  0069: 01050c0080021411  MOVE   reg[000c]  [XXXX]  <-  11140280
+  0071: 5c050d000ffffedf10000160  MASK   reg[000d]  [XXXX]  &  dffeff0f  |  60010010
+  007d: 01050c0088021411  MOVE   reg[000c]  [XXXX]  <-  11140288
+  0085: 5c050d007ff397ff860488da  MASK   reg[000d]  [XXXX]  &  ff97f37f  |  da880486
+  0091: 01050c0090021411  MOVE   reg[000c]  [XXXX]  <-  11140290
+  0099: 5c050d001bf0ffff200d4004  MASK   reg[000d]  [XXXX]  &  fffff01b  |  04400d20
+  00a5: 01050c00c4021411  MOVE   reg[000c]  [XXXX]  <-  111402c4
+  00ad: 5c050d00ff2dffff80521896  MASK   reg[000d]  [XXXX]  &  ffff2dff  |  96185280
+  00b9: 01050c008c011811  MOVE   reg[000c]  [XXXX]  <-  1118018c
+  00c1: 5c050d009fffffff62000000  MASK   reg[000d]  [XXXX]  &  ffffff9f  |  00000062
+  00cd: 01050c00ec021411  MOVE   reg[000c]  [XXXX]  <-  111402ec
+  00d5: 5c050d00ffffdfff1000208a  MASK   reg[000d]  [XXXX]  &  ffdfffff  |  8a200010
+  00e1: 01050c0040001411  MOVE   reg[000c]  [XXXX]  <-  11140040
+  00e9: 5c050d00fffffffc09000102  MASK   reg[000d]  [XXXX]  &  fcffffff  |  02010009
+  00f5: 01050c0044001811  MOVE   reg[000c]  [XXXX]  <-  11180044
+  00fd: 5c050d00fffeffc70f000018  MASK   reg[000d]  [XXXX]  &  c7fffeff  |  1800000f
+  0109: 01050c00c8b00012  MOVE   reg[000c]  [XXXX]  <-  1200b0c8
+  0111: 01050d0000000600  MOVE   reg[000d]  [XXXX]  <-  00060000
+  0119: 5b                EOT
+

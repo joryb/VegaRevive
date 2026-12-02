@@ -1,0 +1,56 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c8c6:
+
+  Size         0131
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 523e              CALL_TABLE  3e  (VRAM_GetCurrentInfoBlock)
+  000b: 0105000000440100  MOVE   reg[0000]  [XXXX]  <-  00014400
+  0013: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  001b: 0105000008440100  MOVE   reg[0000]  [XXXX]  <-  00014408
+  0023: 01050100feffffff  MOVE   reg[0001]  [XXXX]  <-  fffffffe
+  002b: 010500001c440100  MOVE   reg[0000]  [XXXX]  <-  0001441c
+  0033: 5c6501000f10      MASK   reg[0001]  [..X.]  &  0f  |  10
+  0039: 0105000032440100  MOVE   reg[0000]  [XXXX]  <-  00014432
+  0041: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  0049: 0105000033440100  MOVE   reg[0000]  [XXXX]  <-  00014433
+  0051: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  0059: 0105000034440100  MOVE   reg[0000]  [XXXX]  <-  00014434
+  0061: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  0069: 0105000035440100  MOVE   reg[0000]  [XXXX]  <-  00014435
+  0071: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  0079: 0105000038440100  MOVE   reg[0000]  [XXXX]  <-  00014438
+  0081: 0105010009000000  MOVE   reg[0001]  [XXXX]  <-  00000009
+  0089: 0324401a00        MOVE   WS_QUOT/LOW32 [...X]  <-  data[001a] [...X]
+  008e: 3e254045          COMP   WS_QUOT/LOW32 [...X]  <-  45
+  0092: 49e300            JUMP_NotEqual  00e3
+  0095: 0105000047440100  MOVE   reg[0000]  [XXXX]  <-  00014447
+  009d: 0d25010010        OR     reg[0001]  [...X]  <-  10
+  00a2: 010500000c440100  MOVE   reg[0000]  [XXXX]  <-  0001440c
+  00aa: 010501000c502000  MOVE   reg[0001]  [XXXX]  <-  0020500c
+  00b2: 0105000010440100  MOVE   reg[0000]  [XXXX]  <-  00014410
+  00ba: 0105010063540a13  MOVE   reg[0001]  [XXXX]  <-  130a5463
+  00c2: 0105000014440100  MOVE   reg[0000]  [XXXX]  <-  00014414
+  00ca: 0105010053ba4cff  MOVE   reg[0001]  [XXXX]  <-  ff4cba53
+  00d2: 0105000036440100  MOVE   reg[0000]  [XXXX]  <-  00014436
+  00da: 0105010001400010  MOVE   reg[0001]  [XXXX]  <-  10004001
+  00e2: 5b                EOT
+  00e3: 0105000047440100  MOVE   reg[0000]  [XXXX]  <-  00014447
+  00eb: 07250100ef        AND    reg[0001]  [...X]  <-  ef
+  00f0: 010500000c440100  MOVE   reg[0000]  [XXXX]  <-  0001440c
+  00f8: 0105010008401000  MOVE   reg[0001]  [XXXX]  <-  00104008
+  0100: 0105000010440100  MOVE   reg[0000]  [XXXX]  <-  00014410
+  0108: 0105010063540d13  MOVE   reg[0001]  [XXXX]  <-  130d5463
+  0110: 0105000014440100  MOVE   reg[0000]  [XXXX]  <-  00014414
+  0118: 0105010053ba4cff  MOVE   reg[0001]  [XXXX]  <-  ff4cba53
+  0120: 0105000036440100  MOVE   reg[0000]  [XXXX]  <-  00014436
+  0128: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  0130: 5b                EOT
+

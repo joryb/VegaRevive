@@ -1,0 +1,49 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c600:
+
+  Size         0095
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 03
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 5214              CALL_TABLE  14  (ASIC_StaticPwrMgtStatusChange/SetUniphyInstance)
+  000b: 0d251d3b04        OR     reg[3b1d]  [...X]  <-  04
+  0010: 54207e3a          CLEAR  reg[3a7e]  [...X]
+  0014: 5400863a          CLEAR  reg[3a86]  [XXXX]
+  0018: 3d650001          COMP   param[00]  [..X.]  <-  01
+  001c: 495600            JUMP_NotEqual  0056
+  001f: 0d25843a07        OR     reg[3a84]  [...X]  <-  07
+  0024: 0125853a01        MOVE   reg[3a85]  [...X]  <-  01
+  0029: 5101              DELAY_MicroSec  01
+  002b: 4a25853a02        TEST   reg[3a85]  [...X]  <-  02
+  0030: 442900            JUMP_Equal  0029
+  0033: 5420853a          CLEAR  reg[3a85]  [...X]
+  0037: 5408873a          CLEAR  reg[3a87]  [..XX]
+  003b: 5408883a          CLEAR  reg[3a88]  [..XX]
+  003f: 5408893a          CLEAR  reg[3a89]  [..XX]
+  0043: 010d8a3affff      MOVE   reg[3a8a]  [..XX]  <-  ffff
+  0049: 010d8b3affff      MOVE   reg[3a8b]  [..XX]  <-  ffff
+  004f: 010d8c3affff      MOVE   reg[3a8c]  [..XX]  <-  ffff
+  0055: 5b                EOT
+  0056: 01317f3a00        MOVE   reg[3a7f]  [...X]  <-  param[00]  [.X..]
+  005b: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  005e: 03194101          MOVE   WS_REMIND/HI32 [..XX]  <-  param[01]  [XX..]
+  0062: 3b0241            SET_FB_BASE  WS_REMIND/HI32 [XXXX]
+  0065: 3d650002          COMP   param[00]  [..X.]  <-  02
+  0069: 497800            JUMP_NotEqual  0078
+  006c: 030040823a        MOVE   WS_QUOT/LOW32 [XXXX]  <-  reg[3a82]  [XXXX]
+  0071: 04020040          MOVE   fb[00]     [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0075: 438100            JUMP   0081
+  0078: 03034000          MOVE   WS_QUOT/LOW32 [XXXX]  <-  fb[00]     [XXXX]
+  007c: 0102823a40        MOVE   reg[3a82]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0081: 2d054604000000    ADD    WS_FB_WIN [XXXX]  <-  00000004
+  0088: 2d8d410100        ADD    WS_REMIND/HI32 [XX..]  <-  0001
+  008d: 3e894101          COMP   WS_REMIND/HI32 [XX..]  <-  param[01]  [..XX]
+  0091: 456500            JUMP_Below  0065
+  0094: 5b                EOT
+

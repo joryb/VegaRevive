@@ -1,0 +1,2 @@
+# Optional, isolated environment. Base parser uses the Python standard library.
+uefi-firmware==1.17

@@ -1,0 +1,141 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c9f8:
+
+  Size         0231
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 0d25644a08        OR     reg[4a64]  [...X]  <-  08
+  000e: 07258a4afe        AND    reg[4a8a]  [...X]  <-  fe
+  0013: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  0016: 03394101          MOVE   WS_REMIND/HI32 [...X]  <-  param[01]  [X...]
+  001a: 0925410f          AND    WS_REMIND/HI32 [...X]  <-  0f
+  001e: 030a4042          MOVE   WS_QUOT/LOW32 [..XX]  <-  WS_DATAPTR [..XX]
+  0022: 66ff              SET_DATA_BLOCK  ff  (this table)
+  0024: 2d0d421102        ADD    WS_DATAPTR [..XX]  <-  0211
+  0029: 15254102          SHIFT_LEFT  WS_REMIND/HI32 [...X]  by  02
+  002d: 2d0a4241          ADD    WS_DATAPTR [..XX]  <-  WS_REMIND/HI32 [..XX]
+  0031: 030c410000        MOVE   WS_REMIND/HI32 [..XX]  <-  data[0000] [..XX]
+  0036: 0102000041        MOVE   reg[0000]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  003b: 07a50100fe        AND    reg[0001]  [.X..]  <-  fe
+  0040: 54080100          CLEAR  reg[0001]  [..XX]
+  0044: 010c6b4a0200      MOVE   reg[4a6b]  [..XX]  <-  data[0002] [..XX]
+  004a: 030a4240          MOVE   WS_DATAPTR [..XX]  <-  WS_QUOT/LOW32 [..XX]
+  004e: 030540bc340000    MOVE   WS_QUOT/LOW32 [XXXX]  <-  000034bc
+  0055: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  0058: 03214100          MOVE   WS_REMIND/HI32 [...X]  <-  param[00]  [...X]
+  005c: 27024041          DIV    WS_QUOT/LOW32 [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  0060: 018a674a40        MOVE   reg[4a67]  [XX..]  <-  WS_QUOT/LOW32 [..XX]
+  0065: 0125674a02        MOVE   reg[4a67]  [...X]  <-  02
+  006a: 0d25654a02        OR     reg[4a65]  [...X]  <-  02
+  006f: 01a9694a01        MOVE   reg[4a69]  [.X..]  <-  param[01]  [..X.]
+  0074: 4b250101          TEST   param[01]  [...X]  <-  01
+  0078: 497f00            JUMP_NotEqual  007f
+  007b: 5430694a          CLEAR  reg[4a69]  [.X..]
+  007f: 010d694a0031      MOVE   reg[4a69]  [..XX]  <-  3100
+  0085: 2ba5694a01        ADD    reg[4a69]  [.X..]  <-  01
+  008a: 4b250102          TEST   param[01]  [...X]  <-  02
+  008e: 449600            JUMP_Equal  0096
+  0091: 2ba5694a01        ADD    reg[4a69]  [.X..]  <-  01
+  0096: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  0099: 03714101          MOVE   WS_REMIND/HI32 [..X.]  <-  param[01]  [.X..]
+  009d: 0fe54180          OR     WS_REMIND/HI32 [X...]  <-  80
+  00a1: 01026a4a41        MOVE   reg[4a6a]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  00a6: 03694100          MOVE   WS_REMIND/HI32 [..X.]  <-  param[00]  [..X.]
+  00aa: 2da54101          ADD    WS_REMIND/HI32 [.X..]  <-  01
+  00ae: 01026a4a41        MOVE   reg[4a6a]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  00b3: 4b250102          TEST   param[01]  [...X]  <-  02
+  00b7: 44c600            JUMP_Equal  00c6
+  00ba: 562841            CLEAR  WS_REMIND/HI32 [..X.]
+  00bd: 2da54101          ADD    WS_REMIND/HI32 [.X..]  <-  01
+  00c1: 01026a4a41        MOVE   reg[4a6a]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  00c6: 4b250101          TEST   param[01]  [...X]  <-  01
+  00ca: 44e700            JUMP_Equal  00e7
+  00cd: 03714100          MOVE   WS_REMIND/HI32 [..X.]  <-  param[00]  [.X..]
+  00d1: 2da54101          ADD    WS_REMIND/HI32 [.X..]  <-  01
+  00d5: 01026a4a41        MOVE   reg[4a6a]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  00da: 03794100          MOVE   WS_REMIND/HI32 [..X.]  <-  param[00]  [X...]
+  00de: 2da54101          ADD    WS_REMIND/HI32 [.X..]  <-  01
+  00e2: 01026a4a41        MOVE   reg[4a6a]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  00e7: 0d25644a01        OR     reg[4a64]  [...X]  <-  01
+  00ec: 03a54101          MOVE   WS_REMIND/HI32 [.X..]  <-  01
+  00f0: 43ba01            JUMP   01ba
+  00f3: 03294001          MOVE   WS_QUOT/LOW32 [...X]  <-  param[01]  [..X.]
+  00f7: 03654001          MOVE   WS_QUOT/LOW32 [..X.]  <-  01
+  00fb: 03994000          MOVE   WS_QUOT/LOW32 [XX..]  <-  param[00]  [XX..]
+  00ff: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  0102: 03714101          MOVE   WS_REMIND/HI32 [..X.]  <-  param[01]  [.X..]
+  0106: 0f654101          OR     WS_REMIND/HI32 [..X.]  <-  01
+  010a: 0fe54180          OR     WS_REMIND/HI32 [X...]  <-  80
+  010e: 01026a4a41        MOVE   reg[4a6a]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  0113: 01a5694a04        MOVE   reg[4a69]  [.X..]  <-  04
+  0118: 3d650104          COMP   param[01]  [..X.]  <-  04
+  011c: 472801            JUMP_BelowOrEq  0128
+  011f: 010d694a0113      MOVE   reg[4a69]  [..XX]  <-  1301
+  0125: 435701            JUMP   0157
+  0128: 01a2694a40        MOVE   reg[4a69]  [.X..]  <-  WS_QUOT/LOW32 [...X]
+  012d: 010d694a0131      MOVE   reg[4a69]  [..XX]  <-  3101
+  0133: 435701            JUMP   0157
+  0136: 0765694aef        AND    reg[4a69]  [..X.]  <-  ef
+  013b: 01a5694a03        MOVE   reg[4a69]  [.X..]  <-  03
+  0140: 3e254004          COMP   WS_QUOT/LOW32 [...X]  <-  04
+  0144: 465701            JUMP_Above  0157
+  0147: 01a2694a40        MOVE   reg[4a69]  [.X..]  <-  WS_QUOT/LOW32 [...X]
+  014c: 31a5694a01        SUB    reg[4a69]  [.X..]  <-  01
+  0151: 5c65694afd20      MASK   reg[4a69]  [..X.]  &  fd  |  20
+  0157: 0d25644a01        OR     reg[4a64]  [...X]  <-  01
+  015c: 03a54100          MOVE   WS_REMIND/HI32 [.X..]  <-  00
+  0160: 43ba01            JUMP   01ba
+  0163: 03054101000080    MOVE   WS_REMIND/HI32 [XXXX]  <-  80000001
+  016a: 03aa4140          MOVE   WS_REMIND/HI32 [.X..]  <-  WS_QUOT/LOW32 [..X.]
+  016e: 01026a4a41        MOVE   reg[4a6a]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  0173: 3d650101          COMP   param[01]  [..X.]  <-  01
+  0177: 498201            JUMP_NotEqual  0182
+  017a: 02a8006a4a        MOVE   param[00]  [.X..]  <-  reg[4a6a]  [..X.]
+  017f: 43f901            JUMP   01f9
+  0182: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  0185: 031a4140          MOVE   WS_REMIND/HI32 [..XX]  <-  WS_QUOT/LOW32 [XX..]
+  0189: 3b0241            SET_FB_BASE  WS_REMIND/HI32 [XXXX]
+  018c: 0328416a4a        MOVE   WS_REMIND/HI32 [...X]  <-  reg[4a6a]  [..X.]
+  0191: 0368416a4a        MOVE   WS_REMIND/HI32 [..X.]  <-  reg[4a6a]  [..X.]
+  0196: 03a8416a4a        MOVE   WS_REMIND/HI32 [.X..]  <-  reg[4a6a]  [..X.]
+  019b: 03e8416a4a        MOVE   WS_REMIND/HI32 [X...]  <-  reg[4a6a]  [..X.]
+  01a0: 04020041          MOVE   fb[00]     [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  01a4: 562840            CLEAR  WS_QUOT/LOW32 [..X.]
+  01a7: 2d8d400400        ADD    WS_QUOT/LOW32 [XX..]  <-  0004
+  01ac: 3e254004          COMP   WS_QUOT/LOW32 [...X]  <-  04
+  01b0: 47f901            JUMP_BelowOrEq  01f9
+  01b3: 33254004          SUB    WS_QUOT/LOW32 [...X]  <-  04
+  01b7: 433601            JUMP   0136
+  01ba: 02650002          MOVE   param[00]  [..X.]  <-  02
+  01be: 030d416400        MOVE   WS_REMIND/HI32 [..XX]  <-  0064
+  01c3: 330d410100        SUB    WS_REMIND/HI32 [..XX]  <-  0001
+  01c8: 3e0d410000        COMP   WS_REMIND/HI32 [..XX]  <-  0000
+  01cd: 44f901            JUMP_Equal  01f9
+  01d0: 5164              DELAY_MicroSec  64
+  01d2: 4a25664a10        TEST   reg[4a66]  [...X]  <-  10
+  01d7: 44c301            JUMP_Equal  01c3
+  01da: 4a65664a06        TEST   reg[4a66]  [..X.]  <-  06
+  01df: 49f901            JUMP_NotEqual  01f9
+  01e2: 02650001          MOVE   param[00]  [..X.]  <-  01
+  01e6: 0d25654a02        OR     reg[4a65]  [...X]  <-  02
+  01eb: 3ea54100          COMP   WS_REMIND/HI32 [.X..]  <-  00
+  01ef: 446301            JUMP_Equal  0163
+  01f2: 4b250101          TEST   param[01]  [...X]  <-  01
+  01f6: 44f300            JUMP_Equal  00f3
+  01f9: 0d25654a02        OR     reg[4a65]  [...X]  <-  02
+  01fe: 0125644a02        MOVE   reg[4a64]  [...X]  <-  02
+  0203: 5101              DELAY_MicroSec  01
+  0205: 5400644a          CLEAR  reg[4a64]  [XXXX]
+  0209: 54006b4a          CLEAR  reg[4a6b]  [XXXX]
+  020d: 5b                EOT
+  020e: 7a2000a6550100aa550302ae550504b2554241b6554948ba554b4ad6552928bf
+        554d4c  
+                          CTB_DS  32 bytes
+

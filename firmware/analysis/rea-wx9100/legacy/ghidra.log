@@ -1,0 +1,106 @@
+openjdk version "25.0.5" 2026-10-20 LTS
+OpenJDK Runtime Environment Temurin-25.0.5+8 (build 25.0.5+8-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5+8 (build 25.0.5+8-LTS, mixed mode)
+INFO  Using log config file: jar:file:/srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: /home/jb/.config/ghidra/ghidra_12.2_PUBLIC/application.log (LoggingInitialization)  
+INFO  Loading user preferences: /home/jb/.config/ghidra/ghidra_12.2_PUBLIC/preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1682 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: NativePRNGNonBlocking (SecureRandomFactory)  
+INFO  Loaded 120 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt (UnixSystemTrustKeyStoreUtil)  
+INFO  Loaded 120 trusted CA certificates from the OS trust store. (DefaultTrustManagerFactory)  
+INFO  Loaded 118 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Starting cache cleanup: /var/tmp/jb-ghidra/fscache2 (FileCacheMaintenanceDaemon)  
+INFO  Finished cache cleanup, estimated storage used: 0 (FileCacheMaintenanceDaemon)  
+WARN  374 NOP constructors found (SleighCompile)  
+WARN  Use -n switch to list each individually (SleighCompile)  
+WARN  663 unnecessary extensions/truncations were converted to copies (SleighCompile)  
+WARN  Use -u switch to list each individually (SleighCompile)  
+WARN  14 operations wrote to temporaries that were not read (SleighCompile)  
+WARN  Use -t switch to list each individually (SleighCompile)  
+WARN  ia.sinc:1028: Unreferenced table: 'pcRelSimm32' (SleighCompile)  
+WARN  ia.sinc:1029: Unreferenced table: 'pcRelSimm32_32' (SleighCompile)  
+INFO  Headless startup complete (9888 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 96 extension points (47 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Extensions/SolEmu-Ghidra/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /srv/host/apps/rea/wx9100-decompiled/legacy
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /srv/host/apps/rea/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Creating temporary project: /tmp/wx9100-rea.fbsCTt/legacy (HeadlessAnalyzer)  
+INFO  Creating project: /tmp/wx9100-rea.fbsCTt/legacy (DefaultProject)  
+INFO  REPORT: Processing input files:  (HeadlessAnalyzer)  
+INFO       project: /tmp/wx9100-rea.fbsCTt/legacy (HeadlessAnalyzer)  
+INFO  IMPORTING: file:///srv/host/apps/rea/wx9100-decompiled/images/legacy.rom (HeadlessAnalyzer)  
+INFO  Successfully applied "-loader-baseAddr" to "Base Address" (old: "null", new: "c000:0000") (ProgramLoader)  
+INFO  Using Loader: Raw Binary (ProgramLoader)  
+INFO  Using Language/Compiler: x86:LE:16:Real Mode:default (ProgramLoader)  
+INFO  Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64] (ProgramLoader)  
+INFO  IMPORTING: Loaded 0 additional files (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportLegacyRom.java 'seed'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /srv/host/apps/rea/wx9100-decompiled/legacy/ExportLegacyRom.java (HeadlessAnalyzer)  
+INFO  ANALYZING all memory and code: file:///srv/host/apps/rea/wx9100-decompiled/images/legacy.rom (HeadlessAnalyzer)  
+INFO  Packed database cache: /var/tmp/jb-ghidra/packed-db-cache (PackedDatabaseCache)  
+INFO  Applied data type archive: generic_clib (ApplyDataArchiveAnalyzer)  
+INFO  No functions detected that make variadic function calls with format strings containing format specifiers (FormatStringAnalyzer)  
+INFO  -----------------------------------------------------
+    ASCII Strings                              0.350 secs
+    Apply Data Archives                        0.928 secs
+    Call Convention ID                         0.001 secs
+    Call-Fixup Installer                       0.007 secs
+    Create Function                            0.140 secs
+    Data Reference                             0.001 secs
+    Decompiler Switch Analysis                 0.010 secs
+    Demangler GNU                              0.002 secs
+    Disassemble                                0.010 secs
+    Disassemble Entry Points                   0.003 secs
+    Embedded Media                             0.024 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.051 secs
+    Function Start Search                      0.018 secs
+    Non-Returning Functions - Discovered       0.022 secs
+    Reference                                  0.012 secs
+    Segmented X86 Calling Conventions          0.017 secs
+    Shared Return Calls                        0.037 secs
+    Source Language Support                    0.003 secs
+    Stack                                      0.340 secs
+    Subroutine References                      0.025 secs
+    Variadic Function Signature Override       0.024 secs
+    X86 Function Callee Purge                  0.052 secs
+    x86 Constant Reference Analyzer            0.440 secs
+-----------------------------------------------------
+     Total Time   2 secs
+-----------------------------------------------------
+ (AutoAnalysisManager)  
+INFO  REPORT: Analysis succeeded for file: file:///srv/host/apps/rea/wx9100-decompiled/images/legacy.rom (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ExportLegacyRom.java 'export' '/srv/host/apps/rea/wx9100-decompiled/legacy'  (HeadlessAnalyzer)  
+INFO  SCRIPT: /srv/host/apps/rea/wx9100-decompiled/legacy/ExportLegacyRom.java (HeadlessAnalyzer)  
+INFO  ExportLegacyRom.java> WX9100 legacy ROM: 175 discovered, 175 exported (GhidraScript)  
+INFO  ANALYZING changes made by post scripts: file:///srv/host/apps/rea/wx9100-decompiled/images/legacy.rom (HeadlessAnalyzer)  
+INFO  REPORT: Post-analysis succeeded for file: file:///srv/host/apps/rea/wx9100-decompiled/images/legacy.rom (HeadlessAnalyzer)  
+INFO  /legacy.rom: file created (jb) (LocalFileSystem)  
+INFO  REPORT: Save succeeded for: /legacy.rom (legacy:/legacy.rom) (HeadlessAnalyzer)  
+INFO  REPORT: Import succeeded (HeadlessAnalyzer)  

@@ -1,0 +1,1 @@
+"""Offline VegaRevive firmware tools."""

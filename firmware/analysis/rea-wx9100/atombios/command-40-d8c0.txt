@@ -1,0 +1,63 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000d8c0:
+
+  Size         0117
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 02
+  Attributes:  Work space size        04 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 3d2500ff          COMP   param[00]  [...X]  <-  ff
+  000d: 49ce00            JUMP_NotEqual  00ce
+  0010: 0105000028680100  MOVE   reg[0000]  [XXXX]  <-  00016828
+  0018: 0105010000700300  MOVE   reg[0001]  [XXXX]  <-  00037000
+  0020: 0105000029680100  MOVE   reg[0000]  [XXXX]  <-  00016829
+  0028: 0300400100        MOVE   WS_QUOT/LOW32 [XXXX]  <-  reg[0001]  [XXXX]
+  002d: 6618              SET_DATA_BLOCK  18  (MC_InitParameter/AdjustARB_SEQ)
+  002f: 0300400100        MOVE   WS_QUOT/LOW32 [XXXX]  <-  reg[0001]  [XXXX]
+  0034: 0300000100        MOVE   work[00]   [XXXX]  <-  reg[0001]  [XXXX]
+  0039: 0300410100        MOVE   WS_REMIND/HI32 [XXXX]  <-  reg[0001]  [XXXX]
+  003e: 3e054000000000    COMP   WS_QUOT/LOW32 [XXXX]  <-  00000000
+  0045: 44cd00            JUMP_Equal  00cd
+  0048: 03050110700300    MOVE   work[01]   [XXXX]  <-  00037010
+  004f: 0105000028680100  MOVE   reg[0000]  [XXXX]  <-  00016828
+  0057: 0102010001        MOVE   reg[0001]  [XXXX]  <-  work[01]   [XXXX]
+  005c: 0105000029680100  MOVE   reg[0000]  [XXXX]  <-  00016829
+  0064: 0300020100        MOVE   work[02]   [XXXX]  <-  reg[0001]  [XXXX]
+  0069: 0300030100        MOVE   work[03]   [XXXX]  <-  reg[0001]  [XXXX]
+  006e: 01050000885c0100  MOVE   reg[0000]  [XXXX]  <-  00015c88
+  0076: 0102010002        MOVE   reg[0001]  [XXXX]  <-  work[02]   [XXXX]
+  007b: 01050000895c0100  MOVE   reg[0000]  [XXXX]  <-  00015c89
+  0083: 0102010003        MOVE   reg[0001]  [XXXX]  <-  work[03]   [XXXX]
+  0088: 2d050108000000    ADD    work[01]   [XXXX]  <-  00000008
+  008f: 330d400100        SUB    WS_QUOT/LOW32 [..XX]  <-  0001
+  0094: 3e0d400000        COMP   WS_QUOT/LOW32 [..XX]  <-  0000
+  0099: 494f00            JUMP_NotEqual  004f
+  009c: 0105000028680100  MOVE   reg[0000]  [XXXX]  <-  00016828
+  00a4: 0102010001        MOVE   reg[0001]  [XXXX]  <-  work[01]   [XXXX]
+  00a9: 010500003e5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c3e
+  00b1: 0105010008000000  MOVE   reg[0001]  [XXXX]  <-  00000008
+  00b9: 0105010004000000  MOVE   reg[0001]  [XXXX]  <-  00000004
+  00c1: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  00c9: 5132              DELAY_MicroSec  32
+  00cb: 5002              DELAY_MilliSec  02
+  00cd: 5b                EOT
+  00ce: 01050000585c0100  MOVE   reg[0000]  [XXXX]  <-  00015c58
+  00d6: 01650100ff        MOVE   reg[0001]  [..X.]  <-  ff
+  00db: 0121010000        MOVE   reg[0001]  [...X]  <-  param[00]  [...X]
+  00e0: 010500003e5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c3e
+  00e8: 0105010005000000  MOVE   reg[0001]  [XXXX]  <-  00000005
+  00f0: 510a              DELAY_MicroSec  0a
+  00f2: 010500003e5c0100  MOVE   reg[0000]  [XXXX]  <-  00015c3e
+  00fa: 0105010001000000  MOVE   reg[0001]  [XXXX]  <-  00000001
+  0102: 510a              DELAY_MicroSec  0a
+  0104: 01050000585c0100  MOVE   reg[0000]  [XXXX]  <-  00015c58
+  010c: 3c61010000        COMP   reg[0001]  [..X.]  <-  param[00]  [...X]
+  0111: 490401            JUMP_NotEqual  0104
+  0114: 5164              DELAY_MicroSec  64
+  0116: 5b                EOT
+

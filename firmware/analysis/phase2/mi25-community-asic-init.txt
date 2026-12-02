@@ -1,0 +1,111 @@
+Read 100000 bytes of data from firmware/reference/mi25-community.local.rom
+
+command_table  00009f34:
+
+  Size         0170
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   02 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 4be50004          TEST   param[00]  [X...]  <-  04
+  000d: 495901            JUMP_NotEqual  0159
+  0010: 4be50002          TEST   param[00]  [X...]  <-  02
+  0014: 442100            JUMP_Equal  0021
+  0017: 4be50040          TEST   param[00]  [X...]  <-  40
+  001b: 49cb00            JUMP_NotEqual  00cb
+  001e: 435301            JUMP   0153
+  0021: 4a65530002        TEST   reg[0053]  [..X.]  <-  02
+  0026: 495301            JUMP_NotEqual  0153
+  0029: 4be50101          TEST   param[01]  [X...]  <-  01
+  002d: 494600            JUMP_NotEqual  0046
+  0030: 08e501fd          AND    param[01]  [X...]  <-  fd
+  0034: 6618              SET_DATA_BLOCK  18  (MC_InitParameter/AdjustARB_SEQ)
+  0036: 0324411b00        MOVE   WS_REMIND/HI32 [...X]  <-  data[001b] [...X]
+  003b: 4c254102          TEST   WS_REMIND/HI32 [...X]  <-  02
+  003f: 444600            JUMP_Equal  0046
+  0042: 0ee50102          OR     param[01]  [X...]  <-  02
+  0046: 02050206000000    MOVE   param[02]  [XXXX]  <-  00000006
+  004d: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  004f: 02010200          MOVE   param[02]  [XXXX]  <-  param[00]  [XXXX]
+  0053: 5247              CALL_TABLE  47  (ClockSource)
+  0055: 521b              CALL_TABLE  1b  (CV1OutputControl)
+  0057: 02050200070000    MOVE   param[02]  [XXXX]  <-  00000700
+  005e: 520d              CALL_TABLE  0d  (DynamicClockGating)
+  0060: 523d              CALL_TABLE  3d  (MemoryRefreshConversion)
+  0062: 5202              CALL_TABLE  02  (ASIC_RegistersInit)
+  0064: 02010200          MOVE   param[02]  [XXXX]  <-  param[00]  [XXXX]
+  0068: 0ee50208          OR     param[02]  [X...]  <-  08
+  006c: 520a              CALL_TABLE  0a  (SetEngineClock)
+  006e: 5208              CALL_TABLE  08  (DVOEncoderControl)
+  0070: 02010201          MOVE   param[02]  [XXXX]  <-  param[01]  [XXXX]
+  0074: 5205              CALL_TABLE  05  (MemoryControllerInit)
+  0076: 02250207          MOVE   param[02]  [...X]  <-  07
+  007a: 521c              CALL_TABLE  1c  (GetConditionalGoldenSetting/SetCRTC_DPM_State)
+  007c: 521a              CALL_TABLE  1a  (DVOOutputControl)
+  007e: 5216              CALL_TABLE  16  (LVTMAEncoderControl)
+  0080: 5218              CALL_TABLE  18  (DAC1EncoderControl)
+  0082: 5219              CALL_TABLE  19  (DAC2EncoderControl)
+  0084: 02050200020000    MOVE   param[02]  [XXXX]  <-  00000200
+  008b: 520d              CALL_TABLE  0d  (DynamicClockGating)
+  008d: 02250201          MOVE   param[02]  [...X]  <-  01
+  0091: 521c              CALL_TABLE  1c  (GetConditionalGoldenSetting/SetCRTC_DPM_State)
+  0093: 02050200010000    MOVE   param[02]  [XXXX]  <-  00000100
+  009a: 550003            CLEAR  param[03]  [XXXX]
+  009d: 4be50102          TEST   param[01]  [X...]  <-  02
+  00a1: 44a800            JUMP_Equal  00a8
+  00a4: 02250301          MOVE   param[03]  [...X]  <-  01
+  00a8: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  00aa: 3de50201          COMP   param[02]  [X...]  <-  01
+  00ae: 495301            JUMP_NotEqual  0153
+  00b1: 4be50040          TEST   param[00]  [X...]  <-  40
+  00b5: 49cb00            JUMP_NotEqual  00cb
+  00b8: 02050200030000    MOVE   param[02]  [XXXX]  <-  00000300
+  00bf: 02050301000000    MOVE   param[03]  [XXXX]  <-  00000001
+  00c6: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  00c8: 435301            JUMP   0153
+  00cb: 02050200030000    MOVE   param[02]  [XXXX]  <-  00000300
+  00d2: 02050302000000    MOVE   param[03]  [XXXX]  <-  00000002
+  00d9: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  00db: 02050201000000    MOVE   param[02]  [XXXX]  <-  00000001
+  00e2: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  00e4: 3de50201          COMP   param[02]  [X...]  <-  01
+  00e8: 495301            JUMP_NotEqual  0153
+  00eb: 02050202061200    MOVE   param[02]  [XXXX]  <-  00120602
+  00f2: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  00f4: 3de50200          COMP   param[02]  [X...]  <-  00
+  00f8: 440001            JUMP_Equal  0100
+  00fb: 550002            CLEAR  param[02]  [XXXX]
+  00fe: 521d              CALL_TABLE  1d  (TVEncoderControl)
+  0100: 020502020c0900    MOVE   param[02]  [XXXX]  <-  00090c02
+  0107: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  0109: 020502020d0a00    MOVE   param[02]  [XXXX]  <-  000a0d02
+  0110: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  0112: 020502022a1400    MOVE   param[02]  [XXXX]  <-  00142a02
+  0119: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  011b: 020502022b1500    MOVE   param[02]  [XXXX]  <-  00152b02
+  0122: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  0124: 020502022c1600    MOVE   param[02]  [XXXX]  <-  00162c02
+  012b: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  012d: 020502020e0800    MOVE   param[02]  [XXXX]  <-  00080e02
+  0134: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  0136: 020502020f0700    MOVE   param[02]  [XXXX]  <-  00070f02
+  013d: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  013f: 02050202101300    MOVE   param[02]  [XXXX]  <-  00131002
+  0146: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  0148: 02050205000000    MOVE   param[02]  [XXXX]  <-  00000005
+  014f: 5215              CALL_TABLE  15  (DAC_LoadDetection)
+  0151: 5014              DELAY_MilliSec  14
+  0153: 0d65530002        OR     reg[0053]  [..X.]  <-  02
+  0158: 5b                EOT
+  0159: 02050200070000    MOVE   param[02]  [XXXX]  <-  00000700
+  0160: 520d              CALL_TABLE  0d  (DynamicClockGating)
+  0162: 02050200020000    MOVE   param[02]  [XXXX]  <-  00000200
+  0169: 520d              CALL_TABLE  0d  (DynamicClockGating)
+  016b: 523d              CALL_TABLE  3d  (MemoryRefreshConversion)
+  016d: 5218              CALL_TABLE  18  (DAC1EncoderControl)
+  016f: 5b                EOT
+

@@ -1,0 +1,16 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000bd34:
+
+  Size         000e
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 523e              CALL_TABLE  3e  (VRAM_GetCurrentInfoBlock)
+  0008: 0204000000        MOVE   param[00]  [XXXX]  <-  data[0000] [XXXX]
+  000d: 5b                EOT
+

@@ -1,0 +1,36 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000bf94:
+
+  Size         008e
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 02
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 66ff              SET_DATA_BLOCK  ff  (this table)
+  0008: 560847            CLEAR  WS_ATTR [..XX]
+  000b: 2d0d425c00        ADD    WS_DATAPTR [..XX]  <-  005c
+  0010: 03214700          MOVE   WS_ATTR [...X]  <-  param[00]  [...X]
+  0014: 092547f0          AND    WS_ATTR [...X]  <-  f0
+  0018: 422247630043006380360063603e0063202e005a5a  
+                          SWITCH  WS_ATTR [...X]
+        00->0043 80->0036 60->003e 20->002e
+  002d: 5b                EOT
+  002e: 2d0d422600        ADD    WS_DATAPTR [..XX]  <-  0026
+  0033: 434300            JUMP   0043
+  0036: 2d0d420c00        ADD    WS_DATAPTR [..XX]  <-  000c
+  003b: 434300            JUMP   0043
+  003e: 2d0d421800        ADD    WS_DATAPTR [..XX]  <-  0018
+  0043: 03214700          MOVE   WS_ATTR [...X]  <-  param[00]  [...X]
+  0047: 09254707          AND    WS_ATTR [...X]  <-  07
+  004b: 2d0a4247          ADD    WS_DATAPTR [..XX]  <-  WS_ATTR [..XX]
+  004f: 2d0a4247          ADD    WS_DATAPTR [..XX]  <-  WS_ATTR [..XX]
+  0053: 030c480000        MOVE   WS_REGPTR [..XX]  <-  data[0000] [..XX]
+  0058: 5b                EOT
+  0059: 7a320000000002000400060008000a000002002c002d002e002f000000000100
+        0200030004000500060000c800900158022003e803  
+                          CTB_DS  50 bytes
+

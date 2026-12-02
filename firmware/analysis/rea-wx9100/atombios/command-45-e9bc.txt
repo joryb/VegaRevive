@@ -1,0 +1,44 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000e9bc:
+
+  Size         0083
+  Format Rev.  03
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        02 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 560001            CLEAR  work[01]   [XXXX]
+  000c: 3de50020          COMP   param[00]  [X...]  <-  20
+  0010: 481b00            JUMP_AboveOrEq  001b
+  0013: 03394300          MOVE   WS_SHIFT [...X]  <-  param[00]  [X...]
+  0017: 03020144          MOVE   work[01]   [XXXX]  <-  WS_OR_MASK [XXXX]
+  001b: 560000            CLEAR  work[00]   [XXXX]
+  001e: 03090000          MOVE   work[00]   [..XX]  <-  param[00]  [..XX]
+  0022: 1b050005          SHIFT_RIGHT  work[00]   [XXXX]  by  05
+  0026: 2d050000740100    ADD    work[00]   [XXXX]  <-  00017400
+  002d: 0102000000        MOVE   reg[0000]  [XXXX]  <-  work[00]   [XXXX]
+  0032: 0300400100        MOVE   WS_QUOT/LOW32 [XXXX]  <-  reg[0001]  [XXXX]
+  0037: 560041            CLEAR  WS_REMIND/HI32 [XXXX]
+  003a: 03214100          MOVE   WS_REMIND/HI32 [...X]  <-  param[00]  [...X]
+  003e: 0925411f          AND    WS_REMIND/HI32 [...X]  <-  1f
+  0042: 75024041          SHR    WS_QUOT/LOW32 [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  0046: 03654120          MOVE   WS_REMIND/HI32 [..X.]  <-  20
+  004a: 33624141          SUB    WS_REMIND/HI32 [..X.]  <-  WS_REMIND/HI32 [...X]
+  004e: 3dea0041          COMP   param[00]  [X...]  <-  WS_REMIND/HI32 [..X.]
+  0052: 477300            JUMP_BelowOrEq  0073
+  0055: 2d0d000100        ADD    work[00]   [..XX]  <-  0001
+  005a: 0102000000        MOVE   reg[0000]  [XXXX]  <-  work[00]   [XXXX]
+  005f: 0200000100        MOVE   param[00]  [XXXX]  <-  reg[0001]  [XXXX]
+  0064: 032a4141          MOVE   WS_REMIND/HI32 [...X]  <-  WS_REMIND/HI32 [..X.]
+  0068: 562841            CLEAR  WS_REMIND/HI32 [..X.]
+  006b: 6e020041          SHL    param[00]  [XXXX]  <-  WS_REMIND/HI32 [XXXX]
+  006f: 0f014000          OR     WS_QUOT/LOW32 [XXXX]  <-  param[00]  [XXXX]
+  0073: 02020040          MOVE   param[00]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0077: 33050101000000    SUB    work[01]   [XXXX]  <-  00000001
+  007e: 08020001          AND    param[00]  [XXXX]  <-  work[01]   [XXXX]
+  0082: 5b                EOT
+

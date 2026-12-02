@@ -1,0 +1,104 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000de7e:
+
+  Size         0146
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 06
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 42290063072401630125006300c000630b270163042c015a5a  
+                          SWITCH  param[00]  [..X.]
+        07->0124 01->0025 00->00c0 0b->0127 04->012c
+  0022: 433f01            JUMP   013f
+  0025: 02650011          MOVE   param[00]  [..X.]  <-  11
+  0029: 5204              CALL_TABLE  04  (SetClocksRatio/DIGxEncoderControl)
+  002b: 4be50201          TEST   param[02]  [X...]  <-  01
+  002f: 492001            JUMP_NotEqual  0120
+  0032: 0265000a          MOVE   param[00]  [..X.]  <-  0a
+  0036: 550802            CLEAR  param[02]  [..XX]
+  0039: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  003b: 3de50004          COMP   param[00]  [X...]  <-  04
+  003f: 475000            JUMP_BelowOrEq  0050
+  0042: 68250001          XOR    param[00]  [...X]  <-  01
+  0046: 02250201          MOVE   param[02]  [...X]  <-  01
+  004a: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  004c: 68250001          XOR    param[00]  [...X]  <-  01
+  0050: 3da50000          COMP   param[00]  [.X..]  <-  00
+  0054: 498200            JUMP_NotEqual  0082
+  0057: 20050164000000    MUL    param[01]  [XXXX]  <-  00000064
+  005e: 020501141e0002    MOVE   param[01]  [XXXX]  <-  02001e14
+  0065: 2c210100          ADD    param[01]  [...X]  <-  param[00]  [...X]
+  0069: 02010200          MOVE   param[02]  [XXXX]  <-  param[00]  [XXXX]
+  006d: 02020040          MOVE   param[00]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  0071: 520c              CALL_TABLE  0c  (SetPixelClock)
+  0073: 26050064000000    DIV    param[00]  [XXXX]  <-  00000064
+  007a: 02020140          MOVE   param[01]  [XXXX]  <-  WS_QUOT/LOW32 [XXXX]
+  007e: 02010002          MOVE   param[00]  [XXXX]  <-  param[02]  [XXXX]
+  0082: 02650001          MOVE   param[00]  [..X.]  <-  01
+  0086: 550802            CLEAR  param[02]  [..XX]
+  0089: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  008b: 3de50004          COMP   param[00]  [X...]  <-  04
+  008f: 47a000            JUMP_BelowOrEq  00a0
+  0092: 68250001          XOR    param[00]  [...X]  <-  01
+  0096: 02250201          MOVE   param[02]  [...X]  <-  01
+  009a: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  009c: 68250001          XOR    param[00]  [...X]  <-  01
+  00a0: 5105              DELAY_MicroSec  05
+  00a2: 02650001          MOVE   param[00]  [..X.]  <-  01
+  00a6: 5204              CALL_TABLE  04  (SetClocksRatio/DIGxEncoderControl)
+  00a8: 510a              DELAY_MicroSec  0a
+  00aa: 02650009          MOVE   param[00]  [..X.]  <-  09
+  00ae: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  00b0: 3de50004          COMP   param[00]  [X...]  <-  04
+  00b4: 472001            JUMP_BelowOrEq  0120
+  00b7: 68250001          XOR    param[00]  [...X]  <-  01
+  00bb: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  00bd: 432001            JUMP   0120
+  00c0: 02650012          MOVE   param[00]  [..X.]  <-  12
+  00c4: 5204              CALL_TABLE  04  (SetClocksRatio/DIGxEncoderControl)
+  00c6: 4be50201          TEST   param[02]  [X...]  <-  01
+  00ca: 442001            JUMP_Equal  0120
+  00cd: 02650008          MOVE   param[00]  [..X.]  <-  08
+  00d1: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  00d3: 3de50004          COMP   param[00]  [X...]  <-  04
+  00d7: 47e400            JUMP_BelowOrEq  00e4
+  00da: 68250001          XOR    param[00]  [...X]  <-  01
+  00de: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  00e0: 68250001          XOR    param[00]  [...X]  <-  01
+  00e4: 02650000          MOVE   param[00]  [..X.]  <-  00
+  00e8: 5204              CALL_TABLE  04  (SetClocksRatio/DIGxEncoderControl)
+  00ea: 02650000          MOVE   param[00]  [..X.]  <-  00
+  00ee: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  00f0: 3de50004          COMP   param[00]  [X...]  <-  04
+  00f4: 470101            JUMP_BelowOrEq  0101
+  00f7: 68250001          XOR    param[00]  [...X]  <-  01
+  00fb: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  00fd: 68250001          XOR    param[00]  [...X]  <-  01
+  0101: 3da50000          COMP   param[00]  [.X..]  <-  00
+  0105: 492001            JUMP_NotEqual  0120
+  0108: 02010200          MOVE   param[02]  [XXXX]  <-  param[00]  [XXXX]
+  010c: 02050114000000    MOVE   param[01]  [XXXX]  <-  00000014
+  0113: 2c210100          ADD    param[01]  [...X]  <-  param[00]  [...X]
+  0117: 550000            CLEAR  param[00]  [XXXX]
+  011a: 520c              CALL_TABLE  0c  (SetPixelClock)
+  011c: 02010002          MOVE   param[00]  [XXXX]  <-  param[02]  [XXXX]
+  0120: 3a0000            SET_REG_BLOCK  0000
+  0123: 5b                EOT
+  0124: 432001            JUMP   0120
+  0127: 524d              CALL_TABLE  4d  (DIG2TransmitterControl/LVTMATransmitterControl)
+  0129: 432001            JUMP   0120
+  012c: 6606              SET_DATA_BLOCK  06  (LVDS_Info)
+  012e: 02290000          MOVE   param[00]  [...X]  <-  param[00]  [..X.]
+  0132: 0268004e00        MOVE   param[00]  [..X.]  <-  reg[004e]  [..X.]
+  0137: 028c002000        MOVE   param[00]  [XX..]  <-  data[0020] [..XX]
+  013c: 5233              CALL_TABLE  33  (LVTMAOutputControl)
+  013e: 5b                EOT
+  013f: 02290000          MOVE   param[00]  [...X]  <-  param[00]  [..X.]
+  0143: 5233              CALL_TABLE  33  (LVTMAOutputControl)
+  0145: 5b                EOT
+

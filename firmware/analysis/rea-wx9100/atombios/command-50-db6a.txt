@@ -1,0 +1,44 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000db6a:
+
+  Size         0079
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 03
+  Attributes:  Work space size        01 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 030a0042          MOVE   work[00]   [..XX]  <-  WS_DATAPTR [..XX]
+  000d: 6620              SET_DATA_BLOCK  20  (VoltageObjectInfo/VRAM_GPIO_DetectionInfo)
+  000f: 030c410000        MOVE   WS_REMIND/HI32 [..XX]  <-  data[0000] [..XX]
+  0014: 2d0a4142          ADD    WS_REMIND/HI32 [..XX]  <-  WS_DATAPTR [..XX]
+  0018: 2d0d420400        ADD    WS_DATAPTR [..XX]  <-  0004
+  001d: 3e0a4241          COMP   WS_DATAPTR [..XX]  <-  WS_REMIND/HI32 [..XX]
+  0021: 447500            JUMP_Equal  0075
+  0024: 3d0c000000        COMP   param[00]  [..XX]  <-  data[0000] [..XX]
+  0029: 443400            JUMP_Equal  0034
+  002c: 2d0c420200        ADD    WS_DATAPTR [..XX]  <-  data[0002] [..XX]
+  0031: 431d00            JUMP   001d
+  0034: 020a0142          MOVE   param[01]  [..XX]  <-  WS_DATAPTR [..XX]
+  0038: 3d650000          COMP   param[00]  [..X.]  <-  00
+  003c: 444600            JUMP_Equal  0046
+  003f: 3d650004          COMP   param[00]  [..X.]  <-  04
+  0043: 497400            JUMP_NotEqual  0074
+  0046: 03e4410500        MOVE   WS_REMIND/HI32 [X...]  <-  data[0005] [...X]
+  004b: 0204010800        MOVE   param[01]  [XXXX]  <-  data[0008] [XXXX]
+  0050: 3ee54100          COMP   WS_REMIND/HI32 [X...]  <-  00
+  0054: 447500            JUMP_Equal  0075
+  0057: 3d8c001000        COMP   param[00]  [XX..]  <-  data[0010] [..XX]
+  005c: 476b00            JUMP_BelowOrEq  006b
+  005f: 2d0d420600        ADD    WS_DATAPTR [..XX]  <-  0006
+  0064: 33e54101          SUB    WS_REMIND/HI32 [X...]  <-  01
+  0068: 435000            JUMP   0050
+  006b: 0204000c00        MOVE   param[00]  [XXXX]  <-  data[000c] [XXXX]
+  0070: 030a4200          MOVE   WS_DATAPTR [..XX]  <-  work[00]   [..XX]
+  0074: 5b                EOT
+  0075: 550001            CLEAR  param[01]  [XXXX]
+  0078: 5b                EOT
+

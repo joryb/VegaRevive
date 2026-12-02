@@ -1,0 +1,32 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000a844:
+
+  Size         004b
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        01 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 5239              CALL_TABLE  39  (SpeedFanControl)
+  000b: 020d000103        MOVE   param[00]  [..XX]  <-  0301
+  0010: 5243              CALL_TABLE  43  (SetVoltage)
+  0012: 020d000403        MOVE   param[00]  [..XX]  <-  0304
+  0017: 5243              CALL_TABLE  43  (SetVoltage)
+  0019: 0205000100e803    MOVE   param[00]  [XXXX]  <-  03e80001
+  0020: 5243              CALL_TABLE  43  (SetVoltage)
+  0022: 02050004008403    MOVE   param[00]  [XXXX]  <-  03840004
+  0029: 5243              CALL_TABLE  43  (SetVoltage)
+  002b: 020d000a03        MOVE   param[00]  [..XX]  <-  030a
+  0030: 5243              CALL_TABLE  43  (SetVoltage)
+  0032: 020d000203        MOVE   param[00]  [..XX]  <-  0302
+  0037: 5243              CALL_TABLE  43  (SetVoltage)
+  0039: 02050002004605    MOVE   param[00]  [XXXX]  <-  05460002
+  0040: 5243              CALL_TABLE  43  (SetVoltage)
+  0042: 6604              SET_DATA_BLOCK  04  (FirmwareInfo)
+  0044: 01a450002400      MOVE   reg[0050]  [.X..]  <-  data[0024] [...X]
+  004a: 5b                EOT
+

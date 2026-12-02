@@ -1,0 +1,23 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c14c:
+
+  Size         002c
+  Format Rev.  02
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   00 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 3c21fc0000        COMP   reg[00fc]  [...X]  <-  param[00]  [...X]
+  000e: 491900            JUMP_NotEqual  0019
+  0011: 0da5c00001        OR     reg[00c0]  [.X..]  <-  01
+  0016: 432600            JUMP   0026
+  0019: 3c61fc0000        COMP   reg[00fc]  [..X.]  <-  param[00]  [...X]
+  001e: 492600            JUMP_NotEqual  0026
+  0021: 0da5c00002        OR     reg[00c0]  [.X..]  <-  02
+  0026: 0da5c10001        OR     reg[00c1]  [.X..]  <-  01
+  002b: 5b                EOT
+

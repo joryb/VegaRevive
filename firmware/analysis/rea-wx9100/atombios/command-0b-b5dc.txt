@@ -1,0 +1,25 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000b5dc:
+
+  Size         0029
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 02250101          MOVE   param[01]  [...X]  <-  01
+  000d: 5240              CALL_TABLE  40  (MemoryTraining)
+  000f: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  0013: 5210              CALL_TABLE  10  (MemoryPLLInit)
+  0015: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  0019: 02e50103          MOVE   param[01]  [X...]  <-  03
+  001d: 550002            CLEAR  param[02]  [XXXX]
+  0020: 523f              CALL_TABLE  3f  (DynamicMemorySettings)
+  0022: 02250102          MOVE   param[01]  [...X]  <-  02
+  0026: 5240              CALL_TABLE  40  (MemoryTraining)
+  0028: 5b                EOT
+

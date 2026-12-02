@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "measured_mi25_results": [],
+  "checks": {
+    "phase_1_baseline": {"status": "PASS", "scope": "14 repository tests and three byte-exact report replays"},
+    "phase_2_suite": {"status": "PASS", "scope": "33 tests with reference ROMs, synthetic sysfs and loopback HTTP"},
+    "phase_2_report_replay": {"status": "PASS", "scope": "two inspections, comparison and GOP GUID report"},
+    "llvm_gfx900": {"status": "PASS", "scope": "compile-only object, no dispatch"},
+    "vulkan_probe": {"status": "PASS", "scope": "64 FP32 values checked on the Mesa CPU fixture"},
+    "llama_cpp_vulkan": {"status": "PASS", "scope": "pinned isolated build and startup checks, no model execution"},
+    "mi25_runtime": {"status": "BLOCKED", "reason": "no MI25 on this development host"},
+    "hip_runtime": {"status": "BLOCKED", "reason": "hipcc and a verified native MI25 compute stack unavailable"},
+    "stock_pro_hybrid_hardware_comparison": {"status": "BLOCKED", "reason": "per-card verified SPI dump, recovery and physical testing pending"},
+    "other_benchmarks": {"status": "NOT_RUN", "reason": "production workloads, power, clocks and throughput have no target hardware measurements"}
+  }
+}

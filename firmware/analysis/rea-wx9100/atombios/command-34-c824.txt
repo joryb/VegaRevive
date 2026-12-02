@@ -1,0 +1,34 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000c824:
+
+  Size         0054
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 01
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 370000            SET_ATI_PORT  0000  (INDIRECT_IO_MM)
+  0009: 661c              SET_DATA_BLOCK  1c  (VRAM_Info)
+  000b: 560040            CLEAR  WS_QUOT/LOW32 [XXXX]
+  000e: 0364401400        MOVE   WS_QUOT/LOW32 [..X.]  <-  data[0014] [...X]
+  0013: 2d0d421800        ADD    WS_DATAPTR [..XX]  <-  0018
+  0018: 54305000          CLEAR  reg[0050]  [.X..]
+  001c: 3da4001600        COMP   param[00]  [.X..]  <-  data[0016] [...X]
+  0021: 493b00            JUMP_NotEqual  003b
+  0024: 3d250000          COMP   param[00]  [...X]  <-  00
+  0028: 444e00            JUMP_Equal  004e
+  002b: 3d24001c00        COMP   param[00]  [...X]  <-  data[001c] [...X]
+  0030: 493b00            JUMP_NotEqual  003b
+  0033: 3d64001a00        COMP   param[00]  [..X.]  <-  data[001a] [...X]
+  0038: 444e00            JUMP_Equal  004e
+  003b: 2d0c421400        ADD    WS_DATAPTR [..XX]  <-  data[0014] [..XX]
+  0040: 2d254001          ADD    WS_QUOT/LOW32 [...X]  <-  01
+  0044: 3e624040          COMP   WS_QUOT/LOW32 [..X.]  <-  WS_QUOT/LOW32 [...X]
+  0048: 491c00            JUMP_NotEqual  001c
+  004b: 562040            CLEAR  WS_QUOT/LOW32 [...X]
+  004e: 01a2500040        MOVE   reg[0050]  [.X..]  <-  WS_QUOT/LOW32 [...X]
+  0053: 5b                EOT
+

@@ -1,0 +1,24 @@
+Read ee00 bytes of data from wx9100-decompiled/images/legacy.rom
+
+command_table  0000d9d8:
+
+  Size         0030
+  Format Rev.  01
+  Param Rev.   00
+  Content Rev. 03
+  Attributes:  Work space size        00 longs
+               Parameter space size   01 longs
+               Table update indicator 0
+
+  0006: 02010100          MOVE   param[01]  [XXXX]  <-  param[00]  [XXXX]
+  000a: 02e50102          MOVE   param[01]  [X...]  <-  02
+  000e: 523c              CALL_TABLE  3c  (ComputeMemoryEnginePLL)
+  0010: 01050000156e0100  MOVE   reg[0000]  [XXXX]  <-  00016e15
+  0018: 0101010002        MOVE   reg[0001]  [XXXX]  <-  param[02]  [XXXX]
+  001d: 5002              DELAY_MilliSec  02
+  001f: 01050000416e0100  MOVE   reg[0000]  [XXXX]  <-  00016e41
+  0027: 0139010001        MOVE   reg[0001]  [...X]  <-  param[01]  [X...]
+  002c: 51c8              DELAY_MicroSec  c8
+  002e: 5b                EOT
+  002f: 5b                EOT
+
