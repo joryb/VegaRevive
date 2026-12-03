@@ -1,0 +1,31 @@
+name: VegaRevive Phase 4 checks
+
+on:
+  push:
+    branches: [phase-4]
+  pull_request:
+    branches: [phase-4]
+
+permissions:
+  contents: read
+
+jobs:
+  clean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - run: bash scripts/verify-phase4.sh
+  operator-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/vega-operators"
+          "$RUNNER_TEMP/vega-operators/bin/pip" install --require-hashes --no-deps -r video-generation/requirements-operators-cpu.txt
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$RUNNER_TEMP/vega-operators/bin/python" -m video-generation.operators | cmp - benchmarks/phase3/video-operators-cpu.json

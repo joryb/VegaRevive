@@ -82,3 +82,10 @@ in an isolated directory. Use `./install.sh --stage-hip NEW_DIRECTORY --with-bla
 for the pinned Ubuntu HIP candidate and `./uninstall.sh --clean-hip DIRECTORY --confirm-delete`
 to remove its isolated build products. Physical MI25 validation and the
 production installer remain blocked.
+
+## Phase 4
+
+The experimental SDK carries version-pinned runtime acquisition, a
+native gfx900 HIP microkernel build and an attended qualification path.
+Use the [Phase 4 runbook](docs/PHASE4.md) for deployment and validation,
+and the [coverage matrix](docs/phase4-coverage.json) for remaining work.

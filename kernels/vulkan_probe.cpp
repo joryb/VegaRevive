@@ -202,8 +202,13 @@ int main(int argc, char** argv) try {
     for (unsigned i = 0; i < values.size(); ++i) {
         if (values[i] != float(i) * 2 + 1) throw std::runtime_error("numerical mismatch at " + std::to_string(i));
     }
-    std::printf("{\"status\":\"PASS\",\"backend\":\"%s\",\"checked_elements\":64}\n",
-                fixture ? "vulkan-cpu-fixture" : "vulkan-amd-explicit-pci");
+    if (fixture) {
+        std::puts("{\"status\":\"PASS\",\"backend\":\"vulkan-cpu-fixture\",\"checked_elements\":64}");
+    } else {
+        std::printf("{\"status\":\"PASS\",\"backend\":\"vulkan-amd-explicit-pci\","
+                    "\"checked_elements\":64,\"bdf\":\"%04x:%02x:%02x.%x\"}\n",
+                    bdf[0], bdf[1], bdf[2], bdf[3]);
+    }
     return 0;
 } catch (const std::exception& error) {
     std::fprintf(stderr, "FAIL: %s\n", error.what());

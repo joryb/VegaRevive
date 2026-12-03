@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "local_integrated_suite": {
+    "status": "PASS",
+    "passed": 101,
+    "skipped": 0,
+    "scope": "Both local ROMs, pinned UPP, pinned NumPy, isolated PyTorch with optional Triton package",
+    "gpu_execution": "NOT_RUN"
+  },
+  "focused_runs": {
+    "phase2_saved_reports": "BYTE_IDENTICAL_AT_PHASE4_BASELINE",
+    "phase3_numpy_fixture": "BYTE_IDENTICAL_AT_PHASE4_BASELINE",
+    "phase4_ffmpeg_checkpoint": "BYTE_IDENTICAL_REPLAY",
+    "phase4_vulkan_cpu_fixture": "PASS_64_VALUES",
+    "phase4_pytorch_dependencies": "PASS_PIP_CHECK_AND_CPU_NUMERICS",
+    "phase4_native_hsa": "COMPILE_PASS"
+  }
+}

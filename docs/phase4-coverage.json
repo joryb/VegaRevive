@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "phase3_parent": "250338310439b7a4ed1877cfb0ae324190b93fe9",
+  "requirements": [
+    {
+      "section": 1,
+      "id": "VR-P4-01",
+      "status": "PARTIAL",
+      "requirement": "Mission",
+      "evidence": [
+        "docs/PHASE4.md"
+      ],
+      "scope_and_remaining_work": "Experimental compute and deployment verified; physical certification pending."
+    },
+    {
+      "section": 2,
+      "id": "VR-P4-02",
+      "status": "VERIFIED",
+      "requirement": "Repository continuity",
+      "evidence": [
+        "benchmarks/phase4/baseline.json"
+      ],
+      "scope_and_remaining_work": "Fetched exact SHA and reproduced local baseline before branching."
+    },
+    {
+      "section": 3,
+      "id": "VR-P4-03",
+      "status": "VERIFIED",
+      "requirement": "Phase 3 baseline",
+      "evidence": [
+        "benchmarks/phase4/baseline.json"
+      ],
+      "scope_and_remaining_work": "89 tests, report replay and isolated CPU/package evidence rerun."
+    },
+    {
+      "section": 4,
+      "id": "VR-P4-04",
+      "status": "PARTIAL",
+      "requirement": "Target hardware discovery",
+      "evidence": [
+        "validation/qualify.py"
+      ],
+      "scope_and_remaining_work": "DMI, PCI and render discovery are board-name independent; no D05133 available."
+    },
+    {
+      "section": 5,
+      "id": "VR-P4-05",
+      "status": "PARTIAL",
+      "requirement": "Native package distribution",
+      "evidence": [
+        "rocm/inventory.py",
+        "benchmarks/phase4/gfx900-package-inventory-summary.json"
+      ],
+      "scope_and_remaining_work": "All explicit pinned-wheel objects audited; host GPU kernels and library dispatch require qualification."
+    },
+    {
+      "section": 6,
+      "id": "VR-P4-06",
+      "status": "PARTIAL",
+      "requirement": "Triton and operator alternatives",
+      "evidence": [
+        "kernels/triton_probe.py",
+        "benchmarks/phase4/triton-compile.json"
+      ],
+      "scope_and_remaining_work": "Pinned gfx900 target fails lowering; control target compiles. HIP and eager alternatives built."
+    },
+    {
+      "section": 7,
+      "id": "VR-P4-07",
+      "status": "EXPERIMENTAL",
+      "requirement": "Operator compatibility",
+      "evidence": [
+        "compute/operators.py",
+        "tests/test_phase4.py"
+      ],
+      "scope_and_remaining_work": "Explicit eager selection and CPU regressions. Additional operators and GPU validation pending."
+    },
+    {
+      "section": 8,
+      "id": "VR-P4-08",
+      "status": "PARTIAL",
+      "requirement": "Precision and kernel optimization",
+      "evidence": [
+        "kernels/gfx900_ops.cpp",
+        "benchmarks/phase4/native-ops.json"
+      ],
+      "scope_and_remaining_work": "Packed FP16 and nibble decode compiled; physical correctness and timing pending."
+    },
+    {
+      "section": 9,
+      "id": "VR-P4-09",
+      "status": "PARTIAL",
+      "requirement": "Video generation readiness",
+      "evidence": [
+        "video-generation/planner.py",
+        "tests/test_phase4.py"
+      ],
+      "scope_and_remaining_work": "Per-phase device/host capacity estimates; real model footprints and runs pending."
+    },
+    {
+      "section": 10,
+      "id": "VR-P4-10",
+      "status": "PARTIAL",
+      "requirement": "Video pipeline",
+      "evidence": [
+        "video-generation/assemble.py",
+        "benchmarks/phase4/video-cpu-timeline.json"
+      ],
+      "scope_and_remaining_work": "Resumable CPU clip assembly verified. AI generation, interpolation, upscaling and audio pending."
+    },
+    {
+      "section": 11,
+      "id": "VR-P4-11",
+      "status": "PARTIAL",
+      "requirement": "Multi-GPU scheduling",
+      "evidence": [
+        "validation/topology.py",
+        "tests/test_phase4.py"
+      ],
+      "scope_and_remaining_work": "PCI/NUMA discovery and 1\u20134 card placement cases. No physical P2P/RCCL proof."
+    },
+    {
+      "section": 12,
+      "id": "VR-P4-12",
+      "status": "PARTIAL",
+      "requirement": "SMU/SMC reconstruction",
+      "evidence": [
+        "firmware/smu_runtime.py",
+        "firmware/analysis/phase4/smu-runtime.json"
+      ],
+      "scope_and_remaining_work": "Linux SMC header and mailbox ABI, MI25 aligned payload correlation; onboard DPM consumption unknown."
+    },
+    {
+      "section": 13,
+      "id": "VR-P4-13",
+      "status": "PARTIAL",
+      "requirement": "Clock and voltage controls",
+      "evidence": [
+        "control/adapters.py",
+        "firmware/analysis/phase4/smu-runtime.json"
+      ],
+      "scope_and_remaining_work": "Existing offline adapters and new mailbox mapping; physical safe ranges pending."
+    },
+    {
+      "section": 14,
+      "id": "VR-P4-14",
+      "status": "PARTIAL",
+      "requirement": "Pro firmware",
+      "evidence": [
+        "firmware/display_routes.py",
+        "docs/FIRMWARE_BRANCHES.md"
+      ],
+      "scope_and_remaining_work": "Pro comparison and display dependency evidence; donor image creation and admission pending."
+    },
+    {
+      "section": 15,
+      "id": "VR-P4-15",
+      "status": "PARTIAL",
+      "requirement": "Hybrid module system",
+      "evidence": [
+        "firmware/branches/composition.py"
+      ],
+      "scope_and_remaining_work": "Existing dependency planning. New component transplantation and protected-region staging deferred."
+    },
+    {
+      "section": 16,
+      "id": "VR-P4-16",
+      "status": "PARTIAL",
+      "requirement": "MiniDP and GOP",
+      "evidence": [
+        "firmware/display_routes.py",
+        "firmware/analysis/phase4/display-routes.json"
+      ],
+      "scope_and_remaining_work": "Validated logical record chains and connector mask; physical routing and output require target."
+    },
+    {
+      "section": 17,
+      "id": "VR-P4-17",
+      "status": "UNKNOWN",
+      "requirement": "UMC PHY difference",
+      "evidence": [
+        "docs/FIRMWARE_ANALYSIS.md"
+      ],
+      "scope_and_remaining_work": "Original bit retained. No meaning or DisplayPort dependency inferred."
+    },
+    {
+      "section": 18,
+      "id": "VR-P4-18",
+      "status": "EXPERIMENTAL",
+      "requirement": "AutoTune",
+      "evidence": [
+        "control/optimizer.py",
+        "tests/test_phase3_runtime.py"
+      ],
+      "scope_and_remaining_work": "Existing synthetic optimization preserved; energy objectives and hardware profiles pending."
+    },
+    {
+      "section": 19,
+      "id": "VR-P4-19",
+      "status": "PARTIAL",
+      "requirement": "Control Center",
+      "evidence": [
+        "dashboard/__main__.py"
+      ],
+      "scope_and_remaining_work": "Existing authenticated simulation preserved. New management pages remain pending."
+    },
+    {
+      "section": 20,
+      "id": "VR-P4-20",
+      "status": "EXPERIMENTAL",
+      "requirement": "Portable SDK",
+      "evidence": [
+        "sdk/bundle.py",
+        "tests/test_phase4.py"
+      ],
+      "scope_and_remaining_work": "Checksum-bound source and compiled artifacts plus locked runtime acquisition. Physical certification pending."
+    },
+    {
+      "section": 21,
+      "id": "VR-P4-21",
+      "status": "PARTIAL",
+      "requirement": "Build resources",
+      "evidence": [
+        "rocm/lab.py",
+        "rocm/torch_lab.py",
+        "sdk/bundle.py"
+      ],
+      "scope_and_remaining_work": "Separate cached workspace, disk reserve and tool deadlines. Comprehensive resume/concurrency and cache policy pending."
+    },
+    {
+      "section": 22,
+      "id": "VR-P4-22",
+      "status": "PARTIAL",
+      "requirement": "Hardware qualification",
+      "evidence": [
+        "validation/qualify.py",
+        "tests/test_phase4.py"
+      ],
+      "scope_and_remaining_work": "Automatic A\u2013E gates exist. F\u2013L explicitly gated while dedicated workflows are pending."
+    },
+    {
+      "section": 23,
+      "id": "VR-P4-23",
+      "status": "PARTIAL",
+      "requirement": "AI benchmarks",
+      "evidence": [
+        "benchmarks/phase4/native-ops.json",
+        "benchmarks/phase4/video-cpu-timeline.json"
+      ],
+      "scope_and_remaining_work": "Compile and CPU output evidence only for new work. No MI25 throughput or energy measurement."
+    },
+    {
+      "section": 24,
+      "id": "VR-P4-24",
+      "status": "VERIFIED",
+      "requirement": "Adversarial repair for reviewed paths",
+      "evidence": [
+        "tests/test_phase4.py",
+        "validation/qualify.py",
+        "rocm/inventory.py"
+      ],
+      "scope_and_remaining_work": "Regression coverage for archive traversal, monitor abort, changed dependencies, false GPU evidence and full explicit frame coverage."
+    },
+    {
+      "section": 25,
+      "id": "VR-P4-25",
+      "status": "PARTIAL",
+      "requirement": "CI and release engineering",
+      "evidence": [
+        "scripts/verify-phase4.sh",
+        ".github/workflows/phase4-clean.yml",
+        ".github/workflows/phase4-sdk.yml"
+      ],
+      "scope_and_remaining_work": "Separate clean and SDK jobs. Physical workflows remain attended."
+    },
+    {
+      "section": 26,
+      "id": "VR-P4-26",
+      "status": "PARTIAL",
+      "requirement": "Engineering knowledge",
+      "evidence": [
+        "docs/PHASE4.md",
+        "benchmarks/phase4/gfx900-package-inventory-summary.json",
+        "firmware/analysis/phase4/smu-runtime.json"
+      ],
+      "scope_and_remaining_work": "Indexed claims, measurements and unknowns. Full kernel entrypoint graph remains open."
+    },
+    {
+      "section": 27,
+      "id": "VR-P4-27",
+      "status": "PARTIAL",
+      "requirement": "Priority tracking",
+      "evidence": [
+        "docs/PHASE4.md"
+      ],
+      "scope_and_remaining_work": "P0 deployment and inventory advanced. Additional P0 and P1 GPU work identified."
+    },
+    {
+      "section": 28,
+      "id": "VR-P4-28",
+      "status": "VERIFIED",
+      "requirement": "Execution boundaries",
+      "evidence": [
+        "scripts/verify-phase4.sh"
+      ],
+      "scope_and_remaining_work": "Read-only firmware analysis, isolated software and explicit evidence scopes."
+    },
+    {
+      "section": 29,
+      "id": "VR-P4-29",
+      "status": "PARTIAL",
+      "requirement": "Session deliverables",
+      "evidence": [
+        "docs/PHASE4.md",
+        "docs/phase4-coverage.json"
+      ],
+      "scope_and_remaining_work": "Evidence and local software bundle; hardware tests remain unexecuted."
+    },
+    {
+      "section": 30,
+      "id": "VR-P4-30",
+      "status": "BLOCKED",
+      "requirement": "Final hardware-certified platform",
+      "evidence": [
+        "docs/HARDWARE_VALIDATION.md",
+        "validation/qualify.py"
+      ],
+      "scope_and_remaining_work": "Requires physically verified Stock baseline and eligible comparative trials."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "reference_commit": "250338310439b7a4ed1877cfb0ae324190b93fe9",
+  "remote_main": "935c0f7802fa64fae3831164e547fb719a65e561",
+  "remote_ci": "https://github.com/joryb/VegaRevive/actions/runs/47066114391",
+  "baseline_tests": {
+    "status": "PASS",
+    "passed": 89,
+    "pinned_upp": "3db7f14910211a82f8e2fd2f85cfd9ebbfa7192d"
+  },
+  "phase2_reports": "BYTE_IDENTICAL",
+  "phase3_numpy_report": "BYTE_IDENTICAL",
+  "scope": "local reports, original Phase 3 branch"
+}

@@ -1,0 +1,41 @@
+{
+  "clips": {
+    "clip-01.mp4": {
+      "name": "clip-01.mp4",
+      "sha256": "c6fefe1d6fc990d2a3b220d990ee2bea9c0b1caa37ff71338c0c0f92f1266632",
+      "source": "testsrc2",
+      "video": {
+        "fps": "12/1",
+        "frames": 12,
+        "height": 64,
+        "width": 96
+      }
+    },
+    "clip-02.mp4": {
+      "name": "clip-02.mp4",
+      "sha256": "434d1b7511f1a26d4fde1fe94231d199d94ff417c34e3756502b3721955692ca",
+      "source": "smptebars",
+      "video": {
+        "fps": "12/1",
+        "frames": 12,
+        "height": 64,
+        "width": 96
+      }
+    }
+  },
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "gpu_execution": "NOT_RUN",
+  "model_execution": "NOT_RUN",
+  "output": {
+    "file": "timeline.mp4",
+    "sha256": "b3ff19cabb8a567a61564cea6bb44b3ea60d38ca0d3999d73cc6dd88a07b88b5",
+    "video": {
+      "fps": "12/1",
+      "frames": 24,
+      "height": 64,
+      "width": 96
+    }
+  },
+  "scope": "CPU_FFMPEG_FIXTURE",
+  "status": "PASS"
+}

@@ -1,0 +1,25 @@
+name: VegaRevive SDK archive
+
+on:
+  push:
+    branches: [phase-4]
+  pull_request:
+    branches: [phase-4]
+
+permissions:
+  contents: read
+
+jobs:
+  experimental-sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m sdk.bundle package "$RUNNER_TEMP/vega-sdk.tar.gz"
+          python3 -m sdk.bundle verify "$RUNNER_TEMP/vega-sdk.tar.gz"
+          python3 -m sdk.bundle stage "$RUNNER_TEMP/vega-sdk.tar.gz" "$RUNNER_TEMP/staged"
+          cd "$RUNNER_TEMP/staged"
+          PYTHONDONTWRITEBYTECODE=1 python3 -m validation.qualify plan

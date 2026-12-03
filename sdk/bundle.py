@@ -1,0 +1,285 @@
+"""Build, inspect and stage a relocatable experimental VegaRevive SDK archive."""
+
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import subprocess
+import tarfile
+import tempfile
+
+from rocm.lab import LabError, gfx900_elf, hash_file
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = "SDK-MANIFEST.json"
+VERSION = "0.4.0-dev"
+MAX_MEMBER = 64 * 1024**2
+MAX_TOTAL = 96 * 1024**2
+PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
+         "rocm", "scripts", "sdk", "validation", "video-generation", "compute"}
+TOP = {"README.md", "diagnose.sh", "install.sh", "uninstall.sh", "CHANGELOG.md", "PROGRESS.md"}
+LLAMA_EXECUTABLES = {"llama-server", "llama-cli", "llama-bench", "llama-quantize", "vr-vulkan-devices"}
+LLAMA_LIBRARIES = {"libggml-base.so.1", "libggml-cpu.so.1", "libggml-vulkan.so.1", "libggml.so.1",
+                   "libllama.so.1", "libllama-common.so.1", "libmtmd.so.1",
+                   "libllama-cli-impl.so", "libllama-server-impl.so", "libllama-bench-impl.so",
+                   "libllama-quantize-impl.so"}
+
+
+def included(path):
+    parts = PurePosixPath(path).parts
+    if len(parts) == 1:
+        return path in TOP
+    if parts[0] not in PARTS:
+        return False
+    if parts[0] == "firmware" and parts[1] in {"analysis", "modified", "original"}:
+        return False
+    return PurePosixPath(path).suffix in (".md", ".py", ".cpp", ".c", ".sh", ".comp", ".cl",
+                                          ".txt", ".json", ".sha256")
+
+
+def stage_plan():
+    noble = json.loads((ROOT / "rocm/noble-hip-lock.json").read_text())
+    torch = json.loads((ROOT / "rocm/therock-torch-eager-lock.json").read_text())
+    apt = noble["packages"].values()
+    wheels = torch["packages"]
+    return {"version": VERSION, "release_status": "EXPERIMENTAL", "hardware_certification": "NOT_RUN",
+            "target": "Ubuntu 24.04 amd64, native gfx900",
+            "profiles": {
+                "noble-hipblas": {"cached_bytes": sum(p["bytes"] for p in apt), "estimated_installed_bytes":
+                                  sum(p["installed_kib"] * 1024 for p in apt),
+                                  "command": "python3 -m rocm.lab stage WORK --with-hipblas --cache CACHE"},
+                "therock-eager": {"cached_bytes": sum(p["bytes"] for p in wheels),
+                                  "command": "python3 -m rocm.torch_lab stage CACHE WORK"},
+                "vulkan-llama": {"command": "inference/stage-vulkan-noble.sh WORK"}},
+            "acquisition": {"torch": "python3 -m rocm.torch_lab fetch CACHE",
+                            "native_op_build": "kernels/build-gfx900-ops.sh HIP_LAB WORK"},
+            "host_installation": "user workspace only", "firmware_writes": "disabled"}
+
+
+def source_files():
+    git = ["git", "-C", str(ROOT)]
+    if subprocess.check_output([*git, "status", "--porcelain", "--untracked-files=all"]):
+        raise LabError("package a clean committed tree")
+    sha = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+    paths = subprocess.check_output([*git, "ls-files", "-z"]).decode().split("\0")[:-1]
+    files = {path: ROOT / path for path in paths if included(path)}
+    return sha, files
+
+
+def add(archive, name, data, mode):
+    info = tarfile.TarInfo(name)
+    info.size, info.mode, info.mtime = len(data), mode, 0
+    archive.addfile(info, io.BytesIO(data))
+
+
+def llama_files(build):
+    commit = json.loads((ROOT / "inference/model-lock.json").read_text())["llama_commit"]
+    checked = subprocess.check_output(["git", "-C", str(build / "source"), "rev-parse", "HEAD"],
+                                      text=True).strip()
+    license_file = build / "source/LICENSE"
+    if checked != commit or not license_file.read_text().startswith("MIT License\n"):
+        raise LabError("llama.cpp checkout or redistribution notice differs from the pinned build")
+    binary_dir = (build / "build/bin").resolve()
+    files = {"bin/llama/LICENSE": license_file}
+    for notice in sorted((build / "source/licenses").iterdir()):
+        if notice.is_file() and not notice.is_symlink():
+            files[f"bin/llama/licenses/{notice.name}"] = notice
+    for name in sorted(LLAMA_EXECUTABLES | LLAMA_LIBRARIES):
+        path = (binary_dir / name).resolve()
+        if not path.is_relative_to(binary_dir):
+            raise LabError("llama.cpp build member escapes its binary directory")
+        files[f"bin/llama/{name}"] = path
+    return commit, files
+
+
+def package(output, native=None, llama=None):
+    commit, sources = source_files()
+    if native is not None:
+        values = list(native.glob("*-gfx900.out"))
+        executable = native / "gfx900-ops"
+        if len(values) != 1:
+            raise LabError("expected one linked native operator code object")
+        architecture = gfx900_elf(values[0])
+        if values[0].read_bytes() not in executable.read_bytes():
+            raise LabError("native code object is missing from the host executable")
+        sources.update({"bin/gfx900-ops": executable, "bin/gfx900-ops.hsaco": values[0]})
+    else:
+        architecture = None
+    llama_commit = None
+    if llama is not None:
+        llama_commit, files = llama_files(llama)
+        sources.update(files)
+    if shutil.disk_usage(output.parent).free < MAX_TOTAL + 1024**3:
+        raise LabError("insufficient archive destination reserve")
+    entries = []
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        candidate = Path(temp) / "bundle.tar.gz"
+        with candidate.open("wb") as handle, gzip.GzipFile(filename="", mode="wb", fileobj=handle, mtime=0) as gz:
+            with tarfile.open(mode="w|", fileobj=gz) as archive:
+                for name, path in sorted(sources.items()):
+                    if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_MEMBER:
+                        raise LabError(f"unsupported package member: {name}")
+                    data = path.read_bytes()
+                    executable = name == "bin/gfx900-ops" or (
+                        name.startswith("bin/llama/") and Path(name).name in LLAMA_EXECUTABLES)
+                    mode = 0o755 if name.endswith(".sh") or executable else 0o644
+                    entries.append({"path": name, "bytes": len(data), "mode": mode,
+                                    "sha256": hashlib.sha256(data).hexdigest()})
+                    add(archive, name, data, mode)
+                manifest = {**stage_plan(), "schema": 1, "commit": commit, "artifacts": entries,
+                            "native_operator_elf": architecture, "llama_cpp_commit": llama_commit}
+                add(archive, MANIFEST, (json.dumps(manifest, indent=2) + "\n").encode(), 0o644)
+        verify(candidate)
+        os.link(candidate, output)
+    return {"archive": str(output), "sha256": hash_file(output), "bytes": output.stat().st_size,
+            "commit": commit, "members": len(entries)}
+
+
+def safe_name(name):
+    path = PurePosixPath(name)
+    return bool(path.parts and not path.is_absolute() and not {"..", "."}.intersection(path.parts)
+                and str(path) == name and "\\" not in name)
+
+
+def verify(path):
+    found = {}
+    total = 0
+    with tarfile.open(path, "r:gz") as archive:
+        text = None
+        for item in archive:
+            total += item.size
+            if (not safe_name(item.name) or not item.isfile() or item.name in found or
+                    not 0 <= item.size <= MAX_MEMBER or total > MAX_TOTAL or item.mode not in (0o644, 0o755)):
+                raise LabError(f"unsafe bundle member: {item.name}")
+            stream = archive.extractfile(item)
+            if item.name == MANIFEST:
+                if text is not None or item.size > 1024**2:
+                    raise LabError("invalid bundle manifest extent")
+                text = json.load(stream)
+            else:
+                found[item.name] = {"path": item.name, "bytes": item.size, "mode": item.mode,
+                                    "sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
+    listed = text["artifacts"] if isinstance(text, dict) else []
+    if (not listed or text.get("schema") != 1 or text.get("hardware_certification") != "NOT_RUN"
+            or len(listed) != len(found) or {row["path"]: row for row in listed} != found):
+        raise LabError("bundle manifest does not match the archive")
+    return text
+
+
+def stage(path, output):
+    manifest = verify(path)
+    if output.exists() or output.is_symlink():
+        raise LabError("stage to a new directory")
+    if shutil.disk_usage(output.parent).free < sum(r["bytes"] for r in manifest["artifacts"]) + 1024**3:
+        raise LabError("insufficient extraction reserve")
+    # Verify copied bytes again before publishing the directory.
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        candidate = Path(temp) / "sdk"
+        candidate.mkdir(mode=0o700)
+        expected = {row["path"]: row for row in manifest["artifacts"]}
+        seen = set()
+        with tarfile.open(path, "r:gz") as archive:
+            for item in archive:
+                row = expected.get(item.name)
+                if item.name in seen or not item.isfile() or (row is None and item.name != MANIFEST):
+                    raise LabError("archive changed after verification")
+                seen.add(item.name)
+                target = candidate / item.name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                stream = archive.extractfile(item)
+                if item.name == MANIFEST:
+                    if item.size > 1024**2 or json.load(stream) != manifest:
+                        raise LabError("archive manifest changed after verification")
+                    target.write_text(json.dumps(manifest, indent=2) + "\n")
+                else:
+                    if (item.size, item.mode) != (row["bytes"], row["mode"]):
+                        raise LabError("archive member metadata changed after verification")
+                    with target.open("xb") as file:
+                        shutil.copyfileobj(stream, file)
+                    if target.stat().st_size != row["bytes"] or hash_file(target) != row["sha256"]:
+                        raise LabError(f"extracted member mismatch: {item.name}")
+                    target.chmod(item.mode)
+        if seen != set(expected) | {MANIFEST}:
+            raise LabError("archive is incomplete")
+        output.mkdir(mode=0o700)
+        created = output.lstat()
+        try:
+            candidate.rename(output)
+        except OSError:
+            if os.path.samestat(created, output.lstat()):
+                output.rmdir()
+            raise
+    return {"status": "STAGED_EXPERIMENTAL", "directory": str(output), "commit": manifest["commit"]}
+
+
+def uninstall(path, directory):
+    manifest = verify(path)
+    if directory.is_symlink():
+        raise LabError("stage directory cannot be a symlink")
+    directory = directory.resolve(strict=True)
+    marker = directory / MANIFEST
+    if marker.is_symlink() or not marker.is_file() or marker.stat().st_size > 1024**2:
+        raise LabError("missing staged SDK manifest")
+    if json.loads(marker.read_text()) != manifest:
+        raise LabError("staged SDK manifest differs from supplied archive")
+    removed, preserved, parents = [], [], set()
+    for row in manifest["artifacts"]:
+        file = directory / row["path"]
+        if not file.exists() and not file.is_symlink():
+            continue
+        if (file.is_symlink() or file.resolve() != file or not file.is_file()
+                or file.stat().st_size != row["bytes"] or hash_file(file) != row["sha256"]):
+            preserved.append(row["path"])
+            continue
+        file.unlink()
+        removed.append(row["path"])
+        parents.update(parent for parent in file.parents if parent != directory and parent.is_relative_to(directory))
+    for parent in sorted(parents, key=lambda p: -len(p.parts)):
+        if not parent.is_symlink() and parent.is_dir() and not any(parent.iterdir()):
+            parent.rmdir()
+    if not preserved:
+        marker.unlink()
+        if not any(directory.iterdir()):
+            directory.rmdir()
+    return {"status": "UNINSTALLED_MANAGED_FILES", "removed": removed, "modified_members_preserved": preserved}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("plan")
+    for name in ("package", "verify", "stage", "uninstall"):
+        action = sub.add_parser(name)
+        action.add_argument("archive", type=Path)
+        if name == "package":
+            action.add_argument("--native-ops", type=Path)
+            action.add_argument("--llama-build", type=Path)
+        elif name in ("stage", "uninstall"):
+            action.add_argument("directory", type=Path)
+            if name == "uninstall":
+                action.add_argument("--confirm-delete", action="store_true", required=True)
+    args = parser.parse_args()
+    try:
+        if args.action == "plan":
+            output = stage_plan()
+        elif args.action == "package":
+            output = package(args.archive, args.native_ops, args.llama_build)
+        elif args.action == "verify":
+            manifest = verify(args.archive)
+            output = {"status": "PASS", "sha256": hash_file(args.archive), "commit": manifest["commit"],
+                      "members": len(manifest["artifacts"])}
+        elif args.action == "stage":
+            output = stage(args.archive, args.directory)
+        else:
+            output = uninstall(args.archive, args.directory)
+        print(json.dumps(output, indent=2))
+    except (ValueError, TypeError, KeyError, OSError, LabError, tarfile.TarError) as exc:
+        parser.exit(2, f"SDK: {exc}\n")
+
+
+if __name__ == "__main__":
+    main()
