@@ -1,0 +1,85 @@
+{
+  "scope": "MI25 community ROM read-only header observations",
+  "records": [
+    {
+      "address": "0x9b74",
+      "length": 36,
+      "evidence_id": "ev_b53a2460f0d812a329d4f8167bd0865a93da69fe283dcba4c16f2fa713411d68",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "target": {
+        "sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "observation": {
+        "address": "0x9b74",
+        "requested_bytes": 36,
+        "returned_bytes": 36,
+        "bytes_hex": "c00303012400440300000000000000000000000000000000000000000000000000000000",
+        "complete": true
+      }
+    },
+    {
+      "address": "0x9b98",
+      "length": 32,
+      "evidence_id": "ev_8abccb10bb9c08a1529d3a2c4ada7b2e9dc26b457048f4547d7e35df0fc2eb96",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "target": {
+        "sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "observation": {
+        "address": "0x9b98",
+        "requested_bytes": 32,
+        "returned_bytes": 32,
+        "bytes_hex": "6e002c010000550069005f006f0078004a004a00640000400000000090926000",
+        "complete": true
+      }
+    },
+    {
+      "address": "0x9eb8",
+      "length": 24,
+      "evidence_id": "ev_6bb9b0db656d3fee01d90876493e815b3dd419532f95861ef17e5383e3a7e679",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "target": {
+        "sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "observation": {
+        "address": "0x9eb8",
+        "requested_bytes": 24,
+        "returned_bytes": 24,
+        "bytes_hex": "58024e03a700f301000000004f038813a700f30101000000",
+        "complete": true
+      }
+    },
+    {
+      "address": "0xa0010",
+      "length": 32,
+      "evidence_id": "ev_f48143337d3e87c6ea96c441f940752d802f4bc330765cd6bce79b2791cf9806",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "target": {
+        "sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "observation": {
+        "address": "0xa0010",
+        "requested_bytes": 32,
+        "returned_bytes": 32,
+        "bytes_hex": "2450533100000400000000000000000000000000000000000000000000000000",
+        "complete": true
+      }
+    }
+  ]
+}

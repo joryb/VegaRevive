@@ -1,0 +1,809 @@
+{
+  "schema": 1,
+  "scope": "offline read-only",
+  "firmware": [
+    {
+      "file": "vega10_smc.bin",
+      "sha256": "14b4b055546d15136cd549277ef02b2434bbc97873765239dd7f4bd89af2c3e5",
+      "payload_sha256": "e414bef964184c531831e7e3dbce94fbb36eef57fa894cae6197abe46bea1bbb",
+      "fields": {
+        "size_bytes": {
+          "value": 262912,
+          "offset": 0,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "header_size_bytes": {
+          "value": 36,
+          "offset": 4,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "header_version_major": {
+          "value": 1,
+          "offset": 8,
+          "length": 2,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "header_version_minor": {
+          "value": 0,
+          "offset": 10,
+          "length": 2,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ip_version_major": {
+          "value": 9,
+          "offset": 12,
+          "length": 2,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ip_version_minor": {
+          "value": 0,
+          "offset": 14,
+          "length": 2,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ucode_version": {
+          "value": 1849600,
+          "offset": 16,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ucode_size_bytes": {
+          "value": 262656,
+          "offset": 20,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ucode_array_offset_bytes": {
+          "value": 256,
+          "offset": 24,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "crc32_raw": {
+          "value": 666864413,
+          "offset": 28,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ucode_start_addr": {
+          "value": 131072,
+          "offset": 32,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        }
+      },
+      "crc32": {
+        "computed_ieee_payload": 1888481286,
+        "stored": 666864413,
+        "status": "UNCONFIRMED_CHECKSUM_COVERAGE"
+      },
+      "reference_comparisons": [
+        {
+          "rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+          "correlations": []
+        },
+        {
+          "rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+          "correlations": [
+            {
+              "entry_type_raw": 6,
+              "entry_rom_offset": 655360,
+              "entry_sha256": "3191835b71abc5644d326672b7f6ef2f77a10d1c95792e126fd1e3705e343a82",
+              "entry_bytes": 263168,
+              "status": "ALIGNED_CONTENT_CORRELATED",
+              "aligned_nonpadding_blocks": [
+                {
+                  "payload_offset": 512,
+                  "rom_offset": 655872,
+                  "bytes": 256,
+                  "sha256": "aa088d50cf07bbbaeaf0b953bec4cdf254e932cee722ee699d31a04eee8b81c0"
+                },
+                {
+                  "payload_offset": 768,
+                  "rom_offset": 656128,
+                  "bytes": 256,
+                  "sha256": "4a2fe3621af9ef51d0b27a155a096a76370bb10a836d97928df10da072bab973"
+                },
+                {
+                  "payload_offset": 1536,
+                  "rom_offset": 656896,
+                  "bytes": 256,
+                  "sha256": "509b6caca1210c64e17dfaa4f5b2b4068150a0073ebcc52aafbfced189583bdd"
+                },
+                {
+                  "payload_offset": 2304,
+                  "rom_offset": 657664,
+                  "bytes": 256,
+                  "sha256": "8ff37db27bf8553626ad8e6a27a6045fad8530b19bf6192240f2d59d67ace6c1"
+                },
+                {
+                  "payload_offset": 29696,
+                  "rom_offset": 685056,
+                  "bytes": 256,
+                  "sha256": "2bac0fd1a4607e42642b05c747a802dc297a037cd332431e33e8e233faf2b068"
+                },
+                {
+                  "payload_offset": 29952,
+                  "rom_offset": 685312,
+                  "bytes": 256,
+                  "sha256": "a6f00e8f0a8897828880438c2fe7d7612a32152cf912aacae9a1ac71f7e0455b"
+                },
+                {
+                  "payload_offset": 30208,
+                  "rom_offset": 685568,
+                  "bytes": 256,
+                  "sha256": "4ba7677c7c79e7dbadf47c54016b86dd3ede05b1db00596a75ec518e4c1110d9"
+                },
+                {
+                  "payload_offset": 41472,
+                  "rom_offset": 696832,
+                  "bytes": 256,
+                  "sha256": "b609edc94031f1fdfc9327614f470cf8f63e7dbb557ec353c06e4f219a33896a"
+                },
+                {
+                  "payload_offset": 41728,
+                  "rom_offset": 697088,
+                  "bytes": 256,
+                  "sha256": "cd8e56d29e2d1a0f0484ed414e72a40efe6b73e0e56ceae43c501ef3db4a26c1"
+                },
+                {
+                  "payload_offset": 42240,
+                  "rom_offset": 697600,
+                  "bytes": 256,
+                  "sha256": "d1288bfbf84d4fdbcb60d2b5a017dcd26b24dcad2c5452ac800b4f71b9a42231"
+                },
+                {
+                  "payload_offset": 42496,
+                  "rom_offset": 697856,
+                  "bytes": 256,
+                  "sha256": "722cf83f5b238ab4714d93a36803b51500c1c4f0a09357a0f627daaa5f6818dc"
+                },
+                {
+                  "payload_offset": 43008,
+                  "rom_offset": 698368,
+                  "bytes": 256,
+                  "sha256": "d0c8b87294e27594edde45ed6abaeaa26fc89d4627cae3a9ac468ee87514d2b9"
+                },
+                {
+                  "payload_offset": 44800,
+                  "rom_offset": 700160,
+                  "bytes": 256,
+                  "sha256": "0b8f8509a4bb9502c1c15644157b61627a5d4bd8e98e4bab75e41936cb39806c"
+                },
+                {
+                  "payload_offset": 45056,
+                  "rom_offset": 700416,
+                  "bytes": 256,
+                  "sha256": "5727bfc1875bc946ae1ce2e9afb44732b9106a114b78dadc2502ee8c2a1bfd25"
+                },
+                {
+                  "payload_offset": 45312,
+                  "rom_offset": 700672,
+                  "bytes": 256,
+                  "sha256": "33f1ac307d7aa861c935f6d522591b1d60d4e1077428bf1a25944cb6c66c8929"
+                },
+                {
+                  "payload_offset": 45568,
+                  "rom_offset": 700928,
+                  "bytes": 256,
+                  "sha256": "b6fceb667707d33ee30048e5b4b64c36c832bcc14f1cb9700280f49613378298"
+                },
+                {
+                  "payload_offset": 50432,
+                  "rom_offset": 705792,
+                  "bytes": 256,
+                  "sha256": "42c9cd7df839e4e0c9a16de8e97ca80757d213d6e08cd08930f223009c200a8b"
+                },
+                {
+                  "payload_offset": 50688,
+                  "rom_offset": 706048,
+                  "bytes": 256,
+                  "sha256": "4792cb52b8662c5c177ce9b36a69dd29fde22bfeff681ae97ea2c488a074daea"
+                },
+                {
+                  "payload_offset": 50944,
+                  "rom_offset": 706304,
+                  "bytes": 256,
+                  "sha256": "60d7f5e5f962902bda3a5c6fad8930a49f88e9b2470acdd79e4b2c4086cce19c"
+                },
+                {
+                  "payload_offset": 51200,
+                  "rom_offset": 706560,
+                  "bytes": 256,
+                  "sha256": "4cea4202f1072f7df8975955285b5f27fbd9988fcd9447c82863c30c8da24223"
+                },
+                {
+                  "payload_offset": 51456,
+                  "rom_offset": 706816,
+                  "bytes": 256,
+                  "sha256": "d7fda8ad671e971176581345146dfa812111148b79414dfbb7ca1a2a24a7e8a0"
+                },
+                {
+                  "payload_offset": 51712,
+                  "rom_offset": 707072,
+                  "bytes": 256,
+                  "sha256": "ba67654bf7ddde87f6ac4d03970ad4d1268c8bb20a37cc705240f6c0c2e80d49"
+                },
+                {
+                  "payload_offset": 51968,
+                  "rom_offset": 707328,
+                  "bytes": 256,
+                  "sha256": "4dce17055e4af59b1358426b77b847b88466bc20c73ead1a083a259a9758984d"
+                },
+                {
+                  "payload_offset": 52224,
+                  "rom_offset": 707584,
+                  "bytes": 256,
+                  "sha256": "56de43f5f79cf8b1aa04ab531ed44ad34dbdd397d4a78fc25f79eeb78850bfcd"
+                },
+                {
+                  "payload_offset": 52480,
+                  "rom_offset": 707840,
+                  "bytes": 256,
+                  "sha256": "b136920507c4a4e61b98901cba84a28b0d534167aef50133980f011ba0650dd9"
+                },
+                {
+                  "payload_offset": 53504,
+                  "rom_offset": 708864,
+                  "bytes": 256,
+                  "sha256": "7bca98f05f2cb167e6af5f085ee0d0ba5bc51f6c3ac090b4915be0c7f4af69b5"
+                },
+                {
+                  "payload_offset": 70656,
+                  "rom_offset": 726016,
+                  "bytes": 256,
+                  "sha256": "7c497f5d29636fff835e25ef225bd185bbec6e8f5674f264b2ee0afd7f78e0f1"
+                },
+                {
+                  "payload_offset": 70912,
+                  "rom_offset": 726272,
+                  "bytes": 256,
+                  "sha256": "642afbca4981e0133b5507ad618bcafd962f16195cbbcd706a6af956f43f7c1e"
+                },
+                {
+                  "payload_offset": 71168,
+                  "rom_offset": 726528,
+                  "bytes": 256,
+                  "sha256": "c7e4c816067fcc675693982bbd2f5508dd5c9cb22294b2e7820a0e103e292784"
+                },
+                {
+                  "payload_offset": 72192,
+                  "rom_offset": 727552,
+                  "bytes": 256,
+                  "sha256": "7e8a8e1d2ffa28519e9df8ac2c8428a4ba05ae1f84876ad5c104d2dd02ddff24"
+                },
+                {
+                  "payload_offset": 87296,
+                  "rom_offset": 742656,
+                  "bytes": 256,
+                  "sha256": "7f8340cab157db19410a50f93e8175a63f6eaabbd52b77358b711f1d7f7cae82"
+                }
+              ],
+              "exact_blob_identity": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "vega10_acg_smc.bin",
+      "sha256": "f2c436c5b8963bffe734a2001f2b220e7f93ba1850913543c4e3c507aa40c82f",
+      "payload_sha256": "b479a4c8ea507025a5ba1e1631893baa1b86b59e703facd7c8fd45b24a806b7e",
+      "fields": {
+        "size_bytes": {
+          "value": 262912,
+          "offset": 0,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "header_size_bytes": {
+          "value": 36,
+          "offset": 4,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "header_version_major": {
+          "value": 1,
+          "offset": 8,
+          "length": 2,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "header_version_minor": {
+          "value": 0,
+          "offset": 10,
+          "length": 2,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ip_version_major": {
+          "value": 9,
+          "offset": 12,
+          "length": 2,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ip_version_minor": {
+          "value": 0,
+          "offset": 14,
+          "length": 2,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ucode_version": {
+          "value": 85725952,
+          "offset": 16,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ucode_size_bytes": {
+          "value": 262656,
+          "offset": 20,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ucode_array_offset_bytes": {
+          "value": 256,
+          "offset": 24,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "crc32_raw": {
+          "value": 104892519,
+          "offset": 28,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        },
+        "ucode_start_addr": {
+          "value": 131072,
+          "offset": 32,
+          "length": 4,
+          "encoding": "uint_le",
+          "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h",
+          "confidence": "VERIFIED_LAYOUT"
+        }
+      },
+      "crc32": {
+        "computed_ieee_payload": 1168100377,
+        "stored": 104892519,
+        "status": "UNCONFIRMED_CHECKSUM_COVERAGE"
+      },
+      "reference_comparisons": [
+        {
+          "rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+          "correlations": []
+        },
+        {
+          "rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+          "correlations": [
+            {
+              "entry_type_raw": 6,
+              "entry_rom_offset": 655360,
+              "entry_sha256": "3191835b71abc5644d326672b7f6ef2f77a10d1c95792e126fd1e3705e343a82",
+              "entry_bytes": 263168,
+              "status": "ALIGNED_CONTENT_CORRELATED",
+              "aligned_nonpadding_blocks": [
+                {
+                  "payload_offset": 768,
+                  "rom_offset": 656128,
+                  "bytes": 256,
+                  "sha256": "4a2fe3621af9ef51d0b27a155a096a76370bb10a836d97928df10da072bab973"
+                },
+                {
+                  "payload_offset": 1024,
+                  "rom_offset": 656384,
+                  "bytes": 256,
+                  "sha256": "b8c91856828ab2cbcce38fb971beb1d2d8c83fd97a3889dd24762645f053a8a3"
+                },
+                {
+                  "payload_offset": 1536,
+                  "rom_offset": 656896,
+                  "bytes": 256,
+                  "sha256": "509b6caca1210c64e17dfaa4f5b2b4068150a0073ebcc52aafbfced189583bdd"
+                },
+                {
+                  "payload_offset": 2304,
+                  "rom_offset": 657664,
+                  "bytes": 256,
+                  "sha256": "8ff37db27bf8553626ad8e6a27a6045fad8530b19bf6192240f2d59d67ace6c1"
+                },
+                {
+                  "payload_offset": 2560,
+                  "rom_offset": 657920,
+                  "bytes": 256,
+                  "sha256": "a827498b39d17d63f7a04aca8d39e4f0c57539af8f7d61adaa9c495d03aac2da"
+                },
+                {
+                  "payload_offset": 3840,
+                  "rom_offset": 659200,
+                  "bytes": 256,
+                  "sha256": "c90cbcd1b4b6c729eb1238b5867836a53e28c78c6551b5b63401c1a559986707"
+                },
+                {
+                  "payload_offset": 4096,
+                  "rom_offset": 659456,
+                  "bytes": 256,
+                  "sha256": "66a909e05422d9589653f1541626380c4060839e8e1c1c44dba46fc71e6bd98f"
+                },
+                {
+                  "payload_offset": 4352,
+                  "rom_offset": 659712,
+                  "bytes": 256,
+                  "sha256": "ca8561d6e720db66933a3484c501c9ea282e3564b19b30ae273af1e7b88fab0d"
+                },
+                {
+                  "payload_offset": 4608,
+                  "rom_offset": 659968,
+                  "bytes": 256,
+                  "sha256": "3b8e6605c5dcb9aa1c770250eb767b6c191384080e61f3cebd1986946705d26f"
+                },
+                {
+                  "payload_offset": 4864,
+                  "rom_offset": 660224,
+                  "bytes": 256,
+                  "sha256": "d4d2eb5efb9df4ab7947a0b33b3c72b88101540ee1d0906428e02fc271de9a90"
+                },
+                {
+                  "payload_offset": 5120,
+                  "rom_offset": 660480,
+                  "bytes": 256,
+                  "sha256": "1e2257831ed90d130b6d796f62df8eebd08b66947db61a29db0cc017ed11a3bc"
+                },
+                {
+                  "payload_offset": 5376,
+                  "rom_offset": 660736,
+                  "bytes": 256,
+                  "sha256": "cfc4b2b4259a1cce9146a558ce75085870c78cc89343a5dbff92bdfc07a9d936"
+                },
+                {
+                  "payload_offset": 5632,
+                  "rom_offset": 660992,
+                  "bytes": 256,
+                  "sha256": "ab7e002b51f4f0dd043a66f1e44ac0355833f9a1801a90a2b9c4aacfb19507ad"
+                },
+                {
+                  "payload_offset": 5888,
+                  "rom_offset": 661248,
+                  "bytes": 256,
+                  "sha256": "b295fd7c77f8799a90899b5fb46574da655823bb29aebf481761b65afcc40bf7"
+                },
+                {
+                  "payload_offset": 6144,
+                  "rom_offset": 661504,
+                  "bytes": 256,
+                  "sha256": "ebed55823f2021273fe7f7937b6b8256e82050778393f0361645a9b94f041ae2"
+                },
+                {
+                  "payload_offset": 6400,
+                  "rom_offset": 661760,
+                  "bytes": 256,
+                  "sha256": "ed2ae7958ee49f28b774414f0cd9a86e4302db6de9d107893cfa139e7b59adb6"
+                },
+                {
+                  "payload_offset": 6656,
+                  "rom_offset": 662016,
+                  "bytes": 256,
+                  "sha256": "f32dc6cca63bba7d98e24cf5939d11bb5920f71f6bd76064c5270155c8f462ec"
+                },
+                {
+                  "payload_offset": 6912,
+                  "rom_offset": 662272,
+                  "bytes": 256,
+                  "sha256": "ca2cf294489c4a2f057dc6be94d3d4cb4aa0ed52e20e1f78b38dcfd2737ffbfd"
+                },
+                {
+                  "payload_offset": 7168,
+                  "rom_offset": 662528,
+                  "bytes": 256,
+                  "sha256": "25697982bc367be7762b1506fd9e1efa83b91eba447757f66d4073db3bd5453b"
+                },
+                {
+                  "payload_offset": 7424,
+                  "rom_offset": 662784,
+                  "bytes": 256,
+                  "sha256": "52f1d37acee90efd7a1541c176c9cbcb7f803419d8bbd039a3758e6a2e450137"
+                },
+                {
+                  "payload_offset": 7680,
+                  "rom_offset": 663040,
+                  "bytes": 256,
+                  "sha256": "9ca801eb9d9cf92f7bd92b040aab6677789183239f011a61f5377281c4584e14"
+                },
+                {
+                  "payload_offset": 7936,
+                  "rom_offset": 663296,
+                  "bytes": 256,
+                  "sha256": "364ae94b9ebede133bdf7f048c789959373de183121c941a50066def1bc1bfcc"
+                },
+                {
+                  "payload_offset": 8192,
+                  "rom_offset": 663552,
+                  "bytes": 256,
+                  "sha256": "5ec5affb0fcf749c9264552887676f8b8b77f00b18ac4be7aa90191f52f5a240"
+                },
+                {
+                  "payload_offset": 8448,
+                  "rom_offset": 663808,
+                  "bytes": 256,
+                  "sha256": "152574e21b086b361cc77af6032651fcec2afe22b4ddde6aae07b7c9a358ded1"
+                },
+                {
+                  "payload_offset": 8960,
+                  "rom_offset": 664320,
+                  "bytes": 256,
+                  "sha256": "29ee80c030ef13445cbf963f89d73b73d9d612e4e6798fa5b0de681fc690c64b"
+                },
+                {
+                  "payload_offset": 9216,
+                  "rom_offset": 664576,
+                  "bytes": 256,
+                  "sha256": "7f8a8d4c85fff2192a89c71b41410ceb932eea56d10f35443eba15a0c4610001"
+                },
+                {
+                  "payload_offset": 9472,
+                  "rom_offset": 664832,
+                  "bytes": 256,
+                  "sha256": "83d9d1c788d5ff37472ee925681f4f66add9e6941e5b2e4e3f55354a693547bd"
+                },
+                {
+                  "payload_offset": 9728,
+                  "rom_offset": 665088,
+                  "bytes": 256,
+                  "sha256": "20d8e2df7dcb30da6844da6bb6a6df00ca673cd1bcf7a6742c17b86ef2b4ac68"
+                },
+                {
+                  "payload_offset": 10240,
+                  "rom_offset": 665600,
+                  "bytes": 256,
+                  "sha256": "72585e07c40a660dc0e8bb3f446bfe730beb79b01b45c99f442b21ebf6deabf2"
+                },
+                {
+                  "payload_offset": 10496,
+                  "rom_offset": 665856,
+                  "bytes": 256,
+                  "sha256": "76a1ca1e8bb945969769531b24626dd7b7506213e8e483d2875ec0c36535fb36"
+                },
+                {
+                  "payload_offset": 10752,
+                  "rom_offset": 666112,
+                  "bytes": 256,
+                  "sha256": "f303d9db4efd3f746a275d79430862777d3b6480892a8b27ca5584466c217528"
+                },
+                {
+                  "payload_offset": 11008,
+                  "rom_offset": 666368,
+                  "bytes": 256,
+                  "sha256": "492047110caf86a57a1d98714e22a05d4037b67e4cc302836e2fd3569469e682"
+                },
+                {
+                  "payload_offset": 11264,
+                  "rom_offset": 666624,
+                  "bytes": 256,
+                  "sha256": "55dcdf091ac541905b69ae12f08dfa9d1745e63d4084b1e1e92d13a15e143be0"
+                },
+                {
+                  "payload_offset": 11776,
+                  "rom_offset": 667136,
+                  "bytes": 256,
+                  "sha256": "2c54e3a9e4b1370aa74719b66d6cb535cd7903e7fafb0bbb1fd1183dda5586e4"
+                },
+                {
+                  "payload_offset": 12032,
+                  "rom_offset": 667392,
+                  "bytes": 256,
+                  "sha256": "656e624e91511bc098ab903a376a0361b17e6c84273d65b5bd504247f4e34de9"
+                },
+                {
+                  "payload_offset": 12288,
+                  "rom_offset": 667648,
+                  "bytes": 256,
+                  "sha256": "83013106cc14937d2927709948ad2b8211c39c87eba54141fb5dfb3361c55033"
+                },
+                {
+                  "payload_offset": 12544,
+                  "rom_offset": 667904,
+                  "bytes": 256,
+                  "sha256": "bff452b94629667c08339d6ab5b4dd776174e48130b31eddd9a4edab49eae927"
+                },
+                {
+                  "payload_offset": 12800,
+                  "rom_offset": 668160,
+                  "bytes": 256,
+                  "sha256": "f00e98a386107a1a5d54706e85f161f38e371616daf28e4ccd62d536f897d815"
+                },
+                {
+                  "payload_offset": 13056,
+                  "rom_offset": 668416,
+                  "bytes": 256,
+                  "sha256": "b5b679394ccf250e2ba1b12951a1f884734371f972cc3854fd4e21943b271aeb"
+                },
+                {
+                  "payload_offset": 13312,
+                  "rom_offset": 668672,
+                  "bytes": 256,
+                  "sha256": "0a17ad2bac9da87af03e3886308c494ad6d276bc2c2c503fb2e1a8036cbd7258"
+                },
+                {
+                  "payload_offset": 13568,
+                  "rom_offset": 668928,
+                  "bytes": 256,
+                  "sha256": "0c1dd25d68010297bfe52ff0203411cf0ff1455d97bfc9bdbe92468ee5b2bd8c"
+                },
+                {
+                  "payload_offset": 13824,
+                  "rom_offset": 669184,
+                  "bytes": 256,
+                  "sha256": "252e3eaa7947c24fee48c6ca550e51ce85c8ab0a58e3209b1c220eb10f9109f0"
+                },
+                {
+                  "payload_offset": 29696,
+                  "rom_offset": 685056,
+                  "bytes": 256,
+                  "sha256": "2bac0fd1a4607e42642b05c747a802dc297a037cd332431e33e8e233faf2b068"
+                },
+                {
+                  "payload_offset": 29952,
+                  "rom_offset": 685312,
+                  "bytes": 256,
+                  "sha256": "a6f00e8f0a8897828880438c2fe7d7612a32152cf912aacae9a1ac71f7e0455b"
+                },
+                {
+                  "payload_offset": 30208,
+                  "rom_offset": 685568,
+                  "bytes": 256,
+                  "sha256": "4ba7677c7c79e7dbadf47c54016b86dd3ede05b1db00596a75ec518e4c1110d9"
+                },
+                {
+                  "payload_offset": 41472,
+                  "rom_offset": 696832,
+                  "bytes": 256,
+                  "sha256": "b609edc94031f1fdfc9327614f470cf8f63e7dbb557ec353c06e4f219a33896a"
+                },
+                {
+                  "payload_offset": 41728,
+                  "rom_offset": 697088,
+                  "bytes": 256,
+                  "sha256": "cd8e56d29e2d1a0f0484ed414e72a40efe6b73e0e56ceae43c501ef3db4a26c1"
+                },
+                {
+                  "payload_offset": 42240,
+                  "rom_offset": 697600,
+                  "bytes": 256,
+                  "sha256": "d1288bfbf84d4fdbcb60d2b5a017dcd26b24dcad2c5452ac800b4f71b9a42231"
+                },
+                {
+                  "payload_offset": 42496,
+                  "rom_offset": 697856,
+                  "bytes": 256,
+                  "sha256": "722cf83f5b238ab4714d93a36803b51500c1c4f0a09357a0f627daaa5f6818dc"
+                },
+                {
+                  "payload_offset": 43008,
+                  "rom_offset": 698368,
+                  "bytes": 256,
+                  "sha256": "d0c8b87294e27594edde45ed6abaeaa26fc89d4627cae3a9ac468ee87514d2b9"
+                },
+                {
+                  "payload_offset": 44800,
+                  "rom_offset": 700160,
+                  "bytes": 256,
+                  "sha256": "0b8f8509a4bb9502c1c15644157b61627a5d4bd8e98e4bab75e41936cb39806c"
+                },
+                {
+                  "payload_offset": 45056,
+                  "rom_offset": 700416,
+                  "bytes": 256,
+                  "sha256": "5727bfc1875bc946ae1ce2e9afb44732b9106a114b78dadc2502ee8c2a1bfd25"
+                },
+                {
+                  "payload_offset": 45312,
+                  "rom_offset": 700672,
+                  "bytes": 256,
+                  "sha256": "33f1ac307d7aa861c935f6d522591b1d60d4e1077428bf1a25944cb6c66c8929"
+                },
+                {
+                  "payload_offset": 45568,
+                  "rom_offset": 700928,
+                  "bytes": 256,
+                  "sha256": "b6fceb667707d33ee30048e5b4b64c36c832bcc14f1cb9700280f49613378298"
+                }
+              ],
+              "exact_blob_identity": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "message_definitions": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h",
+  "message_header_sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+  "mailboxes": {
+    "ordinary": {
+      "message": "C2PMSG_66",
+      "parameter_or_readback": "C2PMSG_82",
+      "response": "C2PMSG_90"
+    },
+    "pp_one_vf": {
+      "message": "C2PMSG_101",
+      "parameter_or_readback": "C2PMSG_102",
+      "response": "C2PMSG_103"
+    }
+  },
+  "mailbox_driver": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/smu9_smumgr.c",
+  "messages": {
+    "GetAverageGfxclkActualFrequency": 99,
+    "GetDriverIfVersion": 3,
+    "SetDriverDramAddrHigh": 9,
+    "SetDriverDramAddrLow": 10,
+    "SetPptLimit": 8,
+    "SetSoftMaxGfxclkByIndex": 34,
+    "SetSoftMaxSocclkByIndex": 48,
+    "SetSoftMaxUclkByIndex": 37,
+    "SetSoftMinGfxclkByIndex": 33,
+    "SetSoftMinSocclkByIndex": 46,
+    "SetSoftMinUclkByIndex": 36,
+    "TransferTableDram2Smu": 14,
+    "TransferTableSmu2Dram": 13
+  },
+  "linux_cgs_vega10_selection": {
+    "source": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_cgs.c#L397-L405",
+    "acg_pci_device": "0x687f",
+    "acg_revisions": [
+      "0xc0",
+      "0xc1",
+      "0xc3"
+    ],
+    "acg_artifact": "amdgpu/vega10_acg_smc.bin",
+    "default_artifact": "amdgpu/vega10_smc.bin",
+    "reference_pci_ids_select_default": [
+      "0x6860",
+      "0x6861"
+    ]
+  },
+  "response_handling": "Both send routines log response != 1 and still return zero.",
+  "unknowns": [
+    "Exact type semantics for the discrete GPU PSP entry and signature trust",
+    "ROM SMC DPM 3.1 runtime consumption and on-card acceptance",
+    "Proprietary SMU instruction semantics and UMC PHY bit"
+  ]
+}

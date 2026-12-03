@@ -1,0 +1,1628 @@
+[
+  {
+    "sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+    "table_offset": 38042,
+    "revision": [
+      1,
+      4
+    ],
+    "device_mask": 3784,
+    "connector_covered_mask": 3784,
+    "other_mask_bits": 0,
+    "paths": [
+      {
+        "table_entry": "path[0]",
+        "offset": 38050,
+        "object_ids": {
+          "display_object_id": 12563,
+          "encoder_object_id": 8481,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": true,
+        "device_tag": 8,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38194,
+            "bytes": 9,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38194,
+                "fields": {
+                  "record_type": {
+                    "offset": 38194,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x98]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38195,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x98]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_id": {
+                    "offset": 38196,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 144,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 144,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x98]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_slave_address": {
+                    "offset": 38197,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x98]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              },
+              {
+                "name": "record[0x4]",
+                "offset": 38198,
+                "fields": {
+                  "record_type": {
+                    "offset": 38198,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 2,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 2,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x98]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38199,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x98]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "pin_id": {
+                    "offset": 38200,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x98]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "plugin_pin_state": {
+                    "offset": 38201,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x98]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          },
+          "encoder_record_offset": {
+            "offset": 38248,
+            "bytes": 7,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38248,
+                "fields": {
+                  "record_type": {
+                    "offset": 38248,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 20,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 20,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xce]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38249,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xce]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "encoder_caps": {
+                    "offset": 38250,
+                    "size": 4,
+                    "data_type": "u32",
+                    "value": 15,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 15,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xce]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      },
+      {
+        "table_entry": "path[1]",
+        "offset": 38066,
+        "object_ids": {
+          "display_object_id": 12819,
+          "encoder_object_id": 8737,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": true,
+        "device_tag": 128,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38203,
+            "bytes": 9,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38203,
+                "fields": {
+                  "record_type": {
+                    "offset": 38203,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xa1]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38204,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xa1]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_id": {
+                    "offset": 38205,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 145,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 145,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xa1]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_slave_address": {
+                    "offset": 38206,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xa1]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              },
+              {
+                "name": "record[0x4]",
+                "offset": 38207,
+                "fields": {
+                  "record_type": {
+                    "offset": 38207,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 2,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 2,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xa1]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38208,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xa1]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "pin_id": {
+                    "offset": 38209,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 2,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 2,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xa1]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "plugin_pin_state": {
+                    "offset": 38210,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xa1]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          },
+          "encoder_record_offset": {
+            "offset": 38255,
+            "bytes": 7,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38255,
+                "fields": {
+                  "record_type": {
+                    "offset": 38255,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 20,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 20,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xd5]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38256,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xd5]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "encoder_caps": {
+                    "offset": 38257,
+                    "size": 4,
+                    "data_type": "u32",
+                    "value": 15,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 15,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xd5]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      },
+      {
+        "table_entry": "path[2]",
+        "offset": 38082,
+        "object_ids": {
+          "display_object_id": 13075,
+          "encoder_object_id": 8478,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": true,
+        "device_tag": 512,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38212,
+            "bytes": 9,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38212,
+                "fields": {
+                  "record_type": {
+                    "offset": 38212,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xaa]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38213,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xaa]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_id": {
+                    "offset": 38214,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 148,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 148,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xaa]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_slave_address": {
+                    "offset": 38215,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xaa]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              },
+              {
+                "name": "record[0x4]",
+                "offset": 38216,
+                "fields": {
+                  "record_type": {
+                    "offset": 38216,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 2,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 2,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xaa]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38217,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xaa]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "pin_id": {
+                    "offset": 38218,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 5,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 5,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xaa]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "plugin_pin_state": {
+                    "offset": 38219,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xaa]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          },
+          "encoder_record_offset": {
+            "offset": 38262,
+            "bytes": 7,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38262,
+                "fields": {
+                  "record_type": {
+                    "offset": 38262,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 20,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 20,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xdc]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38263,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xdc]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "encoder_caps": {
+                    "offset": 38264,
+                    "size": 4,
+                    "data_type": "u32",
+                    "value": 15,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 15,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xdc]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      },
+      {
+        "table_entry": "path[3]",
+        "offset": 38098,
+        "object_ids": {
+          "display_object_id": 13331,
+          "encoder_object_id": 8734,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": true,
+        "device_tag": 1024,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38221,
+            "bytes": 9,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38221,
+                "fields": {
+                  "record_type": {
+                    "offset": 38221,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xb3]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38222,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xb3]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_id": {
+                    "offset": 38223,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 149,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 149,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xb3]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_slave_address": {
+                    "offset": 38224,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xb3]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              },
+              {
+                "name": "record[0x4]",
+                "offset": 38225,
+                "fields": {
+                  "record_type": {
+                    "offset": 38225,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 2,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 2,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xb3]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38226,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xb3]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "pin_id": {
+                    "offset": 38227,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xb3]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "plugin_pin_state": {
+                    "offset": 38228,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xb3]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          },
+          "encoder_record_offset": {
+            "offset": 38269,
+            "bytes": 7,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38269,
+                "fields": {
+                  "record_type": {
+                    "offset": 38269,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 20,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 20,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xe3]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38270,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xe3]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "encoder_caps": {
+                    "offset": 38271,
+                    "size": 4,
+                    "data_type": "u32",
+                    "value": 15,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 15,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xe3]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      },
+      {
+        "table_entry": "path[4]",
+        "offset": 38114,
+        "object_ids": {
+          "display_object_id": 13587,
+          "encoder_object_id": 8480,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": true,
+        "device_tag": 2048,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38230,
+            "bytes": 9,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38230,
+                "fields": {
+                  "record_type": {
+                    "offset": 38230,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xbc]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38231,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xbc]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_id": {
+                    "offset": 38232,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 146,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 146,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xbc]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_slave_address": {
+                    "offset": 38233,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xbc]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              },
+              {
+                "name": "record[0x4]",
+                "offset": 38234,
+                "fields": {
+                  "record_type": {
+                    "offset": 38234,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 2,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 2,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xbc]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38235,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xbc]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "pin_id": {
+                    "offset": 38236,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 3,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 3,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xbc]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "plugin_pin_state": {
+                    "offset": 38237,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xbc]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          },
+          "encoder_record_offset": {
+            "offset": 38276,
+            "bytes": 7,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38276,
+                "fields": {
+                  "record_type": {
+                    "offset": 38276,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 20,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 20,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xea]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38277,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xea]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "encoder_caps": {
+                    "offset": 38278,
+                    "size": 4,
+                    "data_type": "u32",
+                    "value": 15,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 15,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xea]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      },
+      {
+        "table_entry": "path[5]",
+        "offset": 38130,
+        "object_ids": {
+          "display_object_id": 13843,
+          "encoder_object_id": 8736,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": true,
+        "device_tag": 64,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38239,
+            "bytes": 9,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38239,
+                "fields": {
+                  "record_type": {
+                    "offset": 38239,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xc5]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38240,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xc5]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_id": {
+                    "offset": 38241,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 147,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 147,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xc5]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_slave_address": {
+                    "offset": 38242,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xc5]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              },
+              {
+                "name": "record[0x4]",
+                "offset": 38243,
+                "fields": {
+                  "record_type": {
+                    "offset": 38243,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 2,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 2,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xc5]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38244,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xc5]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "pin_id": {
+                    "offset": 38245,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xc5]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "plugin_pin_state": {
+                    "offset": 38246,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xc5]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          },
+          "encoder_record_offset": {
+            "offset": 38283,
+            "bytes": 7,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38283,
+                "fields": {
+                  "record_type": {
+                    "offset": 38283,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 20,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 20,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf1]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38284,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf1]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "encoder_caps": {
+                    "offset": 38285,
+                    "size": 4,
+                    "data_type": "u32",
+                    "value": 15,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 15,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf1]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      },
+      {
+        "table_entry": "path[6]",
+        "offset": 38146,
+        "object_ids": {
+          "display_object_id": 28929,
+          "encoder_object_id": 0,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": false,
+        "device_tag": 0,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38290,
+            "bytes": 27,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38290,
+                "fields": {
+                  "record_type": {
+                    "offset": 38290,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf8]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38291,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 4,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 4,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf8]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_id": {
+                    "offset": 38292,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 151,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 151,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf8]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "i2c_slave_address": {
+                    "offset": 38293,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf8]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              },
+              {
+                "name": "record[0x4]",
+                "offset": 38294,
+                "fields": {
+                  "record_type": {
+                    "offset": 38294,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 9,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 9,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf8]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38295,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 22,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 22,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf8]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "flag": {
+                    "offset": 38296,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf8]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "pin_count": {
+                    "offset": 38297,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 9,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 9,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0xf8]/record[0x4]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      },
+      {
+        "table_entry": "path[7]",
+        "offset": 38162,
+        "object_ids": {
+          "display_object_id": 28932,
+          "encoder_object_id": 0,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": false,
+        "device_tag": 0,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38317,
+            "bytes": 7,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38317,
+                "fields": {
+                  "record_type": {
+                    "offset": 38317,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 9,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 9,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x113]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38318,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x113]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "flag": {
+                    "offset": 38319,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 0,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 0,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x113]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "pin_count": {
+                    "offset": 38320,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 1,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 1,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x113]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      },
+      {
+        "table_entry": "path[8]",
+        "offset": 38178,
+        "object_ids": {
+          "display_object_id": 28933,
+          "encoder_object_id": 0,
+          "external_encoder_object_id": 0
+        },
+        "logical_connector": false,
+        "device_tag": 0,
+        "record_chains": {
+          "display_record_offset": {
+            "offset": 38324,
+            "bytes": 31,
+            "records": [
+              {
+                "name": "record[0x0]",
+                "offset": 38324,
+                "fields": {
+                  "record_type": {
+                    "offset": 38324,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 21,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 21,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x11a]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "record_size": {
+                    "offset": 38325,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 30,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 30,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x11a]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  },
+                  "bracket_length": {
+                    "offset": 38326,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 100,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 100,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x11a]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": "mm"
+                  },
+                  "bracket_width": {
+                    "offset": 38327,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 19,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 19,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x11a]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": "mm"
+                  },
+                  "connector_count": {
+                    "offset": 38328,
+                    "size": 1,
+                    "data_type": "u8",
+                    "value": 6,
+                    "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+                    "confidence": "high",
+                    "original_value": 6,
+                    "proposed_value": null,
+                    "structure_owner": "displayobjectinfo/record_chain[0x11a]/record[0x0]",
+                    "dependencies": [],
+                    "potential_consequences": [],
+                    "validation_status": "VERIFIED",
+                    "unit": null
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "physical_port": "UNKNOWN"
+      }
+    ],
+    "status": "STRUCTURAL_PASS",
+    "physical_routing": "NOT_RUN",
+    "ordinary_wx_gop_mask_gate": "NONZERO_MASK_PASSES_THIS_CHECK",
+    "source": "firmware/analysis/phase3/rea-gop-followup.json"
+  },
+  {
+    "sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "table_offset": 37948,
+    "revision": [
+      1,
+      4
+    ],
+    "device_mask": 0,
+    "connector_covered_mask": 0,
+    "other_mask_bits": 0,
+    "paths": [],
+    "status": "STRUCTURAL_PASS",
+    "physical_routing": "NOT_RUN",
+    "ordinary_wx_gop_mask_gate": "REJECTS_ZERO_MASK",
+    "source": "firmware/analysis/phase3/rea-gop-followup.json"
+  }
+]

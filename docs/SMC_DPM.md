@@ -49,3 +49,37 @@ cc -std=c11 -Wall -Wextra -Werror -I /path/to/pinned/headers \
   firmware/analysis/phase3/check-smu9-abi.c -o /tmp/vegarevive-smu9-abi
 /tmp/vegarevive-smu9-abi
 ```
+
+## Phase 4 Linux SMC artifacts and mailbox path
+
+The local Ubuntu `linux-firmware` package contains separate Vega10 SMC
+and ACG SMC payloads. Both decode as header 1.0, IP 9.0, payload offset
+`0x100`, load address `0x20000`, and payload size `0x40200`. The
+stored CRC wire values differed from an IEEE CRC of the declared
+payload span. The report preserves both values and leaves checksum
+coverage and signature trust unconfirmed.
+
+The MI25 sample has a signed PSP-directory region at ROM `0xa0000`,
+entry type byte `0x06`. Thirty-one aligned, non-padding 256-byte
+blocks match the local standard SMC payload and 54 match the ACG
+variant. The full blob identity differs. This is evidence of a
+related SMC-family image. The discrete GPU entry-type semantics and
+onboard selection still need independent confirmation. No comparable
+aligned regions were found in the reviewed WX9100 inventory. The
+pinned Linux CGS path selects the standard external SMC blob for both
+reference PCI IDs. Its ACG selection is limited to device `0x687f`
+and revisions `0xc0`, `0xc1`, or `0xc3`. The aligned comparisons
+therefore provide firmware-family evidence independent of Linux
+loader selection. [Pinned CGS loader](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_cgs.c#L397-L405)
+
+The pinned kernel's regular SMU9 path uses MP1 C2PMSG 66 for message,
+82 for parameter/readback and 90 for response. The `pp_one_vf` path
+uses 101, 102 and 103. The two send functions log responses other than
+1 and then return zero. The ordinary PowerPlay upload writes DMA
+address high and low through messages `0x09` and `0x0a` and issues
+`0x0e` to transfer from driver memory to SMU. The report links the
+source-defined soft clock index and PPT messages. This evidence helps
+separate a successful host return from an independently observed
+hardware response. Runtime use of the ROM's ATOM SMC DPM 3.1 table
+and the UMC PHY bit meaning remain UNKNOWN.
+[SMU reconstruction report](../firmware/analysis/phase4/smu-runtime.json)
