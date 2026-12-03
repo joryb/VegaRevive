@@ -4,12 +4,14 @@ import argparse
 import json
 import os
 import re
+import stat
 import tempfile
 from hashlib import sha256
 from pathlib import Path
 
 from firmware.parser import RomError, analyze_rom
 from firmware.parser.__main__ import identity, read_rom
+from firmware.parser.rom import MAX_ROM_BYTES
 
 # Populate through source review only after board and protection coverage are
 # validated. An empty registry is an intentional gate for Phase 1, not a bypass.
@@ -17,13 +19,30 @@ APPROVED_REVISIONS = {}
 
 
 def verify_reads(paths):
-    if len(paths) != 3 or len({(p.stat().st_dev, p.stat().st_ino) for p in paths}) != 3:
+    if len(paths) != 3:
         raise RomError("provide three separately created read files")
-    first, report = read_rom(paths[0])
-    for path in paths[1:]:
-        other, _ = read_rom(path)
-        if other != first:
+    seen = set()
+    first = None
+    for path in paths:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as handle:
+            info = os.fstat(handle.fileno())
+            inode = (info.st_dev, info.st_ino)
+            if not stat.S_ISREG(info.st_mode) or inode in seen:
+                raise RomError("provide three separately created read files")
+            seen.add(inode)
+            if not 0 < info.st_size <= MAX_ROM_BYTES:
+                raise RomError("read file size is outside the supported ROM bounds")
+            contents = handle.read(MAX_ROM_BYTES + 1)
+            after = os.fstat(handle.fileno())
+            if len(contents) != info.st_size or (info.st_mtime_ns, info.st_ctime_ns) != (
+                    after.st_mtime_ns, after.st_ctime_ns):
+                raise RomError("read file changed during verification")
+        if first is None:
+            first = contents
+        elif contents != first:
             raise RomError("independent backup reads differ")
+    report = analyze_rom(first)
     details = identity(report)
     if not details["pci_images"] or any(
         p["vendor_id"] != 0x1002 or p["device_id"] != 0x6860 for p in details["pci_images"]
@@ -70,6 +89,8 @@ def backup(paths, board, directory, chip_model=None, chip_bytes=None):
 
 def dry_run(raw, report, changes, policy):
     """Validate reversible changes and a known legacy checksum byte in memory."""
+    if sha256(raw).hexdigest() != report["sha256"]:
+        raise RomError("input bytes do not match the parsed report digest")
     if policy is None:
         raise RomError(f"unsupported or unapproved firmware SHA-256 {report['sha256']}")
     allowed = policy["allowed_ranges"]

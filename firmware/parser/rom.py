@@ -4,7 +4,8 @@ from hashlib import sha256
 from struct import iter_unpack
 
 from .layouts import (
-    COMMAND_NAMES, DATA_NAMES, FIXED, PP_FAN_GAINS, PP_NAMES, PP_RECORDS, PP_TUNE_COMMON, SOURCES,
+    COMMAND_NAMES, DATA_NAMES, FIXED, PP_FAN_GAINS, PP_NAMES, PP_RECORDS, PP_RECORD_REVISIONS,
+    PP_TUNE_COMMON, SOURCES,
 )
 
 MAX_ROM_BYTES = 16 * 1024 * 1024
@@ -215,12 +216,14 @@ def decode_powerplay(table):
         if pointer:
             if not header_size <= pointer < table.size:
                 raise RomError(f"PowerPlay {name}: invalid subtable pointer {pointer:#x}")
+            if pointer in pointers.values():
+                raise RomError(f"PowerPlay {name}: aliased subtable pointer {pointer:#x}")
             pointers[name] = pointer
     bounds = sorted(set(pointers.values()) | {table.size})
     for name, start in pointers.items():
         sub = table.sub(start, next(stop for stop in bounds if stop > start) - start, name)
         version = sub.field("revision", 0, "u8")
-        if name == "fan" and version >= 10:
+        if name == "fan" and version in (10, 11, 12):
             if version == 10:
                 spec = "output_sensitivity:u16 max_rpm:u16:RPM throttling_rpm:u16:RPM acoustic_limit_raw:u16 "
             else:
@@ -231,7 +234,7 @@ def decode_powerplay(table):
             if version >= 12:
                 spec += " multi_gpu_throttling_rpm:u16:RPM"
             sub.layout(1, spec)
-        elif name == "thermal_controller":
+        elif name == "thermal_controller" and version == 1:
             sub.layout(1, "controller_type:u8 i2c_line:u8 i2c_address:u8 fan_parameters:u8 "
                           "fan_min_rpm:u8:100RPM fan_max_rpm:u8:100RPM flags:u8")
         elif name == "power_tune":
@@ -240,7 +243,7 @@ def decode_powerplay(table):
                 spec += (" liquid1_i2c_address:u8 liquid2_i2c_address:u8 vr_i2c_address:u8 plx_i2c_address:u8 "
                          "liquid_i2c_scl:u8 liquid_i2c_sda:u8 vr_i2c_scl:u8 vr_i2c_sda:u8 "
                          "plx_i2c_scl:u8 plx_i2c_sda:u8 edge_limit:u16:C")
-            elif version == 6 or version >= 7:
+            elif version in (6, 7):
                 spec += (" liquid1_i2c_address:u8 liquid2_i2c_address:u8 liquid_i2c_line:u8 "
                          "vr_i2c_address:u8 vr_i2c_line:u8 plx_i2c_address:u8 plx_i2c_line:u8 edge_limit:u16:C")
                 if version >= 7:
@@ -256,8 +259,10 @@ def decode_powerplay(table):
                     spec += " acg_enable:u8 _:hex3"
                 elif version != 0:
                     continue
-            else:
+            elif version in PP_RECORD_REVISIONS[name]:
                 spec = PP_RECORDS[name]
+            else:
+                continue
             count = sub.field("entry_count", 1, "u8")
             records(sub, 2, count, "entry", spec)
 
@@ -268,6 +273,8 @@ def decode_vram(table):
     for index, name in enumerate(pointers):
         relative = table.field(name + "_offset", 4 + 2 * index, "u16")
         if relative:
+            if relative in positions.values():
+                raise RomError(f"{name}: aliased VRAM subtable pointer {relative:#x}")
             positions[name] = relative
     table.layout(20, "module_count:u8 umcip_min_ver:u8 umcip_max_ver:u8 mc_phy_tile_num:u8")
     cursor = 24
@@ -401,6 +408,7 @@ def atom_section(data, offset, size, name):
     extent = limit.number(offset, 2)
     if extent < 4:
         raise RomError(f"{name}: table is shorter than common header")
+    limit.read(offset, extent)
     return Region(data, offset, extent, name, limit.source)
 
 

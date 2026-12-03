@@ -95,3 +95,12 @@ PP_FAN_GAINS = (
     "gain_edge:u16 gain_hotspot:u16 gain_liquid:u16 gain_vr_vddc:u16 gain_vr_mvdd:u16 gain_plx:u16 "
     "gain_hbm:u16 enable_zero_rpm:u8 stop_temperature:u16:C start_temperature:u16:C"
 )
+
+# Known wire layouts from vega10_pptable.h, its pinned consumers and UPP.
+# An unfamiliar revision remains bounded but opaque.
+PP_RECORD_REVISIONS = {
+    "states": {2}, "mclk": {1}, "multimedia": {1}, "vce_states": {0, 1},
+    "hard_limit": {0, 1}, "pcie": {2},
+    **{name: {0} for name in ("socclk", "dcefclk", "pixclk", "dispclk", "phyclk")},
+    **{name: {1} for name in ("vddc", "vddmem", "vddci")},
+}
