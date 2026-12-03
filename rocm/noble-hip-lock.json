@@ -71,6 +71,27 @@
       "sha256": "7cfa742b7817d4fa869bb21b05b2dca1120c155c683229e52b31c227d5339c00",
       "version": "1:17.0.6-9ubuntu1"
     },
+    "libfmt9": {
+      "arch": "amd64",
+      "bytes": 62960,
+      "installed_kib": 160,
+      "sha256": "0a9dd337aea7ae59aba44994a92dd2780365b534a714518477c4e906f0efd297",
+      "version": "9.1.0+ds1-2"
+    },
+    "libhipblas-dev": {
+      "arch": "amd64",
+      "bytes": 41496,
+      "installed_kib": 969,
+      "sha256": "23b76346b64628f6fdd8cb66fce7ee33394fe401446f00baa22576102aa8b125",
+      "version": "5.5.1-4"
+    },
+    "libhipblas0": {
+      "arch": "amd64",
+      "bytes": 83902,
+      "installed_kib": 535,
+      "sha256": "1b05bc94dcc6927a6bd587b9931cffa8db530b9ac3dd6a9613f86909c2ab63a2",
+      "version": "5.5.1-4"
+    },
     "libhiprtc-builtins5": {
       "arch": "amd64",
       "bytes": 43324,
@@ -119,6 +140,13 @@
       "installed_kib": 2295916,
       "sha256": "d2c2788fb90b0b12928be4024367a4954f596a00a34c52493368b337ed702938",
       "version": "5.5.1+dfsg-5"
+    },
+    "librocsolver0": {
+      "arch": "amd64",
+      "bytes": 478302212,
+      "installed_kib": 1565627,
+      "sha256": "c5fff3822e13d49d9ec2b8347c6d8ec1ce9682f47863211562a547b268c2e71f",
+      "version": "5.5.1-5"
     },
     "lld-17": {
       "arch": "amd64",
@@ -174,6 +202,12 @@
       "rocm-device-libs-17",
       "rocminfo",
       "clang-tools-17"
+    ],
+    "hipblas": [
+      "libfmt9",
+      "libhipblas-dev",
+      "libhipblas0",
+      "librocsolver0"
     ]
   },
   "schema": 1

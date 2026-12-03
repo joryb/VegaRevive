@@ -1,0 +1,211 @@
+{
+  "accumulator_dtype": "float32",
+  "backend": "NumPy",
+  "backend_version": "2.1.2",
+  "fixture_sha256": "a907bd0b8877cd5bd3ae36d9c8682f338f3dde0b0dca72acf745baf53576a04c",
+  "gpu_execution": "NOT_RUN",
+  "model_execution": "NOT_RUN",
+  "precisions": {
+    "float16": {
+      "causal_attention": {
+        "atol": 0.0002,
+        "elements": 72,
+        "max_abs_error": 0.0002176209785821337,
+        "output_dtype": "float16",
+        "rtol": 0.0005,
+        "shape": [
+          2,
+          2,
+          6,
+          3
+        ],
+        "status": "PASS"
+      },
+      "causal_attention_prefix": {
+        "status": "PASS"
+      },
+      "causal_conv3d": {
+        "atol": 0.0002,
+        "elements": 600,
+        "max_abs_error": 0.0017527937889099121,
+        "output_dtype": "float16",
+        "rtol": 0.0005,
+        "shape": [
+          2,
+          3,
+          5,
+          5,
+          4
+        ],
+        "status": "PASS"
+      },
+      "causal_conv3d_chunks_1": {
+        "atol": 0.0002,
+        "elements": 600,
+        "max_abs_error": 0.0017527937889099121,
+        "output_dtype": "float16",
+        "rtol": 0.0005,
+        "shape": [
+          2,
+          3,
+          5,
+          5,
+          4
+        ],
+        "status": "PASS"
+      },
+      "causal_conv3d_chunks_2": {
+        "atol": 0.0002,
+        "elements": 600,
+        "max_abs_error": 0.0017527937889099121,
+        "output_dtype": "float16",
+        "rtol": 0.0005,
+        "shape": [
+          2,
+          3,
+          5,
+          5,
+          4
+        ],
+        "status": "PASS"
+      },
+      "causal_conv3d_chunks_4": {
+        "atol": 0.0002,
+        "elements": 600,
+        "max_abs_error": 0.0017527937889099121,
+        "output_dtype": "float16",
+        "rtol": 0.0005,
+        "shape": [
+          2,
+          3,
+          5,
+          5,
+          4
+        ],
+        "status": "PASS"
+      },
+      "causal_conv3d_prefix": {
+        "status": "PASS"
+      },
+      "full_attention": {
+        "atol": 0.0002,
+        "elements": 72,
+        "max_abs_error": 0.0002111599071730197,
+        "output_dtype": "float16",
+        "rtol": 0.0005,
+        "shape": [
+          2,
+          2,
+          6,
+          3
+        ],
+        "status": "PASS"
+      }
+    },
+    "float32": {
+      "causal_attention": {
+        "atol": 1e-06,
+        "elements": 72,
+        "max_abs_error": 6.510003192072844e-08,
+        "output_dtype": "float32",
+        "rtol": 1e-06,
+        "shape": [
+          2,
+          2,
+          6,
+          3
+        ],
+        "status": "PASS"
+      },
+      "causal_attention_prefix": {
+        "status": "PASS"
+      },
+      "causal_conv3d": {
+        "atol": 1e-06,
+        "elements": 600,
+        "max_abs_error": 1.0818294606806944e-06,
+        "output_dtype": "float32",
+        "rtol": 1e-06,
+        "shape": [
+          2,
+          3,
+          5,
+          5,
+          4
+        ],
+        "status": "PASS"
+      },
+      "causal_conv3d_chunks_1": {
+        "atol": 1e-06,
+        "elements": 600,
+        "max_abs_error": 1.0818294606806944e-06,
+        "output_dtype": "float32",
+        "rtol": 1e-06,
+        "shape": [
+          2,
+          3,
+          5,
+          5,
+          4
+        ],
+        "status": "PASS"
+      },
+      "causal_conv3d_chunks_2": {
+        "atol": 1e-06,
+        "elements": 600,
+        "max_abs_error": 1.0818294606806944e-06,
+        "output_dtype": "float32",
+        "rtol": 1e-06,
+        "shape": [
+          2,
+          3,
+          5,
+          5,
+          4
+        ],
+        "status": "PASS"
+      },
+      "causal_conv3d_chunks_4": {
+        "atol": 1e-06,
+        "elements": 600,
+        "max_abs_error": 1.0818294606806944e-06,
+        "output_dtype": "float32",
+        "rtol": 1e-06,
+        "shape": [
+          2,
+          3,
+          5,
+          5,
+          4
+        ],
+        "status": "PASS"
+      },
+      "causal_conv3d_prefix": {
+        "status": "PASS"
+      },
+      "full_attention": {
+        "atol": 1e-06,
+        "elements": 72,
+        "max_abs_error": 5.7579061241153084e-08,
+        "output_dtype": "float32",
+        "rtol": 1e-06,
+        "shape": [
+          2,
+          2,
+          6,
+          3
+        ],
+        "status": "PASS"
+      }
+    }
+  },
+  "provenance": [
+    "https://github.com/Lightricks/LTX-Video/blob/50f0aef1297574a4b29acbdb874e3a363a6d5f2e/ltx_video/models/autoencoders/causal_conv3d.py",
+    "https://github.com/Lightricks/LTX-Video/blob/50f0aef1297574a4b29acbdb874e3a363a6d5f2e/ltx_video/models/transformers/attention.py",
+    "https://pypi.org/project/numpy/2.1.2/"
+  ],
+  "reference_dtype": "float64",
+  "schema": 1,
+  "scope": "CPU_OPERATOR_FIXTURE",
+  "status": "PASS"
+}

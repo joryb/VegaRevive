@@ -7,6 +7,6 @@ case "${1:-}" in
     --stage-hip) PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m rocm.lab stage "${@:2}" ;;
     "") printf '%s\n' 'BLOCKED: no hardware-validated gfx900 installation manifest exists. Run ./install.sh --plan for host diagnostics.' >&2
         exit 2 ;;
-    *) printf '%s\n' 'Usage: ./install.sh [--plan [--output report.json] | --stage-vulkan NEW_DIRECTORY | --stage-hip NEW_DIRECTORY [--with-blas]]' >&2
+    *) printf '%s\n' 'Usage: ./install.sh [--plan [--output report.json] | --stage-vulkan NEW_DIRECTORY | --stage-hip NEW_DIRECTORY [--with-blas|--with-hipblas]]' >&2
         exit 64 ;;
 esac

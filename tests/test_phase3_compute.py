@@ -1,5 +1,6 @@
 import binascii
 import hashlib
+import io
 from importlib import import_module
 import json
 from pathlib import Path
@@ -10,6 +11,7 @@ import unittest
 from inference.llama_lab import LOCK, acquire_model, checked_tokens, select_vulkan_device
 from rocm.lab import (HERE, LabError, acquire_deb, gfx900_elf, use_workspace,
                       validate_device_record, validate_lock, verify_file)
+from rocm.torch_lab import inspect_pack, load_lock
 
 
 class ComputeLabTests(unittest.TestCase):
@@ -18,6 +20,8 @@ class ComputeLabTests(unittest.TestCase):
         profiles, packages = validate_lock(lock)
         self.assertIn("clang-tools-17", profiles["hip"])
         self.assertIn("librocblas0", profiles["blas"])
+        self.assertIn("librocsolver0", profiles["hipblas"])
+        self.assertIn("libhipblas0", profiles["hipblas"])
         self.assertEqual(packages["libamdhip64-5"]["version"], "5.7.1-3")
         lock["profiles"]["hip"].append("clang-tools-17")
         with self.assertRaisesRegex(LabError, "duplicated"):
@@ -79,6 +83,34 @@ class ComputeLabTests(unittest.TestCase):
             validate_device_record([row], 1, "0000:04:00.0", True)
         with self.assertRaises(LabError):
             validate_device_record([row], 1, "0000:03:00.0", False)
+        with self.assertRaises(LabError):
+            validate_device_record([row], 1, "0000:03:00.0", True, with_hipblas=True)
+        validate_device_record([{**row, "hipblas_sgemm": "PASS"}],
+                               1, "0000:03:00.0", True, with_hipblas=True)
+
+    def test_torch_lock_and_native_kpack_first_frame(self):
+        candidate = {row["name"]: row for row in load_lock()["packages"]}
+        self.assertEqual(candidate["torch"]["version"], candidate["amd-torch-device-gfx900"]["version"])
+        self.assertIn("rocm-sdk-device-gfx900", candidate)
+        elf = bytearray(64)
+        elf[:9] = binascii.unhexlify("7f454c460201014004")
+        struct.pack_into("<HH", elf, 16, 3, 224)
+        struct.pack_into("<I", elf, 48, 0x12C)
+
+        def pack(payload):
+            # Single segment Zstandard frame with one last raw block.
+            frame = b"\x28\xb5\x2f\xfd\x20\x40\x01\x02\x00" + payload
+            toc = 72 + len(frame)
+            return struct.pack("<4sIQ48xII", b"KPAK", 1, toc, 1, len(frame)) + frame + b"\x80"
+
+        raw = pack(elf)
+        self.assertEqual(inspect_pack(io.BytesIO(raw), len(raw), "test")["elf"]["flags"], "0x12c")
+        with self.assertRaisesRegex(LabError, "KPAK layout"):
+            inspect_pack(io.BytesIO(raw), len(raw) - 1, "truncated")
+        struct.pack_into("<I", elf, 48, 0x12F)
+        changed = pack(elf)
+        with self.assertRaisesRegex(LabError, "gfx900"):
+            inspect_pack(io.BytesIO(changed), len(changed), "wrong target")
 
     def test_pinned_inference_tokens_must_match_both_repeats(self):
         lock = json.loads(LOCK.read_text())

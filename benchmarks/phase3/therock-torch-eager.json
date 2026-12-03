@@ -1,0 +1,147 @@
+{
+  "candidate": "TheRock experimental eager, CPython 3.12 on Ubuntu 24.04 amd64",
+  "status": [
+    "ARCHITECTURE_VERIFIED",
+    "STARTUP_PASS",
+    "CPU_NUMERICAL_PASS",
+    "DEVICE_EXECUTION_BLOCKED"
+  ],
+  "local_workspace": "/tmp/vegarevive-phase3-torch.XjASVf",
+  "lock": "rocm/therock-torch-eager-lock.json",
+  "kernel_pack_format_source": "https://github.com/ROCm/rocm-systems/blob/14d89cdba1f3f4c8c37ca184a6c8e722321d418f/shared/kpack/docs/multi_arch_packaging_with_kpack.md",
+  "inventory": {
+    "state": "ARCHITECTURE_VERIFIED",
+    "scope": "one sample header per listed pack",
+    "lock_sha256": "2eb201d57d7461e9ba5c49386cc0b8e6b55b34526b349f43c573849ce4c731bd",
+    "unpacked_wheel_bytes": 4856024198,
+    "code_objects": [
+      {
+        "member": "torch/.kpack/torch_gfx900.kpack",
+        "container_version": 1,
+        "frames_declared": 246,
+        "sampled_frame": 0,
+        "elf": {
+          "osabi": 64,
+          "abi_version": 4,
+          "machine": 224,
+          "type": 3,
+          "flags": "0x12c"
+        }
+      },
+      {
+        "member": "_rocm_sdk_libraries/.kpack/blas_lib_gfx900.kpack",
+        "container_version": 1,
+        "frames_declared": 655,
+        "sampled_frame": 0,
+        "elf": {
+          "osabi": 64,
+          "abi_version": 4,
+          "machine": 224,
+          "type": 3,
+          "flags": "0x12c"
+        }
+      },
+      {
+        "member": "_rocm_sdk_libraries/.kpack/fft_lib_gfx900.kpack",
+        "container_version": 1,
+        "frames_declared": 1,
+        "sampled_frame": 0,
+        "elf": {
+          "osabi": 64,
+          "abi_version": 4,
+          "machine": 224,
+          "type": 3,
+          "flags": "0x12c"
+        }
+      },
+      {
+        "member": "_rocm_sdk_libraries/.kpack/rand_lib_gfx900.kpack",
+        "container_version": 1,
+        "frames_declared": 15,
+        "sampled_frame": 0,
+        "elf": {
+          "osabi": 64,
+          "abi_version": 4,
+          "machine": 224,
+          "type": 3,
+          "flags": "0x12c"
+        }
+      },
+      {
+        "member": "_rocm_sdk_libraries/.kpack/rccl_lib_gfx900.kpack",
+        "container_version": 1,
+        "frames_declared": 85,
+        "sampled_frame": 0,
+        "elf": {
+          "osabi": 64,
+          "abi_version": 4,
+          "machine": 224,
+          "type": 3,
+          "flags": "0x12c"
+        }
+      }
+    ]
+  },
+  "cpu": {
+    "status": "PASS",
+    "scope": "cpu_torch_eager",
+    "torch": "2.12.0+rocm10.1.0a20260823",
+    "hip_build_version": "7.16.26332",
+    "gpu_execution": "NOT_RUN",
+    "gpu_visible": false,
+    "pci": null,
+    "checks": {
+      "fp32_matmul": {
+        "status": "PASS",
+        "elements": 4,
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0
+      },
+      "float32_causal_attention": {
+        "status": "PASS",
+        "elements": 40,
+        "max_abs_error": 5.465860647424492e-08,
+        "atol": 1e-06,
+        "rtol": 1e-06
+      },
+      "float32_causal_conv3d": {
+        "status": "PASS",
+        "elements": 240,
+        "max_abs_error": 2.008137713893632e-06,
+        "atol": 1e-06,
+        "rtol": 1e-06
+      },
+      "float16_causal_attention": {
+        "status": "PASS",
+        "elements": 40,
+        "max_abs_error": 0.00011388823560792849,
+        "atol": 0.0002,
+        "rtol": 0.0005
+      },
+      "float16_causal_conv3d": {
+        "status": "PASS",
+        "elements": 240,
+        "max_abs_error": 0.0017192363739013672,
+        "atol": 0.0002,
+        "rtol": 0.0005
+      }
+    }
+  },
+  "device_gate": {
+    "status": "BLOCKED",
+    "scope": "gfx900_torch_eager",
+    "reason": "read/write access to /dev/kfd is required",
+    "gpu_execution": "NOT_RUN"
+  },
+  "packaging_check": "torch 2.12.0+rocm10.1.0a20260823 requires triton, which is not installed.",
+  "numpy_bridge": "NOT_RUN; NumPy absent from this eager-only candidate",
+  "torch_compile": "NOT_RUN; size of the locked Triton wheel exceeds this session\u2019s reserve after extraction",
+  "source_build": "NOT_RUN; evaluated AMD-published wheels",
+  "hardware_validated": false,
+  "implementation_sha256": {
+    "rocm/torch_probe.py": "903a1f2acebeb49dc6327f83749dbdc1fbadd56058103647123f54b1943bd1b7",
+    "rocm/torch_lab.py": "4cc08b09aa59033a4a2d57ccc3adaaeeaf7053228cc507449cd75e8921df29af",
+    "video-generation/operators.py": "a907bd0b8877cd5bd3ae36d9c8682f338f3dde0b0dca72acf745baf53576a04c"
+  }
+}

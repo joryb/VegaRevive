@@ -74,3 +74,19 @@ authorization. The development host does not enumerate an MI25.
 Stock numerical verification, Pro display compatibility, Hybrid
 integration, physical cooling, and one-to-four GPU scaling remain
 pending.
+
+### Phase 3 compute and display follow-up
+
+The Noble hipBLAS configuration compiled and passed its host startup
+probe. An independent TheRock eager candidate started from isolated
+PyTorch/ROCm wheels and checked five CPU numerical cases. The Torch,
+BLAS, FFT, RNG, and RCCL archives each yielded a native gfx900 sample.
+The video fixture compared 5,088 NumPy outputs against scalar references.
+Device execution remains gated by stock hardware and render access.
+[Compute evidence](docs/COMPUTE_COMPATIBILITY.md)
+
+The GOP follow-up recovered the DriverBinding callbacks and the ordinary
+display-device-mask gate. It also bound the EDID fetch to the hardware
+I²C and DisplayPort AUX ATOM slots, whose command bytes match across both
+ROM references. Actual D05133 display routing and link behavior, and the
+separate UMC PHY bit, remain unresolved. [Firmware evidence](docs/FIRMWARE_ANALYSIS.md)

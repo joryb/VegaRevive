@@ -4,6 +4,10 @@
 #ifdef VEGA_WITH_ROCBLAS
 #include <rocblas/rocblas.h>
 #endif
+#ifdef VEGA_WITH_HIPBLAS
+#include <hipblas/hipblas.h>
+#include <hipblas/hipblas-version.h>
+#endif
 
 int main() {
     int version = 0;
@@ -21,5 +25,14 @@ int main() {
     std::printf("HIP=%d\nrocBLAS=%s\n", version, rocblas);
 #else
     std::printf("HIP=%d\n", version);
+#endif
+#ifdef VEGA_WITH_HIPBLAS
+    const char *hipblas = hipblasStatusToString(HIPBLAS_STATUS_SUCCESS);
+    if (!hipblas || !*hipblas) {
+        std::fputs("hipBLAS status API failed\n", stderr);
+        return 1;
+    }
+    std::printf("hipBLAS header=%d.%d.%d\nhipBLAS host status=%s\n",
+                hipblasVersionMajor, hipblasVersionMinor, hipblasVersionPatch, hipblas);
 #endif
 }

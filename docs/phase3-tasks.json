@@ -105,13 +105,16 @@
         "rocm/lab.py",
         "rocm/noble-hip-lock.json",
         "rocm/source-lock.json",
-        "hip/gfx900_smoke.cpp"
+        "hip/gfx900_smoke.cpp",
+        "rocm/torch_lab.py",
+        "rocm/torch_probe.py",
+        "rocm/therock-torch-eager-lock.json"
       ],
       "tests": [
         "tests/test_phase3_compute.py"
       ],
-      "evidence": "Compile, runtime startup, embedded gfx900 and packaged Tensile code objects verified",
-      "remaining_blockers": "No MI25. Newer source stacks and full PyTorch/RCCL configurations remain open."
+      "evidence": "Noble HIP and hipBLAS startup; native gfx900 KPAK samples and CPU PyTorch eager checks",
+      "remaining_blockers": "Physical MI25 dispatch, Triton, system framework integration and multi-GPU numerics."
     },
     {
       "id": "VR-P3-07",
@@ -164,8 +167,8 @@
       "tests": [
         "tests/test_phase3_evidence.py"
       ],
-      "evidence": "REA GOP/EDID boot-service evidence, PE checksum and EFI PCIR mismatch",
-      "remaining_blockers": "MiniDP routing, authorization and supported target execution."
+      "evidence": "REA recovered GOP DriverBinding and the display mask gate, plus shared ATOM DDC and AUX transport",
+      "remaining_blockers": "Physical MiniDP, HPD, link training, alternate ROM-pointer branch and firmware authorization."
     },
     {
       "id": "VR-P3-10",
@@ -310,13 +313,15 @@
       "source_files": [
         "docs/COMPUTE_COMPATIBILITY.md",
         "video-generation/candidates.json",
-        "video-generation/budget.py"
+        "video-generation/budget.py",
+        "video-generation/operators.py"
       ],
       "tests": [
-        "tests/test_phase3_compute.py"
+        "tests/test_phase3_compute.py",
+        "tests/test_phase3_video.py"
       ],
-      "evidence": "Static compatibility research and capacity context",
-      "remaining_blockers": "No image or video physical run."
+      "evidence": "Measured independent NumPy and PyTorch CPU checks for attention and causal Conv3d",
+      "remaining_blockers": "GPU operator correctness, complete model runs, memory use and actual sharding."
     },
     {
       "id": "VR-P3-18",

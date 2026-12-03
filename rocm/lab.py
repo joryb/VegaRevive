@@ -45,7 +45,9 @@ def validate_lock(lock):
     if lock.get("schema") != 1 or lock.get("os") != "ubuntu-24.04-amd64":
         raise LabError("unsupported package lock schema or platform")
     profiles, packages = lock["profiles"], lock["packages"]
-    members = profiles["hip"] + profiles["blas"]
+    if set(profiles) != {"hip", "blas", "hipblas"}:
+        raise LabError("unknown package profiles")
+    members = profiles["hip"] + profiles["blas"] + profiles["hipblas"]
     if set(members) != set(packages) or len(set(members)) != len(members):
         raise LabError("package lock has missing or duplicated profile entries")
     for name, item in packages.items():
@@ -56,7 +58,7 @@ def validate_lock(lock):
         if not DIGEST.fullmatch(item["sha256"]) or item["arch"] not in {"amd64", "all"}:
             raise LabError("invalid package hash or architecture")
         if any(type(item[k]) != int or not 1 <= item[k] <= bound
-               for k, bound in (("bytes", 300_000_000), ("installed_kib", 3_000_000))):
+               for k, bound in (("bytes", 512_000_000), ("installed_kib", 3_000_000))):
             raise LabError("unbounded package size")
     return profiles, packages
 
@@ -157,13 +159,16 @@ def run(argv, cwd, logfile, env, seconds=120, allowed=(0,)):
 
 def gfx900_elf(path):
     with path.open("rb") as stream:
-        header = stream.read(64)
+        return gfx900_header(stream.read(64), path.name)
+
+
+def gfx900_header(header, name):
     if len(header) != 64 or header[:7] != b"\x7fELF\x02\x01\x01":
-        raise LabError(f"{path.name} is not a little-endian ELF64")
+        raise LabError(f"{name} is not a little-endian ELF64")
     object_type, machine = struct.unpack_from("<HH", header, 16)
     flags, = struct.unpack_from("<I", header, 48)
     if header[7] != AMDGPU_HSA or machine != ELF_AMDGPU or object_type != 3 or (flags & 0xFF) != GFX900_MACH:
-        raise LabError(f"{path.name} is not a linked gfx900 HSA code object")
+        raise LabError(f"{name} is not a linked gfx900 HSA code object")
     return {"osabi": header[7], "abi_version": header[8], "machine": machine,
             "type": object_type, "flags": hex(flags)}
 
@@ -188,12 +193,14 @@ def environment(prefix):
     return env
 
 
-def build(work, cache, with_blas=False, offline=False):
+def build(work, cache, with_blas=False, offline=False, *, with_hipblas=False):
     if platform.freedesktop_os_release().get("VERSION_CODENAME") != "noble" or platform.machine() != "x86_64":
         raise LabError("this lock assumes Ubuntu 24.04 amd64 host compiler and glibc")
     profiles, packages = validate_lock(json.loads((HERE / "noble-hip-lock.json").read_text()))
     source = json.loads((HERE / "source-lock.json").read_text())["rocminfo"]
-    names = profiles["hip"] + (profiles["blas"] if with_blas else [])
+    with_blas = with_blas or with_hipblas
+    names = profiles["hip"] + (profiles["blas"] if with_blas else []) + (
+        profiles["hipblas"] if with_hipblas else [])
     space = sum(packages[n]["installed_kib"] * 1024 + packages[n]["bytes"] for n in names)
     if shutil.disk_usage(work).free < space + 768 * 1024**2:
         raise LabError("insufficient free space for isolated prefix and reserve")
@@ -205,7 +212,8 @@ def build(work, cache, with_blas=False, offline=False):
     prefix.mkdir()
     artifacts.mkdir()
     log = work / "build.log"
-    report = {"candidate": "noble-hip", "profile": "hip+blas" if with_blas else "hip",
+    profile = "hip+hipblas" if with_hipblas else "hip+blas" if with_blas else "hip"
+    report = {"candidate": "noble-hip", "profile": profile,
               "source": source, "packages": {n: packages[n] for n in names},
               "status": ["SOURCE_AVAILABLE", "BUILD_NOT_RUN"], "kernel": platform.release(),
               "artifacts": [], "device_execution": "DEVICE_EXECUTION_BLOCKED", "hardware_validated": False}
@@ -223,6 +231,9 @@ def build(work, cache, with_blas=False, offline=False):
         link = [f"-L{lib}", f"-Wl,-rpath-link,{lib}"]
         blas_compile = ["-DVEGA_WITH_ROCBLAS"] if with_blas else []
         blas_link = ["-lrocblas"] if with_blas else []
+        if with_hipblas:
+            blas_compile.append("-DVEGA_WITH_HIPBLAS")
+            blas_link.append("-lhipblas")
         hip_args = [compiler, "-x", "hip", "-O2", "--offload-arch=gfx900",
                     f"--rocm-path={usr}", f"--rocm-device-lib-path={llvm}/lib/clang/17/amdgcn/bitcode",
                     "--save-temps=obj", *blas_compile, *link, "-o", "hip-gfx900",
@@ -293,7 +304,10 @@ def execute(work, index, bdf):
         with log.open("rb") as stream:
             stream.seek(previous)
             rows = [json.loads(line) for line in stream if line.startswith(b"{")]
-        validate_device_record(rows, index, bdf, report.get("profile") == "hip+blas")
+        profile = report.get("profile")
+        if profile not in ("hip", "hip+blas", "hip+hipblas"):
+            raise LabError("unknown staging profile")
+        validate_device_record(rows, index, bdf, profile != "hip", with_hipblas=profile == "hip+hipblas")
         result.update(status="NUMERICAL_PASS", numerical_record=rows[0])
     except (OSError, ValueError, LabError) as exc:
         result.update(status="NUMERICAL_FAIL", error=str(exc))
@@ -301,10 +315,13 @@ def execute(work, index, bdf):
     return result
 
 
-def validate_device_record(rows, index, bdf, with_blas):
+def validate_device_record(rows, index, bdf, with_blas, *, with_hipblas=False):
     expected = {"status": "PASS", "architecture": "gfx900", "device_index": index,
                 "checked_elements": 1048576, "bdf": bdf,
                 "rocblas_sgemm": "PASS" if with_blas else "NOT_RUN"}
+    # Older reports predate the hipBLAS probe and remain admissible for their profile.
+    if with_hipblas or len(rows) == 1 and isinstance(rows[0], dict) and "hipblas_sgemm" in rows[0]:
+        expected["hipblas_sgemm"] = "PASS" if with_hipblas else "NOT_RUN"
     if len(rows) != 1 or not isinstance(rows[0], dict) or any(rows[0].get(k) != v for k, v in expected.items()):
         raise LabError("device runner did not produce the required numerically verified record")
 
@@ -315,7 +332,9 @@ def main():
     stage = commands.add_parser("stage")
     stage.add_argument("work", type=Path)
     stage.add_argument("--cache", type=Path)
-    stage.add_argument("--with-blas", action="store_true")
+    math = stage.add_mutually_exclusive_group()
+    math.add_argument("--with-blas", action="store_true")
+    math.add_argument("--with-hipblas", action="store_true", help="include hipBLAS, rocBLAS and runtime dependencies")
     stage.add_argument("--offline", action="store_true")
     validate = commands.add_parser("validate-device")
     validate.add_argument("work", type=Path)
@@ -331,7 +350,7 @@ def main():
         with use_workspace(args.work, create=args.command == "stage") as work:
             if args.command == "stage":
                 cache = ensure_outside_repo(args.cache) if args.cache else work / "cache"
-                report = build(work, cache, args.with_blas, args.offline)
+                report = build(work, cache, args.with_blas, args.offline, with_hipblas=args.with_hipblas)
             elif args.command == "validate-device":
                 report = execute(work, args.hip_index, args.pci)
             else:

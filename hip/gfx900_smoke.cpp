@@ -7,6 +7,9 @@
 #ifdef VEGA_WITH_ROCBLAS
 #include <rocblas/rocblas.h>
 #endif
+#ifdef VEGA_WITH_HIPBLAS
+#include <hipblas/hipblas.h>
+#endif
 
 static void check(hipError_t status, const char *operation) {
     if (status != hipSuccess) {
@@ -28,7 +31,38 @@ static void blas_check(rocblas_status status, const char *operation) {
     }
 }
 
-static void verify_sgemm() {
+static void rocblas_sgemm_probe(int m, int n, int k, const float *a, const float *b, float *c) {
+    rocblas_handle handle;
+    blas_check(rocblas_create_handle(&handle), "create handle");
+    const float alpha = 1, beta = 0;
+    blas_check(rocblas_sgemm(handle, rocblas_operation_none, rocblas_operation_none, m, n, k,
+                             &alpha, a, m, b, k, &beta, c, m), "sgemm");
+    check(hipDeviceSynchronize(), "synchronize rocBLAS sgemm");
+    blas_check(rocblas_destroy_handle(handle), "destroy handle");
+}
+
+#ifdef VEGA_WITH_HIPBLAS
+static void hipblas_check(hipblasStatus_t status, const char *operation) {
+    if (status != HIPBLAS_STATUS_SUCCESS) {
+        std::fprintf(stderr, "FAIL: hipBLAS %s: %s\n", operation, hipblasStatusToString(status));
+        std::exit(1);
+    }
+}
+
+static void hipblas_sgemm_probe(int m, int n, int k, const float *a, const float *b, float *c) {
+    hipblasHandle_t handle;
+    hipblas_check(hipblasCreate(&handle), "create handle");
+    const float alpha = 1, beta = 0;
+    hipblas_check(hipblasSgemm(handle, HIPBLAS_OP_N, HIPBLAS_OP_N, m, n, k,
+                              &alpha, a, m, b, k, &beta, c, m), "sgemm");
+    check(hipDeviceSynchronize(), "synchronize hipBLAS sgemm");
+    hipblas_check(hipblasDestroy(handle), "destroy handle");
+}
+#endif
+
+using GemmProbe = void (*)(int, int, int, const float *, const float *, float *);
+
+static void verify_sgemm(const char *backend, GemmProbe compute) {
     constexpr int m = 64, n = 96, k = 32;
     std::vector<float> a(m * k), b(k * n), output(m * n);
     for (size_t i = 0; i < a.size(); ++i) a[i] = static_cast<int>(i % 11) - 5;
@@ -39,14 +73,8 @@ static void verify_sgemm() {
     check(hipMalloc(&dc, output.size() * sizeof(float)), "allocate matrix C");
     check(hipMemcpy(da, a.data(), a.size() * sizeof(float), hipMemcpyHostToDevice), "copy matrix A");
     check(hipMemcpy(db, b.data(), b.size() * sizeof(float), hipMemcpyHostToDevice), "copy matrix B");
-    rocblas_handle handle;
-    blas_check(rocblas_create_handle(&handle), "create handle");
-    const float alpha = 1, beta = 0;
-    blas_check(rocblas_sgemm(handle, rocblas_operation_none, rocblas_operation_none, m, n, k,
-                             &alpha, da, m, db, k, &beta, dc, m), "sgemm");
-    check(hipDeviceSynchronize(), "synchronize sgemm");
+    compute(m, n, k, da, db, dc);
     check(hipMemcpy(output.data(), dc, output.size() * sizeof(float), hipMemcpyDeviceToHost), "read matrix C");
-    blas_check(rocblas_destroy_handle(handle), "destroy handle");
     check(hipFree(da), "free matrix A");
     check(hipFree(db), "free matrix B");
     check(hipFree(dc), "free matrix C");
@@ -55,7 +83,7 @@ static void verify_sgemm() {
             float expected = 0;
             for (int i = 0; i < k; ++i) expected += a[row + i * m] * b[i + col * k];
             if (output[row + col * m] != expected) {
-                std::fprintf(stderr, "FAIL: sgemm result differs at row %d, col %d\n", row, col);
+                std::fprintf(stderr, "FAIL: %s sgemm result differs at row %d, col %d\n", backend, row, col);
                 std::exit(1);
             }
         }
@@ -120,11 +148,17 @@ int main(int argc, char **argv) {
         }
     }
     const char *blas_status = "NOT_RUN";
+    const char *hipblas_status = "NOT_RUN";
 #ifdef VEGA_WITH_ROCBLAS
-    verify_sgemm();
+    verify_sgemm("rocBLAS", rocblas_sgemm_probe);
     blas_status = "PASS";
 #endif
+#ifdef VEGA_WITH_HIPBLAS
+    verify_sgemm("hipBLAS", hipblas_sgemm_probe);
+    hipblas_status = "PASS";
+#endif
     std::printf("{\"status\":\"PASS\",\"device_index\":%ld,\"architecture\":\"gfx900\","
-                "\"checked_elements\":%zu,\"visible_devices\":%d,\"bdf\":\"%s\",\"rocblas_sgemm\":\"%s\"}\n",
-                device, elements, count, bdf, blas_status);
+                "\"checked_elements\":%zu,\"visible_devices\":%d,\"bdf\":\"%s\","
+                "\"rocblas_sgemm\":\"%s\",\"hipblas_sgemm\":\"%s\"}\n",
+                device, elements, count, bdf, blas_status, hipblas_status);
 }

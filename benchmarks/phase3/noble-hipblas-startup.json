@@ -1,0 +1,114 @@
+{
+  "candidate": "noble-hip",
+  "profile": "hip+hipblas",
+  "status": [
+    "SOURCE_AVAILABLE",
+    "BUILD_PASS",
+    "ARCHITECTURE_VERIFIED",
+    "STARTUP_PASS"
+  ],
+  "kernel": "7.0.0-31-generic",
+  "target": {
+    "arch": "gfx900",
+    "embedded_elf": {
+      "abi_version": 2,
+      "flags": "0x12c",
+      "machine": 224,
+      "osabi": 64,
+      "type": 3
+    },
+    "embedded_sha256": "24f947575281c7fb3acf223ccad27bf11c00c48a82e3cff72fca3a23eac91650"
+  },
+  "rocblas_code_objects": [
+    {
+      "abi_version": 2,
+      "flags": "0x12c",
+      "machine": 224,
+      "osabi": 64,
+      "type": 3
+    },
+    {
+      "abi_version": 2,
+      "flags": "0x12c",
+      "machine": 224,
+      "osabi": 64,
+      "type": 3
+    }
+  ],
+  "rocminfo_exit": 1,
+  "device_execution": "DEVICE_EXECUTION_BLOCKED",
+  "hardware_validated": false,
+  "artifacts": [
+    {
+      "bytes": 3056,
+      "file": "artifacts/gfx900_smoke-hip-amdgcn-amd-amdhsa-gfx900.out",
+      "sha256": "24f947575281c7fb3acf223ccad27bf11c00c48a82e3cff72fca3a23eac91650"
+    },
+    {
+      "bytes": 40096,
+      "file": "artifacts/hip-gfx900",
+      "sha256": "4b776ef4dc7dc52f21aae61d4cb299c75f44969a8102d0c9d210e734b26255ce"
+    },
+    {
+      "bytes": 54064,
+      "file": "artifacts/rocminfo-source",
+      "sha256": "b5fe8c7c06ac936b12caf4b6c58333064d5ce09e7ee62246d246871e77e4fbcb"
+    },
+    {
+      "bytes": 16432,
+      "file": "artifacts/runtime-version",
+      "sha256": "63d91c6edfd0d4155125ea451792beb634db164d70ba86c14f77275d33053a7b"
+    },
+    {
+      "bytes": 22530408,
+      "file": "root/usr/lib/x86_64-linux-gnu/rocblas/2.47.0/library/Kernels.so-000-gfx900.hsaco",
+      "sha256": "860d89d56207f55e357ba359e9f12fb496083668179f5de60bd0cd1437cb4b08"
+    },
+    {
+      "bytes": 59643712,
+      "file": "root/usr/lib/x86_64-linux-gnu/rocblas/2.47.0/library/TensileLibrary_gfx900.co",
+      "sha256": "082c735a338a8c22e1884d1d4d7ee66f06bd54c49c9326f933a24325fcc08e3e"
+    }
+  ],
+  "reproduction": {
+    "cmd": "python3 -m rocm.lab stage /tmp/vegarevive-phase3-hipblas --with-hipblas --offline --cache /tmp/vegarevive-phase3-compute.mHcqYQ/pinned-cache",
+    "lock": "rocm/noble-hip-lock.json"
+  },
+  "host_startup": [
+    "HIP=50731921",
+    "rocBLAS=2.47.0.",
+    "hipBLAS header=0.54.0",
+    "hipBLAS host status=HIPBLAS_STATUS_SUCCESS"
+  ],
+  "hipblas_packages": {
+    "libhipblas-dev": {
+      "arch": "amd64",
+      "bytes": 41496,
+      "installed_kib": 969,
+      "sha256": "23b76346b64628f6fdd8cb66fce7ee33394fe401446f00baa22576102aa8b125",
+      "version": "5.5.1-4"
+    },
+    "libhipblas0": {
+      "arch": "amd64",
+      "bytes": 83902,
+      "installed_kib": 535,
+      "sha256": "1b05bc94dcc6927a6bd587b9931cffa8db530b9ac3dd6a9613f86909c2ab63a2",
+      "version": "5.5.1-4"
+    },
+    "librocsolver0": {
+      "arch": "amd64",
+      "bytes": 478302212,
+      "installed_kib": 1565627,
+      "sha256": "c5fff3822e13d49d9ec2b8347c6d8ec1ce9682f47863211562a547b268c2e71f",
+      "version": "5.5.1-5"
+    },
+    "libfmt9": {
+      "arch": "amd64",
+      "bytes": 62960,
+      "installed_kib": 160,
+      "sha256": "0a9dd337aea7ae59aba44994a92dd2780365b534a714518477c4e906f0efd297",
+      "version": "9.1.0+ds1-2"
+    }
+  },
+  "gpu_gate": "current user lacks read/write access to /dev/kfd"
+}
