@@ -127,7 +127,8 @@ def profile(raw, name, board, request=None):
         rollback[change["offset"]] = change["after"]
     if rollback != raw:
         raise RomError("research profile did not restore original bytes")
-    result = {"schema": 1, "profile": name, "purpose": purpose,
+    result = {"schema": 1, "status": "EXPERIMENTAL", "scope": "static_analysis",
+              "profile": name, "purpose": purpose,
               "source_sha256": sha256(raw).hexdigest(), "preview_sha256": sha256(pending).hexdigest(),
               "board_restriction": board, "source_provenance": "caller supplied, physical independence unverified",
               "proposed_modifications": preview, "dependencies": graph(report, list(modules)),

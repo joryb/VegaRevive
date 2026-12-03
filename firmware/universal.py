@@ -4,17 +4,20 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from .parser.__main__ import read_rom, identity
-from .parser import RomError
+from .parser import RomError, analyze_rom
 from .research import graph, sealed
 
 MODES = ("UNIVERSAL-NATIVE", "UNIVERSAL-COMPUTE", "UNIVERSAL-DISPLAY", "UNIVERSAL-MULTI")
 
 
 def plan(raw, source, donor_raw, donor, mode):
-    if mode not in MODES or identity(source)["pci_images"][0]["device_id"] != 0x6860:
+    if mode not in MODES or any((image["vendor_id"], image["device_id"]) != (0x1002, 0x6860)
+                               for image in identity(source)["pci_images"]):
         raise RomError("Universal planning requires a native MI25 base and known mode")
     if sha256(raw).hexdigest() != source["sha256"] or sha256(donor_raw).hexdigest() != donor["sha256"]:
         raise RomError("parsed report digest differs from bytes")
+    if analyze_rom(raw) != source or analyze_rom(donor_raw) != donor:
+        raise RomError("report structures differ from source bytes")
     def display(report):
         return next(t for t in report["atom"]["data_tables"] if t["name"]=="displayobjectinfo")
     before, after = display(source), display(donor)

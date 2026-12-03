@@ -39,6 +39,6 @@
     "SPI recovery"
   ],
   "rollback": "Input bytes retained; proposed mask reversal uses the recorded original bytes.",
-  "parent_manifest_sha256": "52cda6fc925dcdfd3ae87c724488c6fe45958b9923731ebf07f872aa3b573fae",
+  "parent_manifest_sha256": "3b649e9abedaef033e161f458c0613d56a5a2431cf82ca2dd3fa9a7a43d08789",
   "scope": "summary excerpt; full manifest reproduced by firmware.universal CLI"
 }

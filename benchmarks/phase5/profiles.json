@@ -1,7 +1,7 @@
 [
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "b8d7cb4f8eed9941987748ebed04974002e093b36bd3ca9dc1c74557d2ff3629",
+    "manifest_sha256": "bb5964864621c030f7e39be81cb91efc09245aee7a7c7a68db73c3a2b491ee8c",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "STOCK",
     "qualification_status": "BLOCKED",
@@ -10,7 +10,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "3e452626a338dc0d360b9b21073ed4b7345c0f6918711838745bdf185808ee69",
+    "manifest_sha256": "e9960d29898ab31a75999b4826c58f9f775514f4781cb0964cacf17df5c216f2",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "COMPUTE-ECO",
     "qualification_status": "BLOCKED",
@@ -19,7 +19,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "ce8a1d2cb93e43f33cbee607449d351898d6836edc24f5da903c54ef97359741",
+    "manifest_sha256": "31d3a1a8a9fa53882e5700b401dc56c47aab49651361c7ad9f2683236b11275f",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "COMPUTE-BALANCED",
     "qualification_status": "BLOCKED",
@@ -28,7 +28,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "72a1c8c0e70c6a0068fe3a2e48cf43d26cb3c4039a9f1f80917895172791ecc9",
+    "manifest_sha256": "212cf8699d46198fea6996e8950c481bcba27620e9d3b1261f567476f981b8cc",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "COMPUTE-PERFORMANCE",
     "qualification_status": "BLOCKED",
@@ -37,7 +37,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "e893d0a5924951ad229822f38e930818cccfffb02f55b8fba52feaa2b4639d42",
+    "manifest_sha256": "c1656b17d0aa46a77f91053dd3729f4eac541569f51aabb8997126ca37b26e28",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "COMPUTE-HEADLESS",
     "qualification_status": "BLOCKED",
@@ -46,7 +46,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "5ce9127d81c80248f89f7f18389cd6029156d9b36d0808be9bc00c78d082a722",
+    "manifest_sha256": "4f800afaba741b8a49ff1652f769ae9bbe191c4ae74539d6d73066db2c6d9964",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "COMPUTE-MULTI-GPU",
     "qualification_status": "BLOCKED",
@@ -55,7 +55,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "a6d9e87c5fdc001d23a6c9b8c840a64589a90a1f49699b88959f4ca89da082f8",
+    "manifest_sha256": "98ee07c179b123181030afc33e114b19633f3c3d9ce2cc24cb4aa069b01de8e0",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "UNIVERSAL-NATIVE",
     "qualification_status": "BLOCKED",
@@ -64,7 +64,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "c17e81d890d5325bacc99b984373c750da6b054eab611795306760a5d65010a4",
+    "manifest_sha256": "60c32d00e3e3c1e5b7c613a9944c9145dd6ae6616316d1b2cb7de5a0629efc85",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "UNIVERSAL-COMPUTE",
     "qualification_status": "BLOCKED",
@@ -73,7 +73,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "d0abbb37e43e3071a8b8572dd504b158cc55c1b29a92712a124f3cc357c398ab",
+    "manifest_sha256": "ee2539d9fc648b28ed456dc7e4ea6e4f4b4220e6953cb89cd84e5ad15de995d3",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "UNIVERSAL-DISPLAY",
     "qualification_status": "BLOCKED",
@@ -82,7 +82,7 @@
   },
   {
     "board_restriction": "D05133 community reference",
-    "manifest_sha256": "4ba075bf69f1565844ee702346029f7012e1fe30a062a959450734b38a6048a0",
+    "manifest_sha256": "abd54aa1c192e0ae2c0d3ca174ada6d5579eca10164df0c1a78a9c5efecf3001",
     "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
     "profile": "UNIVERSAL-MULTI",
     "qualification_status": "BLOCKED",

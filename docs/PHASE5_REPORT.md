@@ -47,8 +47,8 @@ this session. Existing decoded field offsets are reused and the four
 Phase 2 reports reproduced exactly. The new graph makes existing known
 and unknown field evidence accessible without changing their wire layout.
 
-Final local verification ran 118 tests with one optional Torch-environment
-skip. All executed tests passed. The separate Phase 5B suite ran 17 tests
+Final local verification ran 119 tests with one optional Torch-environment
+skip. All executed tests passed. The separate Phase 5B suite ran 18 tests
 and passed the synthetic PowerShell CIM check. The four Phase 2 analysis
 reports reproduced byte for byte. Clean-checkout and GitHub execution are
 recorded separately when complete.

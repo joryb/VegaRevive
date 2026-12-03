@@ -55,3 +55,10 @@ The read-only dashboard starts without POSIX admission modules. Windows
 simulation-token handling remains disabled until equivalent token-file
 security checks exist. Linux simulation retains its existing ownership
 checks. Hardware writes remain disabled on both dashboard paths.
+
+Windows enumeration also queries PnP entities for 6860, 6861 and 686C.
+Unmatched functions remain visible even if no Win32_VideoController record
+exists. Reports classify observed Device Manager errors without inferring
+compute readiness. The dxdiag collector requires an XML file and retains
+its reported driver model, feature levels and display-memory strings.
+Those strings do not replace a native DXGI allocation test.

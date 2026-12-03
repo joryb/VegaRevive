@@ -106,6 +106,11 @@ class FirmwareResearch(unittest.TestCase):
         # A fabricated report cannot bind different byte inputs.
         with self.assertRaisesRegex(RomError,"digest"):
             universal_plan(b"fabricated",mi,b"fabricated",wx,"UNIVERSAL-DISPLAY")
+        raw = fixture.synthetic_rom()
+        forged = analyze_rom(raw)
+        forged["atom"]["header"]["fields"]["bios_segment_address"]["value"] ^= 1
+        with self.assertRaisesRegex(RomError,"structures differ"):
+            universal_plan(raw,forged,raw,analyze_rom(raw),"UNIVERSAL-NATIVE")
 
 
 class WindowsAnalysis(unittest.TestCase):
@@ -227,6 +232,13 @@ class OptimizationAndQualification(unittest.TestCase):
 
 
 class CrossPlatformNumerics(unittest.TestCase):
+    def test_sdk_contains_windows_tools_and_excludes_proprietary_binaries(self):
+        from sdk.bundle import included
+        for name in ("drivers/windows/inf.py", "drivers/windows/candidates.json", "windows/diagnose.ps1"):
+            self.assertTrue(included(name))
+        for name in ("drivers/windows/archive.exe", "drivers/windows/driver.sys", "firmware/original/card.rom"):
+            self.assertFalse(included(name))
+
     def test_opencl_selection_never_uses_implicit_cpu_fallback(self):
         cpu = (1, {"device_type": 2, "vendor_id": 0x1002, "pci": None})
         gpu = (2, {"device_type": 4, "vendor_id": 0x1002, "pci": "0000:03:00.0"})

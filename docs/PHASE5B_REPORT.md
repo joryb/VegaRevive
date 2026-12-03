@@ -48,3 +48,9 @@ additional signed package families, timed cross-platform benchmarks and
 complete application-specific collectors can be developed further without
 physical MI25 hardware. Physical compatibility, operating ranges and
 Universal firmware feasibility remain UNKNOWN or BLOCKED.
+
+A final regression pass added unmatched PCI-device collection and rejects
+a zero-exit dxdiag process that produces no XML. Synthetic tests cover both
+conditions and retain observed WDDM metadata. The SDK archive now includes
+Windows scripts and driver-analysis source, while rejecting proprietary
+SYS/EXE/ROM members. SDK version is `0.5.0-dev`.

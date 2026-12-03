@@ -119,3 +119,11 @@ components and a Windows dashboard import dependency. Added an explicit
 OpenCL device-bound numerical probe. Host enumeration returned zero
 OpenCL devices, so numerical execution is BLOCKED. The persistent Phase 5
 ledger retains partial offline tasks and physical blockers separately.
+
+The phase-5 branch was pushed at `1a11645`; its first Linux and Windows
+GitHub jobs passed and a fresh clone passed with 22 environment/input
+skips. The follow-up checks unmatched Windows PCI functions, requires
+actual dxdiag XML, reparses Universal source reports against their bytes,
+and packages the Windows tools in SDK `0.5.0-dev`. Final local verification
+ran 119 tests with one optional Torch skip and 18 Phase 5B tests; all
+executed checks passed, including both synthetic PowerShell cases.

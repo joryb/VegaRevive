@@ -4,14 +4,14 @@
   "phase5": {
     "command": "VEGAREVIVE_UPP_SOURCE=/tmp/vegarevive-phase3-upp bash scripts/verify-phase5.sh",
     "exit_code": 0,
-    "tests_run": 118,
+    "tests_run": 119,
     "skipped": 1,
     "status": "PASS"
   },
   "phase5b": {
     "command": "PATH=POWERSHELL_7_7_0:$PATH bash scripts/verify-phase5b.sh",
     "exit_code": 0,
-    "tests_run": 17,
+    "tests_run": 18,
     "skipped": 0,
     "synthetic_cim": "PASS",
     "status": "PASS"
@@ -28,5 +28,23 @@
     "package_sha256": "282c2cfa41e6257f6489c1891844217f86ebb614cf7ce9e133203ee6f994d11d"
   },
   "gpu_execution": "BLOCKED",
-  "firmware_writes": "NOT_RUN"
+  "firmware_writes": "NOT_RUN",
+  "first_pushed_revision": "1a1164547497c9fd038680524450d93036bceb06",
+  "first_pushed_clean_clone": {
+    "status": "PASS",
+    "tests_run": 118,
+    "skipped": 22,
+    "scope": "no ROMs, UPP checkout or Torch environment",
+    "phase5b_tests": 17,
+    "synthetic_cim": "PASS"
+  },
+  "github_first_run": {
+    "url": "https://github.com/joryb/VegaRevive/actions/runs/47123840202",
+    "status": "PASS",
+    "jobs": [
+      "linux-offline",
+      "windows-diagnostics"
+    ],
+    "scope": "hosted Linux offline tests and hosted Windows read-only diagnostics; no MI25 execution"
+  }
 }
