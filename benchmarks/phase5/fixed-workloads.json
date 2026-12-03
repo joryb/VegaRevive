@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "scope": "prepared numerical and inference workloads",
+  "workloads": [
+    {"id":"hip-fp32","command":["hip/run-smoke.sh","HIP_INDEX","PCI_BDF"],"elements":1048576,"architecture":"gfx900","status":"BLOCKED"},
+    {"id":"blas-fp32","command":["python3","-m","rocm.lab","validate-device","HIP_LAB","--hip-index","HIP_INDEX","--pci","PCI_BDF"],"requirements":["hip+hipblas profile"],"matrix_mnk":[64,96,32],"outputs_per_backend":6144,"status":"BLOCKED"},
+    {"id":"packed-fp16-q4","command":["NATIVE_OPS","HIP_INDEX","PCI_BDF"],"fp16_values":128,"q4_values":64,"status":"BLOCKED"},
+    {"id":"vulkan-fp32","command":["kernels/run-vulkan-probe.sh","PCI_BDF"],"elements":64,"status":"BLOCKED"},
+    {"id":"quantized-llama","command":["python3","-m","inference.llama_lab","MODEL_CACHE","--bin","LLAMA_BIN","--offline","--gpu-pci","PCI_BDF"],"model_lock":"inference/model-lock.json","precisions":["F16","Q4_0","Q5_0","Q8_0"],"status":"BLOCKED"},
+    {"id":"pytorch-operators","command":["python3","-m","rocm.torch_lab","verify","TORCH_LAB","--hip-index","HIP_INDEX","--pci","PCI_BDF"],"status":"BLOCKED"},
+    {"id":"bandwidth-host-device","status":"NOT_RUN","remaining":"Pinned HIP timed transfer and fault-aware collector"},
+    {"id":"device-device-rccl","status":"NOT_RUN","remaining":"Qualified two-device topology and actual collective correctness"},
+    {"id":"comfy-video","status":"NOT_RUN","remaining":"Small pinned complete model and native operators"}
+  ],
+  "measurements": [],
+  "runtime_power_targets_W":[150,175,200,250,300],
+  "power_target_validation":"NOT_RUN"
+}

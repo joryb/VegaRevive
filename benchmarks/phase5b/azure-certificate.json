@@ -1,0 +1,35 @@
+{
+  "scope": "static certificate metadata",
+  "pe": {
+    "machine": "0x8664",
+    "sections": 59,
+    "coff_timestamp": 1783733015,
+    "certificate": {
+      "offset": 99663872,
+      "bytes": 31248,
+      "revision": 512,
+      "kind": 2,
+      "sha256": "de646150f0871b606ebdf7ee1776293660d75be9adc6b6a249ece0ff0acf3f95",
+      "trust": "NOT_RUN"
+    },
+    "signature_trust": "NOT_RUN"
+  },
+  "openssl_exit": 0,
+  "certificate_subjects": [
+    "subject=C = GB, O = Sectigo Limited, CN = Sectigo Public Code Signing Root R46",
+    "issuer=C = GB, ST = Greater Manchester, L = Salford, O = Comodo CA Limited, CN = AAA Certificate Services",
+    "",
+    "subject=C = GB, O = Sectigo Limited, CN = Sectigo Public Code Signing CA R36",
+    "issuer=C = GB, O = Sectigo Limited, CN = Sectigo Public Code Signing Root R46",
+    "",
+    "subject=C = US, ST = California, O = Advanced Micro Devices, CN = Advanced Micro Devices",
+    "issuer=C = GB, O = Sectigo Limited, CN = Sectigo Public Code Signing CA R36",
+    ""
+  ],
+  "signature_trust": "NOT_RUN",
+  "rea_inspection": {
+    "status": "BLOCKED",
+    "reason": "fixed PKCS7 ASN.1 nesting depth 32 exceeded"
+  },
+  "target_sha256": "83e1cd3cb2c7e3ea94589f91ebc398c4709b6cd583c3932fec463af905cb6d5d"
+}

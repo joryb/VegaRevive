@@ -1,0 +1,16 @@
+{
+  "scope": "source ABI definitions",
+  "tag": "v2024.10.24",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/OpenCL-Headers/v2024.10.24/CL/cl.h",
+      "sha256": "3c51949c38bf9bca6dbe919a1f60727bad1ef4a7a321c6d530f7502ddc1fd706"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/KhronosGroup/OpenCL-Headers/v2024.10.24/CL/cl_ext.h",
+      "sha256": "7c096ab39eec245e07b30141cdd061773d23f17eac2a935bfb9e69e5a5adf586"
+    }
+  ],
+  "extension_reference": "https://registry.khronos.org/OpenCL/specs/unified/refpages/man/html/cl_khr_pci_bus_info.html",
+  "numerical_gpu_execution": "NOT_RUN"
+}

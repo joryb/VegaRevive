@@ -1,0 +1,127 @@
+{
+  "baseline": {
+    "scope": "synthetic",
+    "status": "PASS",
+    "restored": true,
+    "correct": true,
+    "policy_admitted": true,
+    "driver_faults": [],
+    "fingerprint": "simulation:mi25",
+    "workload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "limits": {
+      "power_W": 150,
+      "temperature_C": 80,
+      "clock_MHz": 1500
+    },
+    "samples": [
+      {
+        "throughput": 100,
+        "power_W": 100,
+        "temperature_C": 60,
+        "clock_MHz": 1100,
+        "correct": true,
+        "cooling_ok": true
+      },
+      {
+        "throughput": 100,
+        "power_W": 100,
+        "temperature_C": 60,
+        "clock_MHz": 1100,
+        "correct": true,
+        "cooling_ok": true
+      },
+      {
+        "throughput": 100,
+        "power_W": 100,
+        "temperature_C": 60,
+        "clock_MHz": 1100,
+        "correct": true,
+        "cooling_ok": true
+      }
+    ]
+  },
+  "trials": [
+    {
+      "scope": "synthetic",
+      "status": "PASS",
+      "restored": true,
+      "correct": true,
+      "policy_admitted": true,
+      "driver_faults": [],
+      "fingerprint": "simulation:mi25",
+      "workload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "limits": {
+        "power_W": 150,
+        "temperature_C": 80,
+        "clock_MHz": 1500
+      },
+      "samples": [
+        {
+          "throughput": 100,
+          "power_W": 90,
+          "temperature_C": 60,
+          "clock_MHz": 1100,
+          "correct": true,
+          "cooling_ok": true
+        },
+        {
+          "throughput": 100,
+          "power_W": 90,
+          "temperature_C": 60,
+          "clock_MHz": 1100,
+          "correct": true,
+          "cooling_ok": true
+        },
+        {
+          "throughput": 100,
+          "power_W": 90,
+          "temperature_C": 60,
+          "clock_MHz": 1100,
+          "correct": true,
+          "cooling_ok": true
+        }
+      ]
+    },
+    {
+      "scope": "synthetic",
+      "status": "PASS",
+      "restored": false,
+      "correct": true,
+      "policy_admitted": true,
+      "driver_faults": [],
+      "fingerprint": "simulation:mi25",
+      "workload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "limits": {
+        "power_W": 150,
+        "temperature_C": 80,
+        "clock_MHz": 1500
+      },
+      "samples": [
+        {
+          "throughput": 100,
+          "power_W": 90,
+          "temperature_C": 60,
+          "clock_MHz": 1100,
+          "correct": true,
+          "cooling_ok": true
+        },
+        {
+          "throughput": 100,
+          "power_W": 90,
+          "temperature_C": 60,
+          "clock_MHz": 1100,
+          "correct": true,
+          "cooling_ok": true
+        },
+        {
+          "throughput": 100,
+          "power_W": 90,
+          "temperature_C": 60,
+          "clock_MHz": 1100,
+          "correct": true,
+          "cooling_ok": true
+        }
+      ]
+    }
+  ]
+}

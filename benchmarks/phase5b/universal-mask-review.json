@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "mode": "UNIVERSAL-DISPLAY",
+  "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+  "donor_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+  "identity_policy": "retain native 1002:6860",
+  "proposals": [
+    {
+      "field": "displayobjectinfo/supported_devices",
+      "offset": 37952,
+      "length": 2,
+      "revision": [
+        1,
+        4
+      ],
+      "donor_revision": [
+        1,
+        4
+      ],
+      "original_bytes": "0000",
+      "replacement_bytes": "c80e",
+      "classification": "REJECTED",
+      "reason": "mask alone lacks validated paths, encoder, AUX and board routing",
+      "windows_behavior": "UNKNOWN",
+      "linux_behavior": "UNKNOWN",
+      "apply_enabled": false,
+      "evidence": "firmware/analysis/phase3/rea-gop-followup.json"
+    }
+  ],
+  "minimum_proven_changes": [],
+  "qualification": "BLOCKED",
+  "flashable": false,
+  "hardware_tests": [
+    "signed native matching package",
+    "driver initialization",
+    "headless device correctness",
+    "Linux regression",
+    "physical display if requested",
+    "SPI recovery"
+  ],
+  "rollback": "Input bytes retained; proposed mask reversal uses the recorded original bytes.",
+  "parent_manifest_sha256": "52cda6fc925dcdfd3ae87c724488c6fe45958b9923731ebf07f872aa3b573fae",
+  "scope": "summary excerpt; full manifest reproduced by firmware.universal CLI"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "read_only_opencl_inventory",
+  "devices": [],
+  "physical_gpu_execution": "NOT_RUN"
+}

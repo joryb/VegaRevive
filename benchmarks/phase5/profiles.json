@@ -1,0 +1,92 @@
+[
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "b8d7cb4f8eed9941987748ebed04974002e093b36bd3ca9dc1c74557d2ff3629",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "STOCK",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "3e452626a338dc0d360b9b21073ed4b7345c0f6918711838745bdf185808ee69",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "COMPUTE-ECO",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "ce8a1d2cb93e43f33cbee607449d351898d6836edc24f5da903c54ef97359741",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "COMPUTE-BALANCED",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "72a1c8c0e70c6a0068fe3a2e48cf43d26cb3c4039a9f1f80917895172791ecc9",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "COMPUTE-PERFORMANCE",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "e893d0a5924951ad229822f38e930818cccfffb02f55b8fba52feaa2b4639d42",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "COMPUTE-HEADLESS",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "5ce9127d81c80248f89f7f18389cd6029156d9b36d0808be9bc00c78d082a722",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "COMPUTE-MULTI-GPU",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "a6d9e87c5fdc001d23a6c9b8c840a64589a90a1f49699b88959f4ca89da082f8",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "UNIVERSAL-NATIVE",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "c17e81d890d5325bacc99b984373c750da6b054eab611795306760a5d65010a4",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "UNIVERSAL-COMPUTE",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "d0abbb37e43e3071a8b8572dd504b158cc55c1b29a92712a124f3cc357c398ab",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "UNIVERSAL-DISPLAY",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  },
+  {
+    "board_restriction": "D05133 community reference",
+    "manifest_sha256": "4ba075bf69f1565844ee702346029f7012e1fe30a062a959450734b38a6048a0",
+    "preview_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "profile": "UNIVERSAL-MULTI",
+    "qualification_status": "BLOCKED",
+    "round_trip": "PASS",
+    "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+  }
+]

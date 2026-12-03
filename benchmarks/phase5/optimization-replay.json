@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "synthetic",
+  "hardware_certification": "NOT_RUN",
+  "objective": "efficiency",
+  "ranking": [
+    {
+      "index": 0,
+      "score": 1.1111111111111112,
+      "metrics": {
+        "throughput": 100,
+        "efficiency": 1.1111111111111112,
+        "min_power": -90,
+        "stability": 1.0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "index": 1,
+      "status": "FAIL",
+      "reason": "measurement, policy, scope or identity gate"
+    }
+  ],
+  "selection": 0
+}

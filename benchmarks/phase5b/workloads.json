@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "identical_input_sources": [
+    "inference/model-lock.json",
+    "kernels/vulkan_probe.comp",
+    "hip/gfx900_smoke.cpp"
+  ],
+  "windows": [
+    {
+      "api": "Vulkan",
+      "status": "NOT_RUN",
+      "procedure": "Build the existing C++ Vulkan numerical probe and require the observed device PCI identity."
+    },
+    {
+      "api": "OpenCL",
+      "status": "NOT_RUN",
+      "implementation": "compute/opencl_probe.py",
+      "command": [
+        "python",
+        "-m",
+        "compute.opencl_probe",
+        "--pci",
+        "PCI_BDF"
+      ],
+      "elements": 64,
+      "identity_requirement": "AMD GPU with cl_khr_pci_bus_info at the exact requested BDF",
+      "cpu_fallback": "explicit --cpu-fixture only",
+      "host_inventory": "opencl-host-inventory.json"
+    },
+    {
+      "api": "DirectX11/12",
+      "status": "NOT_RUN",
+      "procedure": "Record dxdiag feature levels before a device-bound numerical workload."
+    },
+    {
+      "api": "DirectML/ONNX",
+      "status": "NOT_RUN",
+      "procedure": "Require execution-provider profiling and GPU correctness, reject CPU fallbacks."
+    },
+    {
+      "api": "llama.cpp Vulkan",
+      "status": "NOT_RUN",
+      "model_lock": "inference/model-lock.json"
+    },
+    {
+      "api": "Blender",
+      "status": "NOT_RUN",
+      "procedure": "Check actual available device backend and kernel architecture."
+    },
+    {
+      "api": "image/video",
+      "status": "BLOCKED",
+      "procedure": "Operator and capacity qualification before model execution."
+    }
+  ],
+  "performance_results": [],
+  "windows_hip_rocm": "NOT_RUN"
+}

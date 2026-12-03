@@ -1,0 +1,9 @@
+{
+  "scope": "read_only_pci_inventory",
+  "status": "BLOCKED",
+  "devices": [],
+  "resource_overlap_candidates": [],
+  "relationships": [],
+  "multi_gpu_execution": "NOT_RUN",
+  "shared_allocation": false
+}

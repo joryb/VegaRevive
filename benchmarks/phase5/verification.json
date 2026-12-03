@@ -1,0 +1,32 @@
+{
+  "scope": "local offline and synthetic verification",
+  "base_commit": "3c24dda33349afa41c1820fc7e87a812ed1d40fc",
+  "phase5": {
+    "command": "VEGAREVIVE_UPP_SOURCE=/tmp/vegarevive-phase3-upp bash scripts/verify-phase5.sh",
+    "exit_code": 0,
+    "tests_run": 118,
+    "skipped": 1,
+    "status": "PASS"
+  },
+  "phase5b": {
+    "command": "PATH=POWERSHELL_7_7_0:$PATH bash scripts/verify-phase5b.sh",
+    "exit_code": 0,
+    "tests_run": 17,
+    "skipped": 0,
+    "synthetic_cim": "PASS",
+    "status": "PASS"
+  },
+  "phase2_report_replay": {
+    "command": "VEGAREVIVE_UPP_SOURCE=/tmp/vegarevive-phase3-upp bash scripts/verify-phase2.sh",
+    "status": "PASS",
+    "reports_byte_identical": 4
+  },
+  "pro_external_extractor_reinspection": {
+    "status": "PASS",
+    "files": 159,
+    "infs": 14,
+    "package_sha256": "282c2cfa41e6257f6489c1891844217f86ebb614cf7ce9e133203ee6f994d11d"
+  },
+  "gpu_execution": "BLOCKED",
+  "firmware_writes": "NOT_RUN"
+}

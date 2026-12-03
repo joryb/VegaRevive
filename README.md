@@ -1,13 +1,16 @@
 # VegaRevive
 
 VegaRevive develops a native Vega 10 compute stack and firmware research
-tools for the AMD Instinct MI25. Phase 3 adds an offline firmware graph and
-editor, isolated Ubuntu 24.04 HIP and Vulkan validation, and synthetic
-runtime tuning. The physical validation queue begins with an unmodified
-MI25 and a verified SPI backup.
+tools for the AMD Instinct MI25. Phase 5 adds source-bound research profiles,
+dependency validation, Windows driver package inspection and cross-platform
+qualification preparation to the existing isolated Ubuntu 24.04 compute SDK.
+Runtime optimization is exercised with synthetic devices. Physical GPU
+execution and Windows compatibility remain unqualified. The physical
+validation queue begins with an unmodified MI25 and verified SPI backup.
 
 ```sh
-./scripts/verify-phase3.sh
+./scripts/verify-phase5.sh
+./scripts/verify-phase5b.sh
 python3 -m validation.hardware discover
 python3 -m control list
 python3 -m dashboard
@@ -89,3 +92,21 @@ The experimental SDK carries version-pinned runtime acquisition, a
 native gfx900 HIP microkernel build and an attended qualification path.
 Use the [Phase 4 runbook](docs/PHASE4.md) for deployment and validation,
 and the [coverage matrix](docs/phase4-coverage.json) for remaining work.
+
+## Phase 5A and Phase 5B
+
+Phase 5A adds deterministic research profiles, firmware dependency checks,
+optimization evidence evaluation and platform readiness. Phase 5B adds
+bounded Windows driver inspection, native-ID compatibility research,
+Universal firmware planning and read-only PowerShell diagnostics.
+
+```sh
+bash scripts/verify-phase5.sh
+bash scripts/verify-phase5b.sh
+python3 -m firmware.research graph ROM --module powerplay --format markdown
+python3 -m drivers.windows report
+python3 -m validation.research_queue windows
+python3 -m validation.readiness
+```
+
+[Phase 5A report](docs/PHASE5_REPORT.md) · [Phase 5B report](docs/PHASE5B_REPORT.md)

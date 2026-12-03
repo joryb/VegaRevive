@@ -90,3 +90,32 @@ display-device-mask gate. It also bound the EDID fetch to the hardware
 I²C and DisplayPort AUX ATOM slots, whose command bytes match across both
 ROM references. Actual D05133 display routing and link behavior, and the
 separate UMC PHY bit, remain unresolved. [Firmware evidence](docs/FIRMWARE_ANALYSIS.md)
+
+## Phase 5A and Phase 5B
+
+Reconciled the clean Phase 4 checkout with GitHub and the original main
+reference before creating phase-5. The baseline verification ran 101
+tests with one explicit optional-environment skip.
+
+Added source-bound research profiles, deterministic reversible manifest
+verification, dependency and revision checking, Universal lane planning,
+recorded optimization evaluation, multi-card platform readiness and
+qualification queues. The dashboard exposes read-only research history,
+firmware branches, qualification, optimization and imported Windows data.
+
+Inspected original AMD PRO 26.Q1 pre-RDNA and Microsoft Azure MI25 MR5
+packages. The observed matching IDs are 6861 REV_00 and 686C REV_00
+respectively. Neither inspected set names native 6860. Bare-metal Windows
+initialization and any minimum firmware solution remain unknown.
+
+PowerShell syntax and synthetic CIM diagnostics passed locally. Physical
+Windows and Linux GPU operation, measured workload optimization and
+cross-platform profile qualification remain BLOCKED or NOT_RUN. See the
+Phase 5 reports for actual scope and remaining Phase 1–5 work.
+
+Phase 5 review fixed transitive dependency expansion and unknown-byte
+coverage, malformed qualification and optimizer records, repeated PCI ID
+components and a Windows dashboard import dependency. Added an explicit
+OpenCL device-bound numerical probe. Host enumeration returned zero
+OpenCL devices, so numerical execution is BLOCKED. The persistent Phase 5
+ledger retains partial offline tasks and physical blockers separately.

@@ -39,3 +39,10 @@ if __name__ == "__main__":
         raise ValueError("Phase 2 coverage must include all 25 sections")
     implementation = validate("docs/phase3-tasks.json", "tasks")
     print(f"Validated {len(baseline)} Phase 2 coverage rows and {len(implementation)} Phase 3 tasks.")
+    if (ROOT / "docs/phase5-tasks.json").is_file():
+        phase5 = validate("docs/phase5-tasks.json", "tasks")
+        expected = {"5": set(range(14)), "5B": set(range(1, 22))}
+        for phase, sections in expected.items():
+            if {r["section"] for r in phase5 if r["phase"] == phase} != sections:
+                raise ValueError(f"Phase {phase} coverage is incomplete")
+        print(f"Validated {len(phase5)} Phase 5A/5B task rows.")

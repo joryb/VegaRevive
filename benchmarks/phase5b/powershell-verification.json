@@ -1,0 +1,8 @@
+{
+  "version": "7.7.0",
+  "archive_sha256": "c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb",
+  "publisher_asset_digest": "sha256:c89d9c682d2c403dfe726f3df948e359675235a5bd6fab535776de69729ca0cb",
+  "script_syntax": "PASS",
+  "synthetic_CIM": "PASS",
+  "target_windows_execution": "NOT_RUN"
+}

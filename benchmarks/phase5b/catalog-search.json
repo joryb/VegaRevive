@@ -1,0 +1,8 @@
+{
+  "scope": "publisher index observation; not exhaustive package inspection",
+  "query": "PCI\\VEN_1002&DEV_6860",
+  "url": "https://www.catalog.update.microsoft.com/Search.aspx?q=PCI%5CVEN_1002%26DEV_6860",
+  "response_sha256": "f445f0fa2354c01234ac6f108e7c3df37a8fe49f650601eb82d1f038f80f2aa5",
+  "observed_result": "No results for this exact query",
+  "all_signed_native_packages_available": "UNKNOWN"
+}

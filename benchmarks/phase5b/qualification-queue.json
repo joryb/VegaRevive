@@ -1,0 +1,448 @@
+{
+  "platform": "windows",
+  "records": [
+    {
+      "id": "board",
+      "status": "BLOCKED",
+      "required_scope": "physical_board",
+      "prerequisites": [],
+      "procedure": "Record exact physical board identifiers",
+      "reasons": [
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "backup",
+      "status": "BLOCKED",
+      "required_scope": "triple_spi_read",
+      "prerequisites": [
+        "board"
+      ],
+      "procedure": "Independent original SPI and recovery evidence",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "pcie",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "backup"
+      ],
+      "procedure": "Enumerate PnP IDs, PCI resources and BDF",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "driver_match",
+      "status": "BLOCKED",
+      "required_scope": "static_package",
+      "prerequisites": [
+        "pcie"
+      ],
+      "procedure": "Signed package INF matches the observed hardware IDs",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "driver_install",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "driver_match"
+      ],
+      "procedure": "Operator installs an unmodified signed candidate",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "driver_init",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "driver_install"
+      ],
+      "procedure": "Device has no configuration error and driver starts",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "wddm",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "driver_init"
+      ],
+      "procedure": "Read dxdiag WDDM and feature levels when applicable",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "vram",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "driver_init"
+      ],
+      "procedure": "Allocate and verify device-local buffers",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "vulkan",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "vram"
+      ],
+      "procedure": "Selected GPU produces correct fixed outputs",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "opencl",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "vram"
+      ],
+      "procedure": "Selected GPU produces correct fixed outputs",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "directx",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "wddm"
+      ],
+      "procedure": "DirectX execution and correctness",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "minidp",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "wddm"
+      ],
+      "procedure": "Physical monitor, EDID, hot-plug and boot display",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "stability",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "vulkan",
+        "opencl"
+      ],
+      "procedure": "Sustained workload and Event Log monitoring",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "linux_regression",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "stability"
+      ],
+      "procedure": "Native Linux correctness with same original ROM",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "secondary",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "linux_regression"
+      ],
+      "procedure": "Independent diagnostic GPU and MI25",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "multi",
+      "status": "BLOCKED",
+      "required_scope": "multi_gpu",
+      "prerequisites": [
+        "secondary"
+      ],
+      "procedure": "One to four individually qualified devices",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "universal",
+      "status": "BLOCKED",
+      "required_scope": "windows_gpu",
+      "prerequisites": [
+        "multi",
+        "backup"
+      ],
+      "procedure": "Both operating systems and approved compatibility changes",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    }
+  ],
+  "qualification": "BLOCKED",
+  "firmware_or_runtime_write_authority": false
+}

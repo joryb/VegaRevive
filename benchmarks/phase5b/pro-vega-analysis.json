@@ -1,0 +1,456 @@
+{
+  "id": "pro-vega",
+  "package_sha256": "282c2cfa41e6257f6489c1891844217f86ebb614cf7ce9e133203ee6f994d11d",
+  "download_url": "https://drivers.amd.com/drivers/prographics/amd-software-pro-edition-26.q1-win11-vega-polaris.exe",
+  "source": "https://www.amd.com/en/resources/support-articles/release-notes/RN-PRO-WIN-26-Q1.html",
+  "publisher_scope": "Windows 10/11 x64, pre-RDNA professional",
+  "inf_findings": [
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/u0197745.inf",
+      "metadata": {
+        "signature": "\"$Windows NT$\"",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{4D36E968-E325-11CE-BFC1-08002BE10318}",
+        "class": "Display",
+        "driverver": "12/11/2025, 31.0.21924.61",
+        "catalogfile": "u0197745.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "ATI.Mfg",
+          "decorations": [
+            "NTamd64.10.0.1..16299",
+            "NTamd64.10.0.1",
+            "NTamd64.6.0.1",
+            "NTamd64.6.1.1",
+            "NTamd64.6.2.1",
+            "NTamd64.6.3.1"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "section": "ati.mfg.ntamd64.10.0.1..16299",
+          "line": 156,
+          "description": "\"Radeon (TM) Pro WX 9100\"",
+          "install_section": "ati2mtag_R7500",
+          "hardware_ids": [
+            "PCI\\VEN_1002&DEV_6861&REV_00"
+          ]
+        },
+        {
+          "section": "ati.mfg.ntamd64.10.0.1..16299",
+          "line": 157,
+          "description": "\"Radeon Pro SSG\"",
+          "install_section": "ati2mtag_R7500",
+          "hardware_ids": [
+            "PCI\\VEN_1002&DEV_6862&REV_00"
+          ]
+        },
+        {
+          "section": "ati.mfg.ntamd64.10.0.1..16299",
+          "line": 158,
+          "description": "\"Radeon Vega Frontier Edition\"",
+          "install_section": "ati2mtag_R7500",
+          "hardware_ids": [
+            "PCI\\VEN_1002&DEV_6863&REV_00"
+          ]
+        },
+        {
+          "section": "ati.mfg.ntamd64.10.0.1..16299",
+          "line": 159,
+          "description": "\"Radeon Pro V340\"",
+          "install_section": "ati2mtag_R7500",
+          "hardware_ids": [
+            "PCI\\VEN_1002&DEV_6864&REV_03"
+          ]
+        },
+        {
+          "section": "ati.mfg.ntamd64.10.0.1..16299",
+          "line": 160,
+          "description": "\"Radeon Pro Vega 56\"",
+          "install_section": "ati2mtag_R7500",
+          "hardware_ids": [
+            "PCI\\VEN_1002&DEV_6867&REV_00"
+          ]
+        },
+        {
+          "section": "ati.mfg.ntamd64.10.0.1..16299",
+          "line": 161,
+          "description": "\"Radeon (TM) PRO WX 8200\"",
+          "install_section": "ati2mtag_R7500",
+          "hardware_ids": [
+            "PCI\\VEN_1002&DEV_6868&REV_00"
+          ]
+        },
+        {
+          "section": "ati.mfg.ntamd64.10.0.1..16299",
+          "line": 162,
+          "description": "\"Radeon RX Vega\"",
+          "install_section": "ati2mtag_R7500",
+          "hardware_ids": [
+            "PCI\\VEN_1002&DEV_687F&REV_01"
+          ]
+        }
+      ],
+      "services": [
+        {
+          "section": "ati2mtag_renoir.services",
+          "line": 1057,
+          "key": "AddService",
+          "value": "amdwddmg, 0x00000002, ati2mtag_KMD_DS, R300_EventLog_Inst"
+        },
+        {
+          "section": "ati2mtag_renoir.services",
+          "line": 1058,
+          "key": "AddService",
+          "value": "AMD External Events Utility, 0x00000800, Ati2evxx_Generic_Service_Inst, Ati2evxx_EventLog_Inst, APPLICATION, ATIeRecord"
+        },
+        {
+          "section": "ati2mtag_cezanne.services",
+          "line": 1061,
+          "key": "AddService",
+          "value": "amdwddmg, 0x00000002, ati2mtag_KMD_DS, R300_EventLog_Inst"
+        },
+        {
+          "section": "ati2mtag_cezanne.services",
+          "line": 1062,
+          "key": "AddService",
+          "value": "AMD External Events Utility, 0x00000800, Ati2evxx_Generic_Service_Inst, Ati2evxx_EventLog_Inst, APPLICATION, ATIeRecord"
+        },
+        {
+          "section": "ati2mtag_polaris12.services",
+          "line": 1065,
+          "key": "AddService",
+          "value": "amdwddmg, 0x00000002, ati2mtag_KMD_DS, R300_EventLog_Inst"
+        },
+        {
+          "section": "ati2mtag_polaris12.services",
+          "line": 1066,
+          "key": "AddService",
+          "value": "AMD External Events Utility, 0x00000800, Ati2evxx_Generic_Service_Inst, Ati2evxx_EventLog_Inst, APPLICATION, ATIeRecord"
+        },
+        {
+          "section": "ati2mtag_polaris11.services",
+          "line": 1069,
+          "key": "AddService",
+          "value": "amdwddmg, 0x00000002, ati2mtag_KMD_DS, R300_EventLog_Inst"
+        },
+        {
+          "section": "ati2mtag_polaris11.services",
+          "line": 1070,
+          "key": "AddService",
+          "value": "AMD External Events Utility, 0x00000800, Ati2evxx_Generic_Service_Inst, Ati2evxx_EventLog_Inst, APPLICATION, ATIeRecord"
+        },
+        {
+          "section": "ati2mtag_polaris10.services",
+          "line": 1073,
+          "key": "AddService",
+          "value": "amdwddmg, 0x00000002, ati2mtag_KMD_DS, R300_EventLog_Inst"
+        },
+        {
+          "section": "ati2mtag_polaris10.services",
+          "line": 1074,
+          "key": "AddService",
+          "value": "AMD External Events Utility, 0x00000800, Ati2evxx_Generic_Service_Inst, Ati2evxx_EventLog_Inst, APPLICATION, ATIeRecord"
+        },
+        {
+          "section": "ati2mtag_r7500.services",
+          "line": 1077,
+          "key": "AddService",
+          "value": "amdwddmg, 0x00000002, ati2mtag_KMD_DS, R300_EventLog_Inst"
+        },
+        {
+          "section": "ati2mtag_r7500.services",
+          "line": 1078,
+          "key": "AddService",
+          "value": "AMD External Events Utility, 0x00000800, Ati2evxx_Generic_Service_Inst, Ati2evxx_EventLog_Inst, APPLICATION, ATIeRecord"
+        },
+        {
+          "section": "ati2mtag_vega12.services",
+          "line": 1081,
+          "key": "AddService",
+          "value": "amdwddmg, 0x00000002, ati2mtag_KMD_DS, R300_EventLog_Inst"
+        },
+        {
+          "section": "ati2mtag_vega12.services",
+          "line": 1082,
+          "key": "AddService",
+          "value": "AMD External Events Utility, 0x00000800, Ati2evxx_Generic_Service_Inst, Ati2evxx_EventLog_Inst, APPLICATION, ATIeRecord"
+        },
+        {
+          "section": "ati2mtag_vega20.services",
+          "line": 1085,
+          "key": "AddService",
+          "value": "amdwddmg, 0x00000002, ati2mtag_KMD_DS, R300_EventLog_Inst"
+        },
+        {
+          "section": "ati2mtag_vega20.services",
+          "line": 1086,
+          "key": "AddService",
+          "value": "AMD External Events Utility, 0x00000800, Ati2evxx_Generic_Service_Inst, Ati2evxx_EventLog_Inst, APPLICATION, ATIeRecord"
+        },
+        {
+          "section": "ati2mtag_legacy.services",
+          "line": 1089,
+          "key": "AddService",
+          "value": ",0x00000002"
+        }
+      ]
+    }
+  ],
+  "matches": {
+    "6860": [],
+    "6861": [
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/u0197745.inf",
+        "section": "ati.mfg.ntamd64.10.0.1..16299",
+        "line": 156,
+        "description": "\"Radeon (TM) Pro WX 9100\"",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      }
+    ],
+    "686C": []
+  },
+  "key_binaries": [
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/amdkmdag.sys",
+      "bytes": 106659856,
+      "sha256": "0e6934af190259e85ea267a35ffa170a93543ae13acaf9eb3d242856d3015c55",
+      "pe": {
+        "machine": "0x8664",
+        "sections": 59,
+        "coff_timestamp": 1765486222,
+        "certificate": {
+          "offset": 106628608,
+          "bytes": 31248,
+          "revision": 512,
+          "kind": 2,
+          "sha256": "552c9e3ba532343eaaef1f638eb922e5495cc79de4274dfeb5978c255f4a57ca",
+          "trust": "NOT_RUN"
+        },
+        "signature_trust": "NOT_RUN"
+      }
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/amdvlk64.dll",
+      "bytes": 95470608,
+      "sha256": "5fc5732a94b8b8f2426b6abf98a75e992fd42fa2979a3b12e1552f07f81a7028",
+      "pe": {
+        "machine": "0x8664",
+        "sections": 7,
+        "coff_timestamp": 1765486558,
+        "certificate": {
+          "offset": 95439360,
+          "bytes": 31248,
+          "revision": 512,
+          "kind": 2,
+          "sha256": "7fbbc73ae7b9026c651375193fd5fd853643fb3b66d166ffa266262d1edcf319",
+          "trust": "NOT_RUN"
+        },
+        "signature_trust": "NOT_RUN"
+      }
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/aticfx64.dll",
+      "bytes": 1838080,
+      "sha256": "e2ae7fe60def3f160906173dc8ef5f011f815ed7794a94a9f144f8523f153fa3",
+      "pe": {
+        "machine": "0x8664",
+        "sections": 7,
+        "coff_timestamp": 1765485394,
+        "certificate": {
+          "offset": 1775104,
+          "bytes": 62976,
+          "revision": 512,
+          "kind": 2,
+          "sha256": "c78aecea4fab4d5bd409a9bd7ad8310da9642b3a9e35fd9733e3470b27aae96c",
+          "trust": "NOT_RUN"
+        },
+        "signature_trust": "NOT_RUN"
+      }
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdocl/amdocl64.dll",
+      "bytes": 16506896,
+      "sha256": "800a2be90d8794b5f57151b766b299533e187b5da3ec207e3f070ab5ee25e182",
+      "pe": {
+        "machine": "0x8664",
+        "sections": 6,
+        "coff_timestamp": 1764703354,
+        "certificate": {
+          "offset": 16475648,
+          "bytes": 31248,
+          "revision": 512,
+          "kind": 2,
+          "sha256": "ed9d0a80eadbafd5688dea531affa1e8972869fa57648c4f7d673ab71b80ae4e",
+          "trust": "NOT_RUN"
+        },
+        "signature_trust": "NOT_RUN"
+      }
+    }
+  ],
+  "included_firmware": [
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_10_sy1_10.bin",
+      "bytes": 373296,
+      "sha256": "8696b1c3952a7ba6fa58497b4c5a38b3bb2ee7c53369aef3d580bd86fd623f23",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_20_sy1_20.bin",
+      "bytes": 373296,
+      "sha256": "c1e25b983f0ed64621d448263b5a6b1638d97f3cfc9c21c736ca301f6bafbd49",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_30_sy1_30.bin",
+      "bytes": 373296,
+      "sha256": "174f422d1888b0f12ce16f509cf31cf751c557624eb4a2e45c2e99ea00f0ff82",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_40_sy1_40.bin",
+      "bytes": 373296,
+      "sha256": "65d3532608fd7ef591f5748927318aa291f8a16d9addfedf617bc2ff8fbbe082",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_50_sy1_50.bin",
+      "bytes": 373296,
+      "sha256": "3e6ddc01fd90203b4e5770126727c9b9626f44a6b0b5bc5f35f7497066aab629",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_60_sy1_60.bin",
+      "bytes": 373296,
+      "sha256": "05141d10a1c55f4ea49090c5b1c9a4f7d54ae9a5db8a4db6f60d2789a9036825",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_70_sy1_70.bin",
+      "bytes": 373296,
+      "sha256": "4fe9e51115b4db5cd024db40c5850302a1f5f32a92fd99719c601a49ce7e4756",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_80_sy1_80.bin",
+      "bytes": 373296,
+      "sha256": "c865948eb7c35e16f360419cf2621b6c6cda98a24d6795a90855900794a574d4",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx1_90_sy1_90.bin",
+      "bytes": 373296,
+      "sha256": "8ec6b810bcdc4fe0d376dfbd392ad02f2ddebe3d4d3fe89bff8068b0bea84aef",
+      "firmware_role": "UNKNOWN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/B025592/h9_easu_sx2_00_sy2_00.bin",
+      "bytes": 373296,
+      "sha256": "084942a2723ecdc8e4cf713a8ced91e8a19aa4e3f3bf6171db4f5db7cf7974da",
+      "firmware_role": "UNKNOWN"
+    }
+  ],
+  "catalogs": [
+    {
+      "path": "Packages/Drivers/Audio/ACPBtAfd/WT64A/amdacpbt.cat",
+      "bytes": 15443,
+      "sha256": "3c90b7de50c316f13f31375fbb239f24ef650867acde47e1045274e5dec12aab",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Audio/ACPBus/WT64A/amdacpbusext/amdacpbusext.cat",
+      "bytes": 12448,
+      "sha256": "fac0d58baf6c69eb37fcaf6b8a78e278f767b73e7097251feebef5b78201d4db",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Audio/ACPBus2/WT64A/amdacpbusext/amdacpbusext.cat",
+      "bytes": 12448,
+      "sha256": "fac0d58baf6c69eb37fcaf6b8a78e278f767b73e7097251feebef5b78201d4db",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Audio/HDMI/WT64A/atihdwt6.cat",
+      "bytes": 15021,
+      "sha256": "4850bddd6b620a6d63603e643402eef45adfd0ee31d31218988ea55b7eaeb8d9",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Audio/SAFD/WT64A/amdsafd.cat",
+      "bytes": 12580,
+      "sha256": "18eb7406386bf3a97cedb16b30cb1f046d2da41d6c202f08d8a459b4ac0f1856",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdafd/amdafd.cat",
+      "bytes": 11046,
+      "sha256": "de8dcad947aa351fc686be69da986e41b739cf543cf4adb81f515eb372cf7d7d",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdfdans/amdfdans.cat",
+      "bytes": 15367,
+      "sha256": "e74f3ec8d29a538e28037a15c2eca6a8adbf1d3028eb66494172c3a5cce889f5",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdfendr/amdfendr.cat",
+      "bytes": 12244,
+      "sha256": "8cd6aab1f05f24ac7846cfd12221ed07b83db8da93e3681cd0f6ca06c728f45b",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdocl/amdocl.cat",
+      "bytes": 49382,
+      "sha256": "0ae03661f7fb945d0fb20adf7212441047fee22e54e91bf056129bb2a0a9001e",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdpcibridge/amdpcibridgeextension.cat",
+      "bytes": 10956,
+      "sha256": "998501a77b6fdb887b1c85e3aba69b6d0c10cbb355511bd32ce81b53620f2ffb",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdwin/amdwin-u0197745.cat",
+      "bytes": 48632,
+      "sha256": "0697c8b740384b53f902c94f702dba97549490ae358cb1af8d4af57fddef893c",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/u0197745.cat",
+      "bytes": 3517740,
+      "sha256": "7394c9ce3cb6c7955c3fb4c0626ee67a3fe393f73fdcbe5d5a06cbecf5e4533a",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/RadeonLED/WT64A/amdusbledfd.cat",
+      "bytes": 10157,
+      "sha256": "2a9bb6e4dfa314f432df06e3f46ab3d34cf08a750e3940d193502923f7e974e0",
+      "catalog_signature_validation": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/SBDrv/AMDUCSI/WT64A/amducsi.cat",
+      "bytes": 11442,
+      "sha256": "ec4f5f7729efab6d898bf702d3d8283e2b8caaf953aa33fd7fde6871860f81e3",
+      "catalog_signature_validation": "NOT_RUN"
+    }
+  ],
+  "wddm": "UNKNOWN",
+  "signature_trust": "NOT_RUN",
+  "graphics_compute_api_execution": "NOT_RUN",
+  "physical_initialization": "BLOCKED",
+  "redistribution": "NOT_APPROVED; acquisition and local inspection only"
+}

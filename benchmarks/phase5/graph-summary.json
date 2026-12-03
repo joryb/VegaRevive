@@ -1,0 +1,63 @@
+{
+  "scope": "static field encoding and unresolved dependency inventory",
+  "references": [
+    {
+      "reference": "mi25",
+      "source_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "graph_sha256": "ddbdfa11a0d2f5190624a4b21b36db3161ed7e9326d4efffe672acb050244189",
+      "field_observations": {
+        "VERIFIED": 1058,
+        "INFERRED": 133,
+        "UNKNOWN": 123
+      },
+      "unresolved_dependencies": [
+        "asic_init",
+        "aux_hpd",
+        "board_power",
+        "core_clock",
+        "display_objects",
+        "display_phy",
+        "firmware_integrity",
+        "gop",
+        "minidp",
+        "pcb_routing",
+        "pci_chain",
+        "pci_identity",
+        "powerplay",
+        "smu_abi",
+        "thermal_protection",
+        "voltage_dependencies"
+      ],
+      "physical_qualification": "BLOCKED"
+    },
+    {
+      "reference": "wx9100",
+      "source_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "graph_sha256": "9ef1b49fe6b99de9b2e956a7537861170c0f4eafdc6d1b46f69a87e89c335c12",
+      "field_observations": {
+        "VERIFIED": 1299,
+        "INFERRED": 133,
+        "UNKNOWN": 139
+      },
+      "unresolved_dependencies": [
+        "asic_init",
+        "aux_hpd",
+        "board_power",
+        "core_clock",
+        "display_objects",
+        "display_phy",
+        "firmware_integrity",
+        "gop",
+        "minidp",
+        "pcb_routing",
+        "pci_chain",
+        "pci_identity",
+        "powerplay",
+        "smu_abi",
+        "thermal_protection",
+        "voltage_dependencies"
+      ],
+      "physical_qualification": "BLOCKED"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "native_id": "PCI\\VEN_1002&DEV_6860",
+  "stages": [
+    {
+      "id": "pci_enumeration",
+      "status": "BLOCKED",
+      "evidence": "physical Windows board pending"
+    },
+    {
+      "id": "conventional_inf",
+      "status": "FAIL",
+      "scope": "this inspected PRO 26.Q1 INF set",
+      "evidence": "pro-vega-analysis.json"
+    },
+    {
+      "id": "azure_inf",
+      "status": "FAIL",
+      "scope": "this NVv4 MI25 guest INF set matches 686C REV_00",
+      "evidence": "azure-mi25-analysis.json"
+    },
+    {
+      "id": "driver_init",
+      "status": "NOT_RUN",
+      "dependencies": [
+        "pci_enumeration",
+        "signed_matching_package"
+      ]
+    },
+    {
+      "id": "headless_compute",
+      "status": "NOT_RUN",
+      "dependencies": [
+        "driver_init",
+        "device_numerical_correctness"
+      ]
+    },
+    {
+      "id": "display",
+      "status": "NOT_RUN",
+      "dependencies": [
+        "driver_init",
+        "connector_routing",
+        "GOP_or_OS_display_init"
+      ]
+    },
+    {
+      "id": "universal",
+      "status": "BLOCKED",
+      "dependencies": [
+        "signed_matching_package",
+        "linux_regression",
+        "recovery",
+        "physical_trials"
+      ]
+    }
+  ],
+  "minimum_proven_firmware_changes": [],
+  "inf_modification": "invalidates catalog binding; new trusted signing required"
+}

@@ -1,0 +1,49 @@
+name: VegaRevive Phase 5
+on:
+  push:
+    branches: [phase-5]
+  pull_request:
+    branches: [phase-5]
+permissions:
+  contents: read
+jobs:
+  linux-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - run: bash scripts/verify-phase5.sh
+      - run: bash scripts/verify-phase5b.sh
+  windows-diagnostics:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Parse and test diagnostic scripts
+        shell: pwsh
+        run: |
+          $all = @()
+          Get-ChildItem windows/*.ps1 | ForEach-Object {
+            $tokens = $null
+            $errors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors)
+            $all += $errors
+          }
+          if ($all.Count) { throw ($all | Out-String) }
+          & tests/windows-diagnostics-smoke.ps1
+      - name: Collect read-only runner diagnostics
+        shell: pwsh
+        run: |
+          & windows/diagnose.ps1 -OutputPath "$env:RUNNER_TEMP/diagnostics.json"
+          $report = Get-Content "$env:RUNNER_TEMP/diagnostics.json" -Raw | ConvertFrom-Json
+          if ($report.hardware_qualification -ne "NOT_RUN") { throw "Unexpected qualification" }
+      - name: Verify portable Python imports and diagnostic import
+        shell: pwsh
+        run: |
+          python -m dashboard --help
+          python -m drivers.windows report > $null
+          python -c "from pathlib import Path; from control.platform import windows_report; r = windows_report(Path(r'$env:RUNNER_TEMP/diagnostics.json')); assert r['live'] is False; assert r['hardware_controls'] == 'BLOCKED'"

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "scope": "static Windows package research and synthetic diagnostic execution",
+  "offline_tooling": "PASS",
+  "physical_gpu_execution": "BLOCKED",
+  "windows_device_execution": "NOT_RUN",
+  "multi_gpu_execution": "NOT_RUN",
+  "firmware_writes": "NOT_RUN",
+  "hardware_qualified_profiles": [],
+  "remaining": [
+    "physical board and independent SPI",
+    "signed native Windows package and initialization",
+    "device numerical and sustained stability",
+    "multi-GPU transfers and workloads"
+  ],
+  "offline_completion": "PARTIAL",
+  "evidence_commands": [
+    "bash scripts/verify-phase5.sh",
+    "bash scripts/verify-phase5b.sh"
+  ]
+}

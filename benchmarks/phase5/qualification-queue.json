@@ -1,0 +1,318 @@
+{
+  "platform": "linux",
+  "records": [
+    {
+      "id": "board",
+      "status": "BLOCKED",
+      "required_scope": "physical_board",
+      "prerequisites": [],
+      "procedure": "Record D05133 identifiers and photos",
+      "reasons": [
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "cooling",
+      "status": "BLOCKED",
+      "required_scope": "physical_inspection",
+      "prerequisites": [
+        "board"
+      ],
+      "procedure": "Verify airflow and independent safe power",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "backup",
+      "status": "BLOCKED",
+      "required_scope": "triple_spi_read",
+      "prerequisites": [
+        "board",
+        "cooling"
+      ],
+      "procedure": "Three matching full SPI reads and external recovery",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "stock_boot",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "backup"
+      ],
+      "procedure": "Boot the original board image",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "pcie_bar",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "stock_boot"
+      ],
+      "procedure": "Check negotiated links, MMIO and resource errors",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "amdgpu",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "pcie_bar"
+      ],
+      "procedure": "Record initialized driver and faults",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "enumeration",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "amdgpu"
+      ],
+      "procedure": "Enumerate KFD and Vulkan against the same BDF",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "numerical",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "enumeration"
+      ],
+      "procedure": "Native gfx900 correctness on the selected device",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "stability",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "numerical"
+      ],
+      "procedure": "Sustained correctness and cooling",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "runtime",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "stability"
+      ],
+      "procedure": "Separately admitted reversible tuning",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "multi",
+      "status": "BLOCKED",
+      "required_scope": "multi_gpu",
+      "prerequisites": [
+        "stability"
+      ],
+      "procedure": "Qualify each physical card and transfers",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    },
+    {
+      "id": "experimental_firmware",
+      "status": "BLOCKED",
+      "required_scope": "physical_gpu",
+      "prerequisites": [
+        "runtime",
+        "backup"
+      ],
+      "procedure": "Independent authorization and regressions",
+      "reasons": [
+        "missing qualified prerequisite",
+        "matching physical evidence scope required",
+        "board, firmware and device identity required",
+        "evidence digest required",
+        "firmware digest invalid"
+      ],
+      "success_criteria": "All prerequisites pass, identity matches, and required evidence passes independent review.",
+      "failure_criteria": "Incorrect output, resource or driver fault, unavailable required evidence, or changed identity.",
+      "evidence_required": [
+        "board and device identity",
+        "original firmware SHA-256",
+        "test command and version",
+        "complete result and evidence SHA-256"
+      ],
+      "recovery": "Stop workload; retain evidence; use diagnostic GPU or independent original restore.",
+      "source": "operator-supplied evidence record; physical authenticity requires review"
+    }
+  ],
+  "qualification": "BLOCKED",
+  "firmware_or_runtime_write_authority": false
+}

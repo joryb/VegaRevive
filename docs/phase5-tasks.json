@@ -1,0 +1,604 @@
+{
+  "schema_version": 1,
+  "scope": "Phase 5A/5B offline evidence; partial tasks retain explicit blockers",
+  "tasks": [
+    {
+      "id": "VR-P5-00",
+      "phase": "5",
+      "section": 0,
+      "description": "Repository reconciliation",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase5.sh"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "None for baseline and preserved branch history.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-01",
+      "phase": "5",
+      "section": 1,
+      "description": "Advanced firmware reconstruction",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/parser/rom.py",
+        "firmware/knowledge.py",
+        "firmware/research.py"
+      ],
+      "tests": [
+        "tests/test_rom.py",
+        "tests/test_phase3_firmware.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "SMU admission, UMC PHY semantics and physical dependencies remain unknown.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-02",
+      "phase": "5",
+      "section": 2,
+      "description": "Firmware dependency graph",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/research.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Graph validation is offline; unresolved nodes block hardware qualification.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-03",
+      "phase": "5",
+      "section": 3,
+      "description": "Compute research profiles",
+      "status": "EXPERIMENTAL",
+      "source_files": [
+        "firmware/research.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Numeric operating envelopes and behavior require individually qualified hardware.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-04",
+      "phase": "5",
+      "section": 4,
+      "description": "Safe mutation manifests",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/research.py",
+        "firmware/powerplay_edit.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py",
+        "tests/test_phase3_firmware.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Encoding and byte reversal only. No production image authorization.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-05",
+      "phase": "5",
+      "section": 5,
+      "description": "Runtime-first optimization",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/trial.py",
+        "control/adapters.py",
+        "control/evaluate.py"
+      ],
+      "tests": [
+        "tests/test_phase3_runtime.py",
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Power-cap decreases only have a guarded write path. Other controls lack physical admission.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-06",
+      "phase": "5",
+      "section": 6,
+      "description": "Optimization evidence evaluation",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/evaluate.py",
+        "control/optimizer.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py",
+        "tests/test_phase3_runtime.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Synthetic replay passes. Physical workload trials and scaling efficiency remain unmeasured.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-07",
+      "phase": "5",
+      "section": 7,
+      "description": "Multi-GPU platform readiness",
+      "status": "PARTIAL",
+      "source_files": [
+        "validation/readiness.py",
+        "validation/topology.py"
+      ],
+      "tests": [
+        "tests/test_phase4.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Live sysfs collection is available. Physical P2P and firmware-dependent scaling remain untested.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-08",
+      "phase": "5",
+      "section": 8,
+      "description": "AI benchmark preparation",
+      "status": "PARTIAL",
+      "source_files": [
+        "compute/opencl_probe.py",
+        "kernels/gfx900_ops.cpp",
+        "rocm/lab.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py",
+        "tests/test_phase4.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Timed transfer, RCCL and complete image/video collectors remain incomplete.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-09",
+      "phase": "5",
+      "section": 9,
+      "description": "Read-only control center",
+      "status": "PARTIAL",
+      "source_files": [
+        "dashboard/__main__.py",
+        "dashboard/research.py",
+        "control/platform.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py",
+        "tests/test_phase3_runtime.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Imported Windows data and research rankings are available. Historical telemetry and jobs remain partial.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-10",
+      "phase": "5",
+      "section": 10,
+      "description": "Ordered hardware qualification",
+      "status": "PARTIAL",
+      "source_files": [
+        "validation/research_queue.py",
+        "validation/qualify.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py",
+        "tests/test_phase4.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Physical authenticity requires operator review and device execution. Some stages need more collectors.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-11",
+      "phase": "5",
+      "section": 11,
+      "description": "Evidence and reports",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase5.sh",
+        "scripts/validate-tracking.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "None for offline scoped reporting.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-12",
+      "phase": "5",
+      "section": 12,
+      "description": "Engineering regression gates",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase5.sh",
+        ".github/workflows/phase5.yml"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Hardware certification remains separate.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5-13",
+      "phase": "5",
+      "section": 13,
+      "description": "Offline completion criteria",
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/verify-phase5.sh"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5/STATUS.json",
+      "remaining_blockers": "Additional benchmark collectors and unresolved firmware behavior prevent claiming total completion.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-01",
+      "phase": "5B",
+      "section": 1,
+      "description": "Universal compatibility mission",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/universal.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Actual Windows initialization unknown.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-02",
+      "phase": "5B",
+      "section": 2,
+      "description": "Repository integration",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase5b.sh"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "None for independent Windows workstream.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-03",
+      "phase": "5B",
+      "section": 3,
+      "description": "Actual Windows blocker",
+      "status": "PARTIAL",
+      "source_files": [
+        "drivers/windows/inf.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Two package INF matching gaps verified. Physical failure location remains unknown.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-04",
+      "phase": "5B",
+      "section": 4,
+      "description": "Windows driver candidates",
+      "status": "PARTIAL",
+      "source_files": [
+        "drivers/windows/candidates.json",
+        "drivers/windows/acquire.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Azure and PRO inspected. Consumer, separate Server and Update Catalog packages remain uninspected.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-05",
+      "phase": "5B",
+      "section": 5,
+      "description": "Driver package inspection",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "drivers/windows/package.py",
+        "drivers/windows/inf.py",
+        "drivers/windows/__main__.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Static analysis only. Signature trust needs Windows and package licensing remains restrictive.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-06",
+      "phase": "5B",
+      "section": 6,
+      "description": "Native driver compatibility",
+      "status": "PARTIAL",
+      "source_files": [
+        "drivers/windows/inf.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "No proven signed native-ID package or bare-metal initialization.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-07",
+      "phase": "5B",
+      "section": 7,
+      "description": "Universal branch",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/branches/catalog.json",
+        "firmware/universal.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "All physical branch qualification blocked.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-08",
+      "phase": "5B",
+      "section": 8,
+      "description": "Selective compatibility planner",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/universal.py",
+        "firmware/research.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Mask-only proposal rejected. Minimum sufficient modification set remains unknown.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-09",
+      "phase": "5B",
+      "section": 9,
+      "description": "Four Universal modes",
+      "status": "EXPERIMENTAL",
+      "source_files": [
+        "firmware/research.py",
+        "firmware/universal.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Logical plans only. All modes require independent hardware trials.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-10",
+      "phase": "5B",
+      "section": 10,
+      "description": "Windows diagnostic collectors",
+      "status": "PARTIAL",
+      "source_files": [
+        "windows/diagnose.ps1",
+        "windows/validate.ps1",
+        "windows/driver-inspect.ps1"
+      ],
+      "tests": [
+        "tests/windows-diagnostics-smoke.ps1"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Native DXGI capacity, documented sensor providers and complete topology collection remain future work.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-11",
+      "phase": "5B",
+      "section": 11,
+      "description": "Windows workloads",
+      "status": "PARTIAL",
+      "source_files": [
+        "compute/opencl_probe.py",
+        "windows/benchmark.ps1"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "OpenCL probe implemented; DirectX/DirectML/full AI numerical collectors remain pending.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-12",
+      "phase": "5B",
+      "section": 12,
+      "description": "Cross-platform benchmarks",
+      "status": "PARTIAL",
+      "source_files": [
+        "compute/opencl_probe.py",
+        "kernels/vulkan_probe.cpp"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Fixed numerical definitions shared. Timed and sustained physical comparisons remain pending.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-13",
+      "phase": "5B",
+      "section": 13,
+      "description": "Cross-platform control center",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/platform.py",
+        "dashboard/__main__.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Read-only Windows imports work; live Windows telemetry providers remain unavailable.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-14",
+      "phase": "5B",
+      "section": 14,
+      "description": "Multi-GPU Windows",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "validation/research_queue.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "One to four actual cards, drivers and topology needed.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-15",
+      "phase": "5B",
+      "section": 15,
+      "description": "Recovery safety",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/patcher/__main__.py",
+        "firmware/research.py"
+      ],
+      "tests": [
+        "tests/test_rom.py",
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Board-specific recovery evidence required before any separate firmware experiment.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-16",
+      "phase": "5B",
+      "section": 16,
+      "description": "Windows qualification pipeline",
+      "status": "PARTIAL",
+      "source_files": [
+        "validation/research_queue.py",
+        "windows/validate.ps1"
+      ],
+      "tests": [
+        "tests/test_phase5.py",
+        "tests/windows-diagnostics-smoke.ps1"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Dependency evaluation exists; device numerical stages need target evidence.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-17",
+      "phase": "5B",
+      "section": 17,
+      "description": "Offline simulation",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "tests/test_phase5.py",
+        "tests/windows-diagnostics-smoke.ps1"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Synthetic results cannot confer physical certification.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-18",
+      "phase": "5B",
+      "section": 18,
+      "description": "Windows reports",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase5b.sh"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "None for scoped report generation.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-19",
+      "phase": "5B",
+      "section": 19,
+      "description": "Regression and integrity",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "drivers/windows/acquire.py",
+        "drivers/windows/package.py"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "No redistribution authority or package trust validation inferred.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-20",
+      "phase": "5B",
+      "section": 20,
+      "description": "Offline completion criteria",
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/verify-phase5b.sh"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Additional signed candidate analysis and native Windows collectors remain unfinished.",
+      "dependencies": []
+    },
+    {
+      "id": "VR-P5B-21",
+      "phase": "5B",
+      "section": 21,
+      "description": "Final engineering report",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase5b.sh"
+      ],
+      "tests": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": "benchmarks/phase5b/STATUS.json",
+      "remaining_blockers": "Physical findings remain explicitly blocked or not run.",
+      "dependencies": []
+    }
+  ]
+}
