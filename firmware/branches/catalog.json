@@ -34,21 +34,84 @@
       "reference_status": "verified_stock_mi25_base_required",
       "stage": "VR-5",
       "stage_status": "BLOCKED"
+    },
+    "universal": {
+      "label": "VegaRevive Universal",
+      "pci_id": "1002:6860",
+      "reference_sha256": null,
+      "reference_status": "native_physical_mi25_base_required",
+      "stage": "VR-5",
+      "stage_status": "BLOCKED"
     }
   },
   "modules": {
-    "gop": ["pci_chain", "pci_identity", "display_phy", "firmware_integrity"],
-    "minidp": ["display_objects", "display_phy", "aux_hpd", "asic_init", "pcb_routing"],
-    "powerplay": ["smu_abi", "board_power", "thermal_protection", "firmware_integrity"],
-    "core_clock": ["powerplay", "voltage_dependencies", "smu_abi"],
-    "hbm_clock": ["powerplay", "vram_module", "phy_init", "voltage_dependencies"],
-    "soc_clock": ["powerplay", "smu_abi", "voltage_dependencies"],
-    "voltage": ["powerplay", "vrm", "avfs", "e_fuses"],
-    "fan": ["pcb_routing", "fan_feedback", "verified_external_airflow"],
-    "thermal": ["sensors", "verified_external_airflow", "thermal_protection"],
-    "pcie": ["asic_init", "topology", "bar_resources"],
-    "identity": ["pci_chain", "asic_init", "driver_binding"],
-    "multi_gpu": ["pcie", "operating_system", "verified_external_airflow", "reset_isolation"]
+    "gop": [
+      "pci_chain",
+      "pci_identity",
+      "display_phy",
+      "firmware_integrity"
+    ],
+    "minidp": [
+      "display_objects",
+      "display_phy",
+      "aux_hpd",
+      "asic_init",
+      "pcb_routing"
+    ],
+    "powerplay": [
+      "smu_abi",
+      "board_power",
+      "thermal_protection",
+      "firmware_integrity"
+    ],
+    "core_clock": [
+      "powerplay",
+      "voltage_dependencies",
+      "smu_abi"
+    ],
+    "hbm_clock": [
+      "powerplay",
+      "vram_module",
+      "phy_init",
+      "voltage_dependencies"
+    ],
+    "soc_clock": [
+      "powerplay",
+      "smu_abi",
+      "voltage_dependencies"
+    ],
+    "voltage": [
+      "powerplay",
+      "vrm",
+      "avfs",
+      "e_fuses"
+    ],
+    "fan": [
+      "pcb_routing",
+      "fan_feedback",
+      "verified_external_airflow"
+    ],
+    "thermal": [
+      "sensors",
+      "verified_external_airflow",
+      "thermal_protection"
+    ],
+    "pcie": [
+      "asic_init",
+      "topology",
+      "bar_resources"
+    ],
+    "identity": [
+      "pci_chain",
+      "asic_init",
+      "driver_binding"
+    ],
+    "multi_gpu": [
+      "pcie",
+      "operating_system",
+      "verified_external_airflow",
+      "reset_isolation"
+    ]
   },
   "production_foundation": null
 }

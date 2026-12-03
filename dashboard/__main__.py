@@ -12,9 +12,10 @@ import secrets
 from threading import Lock
 from time import time
 
-from control.admission import bounded_bytes, regular_file, strict_json
 from control.simulation import SyntheticGPU
 from control.sysfs import ControlError, inventory
+from .research import snapshot as research_snapshot
+from control.platform import windows_report
 
 HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,6 +23,8 @@ HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
 <link rel="stylesheet" href="/style.css">
 <h1>VegaRevive Control Center</h1>
 <main id="devices" aria-live="polite">Reading AMDGPU interfaces…</main>
+<section><h2>Firmware and qualification</h2><pre id="research">Loading research results…</pre></section>
+<section id="windows-panel" hidden><h2>Imported Windows observations</h2><pre id="windows-evidence"></pre></section>
 <section id="simulation" hidden>
 <h2>Synthetic GPU</h2>
 <p>Simulated values and correctness results.</p>
@@ -83,6 +86,21 @@ async function refresh() {
   finally { window.setTimeout(refresh, 3000); }
 }
 refresh();
+async function researchRefresh() {
+  try {
+    const response = await fetch("/api/research", {cache:"no-store"});
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    document.getElementById("research").textContent = JSON.stringify(data, null, 2);
+  } catch { document.getElementById("research").textContent = "Research evidence unavailable."; }
+}
+researchRefresh();
+fetch("/api/windows", {cache:"no-store"}).then(async response => {
+  if (!response.ok) return;
+  const data = await response.json();
+  document.getElementById("windows-panel").hidden = false;
+  document.getElementById("windows-evidence").textContent = JSON.stringify(data, null, 2);
+}).catch(() => {});
 const trial = document.getElementById("trial");
 async function refreshTrial() {
   const response = await fetch("/api/simulation", {cache:"no-store"});
@@ -145,6 +163,10 @@ class Handler(BaseHTTPRequestHandler):
                   "/viewer.js": ("text/javascript", SCRIPT)}
         if self.path == "/api/devices":
             mime, content = "application/json", json.dumps(inventory())
+        elif self.path == "/api/windows" and getattr(self.server, "windows_snapshot", None):
+            mime, content = "application/json", json.dumps(self.server.windows_snapshot)
+        elif self.path == "/api/research":
+            mime, content = "application/json", json.dumps(research_snapshot())
         elif self.path == "/api/simulation" and getattr(self.server, "simulation", None):
             mime, content = "application/json", json.dumps(self.server.simulation.state())
         elif self.path in routes:
@@ -178,6 +200,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         self.connection.settimeout(3)
         try:
+            from control.admission import strict_json
             body = strict_json(self.rfile.read(int(lengths[0])))
             if (not isinstance(body, dict) or set(body) != {"workload"} or
                     body["workload"] not in ("compute", "memory", "inference")):
@@ -205,13 +228,22 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--windows-report", type=Path, help="import historical read-only Windows diagnostics")
     parser.add_argument("--simulation-token-file", type=Path,
                         help="enable synthetic trials with a local 64-character hex token")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
+    if args.simulation_token_file and os.name != "posix":
+        parser.error("authenticated simulation currently requires POSIX token-file ownership checks")
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+        if args.windows_report:
+            try:
+                server.windows_snapshot = windows_report(args.windows_report)
+            except (OSError, ValueError) as exc:
+                parser.error(str(exc))
         if args.simulation_token_file:
+            from control.admission import bounded_bytes, regular_file
             try:
                 with regular_file(args.simulation_token_file) as handle:
                     info = os.fstat(handle.fileno())
