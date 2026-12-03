@@ -1,8 +1,23 @@
 # VegaRevive
 
-Vega 10 MI25 compute platform development. Phase 1 provides an offline
-firmware toolkit, a reproducible comparison and the initial Ubuntu 24.04
-compute validation tools.
+VegaRevive develops a native Vega 10 compute stack and firmware research
+tools for the AMD Instinct MI25. Phase 3 adds an offline firmware graph and
+editor, isolated Ubuntu 24.04 HIP and Vulkan validation, and synthetic
+runtime tuning. The physical validation queue begins with an unmodified
+MI25 and a verified SPI backup.
+
+```sh
+./scripts/verify-phase3.sh
+python3 -m validation.hardware discover
+python3 -m control list
+python3 -m dashboard
+```
+
+The portable suite runs on a clean clone. Tests that require local ROM
+artifacts report a skip. See the [Phase 3 task ledger](docs/phase3-tasks.json),
+[Phase 2 baseline coverage](docs/phase2-coverage.json),
+[native build instructions](docs/COMPUTE_COMPATIBILITY.md) and
+[first-boot validation](docs/HARDWARE_VALIDATION.md).
 
 ```sh
 cd VegaRevive
@@ -44,7 +59,7 @@ Default installation is blocked pending a validated compute manifest.
 `hip/run-smoke.sh DEVICE_INDEX` tests a native gfx900 kernel on a prepared
 validation host. The pinned Vulkan source builder lives under `inference/`.
 
-## Phase 2
+## Offline firmware and runtime tools
 
 ```sh
 python3 -m firmware.branches list
@@ -53,14 +68,17 @@ python3 -m control list
 python3 -m dashboard
 ```
 
-The viewer is available on loopback port 8765. Phase 2 adds a read-only
-capability inventory and a guarded local runtime power-cap experiment.
-Both reference firmware images are maintained as research inputs.
+The viewer uses loopback port 8765 and can run authenticated synthetic
+trials. The runtime CLI exposes read-only capability discovery and a
+separately admitted power-cap reduction trial. Both reference firmware
+images are research inputs for Stock, Pro and Hybrid development.
 See [architecture](docs/ARCHITECTURE.md), [firmware analysis](docs/FIRMWARE_ANALYSIS.md),
 [branches](docs/FIRMWARE_BRANCHES.md), [validation queue](docs/HARDWARE_VALIDATION.md),
 [control center](docs/CONTROL_CENTER.md) and [compute compatibility](docs/COMPUTE_COMPATIBILITY.md).
 
 `./scripts/verify-phase2.sh` runs the suite and reproduces the saved reports.
 `./install.sh --stage-vulkan NEW_DIRECTORY` builds the pinned Vulkan lane
-without installing packages system wide. Physical MI25 validation and the
+in an isolated directory. Use `./install.sh --stage-hip NEW_DIRECTORY --with-blas`
+for the pinned Ubuntu HIP candidate and `./uninstall.sh --clean-hip DIRECTORY --confirm-delete`
+to remove its isolated build products. Physical MI25 validation and the
 production installer remain blocked.

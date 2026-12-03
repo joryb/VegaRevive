@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "935c0f7802fa64fae3831164e547fb719a65e561",
+  "scope": "Status at the Phase 2 reference commit, independently reviewed during Phase 3. Verified offline or synthetic scope is explicit.",
+  "requirements": [
+    {
+      "id": "P2-01-mission",
+      "section": 1,
+      "requirement": "Vega 10 compute platform, configurable firmware, efficiency and three-way selection",
+      "status": "PARTIAL",
+      "source_files": [
+        "README.md",
+        "firmware/branches/catalog.json"
+      ],
+      "tests": [],
+      "evidence": "No hardware comparison or production edition."
+    },
+    {
+      "id": "P2-02-hardware",
+      "section": 2,
+      "requirement": "D05133, X99, Xeon, GT 730, passive cooling and MiniDP inventory",
+      "status": "PARTIAL",
+      "source_files": [
+        "docs/TARGET.json",
+        "scripts/diagnose.py"
+      ],
+      "tests": [],
+      "evidence": "Target facts and host discovery; no physical baseline."
+    },
+    {
+      "id": "P2-03-verification",
+      "section": 3,
+      "requirement": "Preserve repository, run baseline and reproduce research",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase2.sh"
+      ],
+      "tests": [
+        "tests/test_rom.py",
+        "tests/test_phase2.py"
+      ],
+      "evidence": "33-test baseline and four byte-identical reports verified."
+    },
+    {
+      "id": "P2-03-findings",
+      "section": 3,
+      "requirement": "Independently reproduce clocks, memory, ASIC, PCI identity, fan, socket fields, display and PHY differences",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/parser/rom.py",
+        "firmware/parser/layouts.py",
+        "firmware/analysis/phase2/wx9100-vs-mi25.json"
+      ],
+      "tests": [
+        "tests/test_rom.py",
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Offline reference comparison scope."
+    },
+    {
+      "id": "P2-04-stock",
+      "section": 4,
+      "requirement": "Stock MI25 foundation, baseline and selective control investigation",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/branches/__main__.py",
+        "firmware/branches/catalog.json"
+      ],
+      "tests": [],
+      "evidence": "Community comparison image; original physical dumps pending."
+    },
+    {
+      "id": "P2-04-pro",
+      "section": 4,
+      "requirement": "WX9100 tuning, initialization, fan, GOP and display foundation",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/branches/__main__.py",
+        "firmware/gop.py"
+      ],
+      "tests": [],
+      "evidence": "Reference analysis only."
+    },
+    {
+      "id": "P2-04-hybrid",
+      "section": 4,
+      "requirement": "Combine qualified module dependencies and compare branches",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/branches/catalog.json",
+        "firmware/branches/__main__.py"
+      ],
+      "tests": [],
+      "evidence": "Planner only; no donor integration or branch selection."
+    },
+    {
+      "id": "P2-05-rom",
+      "section": 5,
+      "requirement": "PCI/ATOM/ROM integrity, protected regions and reversible comparisons",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/parser/rom.py",
+        "firmware/parser/layouts.py",
+        "firmware/parser/__main__.py"
+      ],
+      "tests": [
+        "tests/test_rom.py"
+      ],
+      "evidence": "Supported revisions only."
+    },
+    {
+      "id": "P2-05-init",
+      "section": 5,
+      "requirement": "Legacy VGA, ASIC init, PCIe, clock, voltage and hardware checks",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/analysis/phase2/wx9100-asic-init.txt",
+        "firmware/parser/layouts.py"
+      ],
+      "tests": [],
+      "evidence": "Behavior and board dependency tracing incomplete."
+    },
+    {
+      "id": "P2-05-gop",
+      "section": 5,
+      "requirement": "Extract EFI and identify static GOP signature",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/parser/__main__.py",
+        "firmware/gop.py"
+      ],
+      "tests": [
+        "tests/test_rom.py",
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Physical display is tracked separately."
+    },
+    {
+      "id": "P2-05-memory",
+      "section": 5,
+      "requirement": "HBM2 topology, timings, straps and controller initialization",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/parser/rom.py",
+        "firmware/parser/layouts.py"
+      ],
+      "tests": [],
+      "evidence": "Raw PHY operands and timing settings lack full semantics."
+    },
+    {
+      "id": "P2-05-units",
+      "section": 5,
+      "requirement": "Shader engines, compute units, eFuses and actual masks",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/parser/layouts.py",
+        "docs/FIRMWARE_ANALYSIS.md"
+      ],
+      "tests": [],
+      "evidence": "Maxima decoded; no active mask proof."
+    },
+    {
+      "id": "P2-05-power",
+      "section": 5,
+      "requirement": "SMC, PowerPlay, thermal limits, fan and encoding metadata",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/parser/rom.py",
+        "firmware/parser/layouts.py"
+      ],
+      "tests": [],
+      "evidence": "Not every subtable or unit is known."
+    },
+    {
+      "id": "P2-05-capabilities",
+      "section": 5,
+      "requirement": "Separate runtime, firmware, strap, fuse and hardware effects",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/research.py",
+        "docs/ARCHITECTURE.md"
+      ],
+      "tests": [],
+      "evidence": "Source/availability inventory; runtime effects not measured."
+    },
+    {
+      "id": "P2-06-gfx",
+      "section": 6,
+      "requirement": "Core bounds, DPM states, sustained and transition behavior",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/research.py",
+        "firmware/powerplay.py"
+      ],
+      "tests": [],
+      "evidence": "Frequency preview and source mapping only."
+    },
+    {
+      "id": "P2-06-hbm",
+      "section": 6,
+      "requirement": "HBM2/controller states, timings and voltage dependencies",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/powerplay.py",
+        "firmware/parser/rom.py"
+      ],
+      "tests": [],
+      "evidence": "Preview only; runtime and electrical effects unknown."
+    },
+    {
+      "id": "P2-06-soc",
+      "section": 6,
+      "requirement": "SoC states, voltage dependencies and interconnect behavior",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/powerplay.py",
+        "control/research.py"
+      ],
+      "tests": [],
+      "evidence": "Preview only."
+    },
+    {
+      "id": "P2-06-voltage",
+      "section": 6,
+      "requirement": "Core V/F, AVFS, offsets, eFuses and effective voltage",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "docs/VOLTAGE_CONTROL.md",
+        "control/research.py"
+      ],
+      "tests": [],
+      "evidence": "Requires physical branch tests, telemetry and limits."
+    },
+    {
+      "id": "P2-06-power",
+      "section": 6,
+      "requirement": "Power, TDC/EDC, averaging and throttling per foundation",
+      "status": "EXPERIMENTAL",
+      "source_files": [
+        "control/trial.py",
+        "firmware/parser/layouts.py"
+      ],
+      "tests": [
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Bounded power-cap path only; no physical measurement."
+    },
+    {
+      "id": "P2-06-verify",
+      "section": 6,
+      "requirement": "Readback and controlled workload for requested versus actual settings",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "control/trial.py"
+      ],
+      "tests": [],
+      "evidence": "Physical reviewed operating envelope required."
+    },
+    {
+      "id": "P2-07-research",
+      "section": 7,
+      "requirement": "UPP, LACT, CoreCtrl, sysfs, SMI, hwmon, kernel and masks",
+      "status": "PARTIAL",
+      "source_files": [
+        "docs/CLOCK_CONTROL.md",
+        "docs/VOLTAGE_CONTROL.md",
+        "control/research.py"
+      ],
+      "tests": [],
+      "evidence": "No complete cross-driver/device matrix."
+    },
+    {
+      "id": "P2-07-discover",
+      "section": 7,
+      "requirement": "Read discoverable AMDGPU attributes, permissions and sensors",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "control/sysfs.py",
+        "control/__main__.py"
+      ],
+      "tests": [
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Read-only and fixture-verified."
+    },
+    {
+      "id": "P2-07-runtime",
+      "section": 7,
+      "requirement": "Per-card guarded tuning, verification, rollback and history",
+      "status": "EXPERIMENTAL",
+      "source_files": [
+        "control/trial.py",
+        "control/profiles.py"
+      ],
+      "tests": [
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Only cap decreases implemented; Phase 3 repairs admission."
+    },
+    {
+      "id": "P2-07-noncap",
+      "section": 7,
+      "requirement": "Working per-card core, memory, SoC, voltage, fan and PP writes",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "control/research.py"
+      ],
+      "tests": [],
+      "evidence": "Offline evidence only."
+    },
+    {
+      "id": "P2-08-profiles",
+      "section": 8,
+      "requirement": "Factory, Eco, Balanced, Compute, Memory, Performance and Custom profiles",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/profiles.py",
+        "docs/RUNTIME_ENVELOPE.md"
+      ],
+      "tests": [],
+      "evidence": "No validated profile operating ranges."
+    },
+    {
+      "id": "P2-08-autotune",
+      "section": 8,
+      "requirement": "Baseline, conservative optimization, objective scoring, correctness and rollback",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/autotune.py",
+        "control/stability.py"
+      ],
+      "tests": [],
+      "evidence": "Ranks completed trials; no search execution."
+    },
+    {
+      "id": "P2-09-modules",
+      "section": 9,
+      "requirement": "Independently selectable GOP, MiniDP, PowerPlay, clock, voltage, fan, thermal, PCIe, identity and multi-GPU modules",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/branches/__main__.py",
+        "firmware/branches/catalog.json"
+      ],
+      "tests": [],
+      "evidence": "Catalog and plan only."
+    },
+    {
+      "id": "P2-09-stages",
+      "section": 9,
+      "requirement": "VR-0 through VR-7 and complete target-bound patch evidence",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/branches/catalog.json",
+        "firmware/patcher/__main__.py"
+      ],
+      "tests": [],
+      "evidence": "VR-1 reference verified; no hardware progression."
+    },
+    {
+      "id": "P2-10-routing",
+      "section": 10,
+      "requirement": "GOP, PCI chain, display objects, PHY, AUX/HPD and identity dependencies",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/gop.py",
+        "firmware/parser/rom.py"
+      ],
+      "tests": [],
+      "evidence": "Static analysis only."
+    },
+    {
+      "id": "P2-10-display",
+      "section": 10,
+      "requirement": "POST, firmware setup, GRUB, framebuffer, Linux, hot-plug, headless and concurrent compute",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "docs/HARDWARE_VALIDATION.md"
+      ],
+      "tests": [],
+      "evidence": "Unvalidated physical D05133 routing and donor support."
+    },
+    {
+      "id": "P2-11-sensors",
+      "section": 11,
+      "requirement": "Read available sensors and report missing values",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "control/sysfs.py",
+        "dashboard/__main__.py"
+      ],
+      "tests": [
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Read-only."
+    },
+    {
+      "id": "P2-11-cooling",
+      "section": 11,
+      "requirement": "Ducted airflow, independent controllers, PWM/tach, failsafe, suspension and recovery",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/cooling.py",
+        "docs/COOLING.md"
+      ],
+      "tests": [],
+      "evidence": "Advisory rules only; physical wiring unknown."
+    },
+    {
+      "id": "P2-12-platform",
+      "section": 12,
+      "requirement": "Ubuntu AMDGPU/KFD, native HIP/HSA, rocBLAS, hipBLAS, MIOpen, rocFFT, RCCL, Vulkan and OpenCL",
+      "status": "PARTIAL",
+      "source_files": [
+        "rocm/candidates.json",
+        "docs/COMPUTE_COMPATIBILITY.md",
+        "hip/run-smoke.sh"
+      ],
+      "tests": [],
+      "evidence": "Vulkan builds, gfx900 object exists, native GPU runtime stack unvalidated."
+    },
+    {
+      "id": "P2-12-applications",
+      "section": 12,
+      "requirement": "PyTorch, llama.cpp, Ollama, ComfyUI, image and video frameworks",
+      "status": "PARTIAL",
+      "source_files": [
+        "inference/build-llama-vulkan.sh",
+        "docs/COMPUTE_COMPATIBILITY.md"
+      ],
+      "tests": [],
+      "evidence": "Pinned llama.cpp startup only at baseline."
+    },
+    {
+      "id": "P2-12-installer",
+      "section": 12,
+      "requirement": "Pinned isolated deployment, dependency verification and rollback",
+      "status": "PARTIAL",
+      "source_files": [
+        "install.sh",
+        "uninstall.sh",
+        "inference/stage-vulkan-noble.sh"
+      ],
+      "tests": [],
+      "evidence": "Vulkan staging only; production installer gated."
+    },
+    {
+      "id": "P2-12-numerics",
+      "section": 12,
+      "requirement": "Native numerical tests per software environment",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "hip/gfx900_smoke.cpp",
+        "kernels/vulkan_probe.cpp"
+      ],
+      "tests": [],
+      "evidence": "No MI25 GPU execution."
+    },
+    {
+      "id": "P2-13-topology",
+      "section": 13,
+      "requirement": "X99 PCIe, lane/slot topology, BARs, risers and mixed vendors",
+      "status": "PARTIAL",
+      "source_files": [
+        "docs/TARGET.json",
+        "scripts/diagnose.py",
+        "docs/MULTI_GPU.md"
+      ],
+      "tests": [],
+      "evidence": "Host target installation pending."
+    },
+    {
+      "id": "P2-13-scheduling",
+      "section": 13,
+      "requirement": "Identity, per-card memory, reservations and scheduling",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/schedule.py",
+        "control/reservations.py"
+      ],
+      "tests": [],
+      "evidence": "Placement only; no managed jobs."
+    },
+    {
+      "id": "P2-13-execution",
+      "section": 13,
+      "requirement": "One to four GPUs, P2P, RCCL, sharding and failure isolation",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "docs/MULTI_GPU.md"
+      ],
+      "tests": [],
+      "evidence": "Actual devices and tuned cooling required."
+    },
+    {
+      "id": "P2-14-workloads",
+      "section": 14,
+      "requirement": "Measure inference, image, video, batch, audio and their bottlenecks",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "docs/BENCHMARKS.md"
+      ],
+      "tests": [],
+      "evidence": "No physical application measurements."
+    },
+    {
+      "id": "P2-14-optimization",
+      "section": 14,
+      "requirement": "Test precision, attention, tiling, offload, fragmentation and tuned profiles",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "docs/COMPUTE_COMPATIBILITY.md"
+      ],
+      "tests": [],
+      "evidence": "No workload-specific performance evidence."
+    },
+    {
+      "id": "P2-15-suite",
+      "section": 15,
+      "requirement": "Inventory, memory integrity, FP16/FP32, native correctness, transfer, application and scaling benchmarks",
+      "status": "PARTIAL",
+      "source_files": [
+        "benchmarks/run_gfx900.py",
+        "hip/gfx900_smoke.cpp",
+        "kernels/vulkan_probe.cpp"
+      ],
+      "tests": [],
+      "evidence": "Limited native probes; full suite missing."
+    },
+    {
+      "id": "P2-15-measurement",
+      "section": 15,
+      "requirement": "Identical measured configurations, repeated workloads, thermals and long runs",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "benchmarks/phase2/STATUS.json"
+      ],
+      "tests": [],
+      "evidence": "No actual MI25 measurements."
+    },
+    {
+      "id": "P2-16-overview",
+      "section": 16,
+      "requirement": "Loopback per-GPU telemetry and unavailable flags",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "dashboard/__main__.py",
+        "control/sysfs.py"
+      ],
+      "tests": [
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Phase 2 dashboard scope only."
+    },
+    {
+      "id": "P2-16-controls",
+      "section": 16,
+      "requirement": "Apply/revert/factory, profiles, control timeout, stability and AutoTune in app",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "dashboard/__main__.py"
+      ],
+      "tests": [],
+      "evidence": "Read-only at baseline."
+    },
+    {
+      "id": "P2-16-jobs",
+      "section": 16,
+      "requirement": "Launch, cancel, assign, schedule and report workloads in app",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "dashboard/__main__.py"
+      ],
+      "tests": [],
+      "evidence": "No execution controls."
+    },
+    {
+      "id": "P2-16-security",
+      "section": 16,
+      "requirement": "Loopback, remote auth, least privilege, validated inputs and no flash endpoint",
+      "status": "PARTIAL",
+      "source_files": [
+        "dashboard/__main__.py",
+        "docs/SECURITY.md"
+      ],
+      "tests": [],
+      "evidence": "Loopback guard tested; remote controls absent."
+    },
+    {
+      "id": "P2-17-reads",
+      "section": 17,
+      "requirement": "Triple read comparison, immutable-mode backup, metadata and verified readback comparison",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/patcher/__main__.py"
+      ],
+      "tests": [
+        "tests/test_rom.py"
+      ],
+      "evidence": "Offline agreement and restoration verification."
+    },
+    {
+      "id": "P2-17-electrical",
+      "section": 17,
+      "requirement": "Physical SPI, capacity, voltages, clip, isolation and CH341A rehearsal",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "firmware/recovery/CH341A.md"
+      ],
+      "tests": [],
+      "evidence": "Requires chip markings, datasheet and multimeter."
+    },
+    {
+      "id": "P2-18-safe-offline",
+      "section": 18,
+      "requirement": "Read, extract, diff and offline reversible patch validation",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/parser/__main__.py",
+        "firmware/patcher/__main__.py"
+      ],
+      "tests": [
+        "tests/test_rom.py",
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Protected-region controls and no release writer."
+    },
+    {
+      "id": "P2-18-physical-gate",
+      "section": 18,
+      "requirement": "Require trusted evidence and authorization before authorized runtime tuning or firmware output",
+      "status": "FAILED_VALIDATION",
+      "source_files": [
+        "control/trial.py",
+        "firmware/patcher/__main__.py"
+      ],
+      "tests": [],
+      "evidence": "Baseline tuning accepted an operator JSON VERIFIED label; Phase 3 tracks repair separately."
+    },
+    {
+      "id": "P2-18-protection",
+      "section": 18,
+      "requirement": "Preserve protected regions and avoid automatic flash",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/patcher/__main__.py",
+        "firmware/branches/__main__.py"
+      ],
+      "tests": [
+        "tests/test_rom.py",
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Existing utilities never program a chip."
+    },
+    {
+      "id": "P2-19-stability",
+      "section": 19,
+      "requirement": "Correctness, thermal telemetry, resets, transitions and certification stages",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/stability.py",
+        "docs/STABILITY_TESTING.md"
+      ],
+      "tests": [],
+      "evidence": "Evidence evaluator; no comprehensive physical harness."
+    },
+    {
+      "id": "P2-20-offline",
+      "section": 20,
+      "requirement": "Independent parser, build, planning, tuning, UI, benchmark and synthetic work",
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/verify-phase2.sh",
+        "control/__main__.py"
+      ],
+      "tests": [],
+      "evidence": "Multiple independent functions remain incomplete."
+    },
+    {
+      "id": "P2-20-queue",
+      "section": 20,
+      "requirement": "Task IDs, prerequisites, commands, failure and evidence",
+      "status": "PARTIAL",
+      "source_files": [
+        "docs/HARDWARE_VALIDATION.md"
+      ],
+      "tests": [],
+      "evidence": "Runbook only in Phase 2."
+    },
+    {
+      "id": "P2-21-workflow",
+      "section": 21,
+      "requirement": "Stock-first steps through recovery and staged donor/Hybrid/multi-GPU checks",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "docs/HARDWARE_VALIDATION.md"
+      ],
+      "tests": [],
+      "evidence": "Target hardware and explicitly approved physical tests."
+    },
+    {
+      "id": "P2-22-delivery",
+      "section": 22,
+      "requirement": "Source, tests, comparison reports, package, cooling, control, benchmarks and recovery outputs",
+      "status": "PARTIAL",
+      "source_files": [
+        "README.md",
+        "PROGRESS.md",
+        "CHANGELOG.md"
+      ],
+      "tests": [],
+      "evidence": "Software work spans verified research and unimplemented production features."
+    },
+    {
+      "id": "P2-23-engineering",
+      "section": 23,
+      "requirement": "Source evidence, test reproducibility, no fabricated hardware data, rollback and integrity",
+      "status": "PARTIAL",
+      "source_files": [
+        "scripts/verify-phase2.sh",
+        "firmware/reference/SOURCES.json"
+      ],
+      "tests": [],
+      "evidence": "Incomplete builds and validation; gate defect identified."
+    },
+    {
+      "id": "P2-24-milestones",
+      "section": 24,
+      "requirement": "Prioritized independent work and end-of-session evidence",
+      "status": "PARTIAL",
+      "source_files": [
+        "PROGRESS.md",
+        "docs/ROADMAP.md"
+      ],
+      "tests": [],
+      "evidence": "Software reports reproduced; no complete tuning or compute deployment."
+    },
+    {
+      "id": "P2-25-objective",
+      "section": 25,
+      "requirement": "Select firmware through measured performance, stability, compatibility and efficiency",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "firmware/branches/catalog.json"
+      ],
+      "tests": [],
+      "evidence": "No comparative physical evidence."
+    }
+  ]
+}

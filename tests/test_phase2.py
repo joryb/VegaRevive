@@ -129,6 +129,7 @@ class TestRuntime(unittest.TestCase):
 
 
 class TestAnalysis(unittest.TestCase):
+    @unittest.skipUnless(EFI.is_file(), "local WX9100 EFI extraction required")
     def test_gop_guid_uses_extracted_file_coordinates(self):
         raw = EFI.read_bytes()
         result = references(raw)
@@ -136,6 +137,7 @@ class TestAnalysis(unittest.TestCase):
         self.assertEqual([r["offset"] for r in result["guid_references"]], [0xc18])
         self.assertEqual(result["display_execution_status"], "NOT_RUN")
 
+    @unittest.skipUnless(WX.is_file(), "local WX9100 ROM required")
     def test_dry_run_rejects_allowlisted_overlap_with_psp_directory(self):
         raw = WX.read_bytes()
         report = analyze_rom(raw)
@@ -144,6 +146,7 @@ class TestAnalysis(unittest.TestCase):
         with self.assertRaisesRegex(RomError, "protected firmware overlap"):
             dry_run(raw, report, [{"offset": offset, "before": raw[offset], "after": raw[offset] ^ 1}], policy)
 
+    @unittest.skipUnless(WX.is_file(), "local WX9100 ROM required")
     def test_display_and_gfx_decoder(self):
         data = WX.read_bytes()
         atom = analyze_rom(data)["atom"]
@@ -154,6 +157,7 @@ class TestAnalysis(unittest.TestCase):
         self.assertEqual(chains[0]["children"][0]["fields"]["i2c_id"]["value"], 0x90)
         self.assertEqual(chains[-1]["children"][0]["fields"]["connector_count"]["value"], 6)
 
+    @unittest.skipUnless(WX.is_file(), "local WX9100 ROM required")
     def test_branch_intake_identity_and_no_flashable_artifact(self):
         raw = WX.read_bytes()
         report = analyze_rom(raw)
@@ -163,6 +167,7 @@ class TestAnalysis(unittest.TestCase):
         with self.assertRaises(RomError):
             plan("stock", ["voltage"], report, "D05133")
 
+    @unittest.skipUnless(WX.is_file(), "local WX9100 ROM required")
     def test_powerplay_edit_preview_and_stale_preimage(self):
         raw = WX.read_bytes()
         report = analyze_rom(raw)

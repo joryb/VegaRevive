@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "scope": "Phase 3 implementation; an offline or synthetic pass is scoped evidence only.",
+  "tasks": [
+    {
+      "id": "VR-P3-01",
+      "priority": "P0",
+      "dependencies": [],
+      "description": "Verify reference repository and independently assess Phase 2 coverage",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase2.sh",
+        "scripts/validate-tracking.py"
+      ],
+      "tests": [
+        "tests/test_phase2.py",
+        "tests/test_rom.py"
+      ],
+      "evidence": "33-test baseline, four exact reports and docs/phase2-coverage.json",
+      "remaining_blockers": "None for reference baseline."
+    },
+    {
+      "id": "VR-P3-02",
+      "priority": "P0",
+      "dependencies": [
+        "VR-P3-01"
+      ],
+      "description": "Bounds, revision and malformed table parser regression coverage",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/parser/layouts.py",
+        "firmware/parser/rom.py"
+      ],
+      "tests": [
+        "tests/test_phase3_firmware.py"
+      ],
+      "evidence": "Malformed and synthetic parser regressions with local reference replay",
+      "remaining_blockers": "Future revision coverage is independent."
+    },
+    {
+      "id": "VR-P3-03",
+      "priority": "P0",
+      "dependencies": [
+        "VR-P3-01"
+      ],
+      "description": "Build evidence-backed firmware knowledge graph and unresolved function queue",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "firmware/knowledge.py"
+      ],
+      "tests": [
+        "tests/test_phase3_evidence.py"
+      ],
+      "evidence": "Deterministic 553-node graph from saved and new REA analysis",
+      "remaining_blockers": "Exact AUX, reset and board-specific indirect paths remain unresolved."
+    },
+    {
+      "id": "VR-P3-04",
+      "priority": "P0",
+      "dependencies": [
+        "VR-P3-02",
+        "VR-P3-03"
+      ],
+      "description": "Correlate MI25 SMC DPM payload and PHY difference with ABI and consumers",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/smu9.py",
+        "firmware/knowledge.py"
+      ],
+      "tests": [
+        "tests/test_phase3_firmware.py",
+        "tests/test_phase3_evidence.py"
+      ],
+      "evidence": "Mapped PPTable and Watermarks, plus indirect PHY selector and changed bit",
+      "remaining_blockers": "Exact private SMU consumer, table dependency and PHY value purpose."
+    },
+    {
+      "id": "VR-P3-05",
+      "priority": "P0",
+      "dependencies": [
+        "VR-P3-02"
+      ],
+      "description": "Decode Vega 10 PowerPlay revisions and compare with independent decoder",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/parser/layouts.py",
+        "firmware/parser/rom.py",
+        "firmware/powerplay_edit.py"
+      ],
+      "tests": [
+        "tests/test_phase3_firmware.py"
+      ],
+      "evidence": "UPP overlap comparison, per-field encodings and dependency checks",
+      "remaining_blockers": "Undocumented and unmapped fields remain opaque."
+    },
+    {
+      "id": "VR-P3-06",
+      "priority": "P0",
+      "dependencies": [
+        "VR-P3-01"
+      ],
+      "description": "Stage native gfx900 HIP, HSA and math-library candidate",
+      "status": "PARTIAL",
+      "source_files": [
+        "rocm/lab.py",
+        "rocm/noble-hip-lock.json",
+        "rocm/source-lock.json",
+        "hip/gfx900_smoke.cpp"
+      ],
+      "tests": [
+        "tests/test_phase3_compute.py"
+      ],
+      "evidence": "Compile, runtime startup, embedded gfx900 and packaged Tensile code objects verified",
+      "remaining_blockers": "No MI25. Newer source stacks and full PyTorch/RCCL configurations remain open."
+    },
+    {
+      "id": "VR-P3-07",
+      "priority": "P0",
+      "dependencies": [
+        "VR-P3-01"
+      ],
+      "description": "Harden physical cap admission, rollback and unit conversion",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "control/admission.py",
+        "control/trial.py"
+      ],
+      "tests": [
+        "tests/test_phase3_runtime.py"
+      ],
+      "evidence": "Root-owned digest and live VBIOS binding; journal and fractional watt regression tests",
+      "remaining_blockers": "Prepared interface requires per-card physical review."
+    },
+    {
+      "id": "VR-P3-08",
+      "priority": "P1",
+      "dependencies": [
+        "VR-P3-05"
+      ],
+      "description": "Named PowerPlay editor, reversible bytes and reparse checks",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/powerplay_edit.py",
+        "firmware/powerplay.py"
+      ],
+      "tests": [
+        "tests/test_phase3_firmware.py"
+      ],
+      "evidence": "Offline edits for supported decoded families",
+      "remaining_blockers": "Undocumented and protection-sensitive fields remain restricted; no image production."
+    },
+    {
+      "id": "VR-P3-09",
+      "priority": "P1",
+      "dependencies": [
+        "VR-P3-03"
+      ],
+      "description": "GOP image compatibility, driver binding and display trace",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/gop_validate.py",
+        "firmware/knowledge.py"
+      ],
+      "tests": [
+        "tests/test_phase3_evidence.py"
+      ],
+      "evidence": "REA GOP/EDID boot-service evidence, PE checksum and EFI PCIR mismatch",
+      "remaining_blockers": "MiniDP routing, authorization and supported target execution."
+    },
+    {
+      "id": "VR-P3-10",
+      "priority": "P1",
+      "dependencies": [
+        "VR-P3-04",
+        "VR-P3-08",
+        "VR-P3-09"
+      ],
+      "description": "Plan Stock, Pro and Hybrid modules with ordered compatibility checks",
+      "status": "PARTIAL",
+      "source_files": [
+        "firmware/branches/composition.py",
+        "firmware/branches/catalog.json"
+      ],
+      "tests": [
+        "tests/test_phase3_evidence.py"
+      ],
+      "evidence": "Identity, checksum, group conflict and required dependency checks",
+      "remaining_blockers": "Board-supported integration and authorized firmware candidate generation."
+    },
+    {
+      "id": "VR-P3-11",
+      "priority": "P1",
+      "dependencies": [
+        "VR-P3-07"
+      ],
+      "description": "Vega 10 reads and transaction plans for clocks, voltage, power and fan",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/adapters.py",
+        "control/sysfs.py",
+        "control/research.py"
+      ],
+      "tests": [
+        "tests/test_phase3_runtime.py"
+      ],
+      "evidence": "Offline independent adapter logic with synthetic readback",
+      "remaining_blockers": "Physical admission only implemented for reviewed cap decreases."
+    },
+    {
+      "id": "VR-P3-12",
+      "priority": "P1",
+      "dependencies": [
+        "VR-P3-06",
+        "VR-P3-07"
+      ],
+      "description": "Identity-bound VR-H01\u2013H07 validation runner",
+      "status": "PARTIAL",
+      "source_files": [
+        "validation/hardware.py"
+      ],
+      "tests": [
+        "tests/test_phase3_evidence.py"
+      ],
+      "evidence": "Discovery, dependency queue, SPI agreement and attended probes",
+      "remaining_blockers": "Manual H04\u2013H07, no on-target H01\u2013H03 completion."
+    },
+    {
+      "id": "VR-P3-13",
+      "priority": "P2",
+      "dependencies": [
+        "VR-P3-11"
+      ],
+      "description": "Resumable AutoTune with sequential search and fault models",
+      "status": "EXPERIMENTAL",
+      "source_files": [
+        "control/optimizer.py",
+        "control/simulation.py",
+        "control/stability.py"
+      ],
+      "tests": [
+        "tests/test_phase3_runtime.py"
+      ],
+      "evidence": "Deterministic synthetic trials, fit and rollback checks",
+      "remaining_blockers": "Requires baseline and resource safety integration for hardware execution."
+    },
+    {
+      "id": "VR-P3-14",
+      "priority": "P2",
+      "dependencies": [
+        "VR-P3-01"
+      ],
+      "description": "Managed workload execution and GPU reservation",
+      "status": "PARTIAL",
+      "source_files": [
+        "control/workloads.py",
+        "control/reservations.py",
+        "control/schedule.py"
+      ],
+      "tests": [
+        "tests/test_phase3_evidence.py",
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Registered CPU subprocess with queue, logs, cancellation and timeout",
+      "remaining_blockers": "GPU workers, admission, restart recovery and cross-process job coordination."
+    },
+    {
+      "id": "VR-P3-15",
+      "priority": "P2",
+      "dependencies": [
+        "VR-P3-07"
+      ],
+      "description": "Cooling supervisor with feedback, freshness, emergency and recovery",
+      "status": "EXPERIMENTAL",
+      "source_files": [
+        "control/cooling_supervisor.py"
+      ],
+      "tests": [
+        "tests/test_phase3_cooling.py"
+      ],
+      "evidence": "CPU-only fault-injection fixtures for an external fan simulator",
+      "remaining_blockers": "Confirmed external controller and continuous monitored hardware integration."
+    },
+    {
+      "id": "VR-P3-16",
+      "priority": "P2",
+      "dependencies": [
+        "VR-P3-06"
+      ],
+      "description": "Pinned llama.cpp model evidence and explicit BDF discovery",
+      "status": "PARTIAL",
+      "source_files": [
+        "inference/llama_lab.py",
+        "inference/vulkan_devices.cpp",
+        "inference/model-lock.json"
+      ],
+      "tests": [
+        "tests/test_phase3_compute.py"
+      ],
+      "evidence": "F32, F16, Q4_0, Q5_0 and Q8_0 deterministic CPU comparison",
+      "remaining_blockers": "Physical GPU verification, multi-GPU and long-context throughput."
+    },
+    {
+      "id": "VR-P3-17",
+      "priority": "P2",
+      "dependencies": [
+        "VR-P3-06"
+      ],
+      "description": "Image and video operator compatibility and bounded memory planning",
+      "status": "PARTIAL",
+      "source_files": [
+        "docs/COMPUTE_COMPATIBILITY.md",
+        "video-generation/candidates.json",
+        "video-generation/budget.py"
+      ],
+      "tests": [
+        "tests/test_phase3_compute.py"
+      ],
+      "evidence": "Static compatibility research and capacity context",
+      "remaining_blockers": "No image or video physical run."
+    },
+    {
+      "id": "VR-P3-18",
+      "priority": "P3",
+      "dependencies": [
+        "VR-P3-11",
+        "VR-P3-13"
+      ],
+      "description": "Extend local Control Center with authenticated synthetic trials",
+      "status": "PARTIAL",
+      "source_files": [
+        "dashboard/__main__.py"
+      ],
+      "tests": [
+        "tests/test_phase3_evidence.py",
+        "tests/test_phase2.py"
+      ],
+      "evidence": "Authenticated JSON actions, origin validation and synthetic audit log",
+      "remaining_blockers": "Real GPU writes, production job integration and broader UI still open."
+    },
+    {
+      "id": "VR-P3-19",
+      "priority": "P3",
+      "dependencies": [
+        "VR-P3-02",
+        "VR-P3-03",
+        "VR-P3-07"
+      ],
+      "description": "CI clean-clone verification with fixture boundary and tracking checks",
+      "status": "IMPLEMENTED",
+      "source_files": [
+        "scripts/verify-phase3.sh",
+        "scripts/validate-tracking.py",
+        ".github/workflows/phase3.yml"
+      ],
+      "tests": [
+        "tests/test_phase3_evidence.py",
+        "tests/test_phase3_runtime.py"
+      ],
+      "evidence": "Portable suite, shell parse and deterministic replay command",
+      "remaining_blockers": "Hosted run status tracked independently."
+    },
+    {
+      "id": "VR-P3-20",
+      "priority": "P3",
+      "dependencies": [
+        "VR-P3-12"
+      ],
+      "description": "Run Stock, Pro and Hybrid comparative benchmarks and firmware qualification",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "docs/HARDWARE_VALIDATION.md",
+        "benchmarks/run_gfx900.py"
+      ],
+      "tests": [],
+      "evidence": "Development host inventory in firmware/analysis/phase3/hardware-preflight.json",
+      "remaining_blockers": "D05133, cooling, recovery rehearsal and approved candidates."
+    },
+    {
+      "id": "VR-P3-21",
+      "priority": "P3",
+      "dependencies": [
+        "VR-P3-06",
+        "VR-P3-12",
+        "VR-P3-20"
+      ],
+      "description": "Validate deployment bundle and production installer for one to four MI25s",
+      "status": "BLOCKED_HARDWARE",
+      "source_files": [
+        "install.sh",
+        "uninstall.sh",
+        "docs/COMPUTE_COMPATIBILITY.md",
+        "rocm/lab.py"
+      ],
+      "tests": [],
+      "evidence": "Isolated experimental staging available",
+      "remaining_blockers": "Native execution, compute service validation and topology testing."
+    }
+  ]
+}

@@ -42,3 +42,35 @@ passed a startup check. The initial SPIRV-Headers configure failure is
 retained with the corrected build log. These are development-host checks.
 No MI25 clocks, power, performance, output, reset or multi-GPU results
 were measured. See `benchmarks/phase2/STATUS.json`.
+
+## Phase 3 development
+
+Verified the Phase 2 reference at `935c0f7802fa64fae3831164e547fb719a65e561`.
+The [coverage matrix](docs/phase2-coverage.json) records the original
+scope and the physical admission defect. The [task ledger](docs/phase3-tasks.json)
+tracks the implementation and evidence for this branch.
+
+The [SMC decoder](docs/SMC_DPM.md) maps 422 PowerPlay fields and 40
+watermark fields in the MI25 reference. The ABI probe passed. The
+independent UPP decoder agrees on 572 shared nonreserved fields across
+the two images. The offline editor verifies the exact reversible diff
+and reports legacy checksum compensation. The firmware graph combines
+553 function and command records. Its display trace identifies the
+WX9100 GOP installation call and the unchanged PCI ID mismatch with the
+MI25 reference. The SMC table consumer, physical PHY meaning and MiniDP
+routing are still open.
+
+The isolated HIP candidate built and started with a native gfx900
+code object. The staged rocBLAS package supplied two gfx900 objects.
+The CPU llama.cpp inference harness verified two completions per
+checked precision. The registered Vulkan CPU workload verified 64
+output values. See the [compute evidence](docs/COMPUTE_COMPATIBILITY.md)
+for versions, scope and reproduction.
+
+Hardware admission is bound to a root-owned policy digest and live
+VBIOS. AutoTune and cooling tests use synthetic devices. The local
+hardware runner records baseline evidence independently of write
+authorization. The development host does not enumerate an MI25.
+Stock numerical verification, Pro display compatibility, Hybrid
+integration, physical cooling, and one-to-four GPU scaling remain
+pending.

@@ -4,8 +4,9 @@ root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 case "${1:-}" in
     --plan) exec "$root/diagnose.sh" "${@:2}" ;;
     --stage-vulkan) exec "$root/inference/stage-vulkan-noble.sh" "${@:2}" ;;
+    --stage-hip) PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m rocm.lab stage "${@:2}" ;;
     "") printf '%s\n' 'BLOCKED: no hardware-validated gfx900 installation manifest exists. Run ./install.sh --plan for host diagnostics.' >&2
         exit 2 ;;
-    *) printf '%s\n' 'Usage: ./install.sh [--plan [--output report.json] | --stage-vulkan NEW_DIRECTORY]' >&2
+    *) printf '%s\n' 'Usage: ./install.sh [--plan [--output report.json] | --stage-vulkan NEW_DIRECTORY | --stage-hip NEW_DIRECTORY [--with-blas]]' >&2
         exit 64 ;;
 esac

@@ -10,6 +10,7 @@ from firmware.parser.__main__ import comparison, extraction_plan, identity
 from firmware.patcher.__main__ import backup, dry_run, verify_reads
 from rom_fixtures import MI25, REA_RESULTS, WX
 
+@unittest.skipUnless(WX.is_file() and MI25.is_file(), "local Vega ROM references required")
 class TestRom(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -167,6 +168,8 @@ class TestRom(unittest.TestCase):
         with self.assertRaisesRegex(RomError, "unapproved"):
             dry_run(self.mi25, self.m, [], None)
 
+
+class TestSyntheticRom(unittest.TestCase):
     def test_dry_run_reverse_and_checksum_on_synthetic_rom(self):
         raw = bytearray(512)
         raw[0:3] = b"\x55\xaa\x01"
