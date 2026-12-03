@@ -4,8 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
+from .admission import bounded_bytes, regular_file, strict_json
 from .autotune import power_ladder, rank_trials
 from .cooling import advisory
+from .optimizer import optimize
 from .profiles import NAMES, reviewed_profile
 from .reservations import release, reserve
 from .schedule import assign
@@ -31,12 +33,19 @@ def main():
     drop = sub.add_parser("release")
     drop.add_argument("reservation_id")
     drop.add_argument("--directory", type=Path, required=True)
+    tune = sub.add_parser("optimize", help="run or resume deterministic synthetic AutoTune")
+    tune.add_argument("input", type=Path)
+    tune.add_argument("--directory", type=Path, required=True)
+    tune.add_argument("--max-new", type=int, default=9)
     args = parser.parse_args()
     try:
         if args.command == "reserve":
             result = reserve(args.directory, inventory()["devices"], json.loads(args.input.read_text())["jobs"])
         elif args.command == "release":
             result = release(args.directory, args.reservation_id)
+        elif args.command == "optimize":
+            with regular_file(args.input) as handle:
+                result = optimize(strict_json(bounded_bytes(handle)), args.directory, max_new=args.max_new)
         elif args.command == "profile":
             result = reviewed_profile(args.fingerprint, args.name, args.input)
             if args.output:
@@ -61,6 +70,8 @@ def main():
     except (ControlError, KeyError, OSError, TypeError, ValueError) as exc:
         parser.exit(2, f"Research input error: {exc}\n")
     print(json.dumps(result, indent=2, allow_nan=False))
+    if args.command == "optimize" and result["status"].startswith("BLOCKED"):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

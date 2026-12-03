@@ -16,6 +16,8 @@ METRICS = ("gpu_busy_percent", "mem_busy_percent", "mem_info_vram_total", "mem_i
 SENSOR = re.compile(r"(?:temp\d+_(?:input|label|crit)|power\d+_(?:average|input|label|cap|cap_min|cap_max|cap_default)"
                     r"|freq\d+_(?:input|label)|in\d+_(?:input|label)|fan\d+_input|pwm\d+(?:_enable|_min|_max)?)")
 IDENTIFIERS = ("vendor", "device", "subsystem_vendor", "subsystem_device", "revision", "unique_id", "vbios_version")
+U32_MAX = (1 << 32) - 1
+MICROWATTS_PER_WATT = 1_000_000
 
 
 class ControlError(RuntimeError):
@@ -31,7 +33,12 @@ def read(path):
 
 
 def number(value):
-    return int(value) if value and re.fullmatch(r"-?\d{1,20}", value) else None
+    return int(value) if isinstance(value, str) and re.fullmatch(r"-?[0-9]{1,20}", value) else None
+
+
+def whole_watt_cap(value):
+    """amdgpu hwmon parses a u32 and truncates the request to integer watts."""
+    return type(value) is int and MICROWATTS_PER_WATT <= value <= U32_MAX and value % MICROWATTS_PER_WATT == 0
 
 
 def od_ranges(text):
@@ -44,8 +51,10 @@ def od_ranges(text):
             continue
         if not inside:
             continue
-        m = re.fullmatch(r"\s*(SCLK|MCLK|SOCCLK|VDDC):\s+(\d+)\s*(MHz|mV)\s+(\d+)\s*\3\s*", line, re.I)
+        m = re.fullmatch(r"\s*(SCLK|MCLK|SOCCLK|VDDC):\s+([0-9]{1,8})\s*(MHz|mV)\s+([0-9]{1,8})\s*\3\s*", line, re.I)
         if m and int(m[2]) <= int(m[4]):
+            if m[1].upper() in result:
+                raise ControlError("ambiguous duplicate OverDrive range")
             result[m[1].upper()] = {"minimum": int(m[2]), "maximum": int(m[4]), "unit": m[3]}
     return result
 
@@ -53,7 +62,7 @@ def od_ranges(text):
 def dpm_levels(text):
     result = []
     for line in (text or "").splitlines():
-        match = re.fullmatch(r"\s*(\d+|S):\s*(\d+)\s*MHz\s*(\*)?\s*", line, re.I)
+        match = re.fullmatch(r"\s*([0-9]{1,2}|S):\s*([0-9]{1,8})\s*MHz\s*(\*)?\s*", line, re.I)
         if match:
             result.append({"level": int(match[1]) if match[1].isdigit() else "sleep",
                            "clock_MHz": int(match[2]), "reported_active": bool(match[3])})
@@ -75,7 +84,7 @@ class Device:
         unique = fields["unique_id"]
         if (fields["driver"] != "amdgpu" or fields["vendor"] != "0x1002" or
                 fields["device"] not in ("0x6860", "0x6861") or not fields["vbios_version"] or
-                not unique or not re.fullmatch(r"(?:0x)?[0-9a-fA-F]+", unique) or
+                not unique or not re.fullmatch(r"(?:0x)?[0-9a-fA-F]{1,16}", unique) or
                 not int(unique, 16)):
             raise ControlError("serial-bearing Vega 10 amdgpu identity and VBIOS version required")
         # BDF is checked separately. Stable identity can survive a slot move.
@@ -98,8 +107,11 @@ class Device:
         return value
 
     def write_cap(self, value):
+        if self.path.resolve().is_relative_to("/sys") or self.cap_path().resolve().is_relative_to("/sys"):
+            raise ControlError("physical writes must use the admitted hardware trial")
         try:
-            self.cap_path().write_text(f"{value}\n")
+            with os.fdopen(os.open(self.cap_path(), os.O_WRONLY | os.O_TRUNC | os.O_NOFOLLOW), "w") as handle:
+                handle.write(f"{value}\n")
         except OSError as exc:
             raise ControlError(f"power cap write failed: {exc}") from exc
 
@@ -124,21 +136,28 @@ class Device:
             exists = node.is_file()
             observed[name] = {"present": exists, "writable": exists and os.access(node, os.W_OK),
                               "text": read(node) if exists and name != "pp_table" else None}
-        sensors = {}
+        sensors, access = {}, {}
         for monitor in sorted((self.path / "hwmon").glob("hwmon*")):
             if read(monitor / "name") == "amdgpu":
-                sensors[monitor.name] = {f.name: read(f) for f in sorted(monitor.iterdir())
-                                         if SENSOR.fullmatch(f.name)}
+                nodes = [f for f in sorted(monitor.iterdir()) if SENSOR.fullmatch(f.name)]
+                sensors[monitor.name] = {f.name: read(f) for f in nodes}
+                access[monitor.name] = {f.name: os.access(f, os.W_OK) for f in nodes}
         fields = self.evidence()
         try:
             fingerprint = self.fingerprint()
         except ControlError:
             fingerprint = None
+        try:
+            ranges = od_ranges(observed["pp_od_clk_voltage"]["text"])
+            range_error = None
+        except ControlError as exc:
+            ranges, range_error = {}, str(exc)
         return {"identity": fields, "fingerprint": fingerprint, "interfaces": observed,
-                "od_ranges": od_ranges(observed["pp_od_clk_voltage"]["text"]),
+                "od_ranges": ranges, "od_range_error": range_error,
                 "dpm_levels": {name: dpm_levels(observed[f"pp_dpm_{name}"]["text"])
                                for name in ("sclk", "mclk", "socclk")},
                 "telemetry": {name: read(self.path / name) for name in METRICS}, "hwmon": sensors,
+                "hwmon_write_access": access,
                 "tuning": {"power_cap": "requires per-card limits and live guarded trial",
                            "clock_voltage_soc_fan_pp_table": "observation only in this release"}}
 

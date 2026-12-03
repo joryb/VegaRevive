@@ -13,7 +13,10 @@ STAGES = {
 
 
 def finite(value):
-    return type(value) in (int, float) and math.isfinite(value)
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 def assess(samples, stage, temperature_maximum, max_gap_seconds=5):
