@@ -1,0 +1,40 @@
+{
+  "scope": "offline native target selection",
+  "wheel": "rocm/therock-triton-lock.json",
+  "tests": [
+    {
+      "target": "gfx900",
+      "kernel": "add",
+      "compile": "FAIL",
+      "gpu_execution": "NOT_RUN",
+      "log_sha256": "2db98f087edddde1712e1ecb4c4439887e373d31ac999f08ae5b42d0abd2b67c",
+      "first_error": "error: unsupported target: 'gfx900'"
+    },
+    {
+      "target": "gfx900",
+      "kernel": "dot",
+      "compile": "FAIL",
+      "gpu_execution": "NOT_RUN",
+      "log_sha256": "249e2b2d70a1a19a8bd6ab71ebc67e683966395b92985bf35be46a88f33d9df0",
+      "first_error": "error: unsupported target: 'gfx900'"
+    },
+    {
+      "target": "gfx942",
+      "kernel": "add",
+      "compile": "PASS",
+      "gpu_execution": "NOT_RUN",
+      "log_sha256": "2de948bef0c1ad5d73ab7694f7f1951ad1641a1a57309934fc29d37b827adfa5",
+      "code_object_sha256": "1dcf85539e9b3e61e9d65e1acd23b50ec3529a1b2267b041122f007f9037bc43",
+      "mfma_observed": false
+    },
+    {
+      "target": "gfx942",
+      "kernel": "dot",
+      "compile": "PASS",
+      "gpu_execution": "NOT_RUN",
+      "log_sha256": "4c2390b3474c5340e8cd546337668814f60fdbdb01f455ed43d0309e149d6ba5",
+      "code_object_sha256": "7080d1d1df743f7e02f1bdcd223d44320c44e269245036f5eb51466d9e92d0a3",
+      "mfma_observed": true
+    }
+  ]
+}

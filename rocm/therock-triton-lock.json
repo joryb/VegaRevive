@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "version": "3.8.0+git4cff872c.rocm10.1.0a20260823",
+  "file": "triton-3.8.0+git4cff872c.rocm10.1.0a20260823-cp312-cp312-linux_x86_64.whl",
+  "url": "https://nightly.repo.amd.com/rocm/whl-next/triton/triton-3.8.0%2Bgit4cff872c.rocm10.1.0a20260823-cp312-cp312-linux_x86_64.whl",
+  "sha256": "97a18aebdb1fb44282f78bffed1fd8434566818f12311312e1d2765783383067",
+  "bytes": 427336217,
+  "scope": "optional declared dependency; Triton GPU kernel execution is not qualified"
+}

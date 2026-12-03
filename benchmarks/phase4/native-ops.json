@@ -1,0 +1,13 @@
+{
+  "status": "COMPILE_PASS",
+  "architecture": "gfx900",
+  "compiler": "Ubuntu clang 17.0.6 (9ubuntu1)",
+  "gpu_execution": "NOT_RUN",
+  "observed_instructions": [
+    "v_pk_add_f16",
+    "v_bfe_u32"
+  ],
+  "assembly_sha256": "3925ce188d228abff4514bfdc6364663689cc90f466e2a559b957f73a4ba5729",
+  "host_executable_sha256": "6399b16151cc030249f88b19783884393d1b0dd08ed3666b38fa543f0b2f4a5c",
+  "code_object_sha256": "ea6dc99033d832d5f25f6741c3e52e9212373c7249a4225987608f02639cef65"
+}

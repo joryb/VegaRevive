@@ -138,14 +138,14 @@ def acq_source(cache, record, offline):
     return path
 
 
-def run(argv, cwd, logfile, env, seconds=120, allowed=(0,)):
+def run(argv, cwd, logfile, env, seconds=120, allowed=(0,), *, foreground=False):
     with logfile.open("ab") as stream:
         head = (f"argv={json.dumps(list(map(str, argv)))}\n").encode()
         stream.write(head)
         stream.flush()
         try:
             completed = subprocess.run(
-                ["timeout", "--kill-after=5s", str(seconds), "nice", "-n", "10",
+                ["timeout", *(["--foreground"] if foreground else []), "--kill-after=5s", str(seconds), "nice", "-n", "10",
                  *map(str, argv)], cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT,
                 check=False,
             )
@@ -300,7 +300,7 @@ def execute(work, index, bdf):
     previous = log.stat().st_size if log.exists() else 0
     try:
         run([work / artifact["file"], str(index), bdf], work, log,
-            environment(work / "root"), 45)
+            environment(work / "root"), 45, foreground=True)
         with log.open("rb") as stream:
             stream.seek(previous)
             rows = [json.loads(line) for line in stream if line.startswith(b"{")]

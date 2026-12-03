@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "pip_check": "PASS",
+  "pinned_triton_sha256": "97a18aebdb1fb44282f78bffed1fd8434566818f12311312e1d2765783383067",
+  "startup": {
+    "status": "PASS",
+    "scope": "cpu_torch_eager",
+    "torch": "2.12.0+rocm10.1.0a20260823",
+    "hip_build_version": "7.16.26332",
+    "gpu_execution": "NOT_RUN",
+    "gpu_visible": false,
+    "pci": null,
+    "checks": {
+      "fp32_matmul": {
+        "status": "PASS",
+        "elements": 4,
+        "max_abs_error": 0.0,
+        "atol": 0,
+        "rtol": 0
+      },
+      "float32_causal_attention": {
+        "status": "PASS",
+        "elements": 40,
+        "max_abs_error": 5.465860647424492e-08,
+        "atol": 1e-06,
+        "rtol": 1e-06
+      },
+      "float32_causal_conv3d": {
+        "status": "PASS",
+        "elements": 240,
+        "max_abs_error": 2.008137713893632e-06,
+        "atol": 1e-06,
+        "rtol": 1e-06
+      },
+      "float16_causal_attention": {
+        "status": "PASS",
+        "elements": 40,
+        "max_abs_error": 0.00011388823560792849,
+        "atol": 0.0002,
+        "rtol": 0.0005
+      },
+      "float16_causal_conv3d": {
+        "status": "PASS",
+        "elements": 240,
+        "max_abs_error": 0.0017192363739013672,
+        "atol": 0.0002,
+        "rtol": 0.0005
+      }
+    }
+  },
+  "gfx900_triton_execution": "NOT_RUN"
+}

@@ -19,6 +19,7 @@ from .lab import (DIGEST, HERE, LabError, atomic_json, ensure_outside_repo, gfx9
                   hash_file, run, use_workspace, verify_file)
 
 LOCK = HERE / "therock-torch-eager-lock.json"
+TRITON_LOCK = HERE / "therock-triton-lock.json"
 ORIGINS = {"nightly.repo.amd.com", "files.pythonhosted.org"}
 RESERVE = 1536 * 1024**2
 PACKS = {
@@ -145,7 +146,7 @@ def probe(python, work, *, bdf=None, hip_index=None):
     cmd = [python, "-I", HERE / "torch_probe.py"]
     if bdf:
         cmd += ["--pci", bdf, "--hip-index", str(hip_index)]
-    code = run(cmd, work, log, env, 60, allowed=(0, 1, 2))
+    code = run(cmd, work, log, env, 60, allowed=(0, 1, 2), foreground=True)
     with log.open() as handle:
         handle.seek(start)
         lines = [json.loads(line) for line in handle if line.startswith('{"status":')]
@@ -175,6 +176,36 @@ def stage(work, cache, spec, checked):
     return report
 
 
+def add_triton(work, wheel):
+    """Resolve the optional dependency in a staged lab for compiler experiments."""
+    if os.geteuid() == 0:
+        raise LabError("stage as an unprivileged user")
+    report = json.loads((work / "report.json").read_text())
+    if report["startup"]["status"] != "PASS":
+        raise LabError("a verified staged PyTorch workspace is required")
+    spec = json.loads(TRITON_LOCK.read_text())
+    if wheel.name != spec["file"]:
+        raise LabError("wrong Triton wheel version or platform")
+    verify_file(wheel, spec)
+    with ZipFile(wheel) as archive:
+        unpacked = sum(r.file_size for r in archive.infolist())
+    if shutil.disk_usage(work).free < unpacked + RESERVE:
+        raise LabError("insufficient Triton extraction reserve")
+    python = work / "eager/bin/python"
+    env = dict(os.environ, TMPDIR=str(work))
+    pip = [sys.executable, "-m", "pip", "--python", python, "--isolated",
+           "--disable-pip-version-check"]
+    log = work / "triton-install.log"
+    run([*pip, "install", "--no-cache-dir", "--no-index", "--no-deps", "--no-compile", wheel],
+        work, log, env, 600)
+    run([*pip, "check"], work, log, env, 30)
+    startup = probe(python, work)
+    result = {"status": startup["status"], "pip_check": "PASS", "pinned_triton_sha256": spec["sha256"],
+              "startup": startup, "gfx900_triton_execution": "NOT_RUN"}
+    atomic_json(work / "triton-dependency.json", result)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -187,9 +218,15 @@ def main():
     verify.add_argument("work", type=Path)
     verify.add_argument("--pci")
     verify.add_argument("--hip-index", type=int)
+    triton = commands.add_parser("add-triton")
+    triton.add_argument("work", type=Path)
+    triton.add_argument("wheel", type=Path)
     args = parser.parse_args()
     try:
-        if args.action == "verify":
+        if args.action == "add-triton":
+            with use_workspace(args.work) as work:
+                report = add_triton(work, args.wheel.resolve())
+        elif args.action == "verify":
             work = ensure_outside_repo(args.work)
             if (args.pci is None) != (args.hip_index is None):
                 raise LabError("specify both --pci and --hip-index for device validation")
