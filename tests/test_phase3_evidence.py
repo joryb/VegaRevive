@@ -55,6 +55,36 @@ class TestFirmwareEvidence(unittest.TestCase):
         self.assertEqual(node["confidence"], "inferred_semantics")
         self.assertTrue(node["unknown_behavior"])
 
+    def test_gop_binding_distinguishes_family_lookup_from_display_gate(self):
+        graph = build()
+        binding = graph["gop_followup"]["driver_binding"]
+        self.assertEqual(binding["callbacks"], {"supported": "0x15c4", "start": "0x1828", "stop": "0x1e24"})
+        self.assertEqual(binding["rom_display_field_gate"]["min_content_revision"], 4)
+        references = binding["rom_reference_inputs"]
+        self.assertEqual(references["wx9100"]["pci_known_family"], [16, 1])
+        self.assertEqual(references["mi25-community"]["pci_known_family"], [16, 1])
+        self.assertFalse(references["wx9100"]["display_support_gate_blocks"])
+        self.assertTrue(references["mi25-community"]["display_support_gate_blocks"])
+        self.assertEqual(binding["alternate_rom_pointer"]["runtime_status"], "unverified")
+
+    def test_gop_edid_transport_matches_two_independent_table_digests(self):
+        graph = build()
+        transport = graph["gop_followup"]["edid_transport"]
+        self.assertEqual(transport["cached_base_block_bytes"], 128)
+        self.assertEqual(transport["initialization_refresh"]["mode"], 1)
+        self.assertFalse(transport["mode_zero_refreshes"])
+        self.assertEqual(
+            [(bus["slot_index"], bus["dword_operand_base"]) for bus in transport["buses"]],
+            [(0x36, 0x4a64), (0x4e, 0x4c26)],
+        )
+        self.assertTrue(all(bus["reference_cmd_payloads_identical"] for bus in transport["buses"]))
+        nodes = {node["id"]: node for node in graph["nodes"]}
+        for bus in transport["buses"]:
+            wx, mi = bus["reference_cmd_rom_offsets"]
+            wx_digest = nodes[f"wx-atom:{wx}"]["payload_sha256"]
+            self.assertEqual(len(wx_digest), 64)
+            self.assertEqual(wx_digest, nodes[f"mi25-atom:{mi}"]["payload_sha256"])
+
     def test_pe_validates_executable_entry_and_section_bounds(self):
         raw = fixture_pe()
         report = inspect_pe(bytes(raw))

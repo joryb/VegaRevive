@@ -1,0 +1,1144 @@
+{
+  "schema_version": 1,
+  "scope": "Selected offline REA records for WX9100 driver binding and EDID transport. Address domains follow the extracted EFI provider.",
+  "records": [
+    {
+      "evidence_id": "ev_45462fb95d6385ccc69c5474aa69a314c48f7a11c4e87707eb96d458bf793dea",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0xb58",
+        "length": 48
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0xb58",
+        "requested_bytes": 48,
+        "returned_bytes": 48,
+        "bytes_hex": "c4150000000000002818000000000000241e000000000000000402000000000000000000000000000000000000000000",
+        "complete": true
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_c8f62f4cca5cec8d7ee8aff8b2c819009e018018f205889b6fa45026d1534a91",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0xc88",
+        "length": 16
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0xc88",
+        "requested_bytes": 16,
+        "returned_bytes": 16,
+        "bytes_hex": "ab31a01843b41a4da5c00c09261e9f71",
+        "complete": true
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_802c2fb697428e852199c024bf4788545f6a9b89c3fc8b0429239ced1e92ccf7",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0x9f8",
+        "length": 36
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x9f8",
+        "requested_bytes": 36,
+        "returned_bytes": 36,
+        "bytes_hex": "100160687f681002a069bf691003a066bf661101d015ef15120110732f73000000000000",
+        "complete": true
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_8e81359c575a157d012583849af39f0a03999103ff82d5f9ffcb3a7b8d2b45c7",
+      "operation": "read_bytes",
+      "parameters": {
+        "address": "0xe7e0",
+        "length": 8
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0xe7e0",
+        "requested_bytes": 8,
+        "returned_bytes": 8,
+        "bytes_hex": "0000000000000000",
+        "complete": true
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_95193cdc0a963f56d0a466c19e7d75e9cc92b002101e8e9aa77eba7948597b27",
+      "operation": "inspect_native_instruction",
+      "parameters": {
+        "address": "0x153d"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x153d",
+        "status": "decoded",
+        "procedure": "0x14e4",
+        "architecture": "x86:LE:64:default",
+        "mode": "default",
+        "bytes": "4c8d0514f6ffff",
+        "length": 7,
+        "mnemonic": "LEA",
+        "raw_disassembly": "LEA R8,[0xb58]",
+        "operands": [
+          {
+            "index": 0,
+            "raw": "R8",
+            "provider_type": 512,
+            "components": [
+              {
+                "kind": "register",
+                "text": "R8",
+                "value": "R8",
+                "bit_width": 64
+              }
+            ],
+            "memory_addressing": "unavailable"
+          },
+          {
+            "index": 1,
+            "raw": "[0xb58]",
+            "provider_type": 16384,
+            "components": [
+              {
+                "kind": "immediate",
+                "text": "0xb58",
+                "value": "0xb58",
+                "bit_width": 64
+              }
+            ],
+            "memory_addressing": "unavailable"
+          }
+        ],
+        "flow": {
+          "kind": "fallthrough",
+          "conditional": false,
+          "computed": false,
+          "direct_destinations": [],
+          "classification_evidence": [
+            {
+              "source": "ghidra-listing-flow-type",
+              "value": "FALL_THROUGH"
+            }
+          ]
+        },
+        "references": [],
+        "incoming_references": [],
+        "limitations": [
+          "Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+        ]
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_e3cc6f95df39fb64a0d226fdc6a20a856cbc297fb481e87d72fd4f2392f3db55",
+      "operation": "inspect_native_instruction",
+      "parameters": {
+        "address": "0x154f"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x154f",
+        "status": "decoded",
+        "procedure": "0x14e4",
+        "architecture": "x86:LE:64:default",
+        "mode": "default",
+        "bytes": "488d1532f7ffff",
+        "length": 7,
+        "mnemonic": "LEA",
+        "raw_disassembly": "LEA RDX,[0xc88]",
+        "operands": [
+          {
+            "index": 0,
+            "raw": "RDX",
+            "provider_type": 512,
+            "components": [
+              {
+                "kind": "register",
+                "text": "RDX",
+                "value": "RDX",
+                "bit_width": 64
+              }
+            ],
+            "memory_addressing": "unavailable"
+          },
+          {
+            "index": 1,
+            "raw": "[0xc88]",
+            "provider_type": 16384,
+            "components": [
+              {
+                "kind": "immediate",
+                "text": "0xc88",
+                "value": "0xc88",
+                "bit_width": 64
+              }
+            ],
+            "memory_addressing": "unavailable"
+          }
+        ],
+        "flow": {
+          "kind": "fallthrough",
+          "conditional": false,
+          "computed": false,
+          "direct_destinations": [],
+          "classification_evidence": [
+            {
+              "source": "ghidra-listing-flow-type",
+              "value": "FALL_THROUGH"
+            }
+          ]
+        },
+        "references": [],
+        "incoming_references": [],
+        "limitations": [
+          "Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+        ]
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_73ee791201878ff7e0bfb31fa8b2f139fe1e2078c04cc067f075bfd9ce859dcf",
+      "operation": "inspect_native_instruction",
+      "parameters": {
+        "address": "0x157c"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x157c",
+        "status": "decoded",
+        "procedure": "0x14e4",
+        "architecture": "x86:LE:64:default",
+        "mode": "default",
+        "bytes": "ff9048010000",
+        "length": 6,
+        "mnemonic": "CALL",
+        "raw_disassembly": "CALL qword ptr [RAX + 0x148]",
+        "operands": [
+          {
+            "index": 0,
+            "raw": "qword ptr [RAX + 0x148]",
+            "provider_type": 4194304,
+            "components": [
+              {
+                "kind": "register",
+                "text": "RAX",
+                "value": "RAX",
+                "bit_width": 64
+              },
+              {
+                "kind": "immediate",
+                "text": "0x148",
+                "value": "0x148",
+                "bit_width": 64
+              }
+            ],
+            "memory_addressing": "unavailable"
+          }
+        ],
+        "flow": {
+          "kind": "call",
+          "conditional": false,
+          "computed": true,
+          "direct_destinations": [],
+          "classification_evidence": [
+            {
+              "source": "ghidra-listing-flow-type",
+              "value": "COMPUTED_CALL"
+            }
+          ]
+        },
+        "references": [],
+        "incoming_references": [],
+        "limitations": [
+          "Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+        ]
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_9d6c97f580efa0cfe306e0c7de4384598abb4720c88b62c8bbb32554cca615de",
+      "operation": "inspect_native_instruction",
+      "parameters": {
+        "address": "0x16c2"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x16c2",
+        "status": "decoded",
+        "procedure": "0x15c4",
+        "architecture": "x86:LE:64:default",
+        "mode": "default",
+        "bytes": "ff5030",
+        "length": 3,
+        "mnemonic": "CALL",
+        "raw_disassembly": "CALL qword ptr [RAX + 0x30]",
+        "operands": [
+          {
+            "index": 0,
+            "raw": "qword ptr [RAX + 0x30]",
+            "provider_type": 4194304,
+            "components": [
+              {
+                "kind": "register",
+                "text": "RAX",
+                "value": "RAX",
+                "bit_width": 64
+              },
+              {
+                "kind": "immediate",
+                "text": "0x30",
+                "value": "0x30",
+                "bit_width": 64
+              }
+            ],
+            "memory_addressing": "unavailable"
+          }
+        ],
+        "flow": {
+          "kind": "call",
+          "conditional": false,
+          "computed": true,
+          "direct_destinations": [],
+          "classification_evidence": [
+            {
+              "source": "ghidra-listing-flow-type",
+              "value": "COMPUTED_CALL"
+            }
+          ]
+        },
+        "references": [],
+        "incoming_references": [],
+        "limitations": [
+          "Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+        ]
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_b341fa5d3c4b52f52ada949ac1de4cf0617b931ded23e9af5aab26f779cff708",
+      "operation": "inspect_native_instruction",
+      "parameters": {
+        "address": "0x1752"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x1752",
+        "status": "decoded",
+        "procedure": "0x15c4",
+        "architecture": "x86:LE:64:default",
+        "mode": "default",
+        "bytes": "6644396204",
+        "length": 5,
+        "mnemonic": "CMP",
+        "raw_disassembly": "CMP word ptr [RDX + 0x4],R12W",
+        "operands": [
+          {
+            "index": 0,
+            "raw": "word ptr [RDX + 0x4]",
+            "provider_type": 4194304,
+            "components": [
+              {
+                "kind": "register",
+                "text": "RDX",
+                "value": "RDX",
+                "bit_width": 64
+              },
+              {
+                "kind": "immediate",
+                "text": "0x4",
+                "value": "0x4",
+                "bit_width": 64
+              }
+            ],
+            "memory_addressing": "unavailable"
+          },
+          {
+            "index": 1,
+            "raw": "R12W",
+            "provider_type": 512,
+            "components": [
+              {
+                "kind": "register",
+                "text": "R12W",
+                "value": "R12W",
+                "bit_width": 16
+              }
+            ],
+            "memory_addressing": "unavailable"
+          }
+        ],
+        "flow": {
+          "kind": "fallthrough",
+          "conditional": false,
+          "computed": false,
+          "direct_destinations": [],
+          "classification_evidence": [
+            {
+              "source": "ghidra-listing-flow-type",
+              "value": "FALL_THROUGH"
+            }
+          ]
+        },
+        "references": [],
+        "incoming_references": [],
+        "limitations": [
+          "Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+        ]
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_b03650cb98fa78e94adc78e7a50dc565af9c20e1441e0b3517eca9cd941813e8",
+      "operation": "inspect_native_instruction",
+      "parameters": {
+        "address": "0x178d"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x178d",
+        "status": "decoded",
+        "procedure": "0x15c4",
+        "architecture": "x86:LE:64:default",
+        "mode": "default",
+        "bytes": "e80e3a0000",
+        "length": 5,
+        "mnemonic": "CALL",
+        "raw_disassembly": "CALL 0x000051a0",
+        "operands": [
+          {
+            "index": 0,
+            "raw": "0x000051a0",
+            "provider_type": 8256,
+            "components": [
+              {
+                "kind": "address",
+                "text": "000051a0",
+                "value": "0x51a0",
+                "bit_width": null
+              }
+            ],
+            "memory_addressing": "unavailable"
+          }
+        ],
+        "flow": {
+          "kind": "call",
+          "conditional": false,
+          "computed": false,
+          "direct_destinations": [
+            "0x51a0"
+          ],
+          "classification_evidence": [
+            {
+              "source": "ghidra-listing-flow-type",
+              "value": "UNCONDITIONAL_CALL"
+            }
+          ]
+        },
+        "references": [
+          {
+            "target_address": "0x51a0",
+            "type": "UNCONDITIONAL_CALL",
+            "call": true,
+            "jump": false,
+            "indirect": false,
+            "computed": false,
+            "operand_index": 0,
+            "source_address": "0x178d",
+            "data": false,
+            "read": false,
+            "write": false,
+            "primary": true,
+            "provenance": "ghidra-reference-manager",
+            "source": "default"
+          }
+        ],
+        "incoming_references": [],
+        "limitations": [
+          "Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+        ]
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_129812df2864163102862df2206b4deacf8d534cdf20814de6a0307fd31d3e6c",
+      "operation": "inspect_native_instruction",
+      "parameters": {
+        "address": "0x17a8"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x17a8",
+        "status": "decoded",
+        "procedure": "0x15c4",
+        "architecture": "x86:LE:64:default",
+        "mode": "default",
+        "bytes": "410fb74018",
+        "length": 5,
+        "mnemonic": "MOVZX",
+        "raw_disassembly": "MOVZX EAX,word ptr [R8 + 0x18]",
+        "operands": [
+          {
+            "index": 0,
+            "raw": "EAX",
+            "provider_type": 512,
+            "components": [
+              {
+                "kind": "register",
+                "text": "EAX",
+                "value": "EAX",
+                "bit_width": 32
+              }
+            ],
+            "memory_addressing": "unavailable"
+          },
+          {
+            "index": 1,
+            "raw": "word ptr [R8 + 0x18]",
+            "provider_type": 4194304,
+            "components": [
+              {
+                "kind": "register",
+                "text": "R8",
+                "value": "R8",
+                "bit_width": 64
+              },
+              {
+                "kind": "immediate",
+                "text": "0x18",
+                "value": "0x18",
+                "bit_width": 64
+              }
+            ],
+            "memory_addressing": "unavailable"
+          }
+        ],
+        "flow": {
+          "kind": "fallthrough",
+          "conditional": false,
+          "computed": false,
+          "direct_destinations": [],
+          "classification_evidence": [
+            {
+              "source": "ghidra-listing-flow-type",
+              "value": "FALL_THROUGH"
+            }
+          ]
+        },
+        "references": [],
+        "incoming_references": [],
+        "limitations": [
+          "Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+        ]
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_4aea1c8b58deb8d0fba9007014ae9a2139560e93f01ea62ecdde79777132d5bc",
+      "operation": "inspect_native_instruction",
+      "parameters": {
+        "address": "0x17bd"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": {
+        "address": "0x17bd",
+        "status": "decoded",
+        "procedure": "0x15c4",
+        "architecture": "x86:LE:64:default",
+        "mode": "default",
+        "bytes": "e8de390000",
+        "length": 5,
+        "mnemonic": "CALL",
+        "raw_disassembly": "CALL 0x000051a0",
+        "operands": [
+          {
+            "index": 0,
+            "raw": "0x000051a0",
+            "provider_type": 8256,
+            "components": [
+              {
+                "kind": "address",
+                "text": "000051a0",
+                "value": "0x51a0",
+                "bit_width": null
+              }
+            ],
+            "memory_addressing": "unavailable"
+          }
+        ],
+        "flow": {
+          "kind": "call",
+          "conditional": false,
+          "computed": false,
+          "direct_destinations": [
+            "0x51a0"
+          ],
+          "classification_evidence": [
+            {
+              "source": "ghidra-listing-flow-type",
+              "value": "UNCONDITIONAL_CALL"
+            }
+          ]
+        },
+        "references": [
+          {
+            "target_address": "0x51a0",
+            "type": "UNCONDITIONAL_CALL",
+            "call": true,
+            "jump": false,
+            "indirect": false,
+            "computed": false,
+            "operand_index": 0,
+            "source_address": "0x17bd",
+            "data": false,
+            "read": false,
+            "write": false,
+            "primary": true,
+            "provenance": "ghidra-reference-manager",
+            "source": "default"
+          }
+        ],
+        "incoming_references": [],
+        "limitations": [
+          "Operand components are Ghidra Listing decoder tokens; effective memory base/index/displacement roles and per-instruction context mode are unavailable. The mode field is the program language variant."
+        ]
+      },
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_2a7baed8b631e2be970f13e5f2514f2d70f2b135a0a2b5d50ae3e9df692e4108",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x15c4"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\n/* WARNING: Removing unreachable block (ram,0x000017a8) */\n\nlonglong FUN_000015c4(longlong param_1,longlong param_2,uint *param_3)\n\n{\n  short *psVar1;\n  bool bVar2;\n  longlong lVar3;\n  longlong lVar4;\n  undefined8 uVar5;\n  longlong lVar6;\n  uint *local_res18;\n  uint local_res20 [2];\n  longlong local_68 [2];\n  short local_58;\n  ushort local_56;\n  \n  if ((DAT_0000e7f0 == 0) || (param_2 == DAT_0000e7f0)) {\n    local_res18 = param_3;\n    if (DAT_0000e7f8 == 0) {\n      lVar3 = (**(code **)(DAT_0000e8c8 + 0x118))\n                        (param_2,0xc58,local_68,*(undefined8 *)(param_1 + 0x28),param_2,0x10);\n      if (lVar3 < 0) {\n        return lVar3;\n      }\n      lVar3 = (**(code **)(local_68[0] + 0x30))(local_68[0],2,0,0x10,&local_58);\n      if ((((-1 < lVar3) && (lVar3 = -0x7ffffffffffffffd, *(longlong *)(local_68[0] + 0x98) != 0))\n          && (psVar1 = *(short **)(local_68[0] + 0x98), *(int *)(psVar1 + 2) != 0xef1)) &&\n         ((*psVar1 == -0x55ab &&\n          (*(int *)((ulonglong)(ushort)psVar1[0xc] + (longlong)psVar1) == 0x52494350)))) {\n        lVar6 = 0;\n        lVar4 = (ulonglong)*(ushort *)((ulonglong)(ushort)psVar1[0x24] + 0x20 + (longlong)psVar1) +\n                4 + (longlong)psVar1;\n        if ((lVar4 != 0) && (*(short *)(lVar4 + 0x2c) != 0)) {\n          lVar6 = (ulonglong)*(ushort *)(lVar4 + 0x2c) + (longlong)psVar1;\n        }\n        bVar2 = false;\n        if (3 < *(byte *)(lVar6 + 3)) {\n          bVar2 = false;\n          if (*(short *)(lVar6 + 4) == 0) {\n            bVar2 = true;\n          }\n        }\n        if (((*(int *)((ulonglong)\n                       *(ushort *)((ulonglong)(ushort)psVar1[0x24] + 0xe + (longlong)psVar1) +\n                      (longlong)psVar1) == -0x21524111) && (!bVar2)) ||\n           ((uVar5 = FUN_000051a0(local_56,local_58,\n                                  *(ushort *)((ulonglong)(ushort)psVar1[0xc] + 6 + (longlong)psVar1)\n                                 ), (char)uVar5 != '\\0' && (!bVar2)))) {\n          lVar3 = FUN_00003284(&local_res18);\n        }\n      }\n      (**(code **)(DAT_0000e8c8 + 0x120))(param_2,0xc58,*(undefined8 *)(param_1 + 0x28),param_2);\n      if (lVar3 == 0) {\n        DAT_0000e7f0 = param_2;\n      }\n    }\n    else {\n      if (*(longlong *)(DAT_0000e7e8 + 8) == param_2) {\n        lVar3 = DAT_0000e7e8;\n        lVar4 = FUN_00003284(&local_res18);\n        if ((lVar4 != -0x7ffffffffffffffe) &&\n           (uVar5 = FUN_00003114(lVar3,local_res18,local_res20), (char)uVar5 != '\\0')) {\n          lVar3 = 0;\n          goto LAB_0000180d;\n        }\n      }\n      lVar3 = -0x7ffffffffffffffd;\n    }\n  }\n  else {\n    lVar3 = -0x7ffffffffffffffd;\n  }\nLAB_0000180d:\n  return lVar3;\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_09ecfff3f0e0b04972bf078ac02860b5697072213226ffe6a98fe492613bf2c3",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x51a0"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nulonglong FUN_000051a0(ushort param_1,short param_2,ushort param_3)\n\n{\n  undefined1 *puVar1;\n  undefined7 uVar2;\n  char local_res10 [8];\n  char local_res20 [8];\n  char local_18;\n  char local_17 [15];\n  \n  puVar1 = (undefined1 *)register0x00000020;\n  if ((param_2 == 0x1002) &&\n     (puVar1 = (undefined1 *)FUN_0000875c(param_1,local_res20,local_res10), (char)puVar1 != '\\0')) {\n    if ((param_3 == 0) || (param_3 == 0x1002)) {\nLAB_0000521c:\n      return CONCAT71((int7)((ulonglong)puVar1 >> 8),1);\n    }\n    puVar1 = (undefined1 *)FUN_0000875c(param_1,local_res20,local_17);\n    if (((char)puVar1 != '\\0') &&\n       (puVar1 = (undefined1 *)FUN_0000875c(param_3,local_res10,&local_18), (char)puVar1 != '\\0')) {\n      uVar2 = (undefined7)((ulonglong)puVar1 >> 8);\n      puVar1 = (undefined1 *)CONCAT71(uVar2,local_res10[0]);\n      if ((local_res20[0] == local_res10[0]) &&\n         (puVar1 = (undefined1 *)CONCAT71(uVar2,local_18), local_17[0] == local_18))\n      goto LAB_0000521c;\n    }\n  }\n  return (ulonglong)puVar1 & 0xffffffffffffff00;\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_c55bd934dc7ed5bdaf2962a395a8d692e482e021713d8531350b5487b778d801",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x875c"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nulonglong FUN_0000875c(ushort param_1,undefined1 *param_2,undefined1 *param_3)\n\n{\n  ushort uVar1;\n  longlong lVar2;\n  ushort uVar3;\n  \n  uVar3 = 0;\n  lVar2 = 0;\n  while (((uVar1 = *(ushort *)(lVar2 + 0x9fa), uVar1 == 0 || (param_1 < uVar1)) ||\n         (*(ushort *)(lVar2 + 0x9fc) < param_1))) {\n    uVar3 = uVar3 + 1;\n    lVar2 = (ulonglong)uVar3 * 6;\n    if (*(char *)(lVar2 + 0x9f8) == '\\0') {\n      return (ulonglong)uVar3 & 0xffffffffffffff00;\n    }\n  }\n  *param_2 = *(undefined1 *)((ulonglong)uVar3 * 6 + 0x9f8);\n  *param_3 = *(undefined1 *)((ulonglong)uVar3 * 6 + 0x9f9);\n  return CONCAT71((uint7)(byte)(uVar1 >> 8),1);\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_24d2aa7db17ac37028df555bb58ea868f6a5a84bc6313a271c1c7436ffd27080",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x530c"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nundefined8 FUN_0000530c(longlong param_1,undefined1 *param_2,char param_3)\n\n{\n  undefined1 uVar1;\n  ushort uVar2;\n  uint uVar3;\n  longlong lVar4;\n  undefined1 *puVar5;\n  \n  if (param_2 != (undefined1 *)0x0) {\n    if (param_3 == '\\0') {\n      uVar2 = *(ushort *)(param_1 + 0x148);\n    }\n    else {\n      uVar2 = *(ushort *)(param_1 + 0xc) & 0xff;\n      if (((uVar2 == 0x14) || (uVar2 == 0xe)) &&\n         ((lVar4 = FUN_00007d44(4), *(byte *)(lVar4 + 2) < 3 ||\n          (uVar3 = FUN_000075c0(0), (uVar3 & 0xfff) == 0)))) {\n        FUN_00009730('\\a',param_1);\n      }\n      uVar2 = FUN_00005474(param_1);\n    }\n    if ((uVar2 & 4) != 0) {\n      puVar5 = (undefined1 *)(param_1 + 0x28);\n      lVar4 = 0x80;\n      do {\n        uVar1 = *puVar5;\n        puVar5 = puVar5 + 1;\n        *param_2 = uVar1;\n        param_2 = param_2 + 1;\n        lVar4 = lVar4 + -1;\n      } while (lVar4 != 0);\n      return 0x80;\n    }\n  }\n  return 0;\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_21a4350a2d3626272c286125e5ba4a542d544758584f660a4d2c81cc79c836fa",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x5474"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nushort FUN_00005474(longlong param_1)\n\n{\n  bool bVar1;\n  char cVar2;\n  ulonglong uVar3;\n  char *pcVar4;\n  ushort uVar5;\n  ushort uVar6;\n  ushort uVar7;\n  int iVar8;\n  undefined2 local_38;\n  undefined1 local_36;\n  undefined1 auStack_35 [7];\n  undefined4 local_2e;\n  undefined2 local_2a;\n  \n  uVar6 = *(ushort *)(param_1 + 0x16);\n  iVar8 = 0;\n  uVar5 = *(ushort *)(param_1 + 0xc) & 0xff;\n  if ((uVar5 != 5) && (*(char *)(param_1 + 0x11) != '\\0')) {\n    uVar3 = FUN_000080a8(CONCAT71((int7)((ulonglong)param_1 >> 8),2),*(char *)(param_1 + 0x11));\n    iVar8 = (int)uVar3;\n    *(char *)(param_1 + 0x14a) = (char)uVar3;\n  }\n  uVar7 = *(ushort *)(param_1 + 0x148);\n  if ((((uVar7 & 4) != 0) && (bVar1 = FUN_000056e0((int *)(param_1 + 0x28)), bVar1)) &&\n     (((uVar5 == 0x14 || (uVar5 == 0xe)) || (((uVar5 != 5 && (iVar8 == 2)) && ((uVar7 & 2) != 0)))))\n     ) {\n    return uVar7;\n  }\n  if (*(char *)(param_1 + 0x10) == '\\0') {\n    *(undefined2 *)(param_1 + 0x148) = 0;\n    return 0;\n  }\n  FUN_0000e760((undefined4 *)(param_1 + 0x28),0,0x124);\n  if (uVar6 == 0) {\n    uVar6 = *(ushort *)(param_1 + 0xc) & 0xff;\n    if (uVar6 != 0x14) {\n      if (uVar6 == 0x13) {\n        local_2e = 0;\n        local_2a = 0;\n        local_38 = 0;\n        _local_36 = CONCAT71(1,*(undefined1 *)(param_1 + 0x10));\n        FUN_00007dac((longlong)&local_38,0x4f);\n        cVar2 = '\\x02';\n        if (auStack_35[1] == '\\x13') goto LAB_000055a2;\n      }\n      cVar2 = '\\x01';\n      goto LAB_000055a2;\n    }\n  }\n  else {\n    uVar6 = uVar6 & 0xff;\n    if ((uVar6 != 0x23) && (cVar2 = '\\x01', uVar6 != 0x22)) goto LAB_000055a2;\n  }\n  cVar2 = '\\x02';\nLAB_000055a2:\n  *(char *)(param_1 + 0x14b) = cVar2;\n  if (cVar2 == '\\0') {\n    return 0;\n  }\n  if (cVar2 == '\\x02') {\n    uVar3 = FUN_0000b678(param_1);\n    if ((char)uVar3 != '\\0') {\n      return 0;\n    }\n    *(undefined2 *)(param_1 + 0x148) = 8;\n  }\n  uVar3 = FUN_0000a8dc(param_1,(uint *)(param_1 + 0x28),*(char *)(param_1 + 0x14b),0);\n  if ((((char)uVar3 == '\\0') && (*(int *)(param_1 + 0x2c) == 0xffffff)) &&\n     (*(int *)(param_1 + 0x28) == -0x100)) {\n    bVar1 = FUN_000056e0((int *)(param_1 + 0x28));\n    if (bVar1) {\n      *(ushort *)(param_1 + 0x148) = *(ushort *)(param_1 + 0x148) | 6;\n    }\n    else {\n      *(ushort *)(param_1 + 0x148) = *(ushort *)(param_1 + 0x148) | 2;\n    }\n    if ((uVar5 == 0x14) || (uVar5 == 0xe)) {\n      FUN_00007d44(6);\n    }\n    else if (((*(char *)(param_1 + 0xa6) != '\\0') &&\n             (FUN_0000a8dc(param_1,(uint *)(param_1 + 0xa8),*(char *)(param_1 + 0x14b),0x80),\n             *(char *)(param_1 + 0xa6) != '\\0')) &&\n            (pcVar4 = (char *)(param_1 + 0xad), *(char *)(param_1 + 0xa8) == 'p')) {\n      for (; pcVar4 < (char *)((ulonglong)*(byte *)(param_1 + 0xaa) + 0xad + param_1);\n          pcVar4 = pcVar4 + (byte)(pcVar4[2] + 3)) {\n        if (*pcVar4 == '\\x12') goto LAB_000056a7;\n      }\n      pcVar4 = (char *)0x0;\nLAB_000056a7:\n      if ((pcVar4 != (char *)0x0) && ((pcVar4[3] & 7U) == 0)) {\n        *(undefined2 *)(param_1 + 0x148) = 0;\n      }\n    }\n  }\n  return *(ushort *)(param_1 + 0x148);\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_56461924bc919d6cd51e2126b56253cd21655145138c2c18cce53a8121989a0e",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0xa8dc"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nulonglong FUN_0000a8dc(longlong param_1,uint *param_2,char param_3,ushort param_4)\n\n{\n  short sVar1;\n  ushort uVar2;\n  byte bVar3;\n  char cVar4;\n  undefined1 uVar5;\n  char cVar6;\n  uint uVar7;\n  undefined8 uVar8;\n  undefined7 extraout_var;\n  undefined4 extraout_var_03;\n  undefined7 extraout_var_00;\n  undefined7 extraout_var_01;\n  undefined7 extraout_var_02;\n  ulonglong uVar9;\n  uint uVar10;\n  ushort uVar11;\n  byte local_res18 [8];\n  undefined1 local_res20 [8];\n  undefined8 in_stack_ffffffffffffff90;\n  undefined1 local_58 [4];\n  uint local_54 [5];\n  \n  uVar10 = (uint)param_4;\n  local_54[0] = (uint)param_4;\n  local_res18[0] = 0;\n  local_res20[0] = 0;\n  uVar8 = FUN_00007640(*(short *)(param_1 + 8));\n  cVar6 = *(char *)(param_1 + 0x11);\n  uVar5 = *(undefined1 *)(param_1 + 0x10);\n  sVar1 = *(short *)(param_1 + 0x16);\n  uVar2 = (short)uVar8 + 0x28;\n  if (param_3 == '\\x02') {\n    bVar3 = FUN_000093d8(param_1 + 8);\n    uVar8 = CONCAT71(extraout_var,bVar3);\n    if (bVar3 == 0) {\nLAB_0000a947:\n      return CONCAT71((int7)((ulonglong)uVar8 >> 8),1);\n    }\n    if ((*(byte *)(param_1 + 0x135) & 1) != 0) {\n      local_58[0] = 0;\n      local_54[1] = 4;\n      FUN_0000bbe8(*(undefined1 *)(param_1 + 0x10),*(char *)(param_1 + 0x11),0x50800111,\n                   (longlong)(local_54 + 1),0,local_58,10);\n    }\n    if (sVar1 != 0) {\n      FUN_0000968c(0x14,param_1);\n    }\n    if (((char)sVar1 == '\\\"') || ((*(byte *)(param_1 + 0x12d) & 6) == 2)) {\n      uVar11 = 1000;\n    }\n    else {\n      uVar11 = 400;\n    }\n    do {\n      *(short *)(param_1 + 0x144) = (short)uVar10;\n      *(undefined1 *)(param_1 + 0x147) = 4;\n      cVar4 = FUN_0000bbe8(uVar5,cVar6,0x50400050,(longlong)local_54,0,local_res18,400);\n      uVar10 = local_54[0];\n      *(char *)(param_1 + 0x146) = cVar4;\n      sVar1 = (short)local_54[0];\n      if (cVar4 != '\\0') {\nLAB_0000ab6e:\n        uVar5 = FUN_0000bbe8(uVar5,cVar6,0x30100050,0,sVar1 + uVar2,local_res20,400);\n        uVar8 = CONCAT71(extraout_var_01,uVar5);\n        *(undefined1 *)(param_1 + 0x146) = uVar5;\n        goto LAB_0000a947;\n      }\n      *(undefined1 *)(param_1 + 0x147) = 5;\n      cVar4 = FUN_0000bbe8(uVar5,cVar6,0x4f500050,0,uVar2 + (short)local_54[0],local_res18,uVar11);\n      *(char *)(param_1 + 0x146) = cVar4;\n      if (cVar4 != '\\0') goto LAB_0000ab6e;\n      if (uVar10 == 0) {\n        uVar7 = FUN_0000a350(uVar2);\n        uVar8 = CONCAT44(extraout_var_03,uVar7);\n        if (uVar7 == 0) {\n          *(undefined1 *)(param_1 + 0x147) = 6;\n          goto LAB_0000a947;\n        }\n      }\n      bVar3 = local_res18[0];\n      uVar10 = uVar10 + local_res18[0];\n      *(undefined1 *)(param_1 + 0x147) = 7;\n      local_54[0] = uVar10;\n      cVar4 = FUN_0000bbe8(uVar5,cVar6,0x30100050,0,uVar2 + (short)uVar10,local_res20,400);\n      uVar8 = CONCAT71(extraout_var_00,cVar4);\n      *(char *)(param_1 + 0x146) = cVar4;\n      if (cVar4 != '\\0') goto LAB_0000a947;\n      if (bVar3 == 0) {\n        *(undefined1 *)(param_1 + 0x147) = 10;\n        goto LAB_0000a947;\n      }\n    } while (uVar10 - param_4 < 0x80);\n    *(undefined1 *)(param_1 + 0x147) = 8;\n  }\n  else {\n    if (sVar1 != 0) {\n      FUN_0000968c(0x14,param_1);\n    }\n    uVar8 = CONCAT71((int7)((ulonglong)in_stack_ffffffffffffff90 >> 8),0x32);\n    cVar6 = FUN_0000bb94(uVar5,0xa0,0x80,0,(char)param_4,uVar8,param_4 + uVar2);\n    if (cVar6 == '\\x02') {\n      cVar6 = FUN_0000bb94(uVar5,0xa2,0x80,0,(char)param_4,\n                           CONCAT71((int7)((ulonglong)uVar8 >> 8),0x32),param_4 + uVar2);\n      uVar8 = CONCAT71(extraout_var_02,cVar6);\n      if (cVar6 == '\\x02') goto LAB_0000a947;\n    }\n  }\n  uVar9 = FUN_00007df0(param_4 + uVar2,param_2,0x80);\n  return uVar9 & 0xffffffffffffff00;\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_154b57e715716661edefe2a53f5d1b949e6a7eeac3bbff9b6e4288cc5e070630",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0xbb94"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nundefined1\nFUN_0000bb94(undefined1 param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4,\n            undefined1 param_5,undefined8 param_6,undefined2 param_7)\n\n{\n  undefined1 local_18;\n  undefined1 local_17;\n  undefined3 uStack_16;\n  undefined1 local_13;\n  undefined1 uStack_12;\n  undefined1 local_11;\n  \n  local_18 = 0x32;\n  _local_13 = CONCAT11(param_2,param_3);\n  _local_17 = CONCAT31(CONCAT12(param_4,param_7),param_5);\n  local_11 = param_1;\n  FUN_00007dac((longlong)&local_18,0x36);\n  return local_17;\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_ab060f74d2a8a277e1d6e88b41b936b41e9934757554dbd81012e197cd5d4ae1",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0xbbe8"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nundefined1\nFUN_0000bbe8(undefined1 param_1,char param_2,uint param_3,longlong param_4,short param_5,\n            undefined1 *param_6,ushort param_7)\n\n{\n  uint uVar1;\n  byte bVar2;\n  byte bVar3;\n  undefined2 local_res20;\n  undefined4 local_res22;\n  short local_res26;\n  \n  local_res22 = 0;\n  local_res26 = 0;\n  local_res20 = 0;\n  bVar3 = ((byte)(param_3 >> 0x18) & 0xf) + 1;\n  FUN_0000a3ec(0x1f00,param_3);\n  if ((param_5 == 0) && (bVar3 != 0)) {\n    bVar2 = 0;\n    uVar1 = (int)(bVar3 + 3) >> 2;\n    if (uVar1 != 0) {\n      do {\n        FUN_0000a3ec(0x1f04,*(uint *)(param_4 + (ulonglong)bVar2 * 4));\n        bVar2 = bVar2 + 1;\n      } while (bVar2 < uVar1);\n    }\n  }\n  bVar3 = 0;\n  do {\n    local_res20 = 0x1f00;\n    local_res22 = (uint)CONCAT12(param_1,param_5);\n    local_res26 = (ushort)(byte)(param_2 - 1) << 8;\n    FUN_00007dac((longlong)&local_res20,0x4e);\n    if ((local_res22._3_1_ == ' ') || (local_res22._3_1_ == -0x80)) {\n      uVar1 = (uint)param_7;\n    }\n    else {\n      if (local_res22._3_1_ == '\\0') {\n        *param_6 = (undefined1)local_res26;\n        return 0;\n      }\n      uVar1 = 400;\n    }\n    FUN_00008174(uVar1);\n    bVar3 = bVar3 + 1;\n  } while (bVar3 < 6);\n  return local_res22._3_1_;\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_577519d538c0c75ecf077b97f4237e40b4133015c0c3fa46cff0387c498fe79c",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0x56e0"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nbool FUN_000056e0(int *param_1)\n\n{\n  char cVar1;\n  longlong lVar2;\n  \n  cVar1 = '\\0';\n  if ((((char)*param_1 == ' ') || (param_1[1] != 0xffffff)) || (*param_1 != -0x100)) {\n    return false;\n  }\n  lVar2 = 0x80;\n  do {\n    cVar1 = cVar1 + (char)*param_1;\n    param_1 = (int *)((longlong)param_1 + 1);\n    lVar2 = lVar2 + -1;\n  } while (lVar2 != 0);\n  return cVar1 == '\\0';\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_6e27a2e43b10c4252ac35290505004fa44a7b98fdc15383f7ae62d5e405d6d2e",
+      "operation": "procedure_pseudo_code",
+      "parameters": {
+        "procedure": "0xb948"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": "\nint FUN_0000b948(longlong *param_1,byte param_2)\n\n{\n  byte bVar1;\n  longlong lVar2;\n  longlong *plVar3;\n  ulonglong uVar4;\n  longlong *local_68;\n  longlong *local_60;\n  undefined4 local_44;\n  undefined2 local_3c;\n  longlong local_36;\n  longlong local_2e;\n  byte local_26;\n  byte local_25;\n  undefined1 local_24;\n  byte local_23;\n  ushort local_22;\n  byte local_1f;\n  int local_1e;\n  undefined1 local_19;\n  undefined1 auStack_18 [8];\n  byte local_10;\n  \n  local_2e = param_1[2];\n  uVar4 = (ulonglong)param_2;\n  local_36 = (ulonglong)\n             *(ushort *)\n              ((ulonglong)*(ushort *)((ulonglong)*(ushort *)(local_2e + 0x48) + 0x20 + local_2e) +\n               local_2e + 0x32) + 4 + local_2e;\n  local_2e = (ulonglong)*(ushort *)((ulonglong)*(ushort *)(local_2e + 0x48) + 0x1e + local_2e) + 4 +\n             local_2e;\n  if (*(short *)(local_2e + uVar4 * 2) == 0) {\n    return 0;\n  }\n  local_19 = 0;\n  local_22 = local_22 & 63999;\n  local_3c = 0;\n  local_1e = 1;\n  local_44 = 0;\n  plVar3 = (longlong *)0x0;\n  local_68 = param_1;\n  local_1f = param_2;\n  do {\n    if (local_1e == 1) {\n      if (*(short *)(local_2e + uVar4 * 2) == 0) {\n        local_1e = 0x83;\n        goto LAB_0000ba68;\n      }\n      local_60 = (longlong *)\n                 FUN_0000e2ec(4,(ulonglong)\n                                (byte)*(undefined2 *)\n                                       ((ulonglong)*(ushort *)(local_2e + uVar4 * 2) + 4 +\n                                       param_1[2]) + 0x20);\n      if (local_60 == (longlong *)0x0) {\n        return 0x87;\n      }\n      local_60[2] = (longlong)(local_60 + 4);\n      lVar2 = (ulonglong)*(ushort *)(local_2e + uVar4 * 2) + param_1[2];\n      *local_60 = lVar2;\n      local_60[1] = lVar2 + 6;\n      local_60[3] = (longlong)plVar3;\n      plVar3 = local_60;\n    }\n    else {\nLAB_0000ba68:\n      if (0x10 < local_1e) {\n        return local_1e;\n      }\n    }\n    local_1e = 0;\n    do {\n      local_2e = local_60[1];\n      if (*(byte *)local_60[1] == 0x5b) {\n        local_1e = 0x10;\n        plVar3 = (longlong *)local_60[3];\n        (**(code **)(DAT_0000e8c8 + 0x48))();\n        local_60 = plVar3;\n        if (plVar3 != (longlong *)0x0) {\n          *local_68 = *local_68 + (ulonglong)(*(ushort *)(*plVar3 + 4) >> 10 & 0x1f) * -4;\n        }\n      }\n      else {\n        bVar1 = *(byte *)local_60[1];\n        local_10 = 0;\n        do {\n          auStack_18[local_10] = *(undefined1 *)((ulonglong)local_10 + local_60[1]);\n          local_10 = local_10 + 1;\n        } while (local_10 < 8);\n        uVar4 = (ulonglong)bVar1;\n        local_60[1] = local_60[1] + (ulonglong)*(byte *)(uVar4 * 10 + 0x509);\n        local_23 = *(byte *)(local_2e + 1) & 7;\n        local_25 = *(byte *)(local_2e + 1) >> 3 & 7;\n        local_26 = *(byte *)(local_2e + 1) >> 6;\n        local_24 = *(undefined1 *)(uVar4 * 10 + 0x508);\n        (**(code **)(uVar4 * 10 + 0x500))(&local_68);\n      }\n    } while (local_1e < 1);\n    if (plVar3 == (longlong *)0x0) {\n      if (local_1e == 0x10) {\n        return 0;\n      }\n      return local_1e;\n    }\n    uVar4 = (ulonglong)local_1f;\n  } while( true );\n}\n\n",
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_4913fec7283805854df9b1293a41eb4cbf5c1bfa83e71aab1c1b5698cb1b165f",
+      "operation": "procedure_callees",
+      "parameters": {
+        "procedure": "0x530c"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": [
+        "0x5474",
+        "0x75c0",
+        "0x7d44",
+        "0x9730"
+      ],
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_5a758d7841a081fbf42bb5da9327fcbf4e97112adb45b3829a3ed50570ffce0d",
+      "operation": "procedure_callees",
+      "parameters": {
+        "procedure": "0x5474"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": [
+        "0x56e0",
+        "0x7d44",
+        "0x7dac",
+        "0x80a8",
+        "0xa8dc",
+        "0xb678",
+        "0xe760"
+      ],
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_2a0f762681882afe2b1cac8a4a3782ec574de724ba01de390768511f0f9442fb",
+      "operation": "procedure_callees",
+      "parameters": {
+        "procedure": "0xa8dc"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": [
+        "0x7640",
+        "0x7df0",
+        "0x93d8",
+        "0x968c",
+        "0xa350",
+        "0xbb94",
+        "0xbbe8"
+      ],
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_cf3b46fb86c46b888df37f7b34df720b8621490ba4681e5abed12389364388ba",
+      "operation": "procedure_callees",
+      "parameters": {
+        "procedure": "0xbb94"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": [
+        "0x7dac"
+      ],
+      "locations": []
+    },
+    {
+      "evidence_id": "ev_fc4dd5fda11f0a60024dea5a4016036abf6c4add2c4cb469da6e4c7b1d565672",
+      "operation": "procedure_callees",
+      "parameters": {
+        "procedure": "0xbbe8"
+      },
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "subject": {
+        "name": "uefi-driver.efi",
+        "digest": {
+          "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100"
+        },
+        "local_path": "/srv/host/apps/rea/wx9100-decompiled/images/uefi-driver.efi",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "normalized_result": [
+        "0x7dac",
+        "0x8174",
+        "0xa3ec"
+      ],
+      "locations": []
+    }
+  ]
+}

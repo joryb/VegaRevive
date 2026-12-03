@@ -5,13 +5,16 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from struct import iter_unpack, unpack_from
+from uuid import UUID
 
 ROOT = Path(__file__).resolve().parent
 ANALYSIS = ROOT / "analysis"
 ARCHIVE = ANALYSIS / "rea-wx9100"
 DATA = ANALYSIS / "phase3"
 EDK = "https://github.com/tianocore/edk2/blob/46548b1adac82211d8d11da12dd914f41e7aa775/MdePkg/Include/"
-ATOM = "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/atom.c"
+LINUX = "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/"
+ATOM = LINUX + "amdgpu/atom.c"
 ROM = "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a"
 MI = "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
 CALL = re.compile(r"\b(FUN_[a-fA-F0-9_]+)\s*\(")
@@ -22,6 +25,7 @@ PROTOCOLS = {
     "0xc38": ("EdidActive", "bd8c1056-9f36-44ec-92a8-a6337f817986"),
     "0xc48": ("DevicePath", "09576e91-6d3f-11d2-8e39-00a0c969723b"),
     "0xc58": ("PciIo", "4cf5b200-68b8-4ca5-9eec-b23e3f50029a"),
+    "0xc88": ("DriverBinding", "18a031ab-b443-4d1a-a5c0-0c09261e9f71"),
 }
 ANNOTATIONS = {
     "0x14e4": ("efi_entry_setup", "PE entry point; caches system/boot service pointers and issues indirect protocol installation calls.", "Boot-services ABI correlation", ["EFI image handle", "EFI system table"], None),
@@ -30,6 +34,19 @@ ANNOTATIONS = {
     "0x273c": ("publish_active_edid", "Selects an EDID pointer and buffer length and installs the Active EDID protocol. Selection and copy semantics are data-flow candidates.", "Saved pseudocode, GUID and ABI correlation", ["child display state (inferred)"], None),
     "0x26dc": ("remove_active_edid", "Uninstalls the Active EDID protocol and clears state on successful status.", "REA reference and ABI correlation", None, "EFI status candidate"),
     "0x5298": ("select_display_record_for_data_helper", "Chooses a display record directly or by enumeration, then invokes 0x530c.", "REA callees and saved pseudocode", ["record selector", "buffer pointer", "mode byte"], None),
+}
+GOP_ROLES = {
+    "0x15c4": ("driver_binding_supported", "Reads the PCI configuration VendorId and DeviceId and tests the controller ROM and display support before device-path validation."),
+    "0x1828": ("driver_binding_start", "Opens the parent device path, initializes per-controller state, and creates or updates child display protocols."),
+    "0x1e24": ("driver_binding_stop", "The third callback pointer in EFI_DRIVER_BINDING_PROTOCOL."),
+    "0x51a0": ("compare_pci_device_families", "Requires AMD vendor 0x1002 and a known controller DeviceId. An ordinary nonzero ROM DeviceId must match both family bytes."),
+    "0x875c": ("lookup_inclusive_pci_device_range", "Resolves the first matching inclusive DeviceId interval in the table at 0x9f8."),
+    "0x530c": ("copy_validated_edid_base_block", "Copies 128 cached bytes only when cache status bit 2 is set. Mode zero skips the refresh path."),
+    "0x5474": ("refresh_display_edid_and_validate", "Selects DDC or AUX, reads the base block, checks its EDID header and checksum and records status."),
+    "0x56e0": ("verify_edid_header_and_checksum", "Requires the eight-byte EDID header and an eight-bit sum of zero over the 128-byte block."),
+    "0xa8dc": ("read_edid_block_over_ddc_or_aux", "Mode 2 routes to ATOM-backed DisplayPort AUX. The other branch uses hardware I2C."),
+    "0xbb94": ("dispatch_atom_i2c_transfer", "Passes speed, EDID device address, offset and byte count to ATOM command slot 0x36."),
+    "0xbbe8": ("dispatch_atom_aux_transfer", "Prepares an AUX request in the framebuffer scratch area and invokes ATOM command slot 0x4e with channel and HPD context."),
 }
 
 
@@ -112,7 +129,7 @@ def atom_inventory(nodes, edges):
                     if row["index"] == 0 else index)
             if not path.exists():
                 path = index
-            rec = node(prefix, address, "ATOM-bytecode", f"table[{row['index']:02x}]", None, path)
+            rec = node(prefix, address, "ATOM-bytecode", f"table[{row['index']:02x}]", row["sha256"], path)
             rec.update(address_domain="ROM file offset", revision=row["revision"],
                        table_index=row["index"], proposed_name=None if row["name"].startswith("table_") else row["name"])
             by_index[row["index"]] = (rec, path)
@@ -184,11 +201,133 @@ def rea_overlay(nodes, edges):
                    "source": EDK + f"Protocol/{info[0]}.h"} for addr, info in PROTOCOLS.items()}
 
 
+def gop_followup(nodes, edges):
+    source = DATA / "rea-gop-followup.json"
+    payload = nodes["uefi:0x14e4"]["payload_sha256"]
+    records = {}
+    for row in read_json(source)["records"]:
+        if row["subject"]["digest"]["sha256"] != payload:
+            raise ValueError("GOP follow-up evidence belongs to another payload")
+        params = row["parameters"]
+        address = params.get("address", params.get("procedure"))
+        records[row["operation"], address] = row
+        if row["operation"] == "procedure_callees":
+            for child in row["normalized_result"]:
+                edges.append({"from": f"uefi:{address}", "to": f"uefi:{child}",
+                              "kind": "rea_resolved_call", "evidence": row["evidence_id"]})
+
+    def observed_bytes(addr):
+        row = records["read_bytes", addr]["normalized_result"]
+        result = bytes.fromhex(row["bytes_hex"])
+        if not row["complete"] or len(result) != row["requested_bytes"] or row["address"] != addr:
+            raise ValueError(f"Incomplete GOP byte evidence at {addr}")
+        return result
+
+    binding_guid = str(UUID(bytes_le=observed_bytes("0xc88")))
+    if binding_guid != PROTOCOLS["0xc88"][1]:
+        raise ValueError("GOP DriverBinding GUID evidence mismatch")
+    methods = dict(zip(("supported", "start", "stop"),
+                       (hex(offset) for offset in unpack_from("<QQQ", observed_bytes("0xb58")))))
+    for method, address in methods.items():
+        edges.append({"from": "uefi:0x14e4", "to": f"uefi:{address}",
+                      "kind": "uefi_driver_binding_callback", "role": method, "site": "0x157c",
+                      "evidence": records["read_bytes", "0xb58"]["evidence_id"]})
+
+    ranges = []
+    for major, minor, first, last in iter_unpack("<BBHH", observed_bytes("0x9f8")):
+        if major == 0:
+            break
+        if first > last or first == 0:
+            raise ValueError("Invalid GOP device family range")
+        ranges.append({"first": first, "last": last, "family": [major, minor]})
+
+    references = {}
+    for name in ("wx9100", "mi25-community"):
+        rom = read_json(ANALYSIS / "phase2" / f"{name}.json")
+        display = next(row for row in rom["atom"]["data_tables"] if row["index"] == 0x16)
+        pcir = next(child for child in rom["pci_images"][0]["children"] if child["name"] == "pcir")
+        device, vendor = (pcir["fields"][field]["value"] for field in ("device_id", "vendor_id"))
+        supported = display["fields"]["supported_devices"]["value"]
+        references[name] = {
+            "display_table_rom_offset": display["offset"], "display_table_revision": display["revision"],
+            "supported_devices": supported, "path_count": display["fields"]["path_count"]["value"],
+            "display_support_gate_blocks": display["revision"][1] >= 4 and supported == 0,
+            "pci_device": f"{vendor:04x}:{device:04x}",
+            "pci_known_family": next((row["family"] for row in ranges
+                                      if row["first"] <= device <= row["last"]), None),
+            "evidence": f"firmware/analysis/phase2/{name}.json",
+        }
+
+    for address, (role, behavior) in GOP_ROLES.items():
+        node = nodes[f"uefi:{address}"]
+        node.update(proposed_name=role, behavior=behavior,
+                    confidence="abi_and_data_flow_correlated")
+        node["evidence"].append(project_path(source))
+    for address in ("0x14e4", *methods.values()):
+        nodes[f"uefi:{address}"]["evidence"].append(EDK + "Protocol/DriverBinding.h")
+    nodes["uefi:0x15c4"]["unknown_behavior"].append("Source and runtime availability of alternate ROM pointer at 0xe7e0")
+    nodes["uefi:0xbbe8"]["unknown_behavior"].append("D05133 PCB AUX/HPD wiring")
+
+    buses = []
+    for slot, wrapper, label, register_base, names in (
+        (0x36, "0xbb94", "ProcessI2cChannelTransaction", 0x4a64, (
+            "GENERIC_I2C_CONTROL", "GENERIC_I2C_INTERRUPT_CONTROL", "GENERIC_I2C_STATUS",
+            "GENERIC_I2C_SPEED", "GENERIC_I2C_SETUP", "GENERIC_I2C_TRANSACTION",
+            "GENERIC_I2C_DATA", "GENERIC_I2C_PIN_SELECTION",
+        )),
+        (0x4e, "0xbbe8", "ProcessAuxChannelTransaction", 0x4c26, (
+            "DP_AUX0_AUX_CONTROL", "DP_AUX0_AUX_SW_CONTROL", "DP_AUX0_AUX_ARB_CONTROL",
+            "DP_AUX0_AUX_INTERRUPT_CONTROL", "DP_AUX0_AUX_SW_STATUS", "DP_AUX0_AUX_LS_STATUS",
+            "DP_AUX0_AUX_SW_DATA",
+        )),
+    ):
+        wx, mi = (next(n for n in nodes.values() if n["id"].startswith(prefix) and n["table_index"] == slot)
+                  for prefix in ("wx-atom:", "mi25-atom:"))
+        edges.append({"from": f"uefi:{wrapper}", "to": wx["id"], "kind": "gop_atom_command_dispatch",
+                      "via": "uefi:0x7dac", "slot_index": slot,
+                      "evidence": records["procedure_pseudo_code", wrapper]["evidence_id"]})
+        for region in (wx, mi):
+            region.update(proposed_name=label, confidence="atom_abi_correlated")
+            region["evidence"].append(LINUX + "include/atomfirmware.h")
+        buses.append({"slot_index": slot, "label": label, "wrapper": wrapper,
+                      "reference_cmd_rom_offsets": [wx["address"], mi["address"]],
+                      "reference_cmd_payloads_identical": wx["payload_sha256"] == mi["payload_sha256"],
+                      "dce_base_segment_2": 0x34c0, "dword_operand_base": register_base,
+                      "registers_before_reg_block": [
+                          {"operand": register_base + index, "name": name,
+                           "generated_header_offset": register_base + index - 0x34c0}
+                          for index, name in enumerate(names)
+                      ]})
+
+    return {
+        "driver_binding": {"callback_table": "0xb58", "guid": binding_guid,
+                           "registration_call": "0x157c", "callbacks": methods,
+                           "pci_family_table": "0x9f8", "pci_family_ranges": ranges,
+                           "rom_display_field_gate": {"atom_data_slot": 0x16, "field_offset": 4,
+                               "min_content_revision": 4, "blocked_raw_value": 0, "comparison_site": "0x1752"},
+                           "alternate_rom_pointer": {"address": "0xe7e0",
+                               "file_initial_value": int.from_bytes(observed_bytes("0xe7e0"), "little"),
+                               "alternate_call_site": "0x17bd", "runtime_status": "unverified"},
+                           "rom_reference_inputs": references,
+                           "scope": "Internal checks only. Option-ROM PCIR selection and platform trust are separate."},
+        "edid_transport": {"cached_base_block_bytes": 128, "display_child_read_mode": 0,
+                           "mode_zero_refreshes": False, "base_block_validator": "0x56e0",
+                           "initialization_refresh": {"caller": "0x28a8", "selector": "0x5298", "mode": 1},
+                           "child_protocol_publication": {"caller": "0x22ac", "selector": "0x5298", "mode": 0},
+                           "buses": buses,
+                           "sources": [LINUX + "include/atomfirmware.h", ATOM,
+                               LINUX + "include/vega10_ip_offset.h",
+                               LINUX + "include/asic_reg/dce/dce_12_0_offset.h"],
+                           "scope": "The AUX block operand gains a register-block offset per selected ATOM channel. Physical routing is unverified."},
+    }
+
+
 def build():
     nodes, edges = {}, []
     native_inventory(nodes, edges)
     atom_inventory(nodes, edges)
     protocols = rea_overlay(nodes, edges)
+    gop = gop_followup(nodes, edges)
     confirmed = {(e["from"], e["to"]) for e in edges if e["kind"] == "rea_resolved_call"}
     edges = [e for e in edges if e["kind"] != "decompiler_call_candidate" or (e["from"], e["to"]) not in confirmed]
     edges.sort(key=lambda e: (e["from"], e["to"], e["kind"], e.get("site", ""), e["evidence"]))
@@ -202,11 +341,12 @@ def build():
     return {
         "schema_version": 1, "nodes": list(nodes.values()), "edges": edges,
         "protocol_guid_references": protocols, "atom_interpreter_source": ATOM,
+        "gop_followup": gop,
         "unresolved_queue": [
             {"node": "wx-atom:0x9c50", "question": "Which source-level init path runs under each board strap and flags?"},
             {"node": "mi25-atom:0x9f34", "question": "What consumes the board-specific parameters and PHY setting?"},
-            {"node": "uefi:0x530c", "question": "Identify exact AUX/I2C transports, register names and device routing."},
-            {"node": "uefi:0x1828", "question": "Recover driver binding Supported conditions and PCI ID dependencies."},
+            {"node": "uefi:0xbbe8", "question": "Map physical D05133 AUX/HPD routing and observe link training."},
+            {"node": "uefi:0x15c4", "question": "Identify runtime producers, if any, for alternate ROM pointer at 0xe7e0."},
             {"node": "psp-arm-zero:0xefc", "question": "Resolve conditional computed jump targets without guessing MMIO semantics."},
         ],
         "limitations": ["The two ARM mappings are alternative views of the same payload.",
