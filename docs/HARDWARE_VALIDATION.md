@@ -12,4 +12,41 @@
 
 For each run retain kernel, driver, software and ROM digests, exact inputs,
 clock/power/temperature time series, correctness, fault evidence and exit
-status. A planned tests counts as neither empirical PASS nor FAIL.
+status. Queue entries remain pending until their evidence is collected.
+
+## First boot
+
+Review the H01 airflow, power and PCI prerequisites before booting the
+target. Use the observed BDF and a new report path.
+
+```sh
+python3 -m validation.hardware discover
+python3 -m validation.hardware record VR-H01 BDF card-baseline.json
+python3 -m validation.hardware record VR-H02 BDF card-baseline.json \
+  --read /archive/card-read-a.rom --read /archive/card-read-b.rom \
+  --read /archive/card-read-c.rom --spi-bytes CHIP_BYTES --attestation review.json
+```
+
+The H02 review JSON contains `board_label` and explicit true values for
+`operator_attests_independent_reads`, `operator_verified_external_recovery`
+and `operator_verified_board_identity`. Preserve the original reads and
+use the separate backup command. The H02 report verifies matching bytes
+and records the operator's provenance. A community digest match is
+recorded when applicable.
+
+For H03 prepare the pinned HIP and Vulkan environments. Run as the
+attending operator with access to the device and the verified external
+tachometer. Supply the board's reviewed thermal ceiling and minimum RPM
+in the indicated units.
+
+```sh
+python3 -m validation.hardware record VR-H03 BDF card-baseline.json \
+  --attended --hip-index INDEX --original /archive/card-read-a.rom \
+  --max-temp LIMIT_MILLIC --min-rpm RPM --tach /sys/class/hwmon/hwmonN/fan1_input
+```
+
+H03 collects fixed native HIP and Vulkan correctness outputs along with
+power, temperature and tachometer samples. It binds the offline digest
+recorded in H02 to the attempt and records live ROM hash verification as
+pending. H04 through H07 have dependencies in the runner and retain the
+manual procedures above. Validation reports provide no write authority.

@@ -1,0 +1,259 @@
+{
+  "inventory": {
+    "schema_version": 1,
+    "devices": [
+      {
+        "identity": {
+          "vendor": "0x1002",
+          "device": "0x15dd",
+          "subsystem_vendor": "0x103c",
+          "subsystem_device": "0x83e9",
+          "revision": "0xd6",
+          "unique_id": null,
+          "vbios_version": "SWBRT34978.001",
+          "bdf": "0000:09:00.0",
+          "driver": "amdgpu"
+        },
+        "fingerprint": null,
+        "interfaces": {
+          "pp_od_clk_voltage": {
+            "present": true,
+            "writable": false,
+            "text": "OD_SCLK:\n0:        201Mhz\n1:       1251Mhz\nOD_RANGE:\nSCLK:     201MHz       1251MHz"
+          },
+          "pp_dpm_sclk": {
+            "present": true,
+            "writable": false,
+            "text": "0: 200Mhz \n1: 400Mhz *\n2: 1250Mhz"
+          },
+          "pp_dpm_mclk": {
+            "present": true,
+            "writable": false,
+            "text": "0: 400Mhz \n1: 933Mhz *\n2: 1200Mhz \n3: 1333Mhz"
+          },
+          "pp_dpm_socclk": {
+            "present": true,
+            "writable": false,
+            "text": ""
+          },
+          "pp_dpm_pcie": {
+            "present": true,
+            "writable": false,
+            "text": ""
+          },
+          "pp_power_profile_mode": {
+            "present": true,
+            "writable": false,
+            "text": "NUM        MODE_NAME BUSY_SET_POINT FPS USE_RLC_BUSY MIN_ACTIVE_LEVEL\n  0 BOOTUP_DEFAULT*:             70  60          0              0\n  1 3D_FULL_SCREEN :             70  60          1              3\n  2   POWER_SAVING :             90  60          0              0\n  3          VIDEO :             70  60          0              0\n  4             VR :             70  90          0              0\n  5        COMPUTE :             30  60          0              6"
+          },
+          "pp_table": {
+            "present": true,
+            "writable": false,
+            "text": null
+          },
+          "power_dpm_force_performance_level": {
+            "present": true,
+            "writable": false,
+            "text": "auto"
+          }
+        },
+        "od_ranges": {
+          "SCLK": {
+            "minimum": 201,
+            "maximum": 1251,
+            "unit": "MHz"
+          }
+        },
+        "od_range_error": null,
+        "dpm_levels": {
+          "sclk": [
+            {
+              "level": 0,
+              "clock_MHz": 200,
+              "reported_active": false
+            },
+            {
+              "level": 1,
+              "clock_MHz": 400,
+              "reported_active": true
+            },
+            {
+              "level": 2,
+              "clock_MHz": 1250,
+              "reported_active": false
+            }
+          ],
+          "mclk": [
+            {
+              "level": 0,
+              "clock_MHz": 400,
+              "reported_active": false
+            },
+            {
+              "level": 1,
+              "clock_MHz": 933,
+              "reported_active": true
+            },
+            {
+              "level": 2,
+              "clock_MHz": 1200,
+              "reported_active": false
+            },
+            {
+              "level": 3,
+              "clock_MHz": 1333,
+              "reported_active": false
+            }
+          ],
+          "socclk": []
+        },
+        "telemetry": {
+          "gpu_busy_percent": "100",
+          "mem_busy_percent": null,
+          "mem_info_vram_total": "1073741824",
+          "mem_info_vram_used": "16580608",
+          "current_link_speed": "8.0 GT/s PCIe",
+          "current_link_width": "16",
+          "max_link_speed": "8.0 GT/s PCIe",
+          "max_link_width": "16",
+          "numa_node": "-1"
+        },
+        "hwmon": {
+          "hwmon5": {
+            "freq1_input": "400000000",
+            "freq1_label": "sclk",
+            "in0_input": null,
+            "in0_label": "vddgfx",
+            "in1_input": null,
+            "in1_label": "vddnb",
+            "power1_label": "PPT",
+            "temp1_input": "64000",
+            "temp1_label": "edge"
+          }
+        },
+        "hwmon_write_access": {
+          "hwmon5": {
+            "freq1_input": false,
+            "freq1_label": false,
+            "in0_input": false,
+            "in0_label": false,
+            "in1_input": false,
+            "in1_label": false,
+            "power1_label": false,
+            "temp1_input": false,
+            "temp1_label": false
+          }
+        },
+        "tuning": {
+          "power_cap": "requires per-card limits and live guarded trial",
+          "clock_voltage_soc_fan_pp_table": "observation only in this release"
+        }
+      }
+    ],
+    "amdgpu_ppfeaturemask": "0xfff7bfff"
+  },
+  "versions": {
+    "kernel": "7.0.0-31-generic",
+    "platform": {
+      "NAME": "Ubuntu",
+      "ID": "ubuntu",
+      "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.5 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo"
+    },
+    "hipcc": null,
+    "glslc": null,
+    "lspci": {
+      "path": "/usr/bin/lspci",
+      "exit_code": 0,
+      "version": "lspci version 3.10.0"
+    }
+  },
+  "queue": [
+    {
+      "id": "VR-H01",
+      "dependencies": [],
+      "task": "Stock PCI inventory and BAR evidence",
+      "status": "NOT_RUN",
+      "missing": []
+    },
+    {
+      "id": "VR-H02",
+      "dependencies": [
+        "VR-H01"
+      ],
+      "task": "Physical original intake and recovery evidence",
+      "status": "BLOCKED",
+      "missing": [
+        "VR-H01"
+      ]
+    },
+    {
+      "id": "VR-H03",
+      "dependencies": [
+        "VR-H02"
+      ],
+      "task": "Stock native HIP and RADV correctness",
+      "status": "BLOCKED",
+      "missing": [
+        "VR-H02"
+      ]
+    },
+    {
+      "id": "VR-H04",
+      "dependencies": [
+        "VR-H03"
+      ],
+      "task": "Stock runtime tuning separately authorized",
+      "status": "BLOCKED",
+      "missing": [
+        "VR-H03"
+      ]
+    },
+    {
+      "id": "VR-H05",
+      "dependencies": [
+        "VR-H02",
+        "VR-H03",
+        "VR-H04"
+      ],
+      "task": "Pro, MiniDP and GOP validation",
+      "status": "BLOCKED",
+      "missing": [
+        "VR-H02",
+        "VR-H03",
+        "VR-H04"
+      ]
+    },
+    {
+      "id": "VR-H06",
+      "dependencies": [
+        "VR-H05"
+      ],
+      "task": "Hybrid validation",
+      "status": "BLOCKED",
+      "missing": [
+        "VR-H05"
+      ]
+    },
+    {
+      "id": "VR-H07",
+      "dependencies": [
+        "VR-H03"
+      ],
+      "task": "Multi-GPU stock baseline and resource checks",
+      "status": "BLOCKED",
+      "missing": [
+        "VR-H03"
+      ]
+    }
+  ]
+}

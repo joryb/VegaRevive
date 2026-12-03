@@ -16,3 +16,10 @@ and P2P or RCCL execution remain pending. Aggregate memory requires application-
 distribution. Measure layer sharding and host-mediated copies before
 making tensor-parallel assumptions.
 [ASRock manual](https://download.asrock.com/Manual/X99%20Extreme43.1.pdf#page=23) · [Intel specifications](https://www.intel.com/content/www/us/en/products/sku/91770/intel-xeon-processor-e52690-v4-35m-cache-2-60-ghz/specifications.html)
+The Phase 3 registered job manager runs a local CPU Vulkan correctness
+fixture and records its process status, log, timeout and cancellation.
+Use `python3 -m control.workloads NEW_OUTPUT_DIRECTORY vulkan-cpu-correctness`
+as a regular user with the isolated Vulkan build kit available. The
+[CPU execution record](../benchmarks/phase3/workload-manager-vulkan-cpu.json)
+contains the 64-element lavapipe check. GPU placements remain cooperative,
+and processes started outside VegaRevive are outside those reservations.

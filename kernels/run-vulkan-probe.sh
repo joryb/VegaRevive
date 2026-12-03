@@ -14,4 +14,4 @@ trap 'rm -rf -- "$build"' EXIT
 glslc --target-env=vulkan1.1 "$root/vulkan_probe.comp" -o "$build/probe.spv"
 read -ra flags <<<"$(pkg-config --cflags --libs vulkan)"
 c++ -std=c++17 -O2 "$root/vulkan_probe.cpp" -o "$build/probe" "${flags[@]}"
-timeout --kill-after=2s 30s "$build/probe" "$build/probe.spv" "$1"
+timeout --foreground --kill-after=2s 30s "$build/probe" "$build/probe.spv" "$1"

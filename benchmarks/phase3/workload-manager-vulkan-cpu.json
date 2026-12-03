@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "jobs": [
+    {
+      "id": "1",
+      "workload": "vulkan-cpu-correctness",
+      "status": "PASS",
+      "scope": "cpu_only",
+      "queued": "2026-12-03T05:14:11.427468+00:00",
+      "log": "job-1.log",
+      "started": "2026-12-03T05:14:11.431544+00:00",
+      "argv": [
+        "/srv/host/apps/rea/VegaRevive/kernels/run-vulkan-probe.sh",
+        "--cpu-fixture"
+      ],
+      "timeout_seconds": 90,
+      "finished": "2026-12-03T05:14:12.441255+00:00",
+      "exit_code": 0,
+      "duration_seconds": 1.002
+    }
+  ],
+  "probe": {
+    "status": "PASS",
+    "backend": "vulkan-cpu-fixture",
+    "checked_elements": 64
+  },
+  "scope": "Mesa lavapipe CPU execution via a registered workload; no AMD GPU execution"
+}

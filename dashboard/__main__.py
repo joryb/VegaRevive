@@ -1,23 +1,41 @@
 """Serve local telemetry on loopback using the same inventory as the CLI."""
 
 import argparse
+from collections import deque
+from hmac import compare_digest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
+from pathlib import Path
+import re
+import secrets
+from threading import Lock
+from time import time
 
-from control.sysfs import inventory
+from control.admission import bounded_bytes, regular_file, strict_json
+from control.simulation import SyntheticGPU
+from control.sysfs import ControlError, inventory
 
 HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VegaRevive Control Center</title>
 <link rel="stylesheet" href="/style.css">
 <h1>VegaRevive Control Center</h1>
-<p>Local telemetry · Runtime experiments use the local CLI.</p>
 <main id="devices" aria-live="polite">Reading AMDGPU interfaces…</main>
+<section id="simulation" hidden>
+<h2>Synthetic GPU</h2>
+<p>Simulated values and correctness results.</p>
+<pre id="samples"></pre>
+<form id="trial"><label>Local access token <input name="token" type="password" autocomplete="off" required></label>
+<label>Workload <select name="workload"><option>compute</option><option>memory</option><option>inference</option></select></label>
+<button>Run simulated trial</button></form>
+<p id="result" role="status"></p>
+</section>
 <script src="/viewer.js"></script></html>"""
 CSS = """body {background:#14191e;color:#e5ecf1;font:16px system-ui;margin:3rem auto;max-width:70rem;padding:0 1rem}
 h1{font-size:clamp(1.5rem,5vw,3rem)} h2{font-size:1.2rem} article{border:1px solid #45535f;padding:1rem;margin:1rem 0}
 dl{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:.5rem}dd{margin:0;overflow-wrap:anywhere}
-p,dt{color:#bcd0db}"""
+p,dt{color:#bcd0db}input,select,button{font:inherit;margin:.4rem}pre{overflow:auto}"""
 SCRIPT = """
 const root = document.getElementById("devices");
 function row(list, label, value) {
@@ -65,23 +83,113 @@ async function refresh() {
   finally { window.setTimeout(refresh, 3000); }
 }
 refresh();
+const trial = document.getElementById("trial");
+async function refreshTrial() {
+  const response = await fetch("/api/simulation", {cache:"no-store"});
+  if (!response.ok) return;
+  const data = await response.json();
+  document.getElementById("simulation").hidden = false;
+  document.getElementById("samples").textContent = JSON.stringify(data, null, 2);
+}
+refreshTrial().catch(() => {});
+trial.addEventListener("submit", async event => {
+  event.preventDefault();
+  const result = document.getElementById("result");
+  try {
+    const response = await fetch("/api/simulation/trial", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "Authorization":"Bearer " + trial.elements.token.value},
+      body:JSON.stringify({workload:trial.elements.workload.value})
+    });
+    if (!response.ok) throw new Error("Request rejected (" + response.status + ")");
+    const data = await response.json();
+    result.textContent = "Synthetic trial " + data.id + " · " + data.status;
+    await refreshTrial();
+  } catch (error) { result.textContent = error.message; }
+  finally { trial.elements.token.value = ""; }
+});
 """
 
+
+class Simulation:
+    def __init__(self, token):
+        self.token = token
+        self.gpu = SyntheticGPU("control-center")
+        self.events = deque(maxlen=32)
+        self.guard = Lock()
+
+    def state(self):
+        with self.guard:
+            return {"scope": "synthetic_only", "gpu": self.gpu.identity,
+                    "settings": self.gpu.state.copy(), "recent_trials": list(self.events)}
+
+    def run(self, workload):
+        with self.guard:
+            result = {"id": secrets.token_hex(8), "timestamp": time(), "workload": workload,
+                      **self.gpu.transaction(self.gpu.state, workload, 3)}
+            self.events.append(result)
+            return result
+
+
 class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
+    def local_host(self):
         port = self.server.server_address[1]
-        if self.headers.get("Host") not in (f"127.0.0.1:{port}", f"localhost:{port}"):
+        hosts = self.headers.get_all("Host", [])
+        return len(hosts) == 1 and hosts[0] in (f"127.0.0.1:{port}", f"localhost:{port}")
+
+    def do_GET(self):
+        if not self.local_host():
             self.send_error(403)
             return
         routes = {"/": ("text/html", HTML), "/style.css": ("text/css", CSS),
                   "/viewer.js": ("text/javascript", SCRIPT)}
         if self.path == "/api/devices":
             mime, content = "application/json", json.dumps(inventory())
+        elif self.path == "/api/simulation" and getattr(self.server, "simulation", None):
+            mime, content = "application/json", json.dumps(self.server.simulation.state())
         elif self.path in routes:
             mime, content = routes[self.path]
         else:
             self.send_error(404)
             return
+        self.send_content(mime, content)
+
+    def do_POST(self):
+        sim = getattr(self.server, "simulation", None)
+        if sim is None:
+            self.send_error(501)
+            return
+        if (not self.local_host() or self.headers.get_all("Origin") != ["http://" + self.headers["Host"]] or
+                (self.headers.get("Sec-Fetch-Site") not in (None, "same-origin"))):
+            self.send_error(403)
+            return
+        if self.path != "/api/simulation/trial":
+            self.send_error(404)
+            return
+        auth = self.headers.get_all("Authorization", [])
+        if len(auth) != 1 or not compare_digest(auth[0].encode("latin-1"), b"Bearer " + sim.token):
+            self.send_error(401)
+            return
+        lengths = self.headers.get_all("Content-Length", [])
+        if (len(lengths) != 1 or self.headers.get("Transfer-Encoding") is not None or
+                re.fullmatch(r"[1-9][0-9]{0,2}", lengths[0]) is None or
+                self.headers.get_all("Content-Type") != ["application/json"]):
+            self.send_error(400)
+            return
+        self.connection.settimeout(3)
+        try:
+            body = strict_json(self.rfile.read(int(lengths[0])))
+            if (not isinstance(body, dict) or set(body) != {"workload"} or
+                    body["workload"] not in ("compute", "memory", "inference")):
+                raise ValueError("unknown simulated workload")
+        except (OSError, ValueError, ControlError):
+            self.send_error(400)
+            return
+        result = sim.run(body["workload"])
+        self.log_message("simulation trial %s %s %s", result["id"], result["workload"], result["status"])
+        self.send_content("application/json", json.dumps(result))
+
+    def send_content(self, mime, content):
         body = content.encode()
         self.send_response(200)
         self.send_header("Content-Type", mime + "; charset=utf-8")
@@ -97,10 +205,24 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--simulation-token-file", type=Path,
+                        help="enable synthetic trials with a local 64-character hex token")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+        if args.simulation_token_file:
+            try:
+                with regular_file(args.simulation_token_file) as handle:
+                    info = os.fstat(handle.fileno())
+                    if info.st_uid != os.getuid() or info.st_mode & 0o077:
+                        raise ValueError("token file requires owner-only permissions")
+                    token = bounded_bytes(handle, 65).rstrip(b"\n")
+                if not re.fullmatch(rb"[0-9a-f]{64}", token):
+                    raise ValueError("expected a 64-character hexadecimal token")
+                server.simulation = Simulation(token)
+            except (OSError, ValueError, ControlError) as exc:
+                parser.error(str(exc))
         try:
             server.serve_forever()
         except KeyboardInterrupt:

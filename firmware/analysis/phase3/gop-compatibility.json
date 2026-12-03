@@ -1,0 +1,105 @@
+{
+  "source_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+  "target_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+  "source_pci": {
+    "vendor_id": 4098,
+    "device_id": 26721,
+    "code_type": 3
+  },
+  "target_pci": {
+    "vendor_id": 4098,
+    "device_id": 26720,
+    "code_type": 0
+  },
+  "source_display_path_count": 9,
+  "efi_rom_offset": 60928,
+  "diagnostic_chip_capacity_bytes": null,
+  "pe": {
+    "sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100",
+    "offset_domain": "extracted_efi_file",
+    "guid_references": [
+      {
+        "offset": 3096,
+        "size": 16,
+        "data_type": "GUID_LE",
+        "value": "9042a9de-23dc-4a38-96fb-7aded080516a",
+        "original_value": "9042a9de-23dc-4a38-96fb-7aded080516a",
+        "proposed_value": null,
+        "unit": null,
+        "structure_owner": "extracted PE/COFF",
+        "source_reference": "https://uefi.org/specs/UEFI/2.11/12_Protocols_Console_Support.html#efi-graphics-output-protocol",
+        "confidence": "high",
+        "validation_status": "VERIFIED",
+        "dependencies": [
+          "firmware loads this PCI image",
+          "GOP installed by driver"
+        ],
+        "potential_consequences": []
+      }
+    ],
+    "display_execution_status": "NOT_RUN",
+    "machine": 34404,
+    "subsystem": 11,
+    "entry_rva": 5348,
+    "sections": [
+      {
+        "name": ".text",
+        "rva": 608,
+        "virtual_size": 59000,
+        "offset": 608,
+        "length": 59008,
+        "executable": true
+      },
+      {
+        "name": ".pdata",
+        "rva": 59616,
+        "virtual_size": 2256,
+        "offset": 59616,
+        "length": 2272,
+        "executable": false
+      },
+      {
+        "name": ".xdata",
+        "rva": 61888,
+        "virtual_size": 1436,
+        "offset": 61888,
+        "length": 1440,
+        "executable": false
+      },
+      {
+        "name": ".reloc",
+        "rva": 63328,
+        "virtual_size": 536,
+        "offset": 63328,
+        "length": 544,
+        "executable": false
+      }
+    ],
+    "certificate_records": [
+      {
+        "offset": 63872,
+        "size": 8648,
+        "revision": 512,
+        "type": 2
+      }
+    ],
+    "certificate_trust": "NOT_VERIFIED",
+    "checksum": {
+      "stored": 93469,
+      "computed": 93469,
+      "status": "PASS"
+    },
+    "source": "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format"
+  },
+  "structure_status": "PASS",
+  "transplant_status": "BLOCKED",
+  "blockers": [
+    "PCIR vendor/device mismatch for unchanged donor image",
+    "physical flash capacity not established",
+    "no proven layout or integrity coverage for transplantation",
+    "UEFI authorization and signature trust unverified",
+    "target display routing and runtime compatibility unverified"
+  ],
+  "flashable": false,
+  "pci_source": "https://uefi.org/specs/UEFI/2.11/14_Protocols_PCI_Bus_Support.html"
+}
