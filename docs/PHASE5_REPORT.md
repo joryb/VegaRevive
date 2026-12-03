@@ -53,3 +53,10 @@ and passed the synthetic PowerShell CIM check. The four Phase 2 analysis
 reports reproduced byte for byte. Clean-checkout and GitHub execution are
 recorded separately when complete.
 [Verification evidence](../benchmarks/phase5/verification.json) · [Field graph summary](../benchmarks/phase5/graph-summary.json)
+
+The `835d798` follow-up passed Linux and Windows CI. Its experimental
+source-tooling SDK packaged, verified and staged successfully with 200
+members. Staged Windows inspector, dashboard and qualification imports
+passed. Runtime components remain separate pinned acquisitions. Proprietary
+ROM/driver binaries and physical backups are excluded.
+[SDK evidence and local artifact](../benchmarks/phase5/sdk-tooling.json)

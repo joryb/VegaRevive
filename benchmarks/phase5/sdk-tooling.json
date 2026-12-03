@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "experimental source tooling SDK package/verify/stage",
+  "version": "0.5.0-dev",
+  "source_commit": "835d7981b5552e4bf04bff91fe1ce5f8845cc668",
+  "archive": "/srv/host/apps/rea/vegarevive-phase5.l34WZM/VegaRevive-SDK-0.5.0-dev.tar.gz",
+  "sha256": "00f08e349d6dd0aaf6e497ed90f1bec3f67fe3b4d88d5d86060e69cb0fbfdfa2",
+  "bytes": 253698,
+  "members": 200,
+  "staged": "/srv/host/apps/rea/vegarevive-phase5.l34WZM/sdk-staged",
+  "staged_checks": [
+    "python3 -m drivers.windows report",
+    "python3 -m dashboard --help",
+    "python3 -m validation.research_queue windows | cmp - benchmarks/phase5b/qualification-queue.json",
+    "python3 -m compute.opencl_probe --list"
+  ],
+  "runtime_binaries": "separate pinned acquisition and staging; not embedded in this tooling archive",
+  "proprietary_driver_or_rom_payloads": "excluded",
+  "physical_gpu_execution": "BLOCKED",
+  "hardware_certification": "NOT_RUN"
+}

@@ -46,5 +46,11 @@
       "windows-diagnostics"
     ],
     "scope": "hosted Linux offline tests and hosted Windows read-only diagnostics; no MI25 execution"
+  },
+  "github_followup_run": {
+    "url": "https://github.com/joryb/VegaRevive/actions/runs/47124744634",
+    "status": "PASS",
+    "commit": "835d7981b5552e4bf04bff91fe1ce5f8845cc668",
+    "scope": "Linux offline tests and Windows diagnostic regression; no MI25 GPU execution"
   }
 }

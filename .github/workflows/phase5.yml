@@ -16,6 +16,15 @@ jobs:
           persist-credentials: false
       - run: bash scripts/verify-phase5.sh
       - run: bash scripts/verify-phase5b.sh
+      - name: Verify experimental tooling SDK
+        run: |
+          python3 -m sdk.bundle package "$RUNNER_TEMP/phase5-sdk.tar.gz"
+          python3 -m sdk.bundle verify "$RUNNER_TEMP/phase5-sdk.tar.gz"
+          python3 -m sdk.bundle stage "$RUNNER_TEMP/phase5-sdk.tar.gz" "$RUNNER_TEMP/phase5-sdk"
+          cd "$RUNNER_TEMP/phase5-sdk"
+          python3 -m drivers.windows report > /dev/null
+          python3 -m dashboard --help > /dev/null
+          python3 -m validation.research_queue windows | cmp - benchmarks/phase5b/qualification-queue.json
   windows-diagnostics:
     runs-on: windows-latest
     timeout-minutes: 10
