@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "llama_commit": "7d58ebd90fb169f49ef5c55c953ef8c8e1413096",
+  "model": {
+    "file": "stories260K-f32.gguf",
+    "bytes": 1185376,
+    "sha256": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+    "url": "https://huggingface.co/ggml-org/test-model-stories260K/resolve/479896ec924af6d40fd419ab8f4d1eb2101de00d/stories260K-f32.gguf"
+  },
+  "variants": {
+    "F16": {"file": "stories260K-f16.gguf", "bytes": 601248, "sha256": "4cd29bbe9cb3b735750837816a43c3dd4b473dbd658e8612816f7c4d3926ac21"},
+    "Q4_0": {"file": "stories260K-q4_0.gguf", "bytes": 277024, "sha256": "fd93abd9957992763c863e7e3f30934baf1e7a2e31b6c911a720cd109daed40d"},
+    "Q5_0": {"file": "stories260K-q5_0.gguf", "bytes": 302560, "sha256": "749e10e0a33dbef8df92045c6add0d807dc5d1105667c96ad3f81ae3deb64ac7"},
+    "Q8_0": {"file": "stories260K-q8_0.gguf", "bytes": 379168, "sha256": "ff8701a45da28293b7af11a695ab33575b692e9b109a2eae6238c906c31415da"}
+  },
+  "expected_tokens": {
+    "F32": [432, 383, 286, 261, 376, 298, 315, 421],
+    "F16": [432, 383, 286, 261, 376, 298, 315, 421],
+    "Q4_0": [432, 383, 286, 261, 376, 298, 315, 421],
+    "Q5_0": [432, 383, 286, 261, 376, 298, 315, 421],
+    "Q8_0": [432, 383, 286, 261, 376, 298, 315, 421]
+  }
+}

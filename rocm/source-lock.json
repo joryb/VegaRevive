@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "rocminfo": {
+    "repository": "https://github.com/ROCm/rocminfo",
+    "commit": "c8db38ede26422066d0faaf4e736eb6dad9b8529",
+    "file": "rocminfo.cc",
+    "url": "https://raw.githubusercontent.com/ROCm/rocminfo/c8db38ede26422066d0faaf4e736eb6dad9b8529/rocminfo.cc",
+    "sha256": "7b61037630d60a27eec98d50ad2ffbbc56913da4c3ddee33385368292135393b",
+    "bytes": 42163
+  }
+}

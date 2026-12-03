@@ -39,4 +39,7 @@ git -C "$work/source" fetch --depth 1 "${source[0]}" "${source[1]}"
 git -C "$work/source" checkout -q --detach FETCH_HEAD
 [[ "$(git -C "$work/source" rev-parse HEAD)" == "${source[1]}" ]]
 cmake -S "$work/source" -B "$work/build" -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build "$work/build" --parallel 2 --target llama-cli llama-server llama-bench
+cmake --build "$work/build" --parallel 2 --target llama-cli llama-server llama-bench llama-quantize
+bin="$work/build/bin"
+c++ -O2 -I"$work/source/ggml/include" "$root/inference/vulkan_devices.cpp" \
+    -o "$bin/vr-vulkan-devices" -L"$bin" '-Wl,-rpath,$ORIGIN' -lggml -lggml-base

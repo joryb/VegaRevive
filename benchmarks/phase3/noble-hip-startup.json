@@ -1,0 +1,102 @@
+{
+  "artifacts": [
+    {
+      "bytes": 3056,
+      "file": "artifacts/gfx900_smoke-hip-amdgcn-amd-amdhsa-gfx900.out",
+      "sha256": "24f947575281c7fb3acf223ccad27bf11c00c48a82e3cff72fca3a23eac91650"
+    },
+    {
+      "bytes": 39768,
+      "file": "artifacts/hip-gfx900",
+      "sha256": "4be88083c0913024787d7d91a0de98e62f6afd6127d5ffed76e3427ef2adc9f4"
+    },
+    {
+      "bytes": 54064,
+      "file": "artifacts/rocminfo-source",
+      "sha256": "b5fe8c7c06ac936b12caf4b6c58333064d5ce09e7ee62246d246871e77e4fbcb"
+    },
+    {
+      "bytes": 16376,
+      "file": "artifacts/runtime-version",
+      "sha256": "d34ce6cee0a7a23c19596bbffa797a9a97bd58b16b9f9f9504044e3a5b404c16"
+    },
+    {
+      "bytes": 22530408,
+      "file": "root/usr/lib/x86_64-linux-gnu/rocblas/2.47.0/library/Kernels.so-000-gfx900.hsaco",
+      "sha256": "860d89d56207f55e357ba359e9f12fb496083668179f5de60bd0cd1437cb4b08"
+    },
+    {
+      "bytes": 59643712,
+      "file": "root/usr/lib/x86_64-linux-gnu/rocblas/2.47.0/library/TensileLibrary_gfx900.co",
+      "sha256": "082c735a338a8c22e1884d1d4d7ee66f06bd54c49c9326f933a24325fcc08e3e"
+    }
+  ],
+  "candidate": "noble-hip",
+  "compiler": "Ubuntu clang version 17.0.6 (9ubuntu1)",
+  "device_execution": "DEVICE_EXECUTION_BLOCKED",
+  "device_execution_reason": "MI25 numerical validation not invoked by staging",
+  "hardware_validated": false,
+  "host_observation": {
+    "amd_pci_graphics": "1002:15dd",
+    "mi25_present": false,
+    "rocminfo_error": "Unable to open /dev/kfd read-write: Permission denied"
+  },
+  "implementation_sha256": {
+    "hip/gfx900_smoke.cpp": "862d0cc230ded772a05c5dae31c1b65d846cc60de796f39581d3eec5a95b7f50",
+    "rocm/lab.py": "c7aaf1084aeadfab31d08ecaaa6da7a3cd46f3bfc5cd25041ea2309a6975ffed",
+    "rocm/runtime_probe.cpp": "ecf2d466ef7988cea071f02af410347ade3af0dbbce9dcb7daba852cf61e155f"
+  },
+  "kernel": "7.0.0-31-generic",
+  "observed_runtime_version_queries": {
+    "HIP": "50731921",
+    "rocBLAS": "2.47.0."
+  },
+  "profile": "hip+blas",
+  "reproduction": {
+    "command": "python3 -m rocm.lab stage /tmp/vegarevive-phase3-compute.mHcqYQ/lab-validated --offline --with-blas --cache /tmp/vegarevive-phase3-compute.mHcqYQ/pinned-cache",
+    "mode": "fresh workspace, existing hash-pinned package cache, no network fetch",
+    "package_lock": "rocm/noble-hip-lock.json"
+  },
+  "rocblas_code_objects": [
+    {
+      "abi_version": 2,
+      "flags": "0x12c",
+      "machine": 224,
+      "osabi": 64,
+      "type": 3
+    },
+    {
+      "abi_version": 2,
+      "flags": "0x12c",
+      "machine": 224,
+      "osabi": 64,
+      "type": 3
+    }
+  ],
+  "rocminfo_exit": 1,
+  "source": {
+    "bytes": 42163,
+    "commit": "c8db38ede26422066d0faaf4e736eb6dad9b8529",
+    "file": "rocminfo.cc",
+    "repository": "https://github.com/ROCm/rocminfo",
+    "sha256": "7b61037630d60a27eec98d50ad2ffbbc56913da4c3ddee33385368292135393b",
+    "url": "https://raw.githubusercontent.com/ROCm/rocminfo/c8db38ede26422066d0faaf4e736eb6dad9b8529/rocminfo.cc"
+  },
+  "status": [
+    "SOURCE_AVAILABLE",
+    "BUILD_PASS",
+    "ARCHITECTURE_VERIFIED",
+    "STARTUP_PASS"
+  ],
+  "target": {
+    "arch": "gfx900",
+    "embedded_elf": {
+      "abi_version": 2,
+      "flags": "0x12c",
+      "machine": 224,
+      "osabi": 64,
+      "type": 3
+    },
+    "embedded_sha256": "24f947575281c7fb3acf223ccad27bf11c00c48a82e3cff72fca3a23eac91650"
+  }
+}
