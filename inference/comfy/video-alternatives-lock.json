@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "repository": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "commit": "0fad780a534b6463e45facd96134c9f345acfa5b",
+      "license_metadata": "apache-2.0",
+      "gated": false,
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers/resolve/0fad780a534b6463e45facd96134c9f345acfa5b/README.md",
+          "bytes": 18116,
+          "sha256": "816554be63d52aceaf640948c87ae0888887846ee2d2cdcc48231b3322089e37"
+        },
+        {
+          "path": "model_index.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers/resolve/0fad780a534b6463e45facd96134c9f345acfa5b/model_index.json",
+          "bytes": 400,
+          "sha256": "b8b28e022329acf975e027579a1d2dc3de44dba28f4c909b98a880fbf5b0de7d",
+          "config": {
+            "_class_name": "WanPipeline",
+            "_diffusers_version": "0.33.0.dev0",
+            "scheduler": [
+              "diffusers",
+              "UniPCMultistepScheduler"
+            ],
+            "text_encoder": [
+              "transformers",
+              "UMT5EncoderModel"
+            ],
+            "tokenizer": [
+              "transformers",
+              "T5TokenizerFast"
+            ],
+            "transformer": [
+              "diffusers",
+              "WanTransformer3DModel"
+            ],
+            "vae": [
+              "diffusers",
+              "AutoencoderKLWan"
+            ]
+          }
+        },
+        {
+          "path": "transformer/config.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers/resolve/0fad780a534b6463e45facd96134c9f345acfa5b/transformer/config.json",
+          "bytes": 465,
+          "sha256": "0b093fa072e9ff28763febe9b964ee582f566733a6d6709deb9dfba1bde16b81",
+          "config": {
+            "_class_name": "WanTransformer3DModel",
+            "_diffusers_version": "0.33.0.dev0",
+            "added_kv_proj_dim": null,
+            "attention_head_dim": 128,
+            "cross_attn_norm": true,
+            "eps": 1e-06,
+            "ffn_dim": 8960,
+            "freq_dim": 256,
+            "image_dim": null,
+            "in_channels": 16,
+            "num_attention_heads": 12,
+            "num_layers": 30,
+            "out_channels": 16,
+            "patch_size": [
+              1,
+              2,
+              2
+            ],
+            "qk_norm": "rms_norm_across_heads",
+            "rope_max_seq_len": 1024,
+            "text_dim": 4096
+          }
+        },
+        {
+          "path": "vae/config.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers/resolve/0fad780a534b6463e45facd96134c9f345acfa5b/vae/config.json",
+          "bytes": 724,
+          "sha256": "f0c1cc1d7decb5badc384f54691746a27a9aeff49f7ebca974e583389342d527",
+          "config": {
+            "_class_name": "AutoencoderKLWan",
+            "_diffusers_version": "0.33.0.dev0",
+            "attn_scales": [],
+            "base_dim": 96,
+            "dim_mult": [
+              1,
+              2,
+              4,
+              4
+            ],
+            "dropout": 0.0,
+            "latents_mean": [
+              -0.7571,
+              -0.7089,
+              -0.9113,
+              0.1075,
+              -0.1745,
+              0.9653,
+              -0.1517,
+              1.5508,
+              0.4134,
+              -0.0715,
+              0.5517,
+              -0.3632,
+              -0.1922,
+              -0.9497,
+              0.2503,
+              -0.2921
+            ],
+            "latents_std": [
+              2.8184,
+              1.4541,
+              2.3275,
+              2.6558,
+              1.2196,
+              1.7708,
+              2.6052,
+              2.0743,
+              3.2687,
+              2.1526,
+              2.8652,
+              1.5579,
+              1.6382,
+              1.1253,
+              2.8251,
+              1.916
+            ],
+            "num_res_blocks": 2,
+            "temperal_downsample": [
+              false,
+              true,
+              true
+            ],
+            "z_dim": 16
+          }
+        }
+      ],
+      "weights_downloaded": false,
+      "gpu_execution": "NOT_RUN"
+    },
+    {
+      "repository": "zai-org/CogVideoX-2b",
+      "commit": "1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01",
+      "license_metadata": "apache-2.0",
+      "gated": false,
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://huggingface.co/zai-org/CogVideoX-2b/resolve/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01/README.md",
+          "bytes": 16479,
+          "sha256": "63167d42d73fd434096761b693142a69a96275b367c6fda32347d4b9dbce262d"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://huggingface.co/zai-org/CogVideoX-2b/resolve/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01/LICENSE",
+          "bytes": 11360,
+          "sha256": "4c3f6aeb71e12415a59117dfd35cfc177514424f0356c81798fde1a239d0b6a8"
+        },
+        {
+          "path": "model_index.json",
+          "url": "https://huggingface.co/zai-org/CogVideoX-2b/resolve/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01/model_index.json",
+          "bytes": 411,
+          "sha256": "c1a0f395ec8dec5411275a71a72ef6bae3b6326277e8a89a0e3791de6c2d3f0d",
+          "config": {
+            "_class_name": "CogVideoXPipeline",
+            "_diffusers_version": "0.30.0.dev0",
+            "scheduler": [
+              "diffusers",
+              "CogVideoXDDIMScheduler"
+            ],
+            "text_encoder": [
+              "transformers",
+              "T5EncoderModel"
+            ],
+            "tokenizer": [
+              "transformers",
+              "T5Tokenizer"
+            ],
+            "transformer": [
+              "diffusers",
+              "CogVideoXTransformer3DModel"
+            ],
+            "vae": [
+              "diffusers",
+              "AutoencoderKLCogVideoX"
+            ]
+          }
+        },
+        {
+          "path": "transformer/config.json",
+          "url": "https://huggingface.co/zai-org/CogVideoX-2b/resolve/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01/transformer/config.json",
+          "bytes": 758,
+          "sha256": "4d93dcf9f9f526982c4cfcf98083c2da508bad8208f3abab07b70103a30925c0",
+          "config": {
+            "_class_name": "CogVideoXTransformer3DModel",
+            "_diffusers_version": "0.30.0.dev0",
+            "activation_fn": "gelu-approximate",
+            "attention_bias": true,
+            "attention_head_dim": 64,
+            "dropout": 0.0,
+            "flip_sin_to_cos": true,
+            "freq_shift": 0,
+            "in_channels": 16,
+            "max_text_seq_length": 226,
+            "norm_elementwise_affine": true,
+            "norm_eps": 1e-05,
+            "num_attention_heads": 30,
+            "num_layers": 30,
+            "out_channels": 16,
+            "patch_size": 2,
+            "sample_frames": 49,
+            "sample_height": 60,
+            "sample_width": 90,
+            "spatial_interpolation_scale": 1.875,
+            "temporal_compression_ratio": 4,
+            "temporal_interpolation_scale": 1.0,
+            "text_embed_dim": 4096,
+            "time_embed_dim": 512,
+            "timestep_activation_fn": "silu",
+            "use_rotary_positional_embeddings": false
+          }
+        },
+        {
+          "path": "vae/config.json",
+          "url": "https://huggingface.co/zai-org/CogVideoX-2b/resolve/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01/vae/config.json",
+          "bytes": 879,
+          "sha256": "fb212585242726f5d963271357731c78481da25cc29bdd5c2b9cb058c43f8688",
+          "config": {
+            "_class_name": "AutoencoderKLCogVideoX",
+            "_diffusers_version": "0.32.0.dev0",
+            "act_fn": "silu",
+            "block_out_channels": [
+              128,
+              256,
+              256,
+              512
+            ],
+            "down_block_types": [
+              "CogVideoXDownBlock3D",
+              "CogVideoXDownBlock3D",
+              "CogVideoXDownBlock3D",
+              "CogVideoXDownBlock3D"
+            ],
+            "force_upcast": true,
+            "in_channels": 3,
+            "latent_channels": 16,
+            "latents_mean": null,
+            "latents_std": null,
+            "layers_per_block": 3,
+            "norm_eps": 1e-06,
+            "norm_num_groups": 32,
+            "out_channels": 3,
+            "sample_height": 480,
+            "sample_width": 720,
+            "scaling_factor": 1.15258426,
+            "shift_factor": null,
+            "temporal_compression_ratio": 4,
+            "up_block_types": [
+              "CogVideoXUpBlock3D",
+              "CogVideoXUpBlock3D",
+              "CogVideoXUpBlock3D",
+              "CogVideoXUpBlock3D"
+            ],
+            "use_post_quant_conv": false,
+            "use_quant_conv": false,
+            "invert_scale_latents": false
+          }
+        }
+      ],
+      "weights_downloaded": false,
+      "gpu_execution": "NOT_RUN"
+    },
+    {
+      "repository": "Lightricks/LTX-Video",
+      "commit": "8984fa25007f376c1a299016d0957a37a2f797bb",
+      "license_metadata": "other",
+      "gated": false,
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://huggingface.co/Lightricks/LTX-Video/resolve/8984fa25007f376c1a299016d0957a37a2f797bb/README.md",
+          "bytes": 21065,
+          "sha256": "9d847f02c010f00a3164ff92b0f94b6a5b63e1c790ec7387f3200307e04fb2e1"
+        },
+        {
+          "path": "model_index.json",
+          "url": "https://huggingface.co/Lightricks/LTX-Video/resolve/8984fa25007f376c1a299016d0957a37a2f797bb/model_index.json",
+          "bytes": 412,
+          "sha256": "7feb8da8aaa6606b5ce8552724b42b74fb09d499e00260b32105dd16ef74d68e",
+          "config": {
+            "_class_name": "LTXPipeline",
+            "_diffusers_version": "0.32.0.dev0",
+            "scheduler": [
+              "diffusers",
+              "FlowMatchEulerDiscreteScheduler"
+            ],
+            "text_encoder": [
+              "transformers",
+              "T5EncoderModel"
+            ],
+            "tokenizer": [
+              "transformers",
+              "T5Tokenizer"
+            ],
+            "transformer": [
+              "diffusers",
+              "LTXVideoTransformer3DModel"
+            ],
+            "vae": [
+              "diffusers",
+              "AutoencoderKLLTXVideo"
+            ]
+          }
+        },
+        {
+          "path": "transformer/config.json",
+          "url": "https://huggingface.co/Lightricks/LTX-Video/resolve/8984fa25007f376c1a299016d0957a37a2f797bb/transformer/config.json",
+          "bytes": 500,
+          "sha256": "f0fba250ebd4e1c33ed035f1151af44e069a3125fe1c3620e5196681f5f2b0cd",
+          "config": {
+            "_class_name": "LTXVideoTransformer3DModel",
+            "_diffusers_version": "0.32.0.dev0",
+            "activation_fn": "gelu-approximate",
+            "attention_bias": true,
+            "attention_head_dim": 64,
+            "attention_out_bias": true,
+            "caption_channels": 4096,
+            "cross_attention_dim": 2048,
+            "in_channels": 128,
+            "norm_elementwise_affine": false,
+            "norm_eps": 1e-06,
+            "num_attention_heads": 32,
+            "num_layers": 28,
+            "out_channels": 128,
+            "patch_size": 1,
+            "patch_size_t": 1,
+            "qk_norm": "rms_norm_across_heads"
+          }
+        },
+        {
+          "path": "vae/config.json",
+          "url": "https://huggingface.co/Lightricks/LTX-Video/resolve/8984fa25007f376c1a299016d0957a37a2f797bb/vae/config.json",
+          "bytes": 501,
+          "sha256": "e8f12ad5305b1508f6e456797d48ab8e9fdd091c686ccf814a293ee96ce89dbb",
+          "config": {
+            "_class_name": "AutoencoderKLLTXVideo",
+            "_diffusers_version": "0.32.0.dev0",
+            "block_out_channels": [
+              128,
+              256,
+              512,
+              512
+            ],
+            "decoder_causal": false,
+            "encoder_causal": true,
+            "in_channels": 3,
+            "latent_channels": 128,
+            "layers_per_block": [
+              4,
+              3,
+              3,
+              3,
+              4
+            ],
+            "out_channels": 3,
+            "patch_size": 4,
+            "patch_size_t": 1,
+            "resnet_norm_eps": 1e-06,
+            "scaling_factor": 1.0,
+            "spatio_temporal_scaling": [
+              true,
+              true,
+              true,
+              false
+            ]
+          }
+        }
+      ],
+      "weights_downloaded": false,
+      "gpu_execution": "NOT_RUN"
+    }
+  ],
+  "selection": "CogVideoX-2b FP16 primary; Wan1.3B secondary pending BF16 storage conversion and numerical validation",
+  "deployment": "NOT_RUN"
+}

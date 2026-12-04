@@ -107,6 +107,14 @@ def discover_vulkan(binary, bdf):
     return select_vulkan_device(output, bdf)
 
 
+def discover_vulkan_group(binary, bdfs):
+    if not isinstance(bdfs,list) or not 1<=len(bdfs)<=4 or len(set(bdfs))!=len(bdfs):raise LabError('unique selected BDF list required')
+    output=subprocess.check_output([binary],env=inference_environment(),text=True,timeout=15)
+    devices=[select_vulkan_device(output,bdf) for bdf in bdfs]
+    if len({d['name'] for d in devices})!=len(devices):raise LabError('one Vulkan index maps to multiple PCI devices')
+    return devices
+
+
 @contextmanager
 def server_session(binary, model, logfile, work, device=None, observer=None, configuration=None):
     with socket.socket() as sock:
@@ -115,8 +123,11 @@ def server_session(binary, model, logfile, work, device=None, observer=None, con
     key = secrets.token_urlsafe(32)
     env = inference_environment()
     env["LLAMA_API_KEY"] = key
+    from .configuration import device_argument
+    devices=device if isinstance(device,list) else [device] if device else []
+    device_name=device_argument(devices,configuration or {}) if devices else 'none'
     argv = [binary, "--host", "127.0.0.1", "--port", str(port), "--no-webui", "--model", model,
-            "--device", device["name"] if device else "none", "--gpu-layers", "999" if device else "0",
+            "--device", device_name, "--gpu-layers", "999" if device else "0",
             "--ctx-size", "256", "--parallel", "1",
             "--threads", "1", "--threads-batch", "1"]
     if configuration is not None:

@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "scope": "CPU_APPLICATION_STARTUP_AND_WORKFLOW",
+  "python": "3.12",
+  "torch": "2.12.0+rocm10.1.0a20260823",
+  "torchvision": "0.27.0+rocm10.1.0a20260823",
+  "torchaudio": "2.11.0+rocm10.1.0a20260823",
+  "numpy": "2.5.5",
+  "comfy_version": "0.47.0",
+  "layout": "isolated Python overlay; existing pinned TheRock base reused read-only",
+  "directory": "/tmp/vegarevive-phase8-comfy-env",
+  "lock_sha256": "531b2e0ee5a73cd45dd503f17279586e37f16d94df218c81e276f6912e297e35",
+  "headless_packages": 68,
+  "full_packages": 80,
+  "headless_download_bytes": 234143465,
+  "full_download_bytes": 898775098,
+  "full_environment": "BLOCKED_STORAGE",
+  "gpu_model_execution": "NOT_RUN",
+  "recorded_failures": [
+    {
+      "command": "ComfyUI main.py --no-auto-launch",
+      "failure": "unrecognized argument; replaced with pinned-source --disable-auto-launch"
+    },
+    {
+      "command": "operator probe before enabling comfy.options argument parsing",
+      "failure": "upstream ignored --cpu and failed runtime initialization; probe now enables upstream argument parsing and asserts CPU mode before importing operators"
+    },
+    {
+      "command": "full unittest with default /tmp",
+      "failure": "1GiB disk admission correctly blocked tiny installer/model fixture paths after environment staging; rerun uses explicit TMPDIR on the less-constrained workspace filesystem"
+    }
+  ],
+  "warnings": [
+    "headless profile omits frontend, sample workflow media and embedded docs; upstream logs missing optional packages",
+    "Audio library import is not audio model numerical validation",
+    "Full locked environment staging NOT_RUN; the real headless candidate used pinned pip-report URLs; automated stage/verify/remove separately passed an actual synthetic wheel installation",
+    "Existing base package byte integrity must be verified independently before deployment"
+  ],
+  "evidence": [
+    "benchmarks/phase8/comfy-cpu.json",
+    "benchmarks/phase8/upstream-operators-cpu.json",
+    "tests/test_phase8_environment.py"
+  ]
+}

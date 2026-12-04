@@ -33,7 +33,9 @@ def character(path, expected, *, stat_fn=None, access_fn=None):
         if (os.major(first.st_rdev),os.minor(first.st_rdev))!=(major,minor):raise ValueError('device number differs from sysfs')
         allowed=bool(access_fn(path))
         second=stat_fn(path)
-        if (first.st_dev,first.st_ino,first.st_rdev)!=(second.st_dev,second.st_ino,second.st_rdev):raise ValueError('device node changed during inspection')
+        keys=('st_dev','st_ino','st_rdev','st_mode','st_uid','st_gid')
+        if tuple(getattr(first,k,None) for k in keys)!=tuple(getattr(second,k,None) for k in keys):raise ValueError('device node or permissions changed during inspection')
+        if not access_fn(path):allowed=False
         result.update(major=major,minor=minor,read_write=allowed,node_identity=[first.st_dev,first.st_ino,first.st_rdev])
         if not allowed:raise PermissionError('effective read/write access denied')
         result['status']='PASS'

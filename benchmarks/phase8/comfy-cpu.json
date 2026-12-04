@@ -1,0 +1,216 @@
+{
+  "status": "PASS",
+  "scope": "CPU_WORKFLOW_EXECUTION",
+  "comfy_commit": "46cae1dcdc9aa948ab48af9a894005fb48956f70",
+  "system_stats": {
+    "system": {
+      "os": "linux",
+      "ram_total": 7194460160,
+      "ram_free": 3176579072,
+      "comfyui_version": "0.47.0",
+      "required_frontend_version": "1.61.13",
+      "installed_templates_version": null,
+      "required_templates_version": "0.11.125",
+      "comfy_package_versions": [
+        {
+          "name": "comfyui-frontend-package",
+          "installed": null,
+          "required": "1.61.13"
+        },
+        {
+          "name": "comfyui-workflow-templates",
+          "installed": null,
+          "required": "0.11.125"
+        },
+        {
+          "name": "comfyui-embedded-docs",
+          "installed": null,
+          "required": "0.5.18"
+        },
+        {
+          "name": "comfy-aimdo",
+          "installed": "0.6.0",
+          "required": "0.6.0"
+        },
+        {
+          "name": "comfy-kitchen",
+          "installed": "0.2.42",
+          "required": "0.2.42"
+        }
+      ],
+      "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "pytorch_version": "2.12.0+rocm10.1.0a20260823",
+      "embedded_python": false,
+      "deploy_environment": "local-git",
+      "argv": [
+        "/srv/host/apps/rea/vegarevive-phase7/ComfyUI-source/main.py",
+        "--cpu",
+        "--offline",
+        "--disable-all-custom-nodes",
+        "--disable-api-nodes",
+        "--disable-auto-launch",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "34747",
+        "--front-end-root",
+        "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/frontend",
+        "--user-directory",
+        "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/user",
+        "--output-directory",
+        "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/output",
+        "--temp-directory",
+        "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/temp",
+        "--models-directory",
+        "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/models"
+      ]
+    },
+    "devices": [
+      {
+        "name": "cpu",
+        "type": "cpu",
+        "index": null,
+        "vram_total": 7194460160,
+        "vram_free": 3176579072,
+        "torch_vram_total": 7194460160,
+        "torch_vram_free": 3176579072
+      }
+    ]
+  },
+  "workflow": {
+    "1": {
+      "class_type": "EmptyImage",
+      "inputs": {
+        "width": 64,
+        "height": 64,
+        "batch_size": 1,
+        "color": 2113632
+      }
+    },
+    "2": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "1",
+          0
+        ],
+        "filename_prefix": "VegaRevive_CPU_reference"
+      }
+    }
+  },
+  "history": {
+    "prompt": [
+      0,
+      "ecc79c04-bbd9-463c-b8b1-510629fa2a12",
+      {
+        "1": {
+          "class_type": "EmptyImage",
+          "inputs": {
+            "width": 64,
+            "height": 64,
+            "batch_size": 1,
+            "color": 2113632
+          }
+        },
+        "2": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "1",
+              0
+            ],
+            "filename_prefix": "VegaRevive_CPU_reference"
+          }
+        }
+      },
+      {
+        "client_id": "VegaRevive-weight-free-reference",
+        "create_time": 1796427313256
+      },
+      [
+        "2"
+      ]
+    ],
+    "outputs": {
+      "2": {
+        "images": [
+          {
+            "filename": "VegaRevive_CPU_reference_00001_.png",
+            "subfolder": "",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 64,
+              "height": 64
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "ecc79c04-bbd9-463c-b8b1-510629fa2a12",
+            "timestamp": 1796427313257
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [],
+            "prompt_id": "ecc79c04-bbd9-463c-b8b1-510629fa2a12",
+            "timestamp": 1796427313258
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "ecc79c04-bbd9-463c-b8b1-510629fa2a12",
+            "timestamp": 1796427313264
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "2": {
+        "node_id": "2",
+        "display_node": "2",
+        "parent_node": null,
+        "real_node_id": "2"
+      }
+    }
+  },
+  "pixels_checked": 4096,
+  "image_sha256": "7628e73303ff64299648d877ff0681f9a07616df016899fd3ec918d4182af695",
+  "gpu_execution": "NOT_RUN",
+  "model_inference": "NOT_RUN",
+  "weights_downloaded": false,
+  "optional_frontend_and_sample_media": "not installed in headless profile",
+  "command": [
+    "/tmp/vegarevive-phase8-comfy-env/bin/python",
+    "/srv/host/apps/rea/vegarevive-phase7/ComfyUI-source/main.py",
+    "--cpu",
+    "--offline",
+    "--disable-all-custom-nodes",
+    "--disable-api-nodes",
+    "--disable-auto-launch",
+    "--listen",
+    "127.0.0.1",
+    "--port",
+    "34747",
+    "--front-end-root",
+    "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/frontend",
+    "--user-directory",
+    "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/user",
+    "--output-directory",
+    "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/output",
+    "--temp-directory",
+    "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/temp",
+    "--models-directory",
+    "/srv/host/apps/rea/vegarevive-phase8/comfy-cpu-workflow/models"
+  ]
+}

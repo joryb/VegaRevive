@@ -9,6 +9,8 @@ def plan(devices, components, *, host_free_bytes, host_staging_bytes, reserve_by
         raise ValueError('nonnegative integer memory budgets required')
     if not isinstance(devices,list) or not 1<=len(devices)<=4 or len({d['identity']['bdf'] for d in devices})!=len(devices):
         raise ValueError('one to four unique PCI devices required')
+    fingerprints=[d.get('fingerprint') for d in devices if d.get('fingerprint')]
+    if len(fingerprints)!=len(set(fingerprints)):raise ValueError('duplicate physical GPU identity')
     if not isinstance(components,list) or not 1<=len(components)<=128:raise ValueError('bounded component sequence required')
     names=set()
     for c in components:
@@ -22,7 +24,7 @@ def plan(devices, components, *, host_free_bytes, host_staging_bytes, reserve_by
     pool=[]
     for d in devices:
         free=d.get('free_vram_bytes',d.get('free_bytes'))
-        if not accessible(d,hip=True) or type(free) is not int or free<=0:continue
+        if not d.get('fingerprint') or not accessible(d,hip=True) or type(free) is not int or free<=0:continue
         bdf=d['identity']['bdf'];width=d.get('link_width')
         if width not in (4,8,16):continue
         pool.append({'bdf':bdf,'free_bytes':free,'link_width':width,'numa_node':d.get('numa_node'),

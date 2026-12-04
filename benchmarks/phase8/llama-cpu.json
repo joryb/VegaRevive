@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "CPU_NUMERICAL_PASS",
+  "benchmark_status": "PASS",
+  "backend": "cpu",
+  "device": null,
+  "hardware_certification": "NOT_RUN",
+  "llama_commit": "7d58ebd90fb169f49ef5c55c953ef8c8e1413096",
+  "server_sha256": "f09b370ba5d68bd22acc409842a2bc2b4a231d589eac047ef14731f5ef946eb1",
+  "server_version": "version: 1.1.0-dev (build 1, commit 7d58ebd)",
+  "model": {
+    "file": "stories260K-f32.gguf",
+    "sha256": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+    "precision": "F32"
+  },
+  "workload": {
+    "prompt": "Once upon a time",
+    "n_predict": 8,
+    "seed": 1,
+    "temperature": 0,
+    "return_tokens": true,
+    "cache_prompt": false
+  },
+  "configuration": {
+    "context": 512,
+    "batch": 32,
+    "gpu_layers": 0,
+    "kv_precision": "f32",
+    "kv_on_cpu": false
+  },
+  "startup_including_model_load_seconds": 0.4030354395508766,
+  "warmup_excluded": 1,
+  "measurements": [
+    {
+      "tokens": [
+        432,
+        383,
+        286,
+        261,
+        376,
+        298,
+        315,
+        421
+      ],
+      "time_to_first_content_seconds": 0.0016596894711256027,
+      "request_elapsed_seconds": 0.0037270477041602135,
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 5,
+        "prompt_ms": 0.687,
+        "prompt_per_token_ms": 0.13740000000000002,
+        "prompt_per_second": 7278.0203784570585,
+        "predicted_n": 8,
+        "predicted_ms": 1.863,
+        "predicted_per_token_ms": 0.2661428571428571,
+        "predicted_per_second": 3757.3805689747724
+      },
+      "numerical_correctness": "PASS"
+    },
+    {
+      "tokens": [
+        432,
+        383,
+        286,
+        261,
+        376,
+        298,
+        315,
+        421
+      ],
+      "time_to_first_content_seconds": 0.0015920521691441536,
+      "request_elapsed_seconds": 0.0036891866475343704,
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 5,
+        "prompt_ms": 0.698,
+        "prompt_per_token_ms": 0.1396,
+        "prompt_per_second": 7163.323782234957,
+        "predicted_n": 8,
+        "predicted_ms": 1.899,
+        "predicted_per_token_ms": 0.2712857142857143,
+        "predicted_per_second": 3686.1506055818854
+      },
+      "numerical_correctness": "PASS"
+    },
+    {
+      "tokens": [
+        432,
+        383,
+        286,
+        261,
+        376,
+        298,
+        315,
+        421
+      ],
+      "time_to_first_content_seconds": 0.0016403738409280777,
+      "request_elapsed_seconds": 0.0037474166601896286,
+      "server_timings": {
+        "cache_n": 0,
+        "prompt_n": 5,
+        "prompt_ms": 0.703,
+        "prompt_per_token_ms": 0.1406,
+        "prompt_per_second": 7112.375533428166,
+        "predicted_n": 8,
+        "predicted_ms": 1.906,
+        "predicted_per_token_ms": 0.2722857142857143,
+        "predicted_per_second": 3672.612801678909
+      },
+      "numerical_correctness": "PASS"
+    }
+  ],
+  "peak_vram_bytes": null,
+  "gpu_utilization": null,
+  "power_W": null,
+  "energy_per_token_J": null,
+  "host_peak_rss_bytes": 88543232,
+  "host_peak_rss_scope": "observed server /proc VmHWM samples; unavailable on other operating systems",
+  "unsupported_metrics": [
+    "device telemetry and power require supervised external collector"
+  ],
+  "gpu_offload": "NOT_RUN",
+  "multi_gpu_utilization_validation": "NOT_RUN; requested device list and split weights do not establish use of every GPU",
+  "server_log_sha256": "9bfac907f16d78501b3b54b7ee3f4d8be943eebea1bf3f5918762bbb7427bea9"
+}

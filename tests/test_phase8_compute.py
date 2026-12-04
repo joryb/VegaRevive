@@ -14,6 +14,7 @@ def devices(count):
     for i in range(count):
         d=deepcopy(out[0]);d['identity']['bdf']=f'0000:{i+1:02x}:00.0';d['identity']['unique_id']=str(i+1)
         d['access']['bdf']=d['identity']['bdf'];d['access']['identity']['unique_id']=str(i+1)
+        d['fingerprint']=str(i+1)*64
         d.update(free_vram_bytes=16*1024**3,link_width=(16,8,4)[i%3],numa_node=0)
         result.append(d)
     return result
@@ -50,10 +51,48 @@ class Placement(unittest.TestCase):
         self.assertEqual(plan(devices(2),[component('a'),component('b')],host_free_bytes=2*1024**3,host_staging_bytes=1)['status'],'BLOCKED')
         bad=devices(2);bad[1]['identity']['bdf']=bad[0]['identity']['bdf']
         with self.assertRaises(ValueError):plan(bad,[component('a')],host_free_bytes=0,host_staging_bytes=0)
+        bad=devices(2);bad[1]['fingerprint']=bad[0]['fingerprint']
+        with self.assertRaises(ValueError):plan(bad,[component('a')],host_free_bytes=0,host_staging_bytes=0)
 
 
 @unittest.skipUnless(importlib.util.find_spec('torch'),'isolated PyTorch environment required')
 class TensorExecution(unittest.TestCase):
+    def test_h3_zero_temporal_reflect_spatial_chunks_and_frame_norm(self):
+        import torch
+        import torch.nn.functional as F
+        from compute.h3_operators import causal_conv3d,frame_group_norm
+        torch.set_num_threads(1)
+        x=(torch.arange(1*2*7*5*6,dtype=torch.float32).reshape(1,2,7,5,6)%29-14)/31
+        weight=(torch.arange(3*2*3*3*3,dtype=torch.float32).reshape(3,2,3,3,3)%17-8)/53;bias=torch.tensor([0.1,0,-0.1])
+        expected=F.conv3d(F.pad(F.pad(x,(1,1,1,1,0,0),mode='reflect'),(0,0,0,0,2,0)),weight,bias)
+        for chunk in (1,2,3,7,8):
+            actual,evidence=causal_conv3d(x,weight,bias,temporal_chunk=chunk,allow_cpu=True)
+            torch.testing.assert_close(actual,expected,atol=1e-6,rtol=1e-5)
+            self.assertEqual(evidence['temporal_padding'],'zero, front only')
+        # No future frames may affect earlier outputs, including chunk boundaries.
+        changed=x.clone();changed[:,:,4:]+=100
+        actual,_=causal_conv3d(changed,weight,bias,temporal_chunk=3,allow_cpu=True)
+        torch.testing.assert_close(actual[:,:,:4],expected[:,:,:4])
+        a=torch.tensor([1.5,0.5]);b=torch.tensor([0.25,-0.1])
+        norm,_=frame_group_norm(x,a,b,groups=1,allow_cpu=True)
+        reference=torch.stack([F.group_norm(x[:,:,i],1,a,b,eps=1e-6) for i in range(7)],dim=2)
+        torch.testing.assert_close(norm,reference)
+    def test_convrot_orthogonality_noncontiguous_and_quantized_composition(self):
+        import torch
+        from compute.convrot import rotate,quantized_linear
+        torch.set_num_threads(1)
+        for group in (4,16,64,256):
+            x=(torch.arange(group*6,dtype=torch.float32).reshape(group*2,3).T%31-15)/17
+            self.assertFalse(x.is_contiguous())
+            rotated=rotate(x,group,allow_cpu=True)
+            torch.testing.assert_close(rotate(rotated,group,allow_cpu=True),x,rtol=1e-5,atol=1e-5)
+            torch.testing.assert_close(rotated.square().sum(-1),x.square().sum(-1),rtol=1e-5,atol=1e-5)
+            q=(torch.arange(group*4).reshape(2,group*2)%255-127).to(torch.int8);scales=torch.tensor([0.125,0.5])
+            out,evidence=quantized_linear(x,q,scales,group_size=group,allow_cpu=True,output_chunk=1)
+            torch.testing.assert_close(out,rotated@(q.float()*scales[:,None]).T)
+            self.assertFalse(evidence['native_int8_acceleration']);self.assertEqual(evidence['model_compatibility'].split(';')[0],'NOT_RUN')
+        with self.assertRaises(ValueError):rotate(torch.ones(16),8,allow_cpu=True)
+        with self.assertRaises(ValueError):rotate(torch.ones(16))
     def test_pipeline_and_sharded_linear_cpu_reference(self):
         import torch
         from compute.pipeline import Session
@@ -67,6 +106,12 @@ class TensorExecution(unittest.TestCase):
         z,report=session.sharded_linear(x,[layer.weight],max_transfer_bytes=4096)
         torch.testing.assert_close(z,x@layer.weight.T)
         self.assertEqual(evidence['scope'],'CPU_REFERENCE');self.assertEqual(report['hardware_certification'],'NOT_RUN')
+        for partitions in (2,3,4):
+            session=Session(cpu_reference=True,reference_partitions=partitions)
+            shards=list(layer.weight.detach().tensor_split(partitions,dim=0))
+            actual,evidence=session.sharded_linear(x,shards,max_transfer_bytes=4096)
+            torch.testing.assert_close(actual,x@layer.weight.T)
+            self.assertEqual([r['partition'] for r in evidence['events'] if r['kind']=='linear_output_shard'],list(range(partitions)))
     def test_wrong_allocation_nonfinite_and_no_implicit_gpu(self):
         import torch
         from compute.pipeline import Session

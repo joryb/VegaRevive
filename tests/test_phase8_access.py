@@ -41,6 +41,7 @@ class DeviceTree:
             row=deepcopy(gpu);row['access']=inspect_device(gpu['identity']['bdf'],pci_root=self.pci,drm_root=self.drm,dev_root=self.dev,char_root=self.char,kfd=kfd,stat_fn=self.stat,access_fn=self.access);result.append(row)
         return result
 
+@unittest.skipUnless(os.name=='posix','Linux sysfs character-device fixture; Windows uses DXGI LUID collectors')
 class PerDeviceAccess(unittest.TestCase):
     def fixture(self,count):
         temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);return DeviceTree(Path(temp.name),count)
@@ -83,3 +84,13 @@ class PerDeviceAccess(unittest.TestCase):
         report=matrix({'devices':original},{'hip':'yes'},system='Linux',kfd=True,render=True)
         self.assertEqual(select(report,'hip',experimental=True)['status'],'BLOCKED')
         self.assertEqual(assign(original,[{'job':'j','bytes':1}])[0]['status'],'BLOCKED')
+    def test_node_and_permissions_changed_during_observation_are_rejected(self):
+        from control.access import character
+        f=self.fixture(1);node=f.dev/'renderD128';calls=[]
+        def unstable(path):
+            value=f.stat(path);calls.append(1)
+            if len(calls)>1:value.st_ino+=1
+            return value
+        self.assertEqual(character(node,'226:128',stat_fn=unstable,access_fn=f.access)['status'],'BLOCKED')
+        permissions=iter((True,False))
+        self.assertEqual(character(node,'226:128',stat_fn=f.stat,access_fn=lambda _:next(permissions))['status'],'BLOCKED')

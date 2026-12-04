@@ -11,7 +11,7 @@ import time
 from urllib.request import ProxyHandler, Request, build_opener
 
 from .llama_lab import (LOCK, PROMPT, TOKEN_COUNT, acquire_model, binary_version, checked_tokens,
-                        discover_vulkan, server_session)
+                        discover_vulkan, discover_vulkan_group, server_session)
 from rocm.lab import LabError, ensure_outside_repo, hash_file, verify_file
 
 
@@ -71,7 +71,16 @@ def benchmark(cache,binaries,output,backend='cpu',precision='F32',bdf=None,repea
     cache=ensure_outside_repo(cache);output=ensure_outside_repo(output)
     record=records[precision];model=cache/record['file'];verify_file(model,record)
     server=binaries/'llama-server';version=binary_version(server,lock['llama_commit'])
-    device=discover_vulkan(binaries/'vr-vulkan-devices',bdf) if backend=='vulkan' else None
+    if backend=='vulkan':
+        selected=bdf if isinstance(bdf,list) else [bdf]
+        from control.access import inspect_device
+        for address in selected:
+            if inspect_device(address)['status']!='ACCESSIBLE':raise Blocked('selected BDF lacks its own accessible render node: '+address)
+        discovered=discover_vulkan_group(binaries/'vr-vulkan-devices',selected)
+        from .configuration import device_argument
+        device_argument(discovered,configuration or {})
+        device=discovered if len(discovered)>1 else discovered[0]
+    else:device=None
     output.mkdir(mode=0o700,parents=False,exist_ok=False)
     request_body={'prompt':PROMPT,'n_predict':TOKEN_COUNT,'seed':1,'temperature':0,'return_tokens':True,'cache_prompt':False}
     measurements=[];started=time.perf_counter();log=output/'llama-server.log';server_pid=[];peak_rss=[]
@@ -101,6 +110,7 @@ def benchmark(cache,binaries,output,backend='cpu',precision='F32',bdf=None,repea
             'host_peak_rss_scope':'observed server /proc VmHWM samples; unavailable on other operating systems',
             'unsupported_metrics':['device telemetry and power require supervised external collector'],
             'gpu_offload':'NOT_RUN' if backend=='cpu' else 'positive GPU offload log and exact selected BDF',
+            'multi_gpu_utilization_validation':'NOT_RUN; requested device list and split weights do not establish use of every GPU',
             'server_log_sha256':hash_file(log)}
     (output/'result.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     return report
@@ -110,9 +120,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('model_cache',type=Path);p.add_argument('--bin',type=Path,required=True)
     p.add_argument('--backend',choices=('cpu','vulkan','hip'),required=True)
-    p.add_argument('--precision',default='F32');p.add_argument('--pci');p.add_argument('--repeats',type=int,default=3)
+    p.add_argument('--precision',default='F32');p.add_argument('--pci',action='append');p.add_argument('--repeats',type=int,default=3)
+    p.add_argument('--tensor-split',type=float,nargs='+')
     p.add_argument('--output',type=Path,required=True);p.add_argument('--context',type=int,default=256);p.add_argument('--batch',type=int,default=128);p.add_argument('--gpu-layers',type=int);p.add_argument('--kv-on-cpu',action='store_true');p.add_argument('--kv-precision',choices=('f16','f32'),default='f16');a=p.parse_args()
-    try:print(json.dumps(benchmark(a.model_cache,a.bin,a.output,a.backend,a.precision,a.pci,a.repeats,{'context':a.context,'batch':a.batch,'gpu_layers':a.gpu_layers if a.gpu_layers is not None else 0 if a.backend=='cpu' else 999,'kv_precision':a.kv_precision,'kv_on_cpu':a.kv_on_cpu}),indent=2,allow_nan=False))
+    config={'context':a.context,'batch':a.batch,'gpu_layers':a.gpu_layers if a.gpu_layers is not None else 0 if a.backend=='cpu' else 999,'kv_precision':a.kv_precision,'kv_on_cpu':a.kv_on_cpu}
+    if a.tensor_split is not None:config.update(tensor_split=a.tensor_split,split_mode='layer')
+    try:print(json.dumps(benchmark(a.model_cache,a.bin,a.output,a.backend,a.precision,a.pci,a.repeats,config),indent=2,allow_nan=False))
     except Blocked as exc:
         print(json.dumps({'status':'BLOCKED','reason':str(exc),'hardware_certification':'NOT_RUN'}));raise SystemExit(2)
     except (OSError,ValueError,LabError,subprocess.SubprocessError) as exc:p.exit(2,f'LLM benchmark: {exc}\n')

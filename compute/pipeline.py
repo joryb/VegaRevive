@@ -8,13 +8,15 @@ import time
 
 
 class Session:
-    def __init__(self, bindings=(), *, cpu_reference=False, attended=False, safety_check=None):
+    def __init__(self, bindings=(), *, cpu_reference=False, attended=False, safety_check=None, reference_partitions=1):
         import torch
         if type(cpu_reference) is not bool:raise ValueError('explicit reference mode required')
         self.torch=torch;self.events=[];self.cpu=cpu_reference;self.safety=safety_check;self.bindings=list(bindings)
         if cpu_reference:
             if bindings or attended:raise ValueError('CPU reference cannot claim physical device bindings')
-            self.devices=[torch.device('cpu')];return
+            if type(reference_partitions) is not int or not 1<=reference_partitions<=4:raise ValueError('one to four logical CPU reference partitions required')
+            self.devices=[torch.device('cpu')]*reference_partitions;return
+        if reference_partitions!=1:raise ValueError('logical CPU partitions cannot stand in for physical devices')
         if not attended or not callable(safety_check) or not 1<=len(bindings)<=4:
             raise ValueError('attended operation and continuous live safety checks required')
         if len({b['bdf'] for b in bindings})!=len(bindings) or len({b['hip_index'] for b in bindings})!=len(bindings):
@@ -39,6 +41,7 @@ class Session:
     def transfer(self, tensor, target, *, max_bytes):
         torch=self.torch
         if target not in self.devices or type(max_bytes) is not int or max_bytes<=0:raise ValueError('admitted destination and bounded transfer required')
+        if tensor.dtype not in (torch.float16,torch.float32):raise ValueError('pipeline supports explicit FP16/FP32 tensors only')
         if tensor.numel()*tensor.element_size()>max_bytes:raise ValueError('transfer exceeds admitted host buffer')
         self.check();started=time.perf_counter()
         if tensor.device==target:return tensor
@@ -62,10 +65,10 @@ class Session:
                 if any(p.device!=target for p in parameters):raise ValueError('module must already be placed on its admitted device')
                 tensor=self.transfer(tensor,target,max_bytes=max_transfer_bytes)
                 started=time.perf_counter();tensor=module(tensor)
-                if not isinstance(tensor,torch.Tensor) or tensor.device!=target:raise ValueError('module returned a wrong-device/non-tensor value')
+                if not isinstance(tensor,torch.Tensor) or tensor.device!=target or tensor.dtype not in (torch.float16,torch.float32):raise ValueError('module returned a wrong-device/non-tensor/unsupported-precision value')
                 if not bool(torch.isfinite(tensor).all()):raise ValueError('nonfinite pipeline output')
                 if target.type=='cuda':torch.cuda.synchronize(target)
-                self.events.append({'kind':'component','device':str(target),'seconds':time.perf_counter()-started})
+                self.events.append({'kind':'component','partition':index,'device':str(target),'seconds':time.perf_counter()-started})
                 self.check()
         return tensor,self.report()
 
@@ -80,6 +83,7 @@ class Session:
                 piece=local@w.transpose(0,1)
                 if not bool(torch.isfinite(piece).all()):raise ValueError('nonfinite shard result')
                 pieces.append(self.transfer(piece,self.devices[0],max_bytes=max_transfer_bytes))
+                self.events.append({'kind':'linear_output_shard','partition':i,'rows':w.shape[0]})
                 self.check()
         return torch.cat(pieces,dim=-1),self.report()
 

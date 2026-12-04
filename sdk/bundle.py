@@ -16,7 +16,7 @@ from rocm.lab import LabError, gfx900_elf, hash_file
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "SDK-MANIFEST.json"
-VERSION = "0.7.0-dev"
+VERSION = "0.8.0-dev"
 MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
@@ -69,7 +69,10 @@ def stage_plan():
                                   "command": "python3 -m rocm.lab stage WORK --with-hipblas --cache CACHE"},
                 "therock-eager": {"cached_bytes": sum(p["bytes"] for p in wheels),
                                   "command": "python3 -m rocm.torch_lab stage CACHE WORK"},
-                "vulkan-llama": {"command": "inference/stage-vulkan-noble.sh WORK"}},
+                "vulkan-llama": {"command": "inference/stage-vulkan-noble.sh WORK"},
+                "comfy-headless": {"command": "python3 -m inference.comfy.environment plan --profile headless-api --cache CACHE",
+                                   "staging": "python3 -m inference.comfy.environment stage --profile headless-api --cache CACHE --base THEROCK_ENV --destination NEW_ENV",
+                                   "production_activation": "BLOCKED", "models_included": False}},
             "acquisition": {"torch": "python3 -m rocm.torch_lab fetch CACHE",
                             "native_op_build": "kernels/build-gfx900-ops.sh HIP_LAB WORK"},
             "host_installation": "user workspace only", "firmware_writes": "disabled"}

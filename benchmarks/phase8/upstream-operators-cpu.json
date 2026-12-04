@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "CPU_UPSTREAM_OPERATOR_COMPARISON",
+  "torch": "2.12.0+rocm10.1.0a20260823",
+  "comfy_commit": "46cae1dcdc9aa948ab48af9a894005fb48956f70",
+  "convrot_commit": "7e28a7e373f1ae3ff2101826ea57225c216ea98c",
+  "input_sha256": {
+    "comfy/ldm/minimax/vae.py": "fd32db0e1fd277fac561c6232323afc53957ed6eb48cc50eca18730a0a6bb0d1",
+    "comfy/ldm/minimax/audio_vae.py": "470f7f07be8c38634b85e719bbf5d0f04ce12d2a2c9253791db61930d15e8121",
+    "convrot.py": "89eff64518dead6ef49f894afefcf70241ce0e6eea2dfbf435f6abd9d672f6d1"
+  },
+  "measurements": [
+    {
+      "name": "h3_causal_zero_reflect_T1_chunk1",
+      "status": "PASS",
+      "elements": 90,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "h3_causal_zero_reflect_T1_chunk3",
+      "status": "PASS",
+      "elements": 90,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "h3_causal_zero_reflect_T1_chunk8",
+      "status": "PASS",
+      "elements": 90,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "h3_causal_zero_reflect_T2_chunk1",
+      "status": "PASS",
+      "elements": 180,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "h3_causal_zero_reflect_T2_chunk3",
+      "status": "PASS",
+      "elements": 180,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "h3_causal_zero_reflect_T2_chunk8",
+      "status": "PASS",
+      "elements": 180,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "h3_causal_zero_reflect_T7_chunk1",
+      "status": "PASS",
+      "elements": 630,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "h3_causal_zero_reflect_T7_chunk3",
+      "status": "PASS",
+      "elements": 630,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "h3_causal_zero_reflect_T7_chunk8",
+      "status": "PASS",
+      "elements": 630,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "per_frame_group_norm",
+      "status": "PASS",
+      "elements": 420,
+      "max_abs_error": 2.384185791015625e-07,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "audio_snake",
+      "status": "PASS",
+      "elements": 101,
+      "max_abs_error": 2.384185791015625e-07,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "convrot_group4",
+      "status": "PASS",
+      "elements": 24,
+      "max_abs_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "convrot_group16",
+      "status": "PASS",
+      "elements": 96,
+      "max_abs_error": 1.1920928955078125e-07,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "convrot_group64",
+      "status": "PASS",
+      "elements": 384,
+      "max_abs_error": 5.364418029785156e-07,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    },
+    {
+      "name": "convrot_group256",
+      "status": "PASS",
+      "elements": 1536,
+      "max_abs_error": 7.152557373046875e-07,
+      "rtol": 1e-05,
+      "atol": 2e-06
+    }
+  ],
+  "gpu_execution": "NOT_RUN",
+  "h3_model_compatibility": "NOT_RUN",
+  "model_weights_downloaded": false,
+  "source_finding": "H3 video VAE requires zero front temporal padding and reflected spatial padding; generic replicated temporal padding is not equivalent"
+}
