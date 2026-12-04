@@ -25,6 +25,7 @@ jobs:
           python3 -m validation.stock --help
           python3 -m windows.compute.stage_onnx --help
           python3 -m control.engine --help
+          bash scripts/verify-phase6.sh
   windows-compute:
     runs-on: windows-latest
     timeout-minutes: 15
@@ -68,5 +69,6 @@ jobs:
             ${{ runner.temp }}/catalog.json
             ${{ runner.temp }}/vr-win-compute/*.json
             ${{ runner.temp }}/vr-win-compute/compile.log
-            ${{ runner.temp }}/onnx-output/result.json
+            ${{ runner.temp }}/onnx-output/*.json
+            ${{ runner.temp }}/onnx-output/*.onnx
           if-no-files-found: warn

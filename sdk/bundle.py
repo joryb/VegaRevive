@@ -21,8 +21,8 @@ MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
          "rocm", "scripts", "sdk", "validation", "video-generation", "compute", "drivers", "windows", "tests"}
-# These authored reports and workflow sources are required by shipped tracking
-# validators. Do not admit raw firmware or entire REA decompilation directories.
+# These workflow sources are required by shipped tracking validators.
+# Analysis inputs below are admitted only as checked-in text, never ROM binaries.
 VERIFICATION_INPUTS = {
     "firmware/analysis/phase2/wx9100-asic-init.txt",
     "firmware/analysis/phase2/wx9100-vs-mi25.json",
@@ -48,8 +48,10 @@ def included(path):
         return path in TOP
     if parts[0] not in PARTS:
         return False
-    if parts[0] == "firmware" and parts[1] in {"analysis", "modified", "original"}:
+    if parts[0] == "firmware" and parts[1] in {"modified", "original"}:
         return False
+    if parts[0] == "firmware" and parts[1] == "analysis":
+        return PurePosixPath(path).suffix in {".json", ".md", ".txt", ".c", ".tsv"}
     return PurePosixPath(path).suffix in (".md", ".py", ".cpp", ".hpp", ".c", ".sh", ".comp", ".cl",
                                           ".txt", ".json", ".sha256", ".ps1")
 

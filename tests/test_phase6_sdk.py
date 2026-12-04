@@ -26,6 +26,14 @@ class SDKVerificationInputs(unittest.TestCase):
                         if isinstance(candidate,str) and (ROOT/candidate).is_file():
                             self.assertTrue(included(candidate),candidate)
 
+    def test_knowledge_graph_text_inputs_are_included_without_raw_images(self):
+        for path in (ROOT/'firmware/analysis').rglob('*'):
+            if path.is_file() and path.suffix in {'.json','.md','.txt','.c','.tsv'}:
+                self.assertTrue(included(path.relative_to(ROOT).as_posix()),str(path))
+        for path in ('firmware/analysis/uefi-driver.efi','firmware/analysis/card.rom',
+                     'firmware/analysis/psp.bin'):
+            self.assertFalse(included(path),path)
+
     def test_test_directory_does_not_admit_proprietary_or_executable_artifacts(self):
         for name in ('tests/card.rom','tests/driver.sys','tests/auth.env','tests/driver.exe',
                      'firmware/original/MI25-A.rom','firmware/analysis/image.bin'):
