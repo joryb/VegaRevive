@@ -315,6 +315,10 @@ def numerical_result(stage, report, bdf):
         from hip.collectors import validate_result as transfer_validation
         selected=value.get('devices')
         if not isinstance(selected,list) or len(selected)!=1 or selected[0].get('bdf')!=bdf:return False
+        if value.get('backend')!='HIP':return False
+        rows=value.get('measurements',[])
+        if not {'host_to_device','device_to_host','device_local_copy'}.issubset({r.get('operation') for r in rows if isinstance(r,dict)}):return False
+        if any(not isinstance(r,dict) or r.get('bdf')!=bdf for r in rows):return False
         try:transfer_validation(value,[(selected[0]['hip_index'],bdf)])
         except (ValueError,KeyError,TypeError):return False
         return True

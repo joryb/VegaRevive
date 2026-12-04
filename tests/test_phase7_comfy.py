@@ -84,3 +84,22 @@ class ModelCacheSafety(unittest.TestCase):
                 with self.assertRaises(ValueError):acquire(root,['vae/a.safetensors'],download_models=True,license_reviewed=True,budget_bytes=4)
                 network.assert_not_called()
             self.assertEqual(list(outside.iterdir()),[])
+
+class SourceArchiveSafety(unittest.TestCase):
+    def test_malformed_or_linked_source_archive_cannot_escape_or_publish(self):
+        import tarfile
+        from inference.comfy.source import stage
+        commit='a'*40
+        for suffix,kind in (('../escape','file'),('main.py','symlink'),('main.py','duplicate')):
+            with tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);archive=root/'source.tar.gz';destination=root/'staged'
+                with tarfile.open(archive,'w:gz') as handle:
+                    item=tarfile.TarInfo('ComfyUI-'+commit+'/'+suffix)
+                    if kind=='symlink':item.type=tarfile.SYMTYPE;item.linkname='/outside'
+                    else:item.size=1
+                    handle.addfile(item,None if kind=='symlink' else io.BytesIO(b'x'))
+                    if kind=='duplicate':handle.addfile(item,io.BytesIO(b'x'))
+                raw=archive.read_bytes();manifest={'comfy_source_archive':{'bytes':len(raw),'sha256':sha256(raw).hexdigest()},'repositories':[{'repository':'Comfy-Org/ComfyUI','commit':commit}]}
+                with patch('inference.comfy.source.lock',return_value=manifest):
+                    with self.assertRaises(ValueError):stage(archive,destination)
+                self.assertFalse(destination.exists());self.assertFalse((root/'escape').exists())

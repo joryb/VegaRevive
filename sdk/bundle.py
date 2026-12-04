@@ -111,7 +111,7 @@ def llama_files(build):
     return commit, files
 
 
-def package(output, native=None, llama=None):
+def package(output, native=None, llama=None, vram=None):
     commit, sources = source_files()
     if native is not None:
         values = list(native.glob("*-gfx900.out"))
@@ -124,6 +124,17 @@ def package(output, native=None, llama=None):
         sources.update({"bin/gfx900-ops": executable, "bin/gfx900-ops.hsaco": values[0]})
     else:
         architecture = None
+    vram_architecture = None
+    if vram is not None:
+        objects = list(vram.glob('*-gfx900.out'))
+        executable = vram/'gfx900-vram'
+        expected_sources = [hash_file(ROOT/'hip/vram.cpp'), hash_file(ROOT/'hip/collector_common.hpp')]
+        if len(objects)!=1 or (vram/'SOURCE-SHA256').read_text().splitlines()!=expected_sources:
+            raise LabError('VRAM build must match the current source and one native gfx900 object')
+        vram_architecture = gfx900_elf(objects[0])
+        if objects[0].read_bytes() not in executable.read_bytes():
+            raise LabError('VRAM code object is absent from its host executable')
+        sources.update({'bin/gfx900-vram':executable,'bin/gfx900-vram.hsaco':objects[0]})
     llama_commit = None
     if llama is not None:
         llama_commit, files = llama_files(llama)
@@ -139,14 +150,14 @@ def package(output, native=None, llama=None):
                     if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_MEMBER:
                         raise LabError(f"unsupported package member: {name}")
                     data = path.read_bytes()
-                    executable = name == "bin/gfx900-ops" or (
+                    executable = name in ("bin/gfx900-ops", "bin/gfx900-vram") or (
                         name.startswith("bin/llama/") and Path(name).name in LLAMA_EXECUTABLES)
                     mode = 0o755 if name.endswith(".sh") or executable else 0o644
                     entries.append({"path": name, "bytes": len(data), "mode": mode,
                                     "sha256": hashlib.sha256(data).hexdigest()})
                     add(archive, name, data, mode)
                 manifest = {**stage_plan(), "schema": 1, "commit": commit, "artifacts": entries,
-                            "native_operator_elf": architecture, "llama_cpp_commit": llama_commit}
+                            "native_operator_elf": architecture, "native_vram_elf": vram_architecture, "llama_cpp_commit": llama_commit}
                 add(archive, MANIFEST, (json.dumps(manifest, indent=2) + "\n").encode(), 0o644)
         verify(candidate)
         os.link(candidate, output)
@@ -273,6 +284,7 @@ def main():
         if name == "package":
             action.add_argument("--native-ops", type=Path)
             action.add_argument("--llama-build", type=Path)
+            action.add_argument("--vram-build", type=Path)
         elif name in ("stage", "uninstall"):
             action.add_argument("directory", type=Path)
             if name == "uninstall":
@@ -282,7 +294,7 @@ def main():
         if args.action == "plan":
             output = stage_plan()
         elif args.action == "package":
-            output = package(args.archive, args.native_ops, args.llama_build)
+            output = package(args.archive, args.native_ops, args.llama_build, args.vram_build)
         elif args.action == "verify":
             manifest = verify(args.archive)
             output = {"status": "PASS", "sha256": hash_file(args.archive), "commit": manifest["commit"],

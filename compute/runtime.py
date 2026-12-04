@@ -130,6 +130,7 @@ def select(report, requested='auto', *, bdf=None, luid=None, allow_cpu=False, ex
 def windows_matrix(observation,libraries,*,scope='imported_observation'):
     from windows.compute.report import validate
     validate(observation,'inventory')
+    if observation.get('status')!='PASS':raise ValueError('failed DXGI inventory cannot enter runtime selection')
     report=matrix({'devices':[]},libraries,system='Windows',scope=scope)
     for adapter in observation['adapters']:
         target=not adapter['software_adapter'] and adapter['vendor_id']==0x1002 and adapter['device_id'] in (0x6860,0x6861)
