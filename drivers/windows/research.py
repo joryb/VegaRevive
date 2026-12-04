@@ -46,13 +46,27 @@ def inspect(source, extractor=None):
     return report
 
 
+def summary(report):
+    return {'schema':1,'scope':report['scope'],'source_sha256':report['source_sha256'],
+            'native_6860_revisions_matched':report['native_6860_revisions_matched'],
+            'matches':{hardware:rows for hardware,rows in report['matches'].items() if rows},
+            'infs':[{'path':d['path'],'sha256':d['sha256'],'version':d['version'],
+                     'manufacturers':d['manufacturers'],'catalogs':d['catalogs'],
+                     'native_id_or_product_labels':d['native_id_or_product_labels'],
+                     'active_model_count':len(d['models'])} for d in report['infs']],
+            'catalogs':report['catalogs'],'signature_trust':report['signature_trust'],
+            'catalog_binding':report['catalog_binding'],'driver_initialization':'NOT_RUN'}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('package',type=Path)
     p.add_argument('--extractor',type=Path)
+    p.add_argument('--summary',action='store_true')
     a=p.parse_args()
     try:
-        print(json.dumps(inspect(a.package,a.extractor),indent=2))
+        report=inspect(a.package,a.extractor)
+        print(json.dumps(summary(report) if a.summary else report,indent=2))
     except (ValueError,KeyError,TypeError,OSError) as exc:
         p.exit(2,f'Driver research: {exc}\n')
 

@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "scope": "STATIC_VERIFIED_INF_SELECTION_ONLY",
+  "source_sha256": "000bb22f8a96e3cbadf59d34a5084664ebeb0eeccba93fef9da026e0ac47d5ad",
+  "native_6860_revisions_matched": [],
+  "matches": {
+    "PCI\\VEN_1002&DEV_6861&REV_00": [
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/C0334912.inf",
+        "section": "ati.mfg.ntamd64.10.0.1",
+        "line": 323,
+        "description": "Radeon (TM) Pro WX 9100",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      },
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/C0334912.inf",
+        "section": "ati.mfg.ntamd64.10.0.1..14310",
+        "line": 6721,
+        "description": "Radeon (TM) Pro WX 9100",
+        "install_section": "ati2mtag_R7500DS",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      }
+    ]
+  },
+  "infs": [
+    {
+      "path": "Packages/Drivers/Audio/HDMI/WT64A/AtihdWT6.inf",
+      "sha256": "866b14d745a757c4043dd9f02a83317832d72ee0df31b6f67d814b8145cf3b6c",
+      "version": {
+        "signature": "$Windows NT$",
+        "class": "MEDIA",
+        "classguid": "{4d36e96c-e325-11ce-bfc1-08002be10318}",
+        "provider": "Advanced Micro Devices",
+        "catalogfile": "AtihdWT6.cat",
+        "driverver": "03/30/2018,10.0.1.07"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices",
+          "base": "AMD",
+          "decorations": [
+            "NTamd64.10.0",
+            "NTamd64.6.3",
+            "NTamd64.6.0",
+            "NTamd64.6.1",
+            "NTamd64.6.2"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "AtihdWT6.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/C0334912.inf",
+      "sha256": "7f1f20febb19880792f59207f8948d56f4adb0c4b850214835a7623a027cf565",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{4D36E968-E325-11CE-BFC1-08002BE10318}",
+        "class": "Display",
+        "driverver": "10/10/2018, 24.20.13026.0",
+        "catalogfile": "C0334912.CAT"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "ATI.Mfg",
+          "decorations": [
+            "NTamd64.10.0.1..14310",
+            "NTamd64.10.0.1",
+            "NTamd64.6.0.1",
+            "NTamd64.6.1.1",
+            "NTamd64.6.2.1",
+            "NTamd64.6.3.1"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "C0334912.CAT"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 1036
+    },
+    {
+      "path": "Packages/Drivers/SSG/WT64A/amdssg64.inf",
+      "sha256": "a5d9986c46b564db4a2a75823f0edb9bfc04bd703ae056ed57eef88931fa4d01",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "SSG",
+        "classguid": "{76169EBC-3383-48BF-84BD-834F280534F2}",
+        "provider": "Advanced Micro Devices, Inc.",
+        "driverver": "05/04/2016,1.00.2016.05106",
+        "catalogfile": "amdssg64.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "Standard",
+          "decorations": [
+            "NTamd64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdssg64.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    }
+  ],
+  "catalogs": [
+    {
+      "path": "Packages/Drivers/Audio/HDMI/WT64A/atihdwt6.cat",
+      "sha256": "ff64c3581e6bc63a499d6c48e7fb80dc89635601cdefc4c9dc1e42df17d4dead",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/c0334912.cat",
+      "sha256": "eb5dd818b2fa9d3aa202e261f81aa189211162d0d77f308c048780761cb1c95e",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/SSG/WT64A/amdssg64.cat",
+      "sha256": "5a53d22b8a044c2301b3d9750e3fad6c12d97d82cdd2e0b739055ca70e121825",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    }
+  ],
+  "signature_trust": "NOT_RUN",
+  "catalog_binding": "NOT_RUN",
+  "driver_initialization": "NOT_RUN",
+  "original_download_url": "https://drivers.amd.com/drivers/firepro/win10-64bit-radeon-pro-software-enterprise-18.q4-nov5.exe",
+  "publisher_target": "Windows 10 x64",
+  "redistribution": "NOT_APPROVED; metadata and acquisition tooling only"
+}

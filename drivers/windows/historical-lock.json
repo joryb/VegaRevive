@@ -9,6 +9,33 @@
       "publisher_os": "Windows Server 2016",
       "windows11_validation": "NOT_RUN",
       "redistribution": "NOT_APPROVED"
+    },
+    {
+      "id": "enterprise-18q4",
+      "download_url": "https://drivers.amd.com/drivers/firepro/win10-64bit-radeon-pro-software-enterprise-18.q4-nov5.exe",
+      "package_sha256": "000bb22f8a96e3cbadf59d34a5084664ebeb0eeccba93fef9da026e0ac47d5ad",
+      "bytes": 334186944,
+      "publisher_os": "Windows 10 x64",
+      "windows11_validation": "NOT_RUN",
+      "redistribution": "NOT_APPROVED"
+    },
+    {
+      "id": "consumer-20.11.2",
+      "download_url": "https://drivers.amd.com/drivers/radeon-software-adrenalin-2020-20.11.2-win10-64bit-nov18.exe",
+      "package_sha256": "2be458bcb870e3ba208ea166a06b81f4050bb0e927013aab8fe61abaf3b06f17",
+      "bytes": 464254392,
+      "publisher_os": "Windows 10 x64",
+      "windows11_validation": "NOT_RUN",
+      "redistribution": "NOT_APPROVED"
+    },
+    {
+      "id": "pro-24q2",
+      "download_url": "https://drivers.amd.com/drivers/prographics/amd-software-pro-edition-24.q2-win10-win11-july-2024-combined.exe",
+      "package_sha256": "e4931b2ad18cede1f5a45b2abb0fa45ac1edc232b34b29b525f44051d7c304f1",
+      "bytes": 1373527256,
+      "publisher_os": "Windows 10 and 11 x64; pre-RDNA and RDNA combined",
+      "windows11_validation": "NOT_RUN",
+      "redistribution": "NOT_APPROVED"
     }
   ]
 }

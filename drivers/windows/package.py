@@ -46,7 +46,8 @@ def extracted(source, extractor=None, *, models_only=False):
                     if name.casefold() in names or stat.S_ISLNK(item.external_attr >> 16):
                         raise ValueError("aliased or symbolic archive member")
                     names.add(name.casefold())
-                    total += item.file_size
+                    if not models_only or Path(item.filename).suffix.lower() in (".inf", ".cat"):
+                        total += item.file_size
                     if total > MAX_TOTAL or len(names) > MAX_FILES:
                         raise ValueError("archive extraction budget exceeded")
                 for item in archive.infolist():
@@ -88,7 +89,8 @@ def extracted(source, extractor=None, *, models_only=False):
                     # Legacy SFX archives can omit sizes for unrelated DL_ files.
                     # Those members are never extracted in models-only mode.
                     size = "0"
-                total += int(size)
+                if not models_only or Path(name).suffix.lower() in (".inf", ".cat"):
+                    total += int(size)
             if len(seen) > MAX_FILES or total > MAX_TOTAL:
                 raise ValueError("external archive exceeds extraction budget")
             # Extract selected driver-analysis members only. Never run the installer.

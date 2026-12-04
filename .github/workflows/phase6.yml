@@ -1,5 +1,6 @@
 name: VegaRevive Phase 6
 on:
+  workflow_dispatch:
   push:
     branches: [phase-6]
   pull_request:

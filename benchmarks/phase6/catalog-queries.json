@@ -1,0 +1,23 @@
+[
+  {
+    "query": "Radeon Instinct MI25",
+    "url": "https://www.catalog.update.microsoft.com/Search.aspx?q=Radeon%20Instinct%20MI25",
+    "response_sha256": "5b05eccbe2d3e8c1b22549c83d8b80192cb663c1c1d41d152b4a08a3b43ba88d",
+    "no_results": true,
+    "update_ids": []
+  },
+  {
+    "query": "VEN_1002&DEV_6860",
+    "url": "https://www.catalog.update.microsoft.com/Search.aspx?q=VEN_1002%26DEV_6860",
+    "response_sha256": "44e1aee5ad815428d3f1b85cb8ed9f3866b9ad1345ff321b8556afaaf2dab9b2",
+    "no_results": true,
+    "update_ids": []
+  },
+  {
+    "query": "Radeon Pro V320",
+    "url": "https://www.catalog.update.microsoft.com/Search.aspx?q=Radeon%20Pro%20V320",
+    "response_sha256": "582fa74cac5816ff89bcf5023d05c81f3aa03f02e1dde8e0e5b4655fef62e20c",
+    "no_results": true,
+    "update_ids": []
+  }
+]

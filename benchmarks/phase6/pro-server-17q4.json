@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "scope": "STATIC_VERIFIED_INF_SELECTION_ONLY",
+  "source_sha256": "55520d75c800254b28b0b560fb2ec39d4261cb2dc828b647f94a085fe48ae075",
+  "native_6860_revisions_matched": [
+    "01"
+  ],
+  "matches": {
+    "PCI\\VEN_1002&DEV_6860&REV_01": [
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/C0319369.inf",
+        "section": "ati.mfg.ntamd64.10.0",
+        "line": 147,
+        "description": "Radeon Pro V320",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6860&REV_01"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6860&REV_01",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      },
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/C0319369.inf",
+        "section": "ati.mfg.ntamd64.10.0...14310",
+        "line": 4615,
+        "description": "Radeon Pro V320",
+        "install_section": "ati2mtag_R7500DS",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6860&REV_01"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6860&REV_01",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      }
+    ]
+  },
+  "infs": [
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/C0319369.inf",
+      "sha256": "31dd0b39029fb214408154ed8b4b7eed607ee4c98baa276bfdc72d510907276e",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{4D36E968-E325-11CE-BFC1-08002BE10318}",
+        "class": "Display",
+        "driverver": "10/12/2017, 22.19.640.2",
+        "catalogfile": "C0319369.CAT"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "ATI.Mfg",
+          "decorations": [
+            "NTamd64.10.0...14310",
+            "NTamd64.10.0",
+            "NTamd64.6.0",
+            "NTamd64.6.1",
+            "NTamd64.6.2",
+            "NTamd64.6.3"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "C0319369.CAT"
+      },
+      "native_id_or_product_labels": [
+        {
+          "section": "ati.mfg.ntamd64.10.0",
+          "line": 147,
+          "key": "\"%AMD6860.1%\"",
+          "value": "ati2mtag_R7500, PCI\\VEN_1002&DEV_6860&REV_01"
+        },
+        {
+          "section": "strings",
+          "line": 4540,
+          "key": "AMD6860.1",
+          "value": "\"Radeon Pro V320\""
+        },
+        {
+          "section": "ati.mfg.ntamd64.10.0...14310",
+          "line": 4615,
+          "key": "\"%AMD6860.1%\"",
+          "value": "ati2mtag_R7500DS, PCI\\VEN_1002&DEV_6860&REV_01"
+        }
+      ],
+      "active_model_count": 618
+    },
+    {
+      "path": "Packages/Drivers/SSG/WT64A/amdssg64.inf",
+      "sha256": "a5d9986c46b564db4a2a75823f0edb9bfc04bd703ae056ed57eef88931fa4d01",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "SSG",
+        "classguid": "{76169EBC-3383-48BF-84BD-834F280534F2}",
+        "provider": "Advanced Micro Devices, Inc.",
+        "driverver": "05/04/2016,1.00.2016.05106",
+        "catalogfile": "amdssg64.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "Standard",
+          "decorations": [
+            "NTamd64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdssg64.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/WDM/HDMI/WT64A/AtihdWT6.inf",
+      "sha256": "79b184b0e28bbfcf77704e58d46f1c7ae3aff89bdc67f4074503f41a56b849aa",
+      "version": {
+        "signature": "$Windows NT$",
+        "class": "MEDIA",
+        "classguid": "{4d36e96c-e325-11ce-bfc1-08002be10318}",
+        "provider": "Advanced Micro Devices",
+        "catalogfile": "AtihdWT6.cat",
+        "driverver": "11/30/2016,10.0.1.01"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices",
+          "base": "AMD",
+          "decorations": [
+            "NTamd64.10.0",
+            "NTamd64.6.3",
+            "NTamd64.6.0",
+            "NTamd64.6.1",
+            "NTamd64.6.2"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "AtihdWT6.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    }
+  ],
+  "catalogs": [
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/c0319369.cat",
+      "sha256": "c94503c0a7dd5515392c3bcc58eb3e34bb07173dcee0f07365e8bd999618e4ad",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/SSG/WT64A/amdssg64.cat",
+      "sha256": "043706800477c138439c329008addca2a2409b6f4169985e28e9e1a9d11f2767",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/WDM/HDMI/WT64A/atihdwt6.cat",
+      "sha256": "a4effbc1f848ec150fef952624b6d5755ba49db45d45a9570034abfab6964532",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    }
+  ],
+  "signature_trust": "NOT_RUN",
+  "catalog_binding": "NOT_RUN",
+  "driver_initialization": "NOT_RUN",
+  "original_download_url": "https://drivers.amd.com/drivers/firepro/windows-server-2016-radeon-pro-software-17.q4-oct25.exe",
+  "publisher_target": "Windows Server 2016",
+  "redistribution": "NOT_APPROVED; metadata and acquisition tooling only"
+}
