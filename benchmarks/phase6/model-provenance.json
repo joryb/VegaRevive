@@ -1,0 +1,74 @@
+{
+  "scope": "publisher metadata only; no weights acquired",
+  "models": [
+    {
+      "repository": "Lightricks/LTX-Video",
+      "revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+      "license": "other",
+      "license_name": null,
+      "gated": false,
+      "model_index_present": true,
+      "distilled_files": [
+        "ltxv-13b-0.9.7-distilled-lora128.safetensors",
+        "ltxv-13b-0.9.7-distilled.safetensors",
+        "ltxv-13b-0.9.8-distilled.safetensors",
+        "ltxv-2b-0.9.6-distilled-04-25.safetensors",
+        "ltxv-2b-0.9.8-distilled.safetensors"
+      ],
+      "gpu_model_execution": "NOT_RUN"
+    },
+    {
+      "repository": "Lightricks/LTX-Video-0.9.1",
+      "revision": "0dfb9a9b26f48256bbafc4e9fa337445ff76dc1c",
+      "license": "other",
+      "license_name": null,
+      "gated": false,
+      "model_index_present": true,
+      "distilled_files": [],
+      "gpu_model_execution": "NOT_RUN"
+    },
+    {
+      "repository": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "license": "creativeml-openrail-m",
+      "license_name": null,
+      "gated": false,
+      "model_index_present": true,
+      "distilled_files": [],
+      "gpu_model_execution": "NOT_RUN"
+    },
+    {
+      "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "license": "openrail++",
+      "license_name": null,
+      "gated": false,
+      "model_index_present": true,
+      "distilled_files": [],
+      "gpu_model_execution": "NOT_RUN"
+    },
+    {
+      "repository": "black-forest-labs/FLUX.1-schnell",
+      "revision": "169573f54945f633efbe126a40a5676b4228363c",
+      "license": "apache-2.0",
+      "license_name": null,
+      "gated": "auto",
+      "model_index_present": true,
+      "distilled_files": [],
+      "gpu_model_execution": "NOT_RUN"
+    },
+    {
+      "repository": "Lightricks/LTX-Video-2B-0.9.6-Distilled-04-25",
+      "revision": "416c86a16b0186b4fde93fbf57070fe0b7139716",
+      "license": "other",
+      "gated": false,
+      "model_index_present": false,
+      "files": [
+        ".gitattributes",
+        "LICENSE",
+        "README.md"
+      ],
+      "gpu_model_execution": "NOT_RUN"
+    }
+  ]
+}

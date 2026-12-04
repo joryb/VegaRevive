@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "status": "BUILD_PASS",
+  "scope": "Windows x64 native collector build",
+  "source_sha256": "217e8b508330ab856993ed21d27f6afaf073fd675b7dd4219f351633bfb14b04",
+  "executable": "D:\\a\\_temp\\vr-win-compute\\vr-windows-compute.exe",
+  "executable_sha256": "b6b938ec66aee739d8ed2545eae8435c38440e103713e1cb76afd37e419d3927",
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.exe",
+  "compiler_version": "19.52.37029.0",
+  "windows_sdk": "10.0.26100.0\\",
+  "architecture": "x64",
+  "directml_runtime": "System32/DirectML.dll",
+  "numerical_execution": "NOT_RUN",
+  "hardware_certification": "NOT_RUN",
+  "pinned_directml": {
+    "sha256": "9c9e6d822561c6c41b90e6994b3e8857cf1d66dbfb1e0c4c799c7c89b4e92da1",
+    "version": "1.15.4",
+    "path": "D:\\a\\_temp\\vr-win-compute\\DirectML.dll"
+  },
+  "source_ci_run": "https://github.com/joryb/VegaRevive/actions/runs/47238853700",
+  "source_commit": "e38d5ae85d49a83368d0bf19029264705f18fa42"
+}

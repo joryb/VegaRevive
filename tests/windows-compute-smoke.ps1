@@ -33,3 +33,6 @@ Test-Rejection @("directml","--software-fixture","--luid","00000000:00000000") 1
 Test-Rejection @("d3d12","--software-fixture","--repeats","0") 1 "FAIL"
 Test-Rejection @("d3d12","--luid","ffffffff:ffffffff") 2 "BLOCKED"
 "PASS: Windows DXGI inventory, D3D12/DirectML CPU numerical fixtures and selector rejection"
+# Expected native rejection cases leave LASTEXITCODE nonzero. Reaching this
+# point means every positive and negative assertion above succeeded.
+$global:LASTEXITCODE = 0

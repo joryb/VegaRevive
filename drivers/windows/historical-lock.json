@@ -36,6 +36,15 @@
       "publisher_os": "Windows 10 and 11 x64; pre-RDNA and RDNA combined",
       "windows11_validation": "NOT_RUN",
       "redistribution": "NOT_APPROVED"
+    },
+    {
+      "id": "pro-server2022-24q2",
+      "download_url": "https://drivers.amd.com/drivers/prographics/amd-software-pro-edition-24.q2-winsvr2022-july-2024-combined.exe",
+      "package_sha256": "f2ce762a3c99884f92b581dde7e6a4d56ea9697539d36c55e3a2914078425197",
+      "bytes": 1213598128,
+      "publisher_os": "Windows Server 2022 x64",
+      "windows11_validation": "NOT_RUN",
+      "redistribution": "NOT_APPROVED"
     }
   ]
 }

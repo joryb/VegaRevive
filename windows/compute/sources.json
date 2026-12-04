@@ -2,14 +2,46 @@
   "schema": 1,
   "implementation_scope": "Windows SDK native DXGI, D3D12 and DirectML 1.0 API surface",
   "sources": [
-    {"topic":"DXGI LUID and dedicated memory", "url":"https://learn.microsoft.com/en-us/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc"},
-    {"topic":"DXGI memory budgets", "url":"https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-queryvideomemoryinfo"},
-    {"topic":"Explicit WARP software adapter", "url":"https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgifactory4-enumwarpadapter"},
-    {"topic":"D3D12 device creation", "url":"https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-d3d12createdevice"},
-    {"topic":"DirectML add operator", "url":"https://learn.microsoft.com/en-us/windows/win32/api/directml/ns-directml-dml_element_wise_add_operator_desc"},
-    {"topic":"DirectML binding requirements", "url":"https://learn.microsoft.com/en-us/windows/win32/api/directml/nn-directml-idmlbindingtable"},
-    {"topic":"DirectML initialization reference", "url":"https://github.com/microsoft/DirectML/tree/master/Samples/HelloDirectML"},
-    {"topic":"Pinned optional local runtime", "manifest":"windows/compute/runtime-lock.json"}
+    {
+      "topic": "DXGI LUID and dedicated memory",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc"
+    },
+    {
+      "topic": "DXGI memory budgets",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-queryvideomemoryinfo"
+    },
+    {
+      "topic": "Explicit WARP software adapter",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgifactory4-enumwarpadapter"
+    },
+    {
+      "topic": "D3D12 device creation",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-d3d12createdevice"
+    },
+    {
+      "topic": "DirectML add operator",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/directml/ns-directml-dml_element_wise_add_operator_desc"
+    },
+    {
+      "topic": "DirectML binding requirements",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/directml/nn-directml-idmlbindingtable"
+    },
+    {
+      "topic": "DirectML initialization reference",
+      "url": "https://github.com/microsoft/DirectML/tree/master/Samples/HelloDirectML"
+    },
+    {
+      "topic": "Pinned optional local runtime",
+      "manifest": "windows/compute/runtime-lock.json"
+    },
+    {
+      "topic": "Documented Windows performance counter collection",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-counter/"
+    },
+    {
+      "topic": "Windows GPU engine/memory observation semantics",
+      "url": "https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/"
+    }
   ],
   "toolchain_policy": "Use an existing Windows x64 SDK and MSVC. Record actual compiler, SDK version and source/executable digests in build.json.",
   "hardware_selection": "Explicit DXGI LUID and AMD hardware ID 1002:6860 or 1002:6861; software adapter forbidden except --software-fixture.",

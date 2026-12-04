@@ -1,16 +1,15 @@
 # VegaRevive
 
 VegaRevive develops a native Vega 10 compute stack and firmware research
-tools for the AMD Instinct MI25. Phase 5 adds source-bound research profiles,
-dependency validation, Windows driver package inspection and cross-platform
-qualification preparation to the existing isolated Ubuntu 24.04 compute SDK.
-Runtime optimization is exercised with synthetic devices. Physical GPU
-execution and Windows compatibility remain unqualified. The physical
-validation queue begins with an unmodified MI25 and verified SPI backup.
+tools for the AMD Instinct MI25. Phase 6 adds native HIP transfer/RCCL
+collectors, Windows DXGI/D3D12/DirectML collectors, attended Stock firmware
+qualification, thermal supervision and managed benchmark jobs. The SDK is
+`0.6.0-dev`, experimental. Two physical cards are available; their target
+workstation is still being assembled. MI25 execution, Windows driver
+initialization and hardware certification remain unqualified.
 
 ```sh
-./scripts/verify-phase5.sh
-./scripts/verify-phase5b.sh
+bash scripts/verify-phase6.sh
 python3 -m validation.hardware discover
 python3 -m control list
 python3 -m dashboard
@@ -20,7 +19,7 @@ The portable suite runs on a clean clone. Tests that require local ROM
 artifacts report a skip. See the [Phase 3 task ledger](docs/phase3-tasks.json),
 [Phase 2 baseline coverage](docs/phase2-coverage.json),
 [native build instructions](docs/COMPUTE_COMPATIBILITY.md) and
-[first-boot validation](docs/HARDWARE_VALIDATION.md).
+[attended first-boot runbook](docs/FIRST_BOOT_RUNBOOK.md).
 
 ```sh
 cd VegaRevive
@@ -110,3 +109,24 @@ python3 -m validation.readiness
 ```
 
 [Phase 5A report](docs/PHASE5_REPORT.md) · [Phase 5B report](docs/PHASE5B_REPORT.md)
+
+## Phase 6 implementation and evidence
+
+[Phase 6 report](docs/PHASE6_REPORT.md) · [Task ledger](docs/phase6-tasks.json) ·
+[Windows collectors](docs/WINDOWS_COMPUTE.md) · [Thermal admission](docs/THERMAL_QUALIFICATION.md) ·
+[Managed workloads](docs/MULTI_GPU_EXECUTION.md) · [AI qualification](docs/AI_ACCELERATION.md).
+
+An original AMD PRO Server 17.Q4 INF contains an active native
+`1002:6860&REV_01` rule labeled Radeon Pro V320. Its catalog membership and
+kernel signing policy passed on the recorded hosted Windows runner.
+This is a revision-specific driver candidate; physical MI25 installation,
+Windows 11 admission and initialization remain untested. Other inspected
+historical packages and newer candidates do not establish a universal native
+MI25 match. Driver packages and firmware binaries remain outside Git.
+
+The native Linux collectors compile with explicit gfx900 code generation.
+Windows software-adapter numerical tests, CPU LLM inference and CPU Torch
+operator tests have separate evidence. None establishes physical GPU
+correctness or performance. Full native HIP llama.cpp, complete image/video
+application environments, checkpoint conversion and device model-sharding
+remain unfinished offline tasks. See the ledger before planning deployment.

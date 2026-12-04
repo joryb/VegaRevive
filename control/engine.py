@@ -45,6 +45,7 @@ def validate(spec):
 
 class Queue:
     def __init__(self,directory,*,simulation=False,boards=()):
+        if type(simulation) is not bool:raise ValueError('explicit boolean simulation mode required')
         self.directory=Path(directory).absolute();self.simulation=simulation;self.boards=list(map(Path,boards));self.guard=threading.Lock()
         if self.directory.exists():stock.private_directory(self.directory)
         else:
@@ -58,7 +59,7 @@ class Queue:
 
     def read(self):
         value=stock.document(self.state)
-        if value.get('schema')!=1 or not isinstance(value.get('jobs'),dict):raise ValueError('malformed queue')
+        if value.get('schema')!=1 or type(value.get('simulation')) is not bool or not isinstance(value.get('jobs'),dict):raise ValueError('malformed queue')
         return value
 
     def mutate(self,callback):

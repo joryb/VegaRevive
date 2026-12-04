@@ -90,3 +90,39 @@ model execution remain separately tracked work. DirectML device startup
 alone is never a model qualification result.
 
 [API and source references](../windows/compute/sources.json) · [Optional runtime lock](../windows/compute/runtime-lock.json)
+
+Read-only Windows performance-counter observations are also available.
+
+```powershell
+./windows/compute/telemetry.ps1 -Luid 00000000:00000123
+```
+
+The collector selects exact LUID tokens in GPU Engine and GPU Adapter
+Memory instances. It retains engine values independently and does not
+invent an aggregate utilization percentage. Missing counters, invalid
+status, NaN, null and out-of-range percentages remain unavailable.
+Temperature and power remain null. English counter names can be absent
+on localized installations, which is reported explicitly. These OS
+observations require contemporaneous DXGI identity binding and cannot
+serve as thermal admission evidence.
+
+The historical PRO17.Q4 catalog and INF membership passed SignTool `/kp`
+and Authenticode verification on the recorded Server2025 hosted runner.
+The unmodified INF contains a native6860 REV01 rule labeled V320. This is
+not evidence of MI25 initialization or Windows11 driver installation.
+Actual physical device revision, resources and errors must be collected.
+The Server2022 PRO24.Q2 package was additionally inspected and contains no
+active6860 matching rule. No driver was installed or altered.
+
+The ONNX collector uses a pinned isolated CPython3.12 environment and a
+64-element FP32 Add model generated locally. GPU operation requires live
+LUID-to-DXGI-ordinal binding and rejects CPU execution-provider fallback.
+Its profiling trace must contain the requested provider for actual nodes.
+The explicit CPU reference is a separate mode.
+
+```powershell
+py -3.12 -m windows.compute.stage_onnx fetch C:/VegaRevive/cache
+py -3.12 -m windows.compute.stage_onnx stage C:/VegaRevive/cache --destination C:/VegaRevive/onnx-env
+C:/VegaRevive/onnx-env/Scripts/python.exe -m windows.compute.onnx_add --cpu-reference --output C:/VegaRevive/onnx-cpu
+C:/VegaRevive/onnx-env/Scripts/python.exe -m windows.compute.onnx_add --luid LUID --dxgi-binary COLLECTOR --binary-sha256 SHA256 --output NEW_REPORT
+```

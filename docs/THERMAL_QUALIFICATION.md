@@ -75,3 +75,9 @@ Synthetic regression tests exercise stale and missing sensors, NaN power,
 future timestamps, changed identities, driver faults, loss of cooling,
 operator cancellation, timeout, evidence corruption and failed cleanup.
 Their scope remains SYNTHETIC_PASS.
+
+The watchdog now requires an independently expiring monitoring heartbeat.
+A supervisor that remains alive but stalls on a sensor read cannot retain
+its workload lease. The heartbeat is replaced atomically after successful
+checks. This supplements supervisor-death and workload-timeout handling.
+Stopping an owned process does not independently prove kernel recovery.

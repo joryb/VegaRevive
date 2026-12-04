@@ -1,0 +1,529 @@
+{
+  "schema": 1,
+  "starting_commit": "5fcbb89efebe6d8a0135da4f6076c148c17dc154",
+  "priority_amendment": [
+    "P0 Windows native driver",
+    "P1 executable collectors",
+    "P2 Stock qualification",
+    "P3 runtime optimization",
+    "P4 multi-GPU qualification",
+    "P5 advanced AI"
+  ],
+  "overall_status": "PARTIAL",
+  "tasks": [
+    {
+      "id": "VR-P6B-01",
+      "priority": "P0",
+      "description": "Historical native-ID signed driver research",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "STATIC_VERIFIED",
+      "source_files": [
+        "drivers/windows/research.py",
+        "drivers/windows/historical-lock.json"
+      ],
+      "test_files": [
+        "tests/test_phase6_drivers.py"
+      ],
+      "supporting_evidence": [
+        "benchmarks/phase6/pro-server-17q4.json",
+        "benchmarks/phase6/pro-server2022-24q2.json"
+      ],
+      "remaining_blockers": [
+        "Native6860REV01 signed candidate exists; actual board revisions and Windows11 initialization untested"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6B-02",
+      "priority": "P0",
+      "description": "Original catalog membership and kernel signing verification",
+      "dependencies": [
+        "VR-P6B-01"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "STATIC_VERIFIED",
+      "source_files": [
+        "windows/catalog-verify.ps1"
+      ],
+      "test_files": [
+        "tests/test_phase6_drivers.py"
+      ],
+      "supporting_evidence": [
+        "benchmarks/phase6/windows-catalog.json"
+      ],
+      "remaining_blockers": [
+        "Physical installation, target policy/blocklist admission and initialization remain untested"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6B-03",
+      "priority": "P1",
+      "description": "DXGI LUID, dedicated memory and budget discovery",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "BUILD_PASS",
+      "source_files": [
+        "windows/compute/probe.cpp",
+        "windows/compute/report.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_windows.py"
+      ],
+      "supporting_evidence": [
+        "benchmarks/phase6/windows-build.json"
+      ],
+      "remaining_blockers": [
+        "Physical MI25 DXGI allocation and budgets untested"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6B-04",
+      "priority": "P1",
+      "description": "D3D12 and DirectML fixed-output numerical collectors",
+      "dependencies": [
+        "VR-P6B-03"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "CPU_NUMERICAL_PASS",
+      "source_files": [
+        "windows/compute/probe.cpp",
+        "windows/build-compute.ps1",
+        "windows/run-compute.ps1"
+      ],
+      "test_files": [
+        "tests/windows-compute-smoke.ps1",
+        "tests/test_phase6_windows.py"
+      ],
+      "supporting_evidence": [
+        "benchmarks/phase6/windows-d3d12-cpu.json",
+        "benchmarks/phase6/windows-directml-cpu.json"
+      ],
+      "remaining_blockers": [
+        "Real hardware API correctness untested"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6A-01",
+      "priority": "P1",
+      "description": "Native gfx900 transfer and sustained GEMM builds",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "BUILD_PASS",
+      "source_files": [
+        "hip/transfers.cpp",
+        "hip/stability.cpp",
+        "hip/build-collectors.sh",
+        "hip/build-stability.sh"
+      ],
+      "test_files": [
+        "tests/test_phase6_collectors.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Physical numerical and performance measurement required"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6A-02",
+      "priority": "P1",
+      "description": "Timed OpenCL and Vulkan fixed workloads",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "CPU_NUMERICAL_PASS",
+      "source_files": [
+        "compute/opencl_bench.py",
+        "kernels/vulkan_probe.cpp"
+      ],
+      "test_files": [
+        "tests/test_phase6_collectors.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "No OpenCL device available on development host",
+        "MI25 timing and correctness unmeasured"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6A-03",
+      "priority": "P1",
+      "description": "Isolated runtime and upstream patch registry",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "BUILD_PASS",
+      "source_files": [
+        "rocm/patch-registry.json",
+        "rocm/lab.py",
+        "rocm/torch_lab.py"
+      ],
+      "test_files": [
+        "tests/test_phase3_compute.py",
+        "tests/test_phase6_collectors.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Native PyTorch GPU execution and missing dispatch kernels require physical tests",
+        "Triton gfx900 lowering remains unsupported for prior tested kernel"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6C-01",
+      "priority": "P1",
+      "description": "Explicit inter-device transfer and peer access collectors",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "BUILD_PASS",
+      "source_files": [
+        "hip/transfers.cpp",
+        "hip/collectors.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_collectors.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Two qualified cards needed",
+        "Peer-enabled route does not independently prove direct PCIe transport"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6C-02",
+      "priority": "P1",
+      "description": "Five RCCL operations and CPU numerical oracle",
+      "dependencies": [
+        "VR-P6C-01"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "STARTUP_PASS",
+      "source_files": [
+        "hip/rccl_probe.cpp",
+        "hip/rccl_reference.hpp"
+      ],
+      "test_files": [
+        "tests/test_phase6_collectors.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Device collectives and selected transport unobserved"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6E-01",
+      "priority": "P2",
+      "description": "Independent Stock MI25-A and MI25-B qualification",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "SYNTHETIC_PASS",
+      "source_files": [
+        "validation/stock.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_qualification.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Target workstation assembly and original per-card dumps required"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6E-02",
+      "priority": "P2",
+      "description": "Continuous thermal monitoring and load watchdog",
+      "dependencies": [
+        "VR-P6E-01"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "SYNTHETIC_PASS",
+      "source_files": [
+        "control/thermal.py",
+        "validation/stock.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_qualification.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Reviewed per-board thresholds and external airflow feedback required",
+        "Fresh read completion does not independently timestamp hardware sensor data"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6C-03",
+      "priority": "P4",
+      "description": "Managed cooperative workload execution",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "SYNTHETIC_PASS",
+      "source_files": [
+        "control/engine.py",
+        "control/reservations.py",
+        "control/thermal.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_engine.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Physical dispatch untested",
+        "Current registry supports HIP/RCCL benchmark jobs; AI job integration and model sharding remain unfinished"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6D-01",
+      "priority": "P5",
+      "description": "LLM metrics and native backend qualification",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "CPU_NUMERICAL_PASS",
+      "source_files": [
+        "inference/benchmark.py",
+        "inference/models.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_ai.py"
+      ],
+      "supporting_evidence": [
+        "benchmarks/phase6/llama-cpu.json"
+      ],
+      "remaining_blockers": [
+        "Native HIP llama build/device mapper unfinished",
+        "GPU rates, extra quantizations and production model qualification untested"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6D-02",
+      "priority": "P5",
+      "description": "Image and LTX video qualification collectors",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "STATIC_VERIFIED",
+      "source_files": [
+        "compute/model_qualification.py",
+        "video-generation/planner.py",
+        "compute/operators.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_ai.py",
+        "tests/test_phase6_operators.py"
+      ],
+      "supporting_evidence": [
+        "benchmarks/phase6/model-provenance.json"
+      ],
+      "remaining_blockers": [
+        "Pinned complete Diffusers application environment unfinished",
+        "Distilled checkpoint conversion and ComfyUI graph qualification unfinished",
+        "No complete image/video model executed"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6I-01",
+      "priority": "P1",
+      "description": "Experimental SDK0.6 packaging and integrity",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "NOT_RUN",
+      "source_files": [
+        "sdk/bundle.py"
+      ],
+      "test_files": [
+        "tests/test_phase5.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "New SDK package/stage validation pending"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6I-02",
+      "priority": "P5",
+      "description": "Dashboard runtime model and job integration",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "SYNTHETIC_PASS",
+      "source_files": [
+        "dashboard/__main__.py",
+        "dashboard/compute.py",
+        "control/engine.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_dashboard.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Physical web dispatch intentionally disabled",
+        "Full model/job dashboards and historical graph UI remain partial"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6A-04",
+      "priority": "P5",
+      "description": "Additional eager operators and torch.compile capability tests",
+      "dependencies": [],
+      "implementation_status": "PARTIAL",
+      "execution_status": "CPU_NUMERICAL_PASS",
+      "source_files": [
+        "compute/operators.py",
+        "kernels/triton_probe.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_operators.py"
+      ],
+      "supporting_evidence": [
+        "benchmarks/phase6/torch-operator-reference.json"
+      ],
+      "remaining_blockers": [
+        "Device dispatch and torch.compile remain untested; no Triton lowering fix established"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6E-03",
+      "priority": "P3",
+      "description": "Separately authorized runtime optimization",
+      "dependencies": [
+        "VR-P6E-01",
+        "VR-P6E-02"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "SYNTHETIC_PASS",
+      "source_files": [
+        "control/admission.py",
+        "control/trial.py",
+        "control/evaluate.py"
+      ],
+      "test_files": [
+        "tests/test_phase3_runtime.py",
+        "tests/test_phase5.py"
+      ],
+      "supporting_evidence": [],
+      "remaining_blockers": [
+        "Both Stock baselines needed",
+        "Separate device-bound reviewed limits and authorization required"
+      ],
+      "physical_validation_requirements": [
+        "Independently identified MI25-A and MI25-B",
+        "Verified original SPI backups",
+        "Stock numerical and thermal qualification"
+      ]
+    },
+    {
+      "id": "VR-P6B-05",
+      "priority": "P1",
+      "description": "Isolated ONNX DirectML numerical and provider-fallback collector",
+      "dependencies": [
+        "VR-P6B-03"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "NOT_RUN",
+      "source_files": [
+        "windows/compute/onnx_add.py",
+        "windows/compute/stage_onnx.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_onnx.py"
+      ],
+      "supporting_evidence": [
+        "windows/compute/onnx-lock.json"
+      ],
+      "remaining_blockers": [
+        "Hosted Windows CPU reference pending",
+        "Actual DirectML provider selection and MI25 execution untested"
+      ],
+      "physical_validation_requirements": [
+        "Native signed driver initialization",
+        "Exact live DXGI LUID-to-ordinal mapping"
+      ]
+    }
+  ],
+  "remaining_offline_tasks": [
+    "Native HIP llama build and native device mapper",
+    "Pinned full Diffusers/ComfyUI environment and actual minimal-model runs",
+    "Selected LTX distilled checkpoint conversion and weight provenance",
+    "Broader custom-kernel correctness suite and torch.compile alternatives",
+    "AI-specific GPU job registry and fully operational model-sharding backend",
+    "Windows Vulkan build integration and additional real GPU API qualification"
+  ]
+}

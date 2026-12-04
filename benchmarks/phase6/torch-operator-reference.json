@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scope": "CPU_NUMERICAL_PASS",
+  "tests_run": 17,
+  "skipped": 0,
+  "command": "PYTHONPATH=tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TORCH_ENV/bin/python -m unittest test_phase4 test_phase6_operators -v",
+  "torch_environment": "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager",
+  "gpu_execution": "NOT_RUN",
+  "limitation": "The environment emits a missing NumPy integration warning; these Torch tensor tests do not use NumPy."
+}

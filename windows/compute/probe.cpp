@@ -73,12 +73,13 @@ std::string budget(IDXGIAdapter1* adapter, DXGI_MEMORY_SEGMENT_GROUP group) {
         << ",\"current_reservation_bytes\":" << memory.CurrentReservation << '}';
     return out.str();
 }
-std::string adapter_json(IDXGIAdapter1* adapter) {
+std::string adapter_json(IDXGIAdapter1* adapter, int ort_index = -1) {
     DXGI_ADAPTER_DESC1 desc{};
     HR(adapter->GetDesc1(&desc));
     std::ostringstream out;
     out << "{\"name\":" << quoted(utf8(desc.Description)) << ",\"luid\":" << quoted(luid_string(desc.AdapterLuid))
         << ",\"vendor_id\":" << desc.VendorId << ",\"device_id\":" << desc.DeviceId
+        << ",\"ort_adapter_index\":" << (ort_index < 0 ? "null" : std::to_string(ort_index))
         << ",\"subsystem_id\":" << desc.SubSysId << ",\"revision\":" << desc.Revision
         << ",\"software_adapter\":" << ((desc.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) ? "true" : "false")
         << ",\"dedicated_vram_bytes\":" << static_cast<UINT64>(desc.DedicatedVideoMemory)
@@ -104,6 +105,22 @@ std::vector<ComPtr<IDXGIAdapter1>> adapters(IDXGIFactory4* source) {
         result.push_back(item);
     }
     throw std::runtime_error("DXGI adapter count exceeded bound");
+}
+int ort_adapter_index(IDXGIFactory4* source, LUID luid) {
+    int result = -1;
+    for (UINT index = 0; index < 64; ++index) {
+        ComPtr<IDXGIAdapter> item;
+        const HRESULT status = source->EnumAdapters(index, &item);
+        if (status == DXGI_ERROR_NOT_FOUND) return result;
+        HR(status);
+        DXGI_ADAPTER_DESC desc{};
+        HR(item->GetDesc(&desc));
+        if (desc.AdapterLuid.HighPart == luid.HighPart && desc.AdapterLuid.LowPart == luid.LowPart) {
+            if (result >= 0) throw std::runtime_error("Ambiguous legacy DXGI adapter ordinal");
+            result = static_cast<int>(index);
+        }
+    }
+    throw std::runtime_error("Legacy DXGI adapter count exceeded bound");
 }
 ComPtr<IDXGIAdapter1> select(IDXGIFactory4* source, const std::string& luid, bool fixture) {
     if (fixture) {
@@ -424,7 +441,13 @@ int wmain(int argc, wchar_t** wide_argv) try {
         if (fixture || !luid.empty() || argc != 2) throw std::runtime_error("Inventory takes no selection options");
         std::cout << "{\"schema\":1,\"status\":\"PASS\",\"scope\":\"dxgi_read_only_inventory\",\"hardware_certification\":\"NOT_RUN\",\"adapters\":[";
         bool comma = false;
-        for (const auto& item : adapters(source.Get())) { if (comma) std::cout << ','; std::cout << adapter_json(item.Get()); comma = true; }
+        for (const auto& item : adapters(source.Get())) {
+            if (comma) std::cout << ',';
+            DXGI_ADAPTER_DESC1 desc{};
+            HR(item->GetDesc1(&desc));
+            std::cout << adapter_json(item.Get(), ort_adapter_index(source.Get(), desc.AdapterLuid));
+            comma = true;
+        }
         std::cout << "]}\n";
         return 0;
     }

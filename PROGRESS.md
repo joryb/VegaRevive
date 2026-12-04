@@ -127,3 +127,28 @@ actual dxdiag XML, reparses Universal source reports against their bytes,
 and packages the Windows tools in SDK `0.5.0-dev`. Final local verification
 ran 119 tests with one optional Torch skip and 18 Phase 5B tests; all
 executed checks passed, including both synthetic PowerShell cases.
+
+## Phase 6 — collectors and attended Stock qualification
+
+Continued from `5fcbb89efebe6d8a0135da4f6076c148c17dc154` on the dedicated
+`phase-6` branch. Main remains unchanged. Original historical AMD packages
+were acquired and hash-bound outside Git; active INF model matching is now
+separated from product-label strings. PRO Server 17.Q4 provides a native
+6860 REV01 rule, and the original catalog/INF passed hosted Windows signing
+verification. No physical driver was installed.
+
+Native HIP transfer, RCCL and sustained GEMM collectors built in isolated
+Noble/TheRock environments. Windows DXGI, D3D12 and DirectML compiled and
+ran explicitly labeled WARP numerical references. Actual MI25 execution is
+blocked pending workstation assembly and per-card qualification. Thermal
+supervision has an independent process watchdog and sensor-heartbeat lease;
+missing monitoring or faults stop owned workloads. The Stock runner retains
+separate MI25-A/B identities and backups. It authorizes no firmware writes.
+
+CPU streaming LLM output and chunked attention/causal Conv3D correctness
+were exercised. Model acquisition remains bounded; no large model weights
+were downloaded. The dashboard adds bounded telemetry history, queue status
+and authenticated cancellation; physical job dispatch remains an attended
+CLI operation. SDK packaging advances to 0.6.0-dev. Full Phase 6 coverage,
+results and remaining offline engineering are recorded in the Phase 6 report
+and task ledger; this phase remains PARTIAL.

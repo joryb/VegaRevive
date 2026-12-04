@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "backend": "d3d12",
+  "scope": "software_fixture",
+  "evidence_class": "CPU_NUMERICAL_PASS",
+  "hardware_certification": "NOT_RUN",
+  "cpu_fallback": true,
+  "checked_elements_per_dispatch": 64,
+  "warmup_dispatches": 1,
+  "precision": "FP32",
+  "timing_scope": "host_dispatch_copy_readback_wait",
+  "repeated_ms": [
+    0.1161,
+    0.0881,
+    0.0599
+  ],
+  "adapter": {
+    "name": "Microsoft Basic Render Driver",
+    "luid": "00000000:00006647",
+    "vendor_id": 5140,
+    "device_id": 140,
+    "subsystem_id": 0,
+    "revision": 0,
+    "software_adapter": true,
+    "dedicated_vram_bytes": 0,
+    "dedicated_system_bytes": 0,
+    "shared_system_bytes": 4292212736,
+    "local_memory": {
+      "budget_bytes": 3862991464,
+      "current_usage_bytes": 0,
+      "available_reservation_bytes": 2038801050,
+      "current_reservation_bytes": 0
+    },
+    "nonlocal_memory": {
+      "budget_bytes": 0,
+      "current_usage_bytes": 0,
+      "available_reservation_bytes": 0,
+      "current_reservation_bytes": 0
+    },
+    "gpu_temperature_C": null,
+    "power_W": null,
+    "gpu_utilization": null
+  },
+  "collector_binary_sha256": "b6b938ec66aee739d8ed2545eae8435c38440e103713e1cb76afd37e419d3927",
+  "collector_exit_code": 0,
+  "source_ci_run": "https://github.com/joryb/VegaRevive/actions/runs/47238853700",
+  "source_commit": "e38d5ae85d49a83368d0bf19029264705f18fa42"
+}

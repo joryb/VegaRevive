@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "scope": "STATIC_VERIFIED_INF_SELECTION_ONLY",
+  "source_sha256": "f2ce762a3c99884f92b581dde7e6a4d56ea9697539d36c55e3a2914078425197",
+  "native_6860_revisions_matched": [],
+  "matches": {
+    "PCI\\VEN_1002&DEV_6861&REV_00": [
+      {
+        "inf": "Packages/Drivers/Display2/WT6A_INF/u2405592.inf",
+        "section": "ati.mfg.ntamd64.10.0.2..20348",
+        "line": 136,
+        "description": "Radeon (TM) Pro WX 9100",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      },
+      {
+        "inf": "Packages/Drivers/Display2/WT6A_INF/u2405592.inf",
+        "section": "ati.mfg.ntamd64.10.0.3..20348",
+        "line": 452,
+        "description": "Radeon (TM) Pro WX 9100",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      }
+    ]
+  },
+  "infs": [
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdfendr/amdfendr.inf",
+      "sha256": "8bb9318740a85595ae8418c814606ada0fcff15d9ebaed9c2d67e1d4360e6614",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "System",
+        "classguid": "{4D36E97D-E325-11CE-BFC1-08002BE10318}",
+        "provider": "Advanced Micro Devices, Inc.",
+        "driverver": "05/07/2024, 24.20.0.3",
+        "pnplockdown": "1",
+        "catalogfile": "amdfendr.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "AMDFENDR_KM",
+          "decorations": [
+            "NTAMD64.10.0...16299"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdfendr.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdocl/amdocl.inf",
+      "sha256": "c2bf6415125d3e667b77963885a88497b3030e75bc0c6039c06890a70a50c84d",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{5c4c3332-344d-483c-8739-259e934c9cc8}",
+        "class": "SoftwareComponent",
+        "driverver": "06/14/2024, 32.0.11020.16",
+        "catalogfile": "amdocl.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "AMD.Mfg",
+          "decorations": [
+            "NTamd64.10.0...16299"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdocl.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdwin/amdwin-u2405595.inf",
+      "sha256": "fe03b90bf06fb07f35fee3be54efd64276eb45f5844671f284aac331b0a60d41",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{5c4c3332-344d-483c-8739-259e934c9cc8}",
+        "class": "SoftwareComponent",
+        "driverver": "06/14/2024, 32.0.11020.16",
+        "catalogfile": "amdwin-u2405595.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "AMD.Mfg",
+          "decorations": [
+            "NTamd64.10.0"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdwin-u2405595.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/u2405595.inf",
+      "sha256": "b1c141a403a99bc874fb9ec049563c6c27f41a520751edbfe33042b543a074e4",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{4D36E968-E325-11CE-BFC1-08002BE10318}",
+        "class": "Display",
+        "driverver": "06/14/2024, 32.0.11020.16",
+        "catalogfile": "u2405595.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "ATI.Mfg",
+          "decorations": [
+            "NTamd64.10.0.2..20348",
+            "NTamd64.10.0.3..20348",
+            "NTamd64.10.0.2",
+            "NTamd64.10.0.3",
+            "NTamd64.6.0.2",
+            "NTamd64.6.0.3",
+            "NTamd64.6.1.2",
+            "NTamd64.6.1.3",
+            "NTamd64.6.2.2",
+            "NTamd64.6.2.3",
+            "NTamd64.6.3.2",
+            "NTamd64.6.3.3"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "u2405595.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 756
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/amdafd/amdafd.inf",
+      "sha256": "1beb088b56b7b4cf9457031fe1b6e60a0cf7ff21503fab7edce8e5d78ee1b388",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "System",
+        "classguid": "{4D36E97D-E325-11CE-BFC1-08002BE10318}",
+        "provider": "AMD",
+        "driverver": "06/07/2024, 24.10.0.0001",
+        "catalogfile": "amdafd.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMD_KMAFD",
+          "decorations": [
+            "NTAMD64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdafd.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/amdfendr/amdfendr.inf",
+      "sha256": "70a135c44c3125456f7372c46392f5fb68de9c47121e9d2060593d27669f0e5f",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "System",
+        "classguid": "{4D36E97D-E325-11CE-BFC1-08002BE10318}",
+        "provider": "AMD",
+        "driverver": "04/19/2024, 23.19.0.2",
+        "pnplockdown": "1",
+        "catalogfile": "amdfendr.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMDFENDR_KM",
+          "decorations": [
+            "NTAMD64.10.0...16299"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdfendr.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/amdocl/amdocl.inf",
+      "sha256": "e4e40ab8c9a2bbe18ae1d1a2d6ae98b951db81ec0ef6e47ff8a87a8c4522a036",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{5c4c3332-344d-483c-8739-259e934c9cc8}",
+        "class": "SoftwareComponent",
+        "driverver": "07/15/2024, 31.0.21916.1002",
+        "catalogfile": "amdocl.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "AMD.Mfg",
+          "decorations": [
+            "NTamd64.10.0...16299"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdocl.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/amdwin/amdwin-u2405592.inf",
+      "sha256": "d1e6fdb59e0c189a9ae203fe50bc33ea9dda17040b59a74aad060ca7db5e3811",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{5c4c3332-344d-483c-8739-259e934c9cc8}",
+        "class": "SoftwareComponent",
+        "driverver": "07/15/2024, 31.0.21916.1002",
+        "catalogfile": "amdwin-u2405592.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "AMD.Mfg",
+          "decorations": [
+            "NTamd64.10.0"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdwin-u2405592.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/u2405592.inf",
+      "sha256": "c97aaecbb3d80fc1d57cc24747e4b0abcc31cf693991c6bfce2e55459aed16c4",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{4D36E968-E325-11CE-BFC1-08002BE10318}",
+        "class": "Display",
+        "driverver": "07/15/2024, 31.0.21916.1002",
+        "catalogfile": "u2405592.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "ATI.Mfg",
+          "decorations": [
+            "NTamd64.10.0.2..20348",
+            "NTamd64.10.0.3..20348",
+            "NTamd64.10.0.2",
+            "NTamd64.10.0.3",
+            "NTamd64.6.0.2",
+            "NTamd64.6.0.3",
+            "NTamd64.6.1.2",
+            "NTamd64.6.1.3",
+            "NTamd64.6.2.2",
+            "NTamd64.6.2.3",
+            "NTamd64.6.3.2",
+            "NTamd64.6.3.3"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "u2405592.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 628
+    }
+  ],
+  "catalogs": [
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdfendr/amdfendr.cat",
+      "sha256": "a0aa5425fb9ced21a42f49b80c57c55a65606e200781d051a46c0fcc2986412d",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdocl/amdocl.cat",
+      "sha256": "054508beaaece9fa8fbf2f255962461ae09160e8eeca97cb5b074c77d92ae430",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdwin/amdwin-u2405595.cat",
+      "sha256": "825702f5c9b6d8623dc2ae0259a480ec469f50efd517f7167a28621f68800041",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/u2405595.cat",
+      "sha256": "e622d0fadc6e9c8156e285d2892b094eea0f03c6b477c75626eabe08575463a9",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/amdafd/amdafd.cat",
+      "sha256": "2b7ee8e892915f0a7647c5b7bd9e5ddcb9ad6da5b31afe106a24ef65809ff9ba",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/amdfendr/amdfendr.cat",
+      "sha256": "31485a5fdab22546beba0fd30fa166d6717501342467ec3ae89bdac8a5e538d2",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/amdocl/amdocl.cat",
+      "sha256": "7209766c0e361189515d3690d2bb9c15b2515deb14c9b088cd4ed1a1f3de2d6e",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/amdwin/amdwin-u2405592.cat",
+      "sha256": "069d4c9f61915abe6c9754562a3dadb82c5f6bd087d61dda06eef42df4b77d1e",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display2/WT6A_INF/u2405592.cat",
+      "sha256": "24b5a2a56a7e76c8059ae8c02556243134dd9dd0cc6b509e8b4e3bdc685fe83d",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    }
+  ],
+  "signature_trust": "NOT_RUN",
+  "catalog_binding": "NOT_RUN",
+  "driver_initialization": "NOT_RUN",
+  "original_download_url": "https://drivers.amd.com/drivers/prographics/amd-software-pro-edition-24.q2-winsvr2022-july-2024-combined.exe",
+  "publisher_target": "Windows Server 2022 x64",
+  "redistribution": "NOT_APPROVED"
+}

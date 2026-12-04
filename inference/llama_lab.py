@@ -108,7 +108,7 @@ def discover_vulkan(binary, bdf):
 
 
 @contextmanager
-def server_session(binary, model, logfile, work, device=None):
+def server_session(binary, model, logfile, work, device=None, observer=None):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -132,6 +132,7 @@ def server_session(binary, model, logfile, work, device=None):
                 except (OSError, ValueError):
                     pass
                 time.sleep(0.1)
+            if observer is not None: observer(server.pid)
             yield port, key
         finally:
             server.terminate()

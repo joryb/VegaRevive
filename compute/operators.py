@@ -26,6 +26,10 @@ REGISTRY = {
     "causal_gqa": Operation(3),
     "causal_conv3d": Operation(3),
     "group_norm": Operation(1),
+    "chunked_attention": Operation(3),
+    "chunked_causal_conv3d": Operation(3),
+    "conv2d": Operation(3),
+    "conv3d": Operation(3),
 }
 
 
@@ -47,7 +51,8 @@ def select(name, device, backend=None, *, allow_cpu=False, experimental_gpu=Fals
     raise ValueError("requested backend is unavailable or requires explicit permission for this device")
 
 
-def run(name, *tensors, backend=None, allow_cpu=False, experimental_gpu=False, groups=1, eps=1e-5):
+def run(name, *tensors, backend=None, allow_cpu=False, experimental_gpu=False, groups=1, eps=1e-5,
+        query_chunk=128, query_offset=0, causal=True, temporal_chunk=8):
     import torch
     import torch.nn.functional as nn
     from torch.nn.attention import SDPBackend, sdpa_kernel
@@ -93,24 +98,63 @@ def run(name, *tensors, backend=None, allow_cpu=False, experimental_gpu=False, g
         output = torch.cat((first * cos - second * sin, second * cos + first * sin), dim=-1)
     elif name in ("gelu", "silu"):
         output = nn.gelu(x) if name == "gelu" else nn.silu(x)
-    elif name in ("causal_attention", "causal_gqa"):
+    elif name in ("causal_attention", "causal_gqa", "chunked_attention"):
         q, k, v = values
         if (any(t.ndim != 4 for t in values) or not all(t.size(-2) > 0 for t in values)
                 or q.size(0) != k.size(0) or q.size(0) != v.size(0)
                 or k.size(-3) != v.size(-3) or k.size(-3) < 1 or q.size(-3) < 1
                 or k.size(-2) != v.size(-2) or q.size(-1) != k.size(-1)
+                or q.size(-1) < 1 or v.size(-1) < 1
                 or (q.size(-3) != k.size(-3) if name == "causal_attention" else q.size(-3) % k.size(-3))):
             raise ValueError("invalid attention batch, head or feature dimensions")
-        with sdpa_kernel(SDPBackend.MATH):
-            output = nn.scaled_dot_product_attention(*values, is_causal=True, enable_gqa=name == "causal_gqa")
-    elif name == "causal_conv3d":
-        if x.ndim != 5 or values[1].ndim != 5 or any(dim < 1 for dim in values[1].shape):
+        if name == "chunked_attention":
+            if torch.is_grad_enabled() and any(t.requires_grad for t in tensors):
+                raise ValueError("chunked inference requires inference_mode or gradients disabled")
+            if (type(query_chunk) is not int or not 1 <= query_chunk <= 4096 or type(causal) is not bool
+                    or type(query_offset) is not int or query_offset < 0
+                    or (causal and query_offset + q.size(-2) > k.size(-2))):
+                raise ValueError("bounded query chunks and valid global query offset required")
+            repeats = q.size(-3) // k.size(-3)
+            if repeats != 1:
+                k, v = k.repeat_interleave(repeats, dim=-3), v.repeat_interleave(repeats, dim=-3)
+            chunks = []
+            keys = torch.arange(k.size(-2), device=x.device)
+            for begin in range(0, q.size(-2), query_chunk):
+                end = min(begin + query_chunk, q.size(-2))
+                scores = torch.matmul(q[..., begin:end, :], k.transpose(-1, -2)) / math.sqrt(q.size(-1))
+                if causal:
+                    queries = torch.arange(query_offset + begin, query_offset + end, device=x.device)
+                    scores.masked_fill_(keys[None, :] > queries[:, None], -float("inf"))
+                chunks.append(torch.matmul(torch.softmax(scores, dim=-1), v))
+            output = torch.cat(chunks, dim=-2)
+        else:
+            with sdpa_kernel(SDPBackend.MATH):
+                output = nn.scaled_dot_product_attention(*values, is_causal=True, enable_gqa=name == "causal_gqa")
+    elif name in ("causal_conv3d", "chunked_causal_conv3d"):
+        if x.ndim != 5 or values[1].ndim != 5 or any(dim < 1 for dim in (*x.shape, *values[1].shape)):
             raise ValueError("expected NCDHW input and 3D filters")
         temporal, height, width = values[1].shape[-3:]
         if height % 2 != 1 or width % 2 != 1:
             raise ValueError("spatial kernels must be odd for symmetric output padding")
-        output = nn.conv3d(nn.pad(x, (0, 0, 0, 0, temporal-1, 0), mode="replicate"),
-                           *values[1:], padding=(0, height//2, width//2))
+        if name == "chunked_causal_conv3d":
+            if torch.is_grad_enabled() and any(t.requires_grad for t in tensors):
+                raise ValueError("chunked inference requires inference_mode or gradients disabled")
+            if type(temporal_chunk) is not int or not 1 <= temporal_chunk <= 256:
+                raise ValueError("bounded temporal chunk size required")
+            chunks = []
+            for begin in range(0, x.size(2), temporal_chunk):
+                end = min(begin + temporal_chunk, x.size(2))
+                source = x[:, :, max(0, begin - temporal + 1):end]
+                missing = max(0, temporal - 1 - begin)
+                if missing:
+                    source = nn.pad(source, (0, 0, 0, 0, missing, 0), mode="replicate")
+                chunks.append(nn.conv3d(source, *values[1:], padding=(0, height//2, width//2)))
+            output = torch.cat(chunks, dim=2)
+        else:
+            output = nn.conv3d(nn.pad(x, (0, 0, 0, 0, temporal-1, 0), mode="replicate"),
+                               *values[1:], padding=(0, height//2, width//2))
+    elif name in ("conv2d", "conv3d"):
+        output = (nn.conv2d if name == "conv2d" else nn.conv3d)(*values, groups=groups)
     else:
         output = nn.group_norm(x, groups, eps=eps)
     if output.device != principal.device:

@@ -1,0 +1,119 @@
+"""Streamed, device-bound llama.cpp benchmark using the existing locked small GGUF models."""
+import argparse
+from hashlib import sha256
+import json
+import math
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+from urllib.request import ProxyHandler, Request, build_opener
+
+from .llama_lab import (LOCK, PROMPT, TOKEN_COUNT, acquire_model, binary_version, checked_tokens,
+                        discover_vulkan, server_session)
+from rocm.lab import LabError, ensure_outside_repo, hash_file, verify_file
+
+
+class Blocked(RuntimeError):
+    pass
+
+
+def stream_completion(port, key, body, expected):
+    request=Request(f'http://127.0.0.1:{port}/completion',data=json.dumps({**body,'stream':True}).encode(),
+                    headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+    opener=build_opener(ProxyHandler({}));start=time.perf_counter();first=None;tokens=[];final=None;size=0
+    with opener.open(request,timeout=30) as response:
+        while True:
+            line=response.readline(65537)
+            if not line:break
+            size+=len(line)
+            if len(line)>65536 or size>1024**2:raise ValueError('completion stream exceeded evidence bounds')
+            if not line.strip():continue
+            if not line.startswith(b'data: '):raise ValueError('unsupported completion stream record')
+            payload=line[6:].strip()
+            if payload==b'[DONE]':break
+            row=json.loads(payload)
+            if row.get('error'):raise ValueError('llama completion returned an error')
+            if row.get('content') and first is None:first=time.perf_counter()-start
+            emitted=row.get('tokens',[])
+            if not isinstance(emitted,list) or any(type(t) is not int or t<0 for t in emitted):raise ValueError('invalid streamed token IDs')
+            tokens.extend(emitted)
+            if len(tokens)>TOKEN_COUNT:raise ValueError('too many completion tokens')
+            if row.get('stop') is True:
+                if final is not None:raise ValueError('multiple terminal completion records')
+                final=row
+    elapsed=time.perf_counter()-start
+    checked_tokens(tokens,tokens,expected)
+    if final is None or final.get('tokens_predicted')!=TOKEN_COUNT or first is None or not 0<first<=elapsed:
+        raise ValueError('incomplete completion or invalid first-token timing')
+    timing=final.get('timings',{})
+    for key in ('prompt_ms','predicted_ms','prompt_per_second','predicted_per_second'):
+        if type(timing.get(key)) not in (int,float) or not math.isfinite(timing[key]) or timing[key]<=0:
+            raise ValueError('missing or invalid llama timing')
+    if timing.get('predicted_n')!=TOKEN_COUNT or type(timing.get('prompt_n')) is not int or timing['prompt_n']<1:
+        raise ValueError('completion timing counts differ from workload')
+    return {'tokens':tokens,'time_to_first_content_seconds':first,'request_elapsed_seconds':elapsed,
+            'server_timings':timing,'numerical_correctness':'PASS'}
+
+
+def benchmark(cache,binaries,output,backend='cpu',precision='F32',bdf=None,repeats=3):
+    if backend not in ('cpu','vulkan','hip') or type(repeats) is not int or not 3<=repeats<=20:
+        raise ValueError('supported backend and three to twenty repeats required')
+    if 'HSA_OVERRIDE_GFX_VERSION' in os.environ:raise Blocked('architecture overrides are prohibited')
+    if backend=='hip':raise Blocked('native HIP llama build and exact PCI device mapper are not yet qualified; no fallback')
+    if (backend=='cpu' and bdf is not None) or (backend=='vulkan' and bdf is None):raise ValueError('GPU BDF must match explicit backend selection')
+    lock=json.loads(LOCK.read_text())
+    records={'F32':lock['model'],**lock['variants']}
+    if precision not in records:raise Blocked('quantization is absent from the locked fixture; acquire and qualify it separately')
+    cache=ensure_outside_repo(cache);output=ensure_outside_repo(output)
+    record=records[precision];model=cache/record['file'];verify_file(model,record)
+    server=binaries/'llama-server';version=binary_version(server,lock['llama_commit'])
+    device=discover_vulkan(binaries/'vr-vulkan-devices',bdf) if backend=='vulkan' else None
+    output.mkdir(mode=0o700,parents=False,exist_ok=False)
+    request_body={'prompt':PROMPT,'n_predict':TOKEN_COUNT,'seed':1,'temperature':0,'return_tokens':True,'cache_prompt':False}
+    measurements=[];started=time.perf_counter();log=output/'llama-server.log';server_pid=[];peak_rss=[]
+    def sample_rss():
+        if not server_pid:return
+        try:
+            status=Path(f'/proc/{server_pid[0]}/status').read_text()
+            match=re.search(r'^VmHWM:\s+([0-9]+) kB$',status,re.M)
+            if match:peak_rss.append(int(match[1])*1024)
+        except OSError:pass
+    with server_session(server,model,log,output,device,observer=server_pid.append) as(port,key):
+        load_seconds=time.perf_counter()-started
+        sample_rss()
+        warmup=stream_completion(port,key,request_body,lock['expected_tokens'][precision])
+        for _ in range(repeats):
+            measurements.append(stream_completion(port,key,request_body,lock['expected_tokens'][precision]));sample_rss()
+    contents=log.read_text(errors='replace')
+    if backend=='vulkan' and not re.search(r'offloaded [1-9][0-9]*/[1-9][0-9]* layers to GPU',contents):
+        raise ValueError('explicit Vulkan run did not offload any layers; reject CPU fallback')
+    report={'schema':1,'status':'PASS','scope':'CPU_NUMERICAL_PASS' if backend=='cpu' else 'GPU_NUMERICAL_PASS',
+            'benchmark_status':'PASS','backend':backend,'device':device,'hardware_certification':'NOT_RUN',
+            'llama_commit':lock['llama_commit'],'server_sha256':hash_file(server),'server_version':version,
+            'model':{'file':model.name,'sha256':record['sha256'],'precision':precision},
+            'workload':request_body,'startup_including_model_load_seconds':load_seconds,'warmup_excluded':1,
+            'measurements':measurements,'peak_vram_bytes':None,'gpu_utilization':None,'power_W':None,'energy_per_token_J':None,
+            'host_peak_rss_bytes':max(peak_rss) if peak_rss else None,
+            'host_peak_rss_scope':'observed server /proc VmHWM samples; unavailable on other operating systems',
+            'unsupported_metrics':['device telemetry and power require supervised external collector'],
+            'gpu_offload':'NOT_RUN' if backend=='cpu' else 'positive GPU offload log and exact selected BDF',
+            'server_log_sha256':hash_file(log)}
+    (output/'result.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+    return report
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('model_cache',type=Path);p.add_argument('--bin',type=Path,required=True)
+    p.add_argument('--backend',choices=('cpu','vulkan','hip'),required=True)
+    p.add_argument('--precision',default='F32');p.add_argument('--pci');p.add_argument('--repeats',type=int,default=3)
+    p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    try:print(json.dumps(benchmark(a.model_cache,a.bin,a.output,a.backend,a.precision,a.pci,a.repeats),indent=2,allow_nan=False))
+    except Blocked as exc:
+        print(json.dumps({'status':'BLOCKED','reason':str(exc),'hardware_certification':'NOT_RUN'}));raise SystemExit(2)
+    except (OSError,ValueError,LabError,subprocess.SubprocessError) as exc:p.exit(2,f'LLM benchmark: {exc}\n')
+
+
+if __name__=='__main__':main()

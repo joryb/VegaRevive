@@ -16,7 +16,7 @@ from rocm.lab import LabError, gfx900_elf, hash_file
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "SDK-MANIFEST.json"
-VERSION = "0.5.0-dev"
+VERSION = "0.6.0-dev"
 MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
@@ -37,7 +37,7 @@ def included(path):
         return False
     if parts[0] == "firmware" and parts[1] in {"analysis", "modified", "original"}:
         return False
-    return PurePosixPath(path).suffix in (".md", ".py", ".cpp", ".c", ".sh", ".comp", ".cl",
+    return PurePosixPath(path).suffix in (".md", ".py", ".cpp", ".hpp", ".c", ".sh", ".comp", ".cl",
                                           ".txt", ".json", ".sha256", ".ps1")
 
 
