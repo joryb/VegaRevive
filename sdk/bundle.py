@@ -21,6 +21,17 @@ MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
          "rocm", "scripts", "sdk", "validation", "video-generation", "compute", "drivers", "windows", "tests"}
+# These authored reports and workflow sources are required by shipped tracking
+# validators. Do not admit raw firmware or entire REA decompilation directories.
+VERIFICATION_INPUTS = {
+    "firmware/analysis/phase2/wx9100-asic-init.txt",
+    "firmware/analysis/phase2/wx9100-vs-mi25.json",
+    "firmware/analysis/phase4/display-routes.json",
+    "firmware/analysis/phase4/smu-runtime.json",
+    ".github/workflows/phase3.yml", ".github/workflows/phase4-clean.yml",
+    ".github/workflows/phase4-sdk.yml", ".github/workflows/phase5.yml",
+    ".github/workflows/phase6.yml",
+}
 TOP = {"README.md", "diagnose.sh", "install.sh", "uninstall.sh", "CHANGELOG.md", "PROGRESS.md"}
 LLAMA_EXECUTABLES = {"llama-server", "llama-cli", "llama-bench", "llama-quantize", "vr-vulkan-devices"}
 LLAMA_LIBRARIES = {"libggml-base.so.1", "libggml-cpu.so.1", "libggml-vulkan.so.1", "libggml.so.1",
@@ -30,6 +41,8 @@ LLAMA_LIBRARIES = {"libggml-base.so.1", "libggml-cpu.so.1", "libggml-vulkan.so.1
 
 
 def included(path):
+    if path in VERIFICATION_INPUTS:
+        return True
     parts = PurePosixPath(path).parts
     if len(parts) == 1:
         return path in TOP

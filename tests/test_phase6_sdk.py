@@ -16,6 +16,16 @@ class SDKVerificationInputs(unittest.TestCase):
                      'tests/test_phase6_sdk.py','tests/windows-compute-smoke.ps1'):
             self.assertTrue(included(name),name)
 
+    def test_prior_tracking_validator_inputs_are_preserved(self):
+        for name in ('docs/phase2-coverage.json','docs/phase3-tasks.json',
+                     'docs/phase4-coverage.json','docs/phase5-tasks.json'):
+            document=json.loads((ROOT/name).read_text())
+            for task in document.get('requirements',document.get('tasks',[])):
+                for key in ('source_files','tests','evidence'):
+                    for candidate in task.get(key,[]):
+                        if isinstance(candidate,str) and (ROOT/candidate).is_file():
+                            self.assertTrue(included(candidate),candidate)
+
     def test_test_directory_does_not_admit_proprietary_or_executable_artifacts(self):
         for name in ('tests/card.rom','tests/driver.sys','tests/auth.env','tests/driver.exe',
                      'firmware/original/MI25-A.rom','firmware/analysis/image.bin'):
