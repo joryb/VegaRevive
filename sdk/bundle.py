@@ -20,7 +20,7 @@ VERSION = "0.6.0-dev"
 MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
-         "rocm", "scripts", "sdk", "validation", "video-generation", "compute", "drivers", "windows"}
+         "rocm", "scripts", "sdk", "validation", "video-generation", "compute", "drivers", "windows", "tests"}
 TOP = {"README.md", "diagnose.sh", "install.sh", "uninstall.sh", "CHANGELOG.md", "PROGRESS.md"}
 LLAMA_EXECUTABLES = {"llama-server", "llama-cli", "llama-bench", "llama-quantize", "vr-vulkan-devices"}
 LLAMA_LIBRARIES = {"libggml-base.so.1", "libggml-cpu.so.1", "libggml-vulkan.so.1", "libggml.so.1",
