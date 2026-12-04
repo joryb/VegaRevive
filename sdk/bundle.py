@@ -134,7 +134,8 @@ def package(output, native=None, llama=None, vram=None):
         vram_architecture = gfx900_elf(objects[0])
         if objects[0].read_bytes() not in executable.read_bytes():
             raise LabError('VRAM code object is absent from its host executable')
-        sources.update({'bin/gfx900-vram':executable,'bin/gfx900-vram.hsaco':objects[0]})
+        sources.update({'bin/gfx900-vram':executable,'bin/gfx900-vram.hsaco':objects[0],
+                        'bin/SOURCE-SHA256':vram/'SOURCE-SHA256','bin/SHA256SUMS':vram/'SHA256SUMS'})
     llama_commit = None
     if llama is not None:
         llama_commit, files = llama_files(llama)

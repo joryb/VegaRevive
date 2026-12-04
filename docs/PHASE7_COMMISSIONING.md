@@ -35,3 +35,8 @@ report grants no hardware-control authority. The VRAM test covers only the
 allocated64MiB buffer, not all16GiB of HBM. Multi-device distribution, full HBM
 coverage, recovery qualification and production workload certification remain
 separate requirements. Missing execution appears BLOCKED or NOT_TESTED.
+
+A developer SDK built with --vram-build includes the compiled pattern collector
+and its source/executable hashes in SDK_DIRECTORY/bin. Pass that bin directory
+as --vram-build to avoid recompilation. The isolated HIP runtime is still
+required; executable presence is not proof of GPU compatibility.
