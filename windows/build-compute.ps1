@@ -21,28 +21,29 @@ if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
     $temporary = Join-Path ([IO.Path]::GetTempPath()) ("vr-msvc-" + [guid]::NewGuid())
     $null = New-Item -ItemType Directory -Path $temporary
     $bootstrap = Join-Path $temporary "bootstrap.cmd"
-    @("@echo off", ('call "' + $setup + '" -arch=x64 -host_arch=x64 >nul'),
-      "if errorlevel 1 exit /b 1", "set") | Set-Content -LiteralPath $bootstrap -Encoding ascii
+    $environmentFile = Join-Path $temporary "environment.txt"
+    @("@echo off", 'call "%VR_MSVC_SETUP_PATH%" -arch=x64 -host_arch=x64 >nul 2>&1',
+      "if errorlevel 1 exit /b 1", 'set > "%VR_MSVC_ENV_OUT%"') | Set-Content -LiteralPath $bootstrap -Encoding ascii
     $startup = [Diagnostics.ProcessStartInfo]::new()
     $startup.FileName = Join-Path $env:SystemRoot "System32/cmd.exe"
-    $startup.Arguments = '/d /s /c ""' + $bootstrap + '""'
+    $startup.Arguments = '/d /u /s /c ""' + $bootstrap + '""'
     $startup.UseShellExecute = $false
-    $startup.RedirectStandardOutput = $true
-    $startup.RedirectStandardError = $true
+    # Some vendor setup helpers outlive cmd and retain redirected pipes. Capture
+    # only the completed cmd environment in an owned temporary UTF-16 file.
+    $startup.Environment["VR_MSVC_SETUP_PATH"] = $setup
+    $startup.Environment["VR_MSVC_ENV_OUT"] = $environmentFile
     $setupProcess = [Diagnostics.Process]::new()
     $setupProcess.StartInfo = $startup
     try {
         if (-not $setupProcess.Start()) { throw "MSVC environment process did not start." }
-        $environmentOutput = $setupProcess.StandardOutput.ReadToEndAsync()
-        $environmentError = $setupProcess.StandardError.ReadToEndAsync()
         if (-not $setupProcess.WaitForExit(60000)) {
             $setupProcess.Kill()
             if (-not $setupProcess.WaitForExit(3000)) { throw "MSVC environment timeout; cleanup failed." }
             throw "MSVC environment setup timed out."
         }
-        if (-not $environmentOutput.Wait(3000) -or -not $environmentError.Wait(3000)) { throw "MSVC environment streams did not close." }
-        if ($setupProcess.ExitCode -ne 0) { throw ("MSVC environment initialization failed: " + $environmentError.Result) }
-        $environment = $environmentOutput.Result -split "`r?`n"
+        if ($setupProcess.ExitCode -ne 0) { throw "MSVC environment initialization failed." }
+        if (-not (Test-Path -LiteralPath $environmentFile -PathType Leaf) -or (Get-Item -LiteralPath $environmentFile).Length -gt 2MB) { throw "MSVC environment output is unavailable or oversized." }
+        $environment = Get-Content -LiteralPath $environmentFile -Encoding Unicode
     } finally {
         try {
             if (-not $setupProcess.HasExited) { $setupProcess.Kill(); $null = $setupProcess.WaitForExit(3000) }
@@ -51,6 +52,7 @@ if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
         Remove-Item -LiteralPath $temporary -Recurse -Force
     }
     foreach ($line in $environment) {
+        if ($line -match '^VR_MSVC_(SETUP_PATH|ENV_OUT)=') { continue }
         if ($line -match '^([^=]+)=(.*)$') { Set-Item -LiteralPath ("Env:" + $matches[1]) -Value $matches[2] }
     }
 }
