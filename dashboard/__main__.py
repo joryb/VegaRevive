@@ -17,6 +17,7 @@ from control.sysfs import ControlError, inventory
 from .research import snapshot as research_snapshot
 from control.platform import windows_report
 from .compute import History, jobs as job_view
+from .platform import overview as platform_overview, models as model_inventory
 
 HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,6 +27,9 @@ HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
 <main id="devices" aria-live="polite">Reading AMDGPU interfaces…</main>
 <section><h2>Firmware and qualification</h2><pre id="research">Loading research results…</pre></section>
 <section id="windows-panel" hidden><h2>Imported Windows observations</h2><pre id="windows-evidence"></pre></section>
+<section><h2>Runtime and platform</h2><pre id="platform">Loading capability matrix…</pre></section>
+<section><h2>AI model compatibility</h2><pre id="models">Loading model inventory…</pre></section>
+<section><h2>Recorded telemetry</h2><p>Read-only observations; missing sensors stay unavailable.</p><pre id="history">No observations yet.</pre></section>
 <section><h2>Compute queue</h2><pre id="jobs">Reading queue…</pre>
 <p>GPU dispatch uses the attended CLI. Cancellation requires the configured local access token.</p></section>
 <section id="simulation" hidden>
@@ -89,6 +93,17 @@ async function refresh() {
   finally { window.setTimeout(refresh, 3000); }
 }
 refresh();
+async function platformRefresh() {
+  for (const [path,id] of [["/api/platform","platform"],["/api/models","models"],["/api/history","history"]]) {
+    try {
+      const response = await fetch(path,{cache:"no-store"});
+      if (!response.ok) throw new Error();
+      document.getElementById(id).textContent = JSON.stringify(await response.json(),null,2);
+    } catch { document.getElementById(id).textContent = "Observation unavailable."; }
+  }
+  window.setTimeout(platformRefresh,10000);
+}
+platformRefresh();
 async function researchRefresh() {
   try {
     const response = await fetch("/api/research", {cache:"no-store"});
@@ -171,6 +186,10 @@ class Handler(BaseHTTPRequestHandler):
             observed = inventory()
             if getattr(self.server, "history", None): self.server.history.capture(observed)
             mime, content = "application/json", json.dumps(observed)
+        elif self.path in ("/api/platform", "/api/diagnostics"):
+            mime, content = "application/json", json.dumps(platform_overview())
+        elif self.path == "/api/models":
+            mime, content = "application/json", json.dumps(model_inventory())
         elif self.path == "/api/history":
             history = getattr(self.server, "history", None)
             mime, content = "application/json", json.dumps(history.snapshot() if history else {"samples":[]})
@@ -190,6 +209,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_content(mime, content)
 
     def do_POST(self):
+        if self.path == "/api/runtime/select":
+            return self.runtime_selection()
         if self.path == "/api/jobs/cancel":
             return self.cancel_job()
         sim = getattr(self.server, "simulation", None)
@@ -226,6 +247,31 @@ class Handler(BaseHTTPRequestHandler):
         result = sim.run(body["workload"])
         self.log_message("simulation trial %s %s %s", result["id"], result["workload"], result["status"])
         self.send_content("application/json", json.dumps(result))
+
+    def runtime_selection(self):
+        token=getattr(self.server,"control_token",None)
+        if token is None:self.send_error(501);return
+        if not self.local_host() or self.headers.get_all("Origin") != ["http://"+self.headers["Host"]]:
+            self.send_error(403);return
+        auth=self.headers.get_all("Authorization",[])
+        if len(auth)!=1 or not compare_digest(auth[0].encode("latin-1"),b"Bearer "+token):
+            self.send_error(401);return
+        length=self.headers.get_all("Content-Length",[])
+        if (len(length)!=1 or not re.fullmatch(r"[1-9][0-9]{0,3}",length[0]) or int(length[0])>2048 or
+                self.headers.get_all("Content-Type") != ["application/json"] or self.headers.get("Transfer-Encoding")):
+            self.send_error(400);return
+        self.connection.settimeout(3)
+        try:
+            from control.admission import strict_json
+            from compute.runtime import select,discover
+            body=strict_json(self.rfile.read(int(length[0])))
+            if not isinstance(body,dict) or set(body)-{"runtime","bdf","allow_cpu","experimental","exclude"}:raise ValueError("invalid selection preview")
+            result=select(discover(),body.get("runtime","auto"),bdf=body.get("bdf"),allow_cpu=body.get("allow_cpu",False),
+                          experimental=body.get("experimental",False),exclude=body.get("exclude",[]))
+            result.update(action="selection_preview_only",configuration_persisted=False,hardware_write_authority=False)
+        except (OSError,ValueError,TypeError,ControlError):self.send_error(400);return
+        self.log_message("runtime selection preview; no hardware configuration applied")
+        self.send_content("application/json",json.dumps(result))
 
     def cancel_job(self):
         token = getattr(self.server, "job_token", None)
@@ -270,6 +316,7 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--windows-report", type=Path, help="import historical read-only Windows diagnostics")
     parser.add_argument("--queue-directory", type=Path, help="view an existing cooperative compute queue")
+    parser.add_argument("--control-token-file",type=Path,help="enable authenticated runtime selection previews only")
     parser.add_argument("--job-token-file", type=Path, help="enable authenticated cancellation of existing jobs")
     parser.add_argument("--simulation-token-file", type=Path,
                         help="enable synthetic trials with a local 64-character hex token")
@@ -282,6 +329,15 @@ def main():
     if args.job_token_file and not args.queue_directory: parser.error("job token requires a configured queue")
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         server.history = History()
+        if args.control_token_file:
+            if os.name != "posix":parser.error("authenticated previews require POSIX token ownership checks in this release")
+            from control.admission import regular_file,bounded_bytes
+            with regular_file(args.control_token_file) as handle:
+                info=os.fstat(handle.fileno())
+                if info.st_uid!=os.getuid() or info.st_mode & 0o077:raise ValueError("owner-only control token required")
+                token=bounded_bytes(handle,65).rstrip(b"\n")
+            if not re.fullmatch(rb"[0-9a-f]{64}",token):raise ValueError("64-character hex control token required")
+            server.control_token=token
         if args.queue_directory:
             from control.engine import Queue
             from validation.stock import document

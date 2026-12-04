@@ -57,12 +57,14 @@ def stream_completion(port, key, body, expected):
             'server_timings':timing,'numerical_correctness':'PASS'}
 
 
-def benchmark(cache,binaries,output,backend='cpu',precision='F32',bdf=None,repeats=3):
+def benchmark(cache,binaries,output,backend='cpu',precision='F32',bdf=None,repeats=3,configuration=None):
     if backend not in ('cpu','vulkan','hip') or type(repeats) is not int or not 3<=repeats<=20:
         raise ValueError('supported backend and three to twenty repeats required')
     if 'HSA_OVERRIDE_GFX_VERSION' in os.environ:raise Blocked('architecture overrides are prohibited')
     if backend=='hip':raise Blocked('native HIP llama build and exact PCI device mapper are not yet qualified; no fallback')
     if (backend=='cpu' and bdf is not None) or (backend=='vulkan' and bdf is None):raise ValueError('GPU BDF must match explicit backend selection')
+    from .configuration import arguments
+    arguments(configuration or {},gpu=backend!='cpu')
     lock=json.loads(LOCK.read_text())
     records={'F32':lock['model'],**lock['variants']}
     if precision not in records:raise Blocked('quantization is absent from the locked fixture; acquire and qualify it separately')
@@ -80,7 +82,7 @@ def benchmark(cache,binaries,output,backend='cpu',precision='F32',bdf=None,repea
             match=re.search(r'^VmHWM:\s+([0-9]+) kB$',status,re.M)
             if match:peak_rss.append(int(match[1])*1024)
         except OSError:pass
-    with server_session(server,model,log,output,device,observer=server_pid.append) as(port,key):
+    with server_session(server,model,log,output,device,observer=server_pid.append,configuration=configuration) as(port,key):
         load_seconds=time.perf_counter()-started
         sample_rss()
         warmup=stream_completion(port,key,request_body,lock['expected_tokens'][precision])
@@ -93,7 +95,7 @@ def benchmark(cache,binaries,output,backend='cpu',precision='F32',bdf=None,repea
             'benchmark_status':'PASS','backend':backend,'device':device,'hardware_certification':'NOT_RUN',
             'llama_commit':lock['llama_commit'],'server_sha256':hash_file(server),'server_version':version,
             'model':{'file':model.name,'sha256':record['sha256'],'precision':precision},
-            'workload':request_body,'startup_including_model_load_seconds':load_seconds,'warmup_excluded':1,
+            'workload':request_body,'configuration':configuration or {},'startup_including_model_load_seconds':load_seconds,'warmup_excluded':1,
             'measurements':measurements,'peak_vram_bytes':None,'gpu_utilization':None,'power_W':None,'energy_per_token_J':None,
             'host_peak_rss_bytes':max(peak_rss) if peak_rss else None,
             'host_peak_rss_scope':'observed server /proc VmHWM samples; unavailable on other operating systems',
@@ -109,8 +111,8 @@ def main():
     p.add_argument('model_cache',type=Path);p.add_argument('--bin',type=Path,required=True)
     p.add_argument('--backend',choices=('cpu','vulkan','hip'),required=True)
     p.add_argument('--precision',default='F32');p.add_argument('--pci');p.add_argument('--repeats',type=int,default=3)
-    p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    try:print(json.dumps(benchmark(a.model_cache,a.bin,a.output,a.backend,a.precision,a.pci,a.repeats),indent=2,allow_nan=False))
+    p.add_argument('--output',type=Path,required=True);p.add_argument('--context',type=int,default=256);p.add_argument('--batch',type=int,default=128);p.add_argument('--gpu-layers',type=int);p.add_argument('--kv-on-cpu',action='store_true');p.add_argument('--kv-precision',choices=('f16','f32'),default='f16');a=p.parse_args()
+    try:print(json.dumps(benchmark(a.model_cache,a.bin,a.output,a.backend,a.precision,a.pci,a.repeats,{'context':a.context,'batch':a.batch,'gpu_layers':a.gpu_layers if a.gpu_layers is not None else 0 if a.backend=='cpu' else 999,'kv_precision':a.kv_precision,'kv_on_cpu':a.kv_on_cpu}),indent=2,allow_nan=False))
     except Blocked as exc:
         print(json.dumps({'status':'BLOCKED','reason':str(exc),'hardware_certification':'NOT_RUN'}));raise SystemExit(2)
     except (OSError,ValueError,LabError,subprocess.SubprocessError) as exc:p.exit(2,f'LLM benchmark: {exc}\n')

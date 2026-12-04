@@ -60,3 +60,15 @@ class MultiDevicePlanning(unittest.TestCase):
         self.assertEqual(choose(cards,job)['status'],'PLANNED')
         with self.assertRaises(ValueError):choose(cards+[cards[0]],job)
         job['data_path']='p2p';self.assertEqual(choose(cards,job)['status'],'BLOCKED')
+
+class WindowsRuntimeManager(unittest.TestCase):
+    def test_luid_binding_and_software_fallback_are_explicit(self):
+        from compute.runtime import windows_matrix
+        from test_phase6_windows import adapter
+        inventory={'schema':1,'status':'PASS','scope':'dxgi_read_only_inventory','hardware_certification':'NOT_RUN','adapters':[adapter()]}
+        report=windows_matrix(inventory,{'directml':'configured'},scope='live_read_only')
+        self.assertEqual(select(report,'directml',luid=adapter()['luid'],experimental=True)['luid'],adapter()['luid'])
+        self.assertEqual(select(report,'directml',luid=adapter()['luid'])['status'],'BLOCKED')
+        with self.assertRaises(ValueError):select(report,luid='00000000:00000000',allow_cpu=True)
+        inventory['adapters'][0]['software_adapter']=True
+        self.assertEqual(select(windows_matrix(inventory,{'directml':'configured'},scope='live_read_only'),'directml',experimental=True)['status'],'BLOCKED')

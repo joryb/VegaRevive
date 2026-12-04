@@ -19,12 +19,12 @@ from .trial import record, lock
 from validation import stock
 
 ROOT=Path(__file__).resolve().parents[1]
-KINDS={'hip-transfers','rccl'}
+KINDS={'hip-transfers','rccl','llama-vulkan'}
 IDS=re.compile(r'[a-zA-Z0-9_-]{1,48}')
 
 
 def validate(spec):
-    if not isinstance(spec,dict) or set(spec)-{'id','kind','devices','bytes','repeats','binary','sha256','library_dirs','memory_bytes','fixture_fault'}:
+    if not isinstance(spec,dict) or set(spec)-{'id','kind','devices','bytes','repeats','binary','sha256','library_dirs','memory_bytes','fixture_fault','model_cache','configuration'}:
         raise ValueError('unknown workload field')
     if not isinstance(spec.get('id'),str) or not IDS.fullmatch(spec['id']) or spec.get('kind') not in KINDS:
         raise ValueError('known workload and bounded unique job ID required')
@@ -36,6 +36,10 @@ def validate(spec):
                 or not isinstance(d['bdf'],str) or not re.fullmatch(r'[0-9a-f]{4}:[0-9a-f]{2}:[01][0-9a-f]\.[0-7]',d['bdf']) for d in selected)
             or len({d['bdf'] for d in selected})!=len(selected) or len({d['hip_index'] for d in selected})!=len(selected)):
         raise ValueError('one to four distinct device indices and PCI addresses required')
+    if spec['kind']=='llama-vulkan':
+        from inference.configuration import arguments
+        if len(selected)!=1 or not isinstance(spec.get('model_cache'),str):raise ValueError('one device and explicit locked model cache required')
+        arguments(spec.get('configuration',{}),gpu=True)
     if type(spec.get('memory_bytes')) is not int or spec['memory_bytes']<spec['bytes']*4:
         raise ValueError('explicit memory budget must cover at least four payload buffers per card')
     if spec.get('fixture_fault') not in (None,'incorrect','timeout','cleanup'):
@@ -129,11 +133,26 @@ class Queue:
         if binary.is_symlink() or not binary.is_file():raise ValueError('regular compiled collector required')
         with binary.open('rb') as handle:actual=file_digest(handle,'sha256').hexdigest()
         if actual!=spec['sha256']:raise ValueError('collector binary digest differs')
+        if spec['kind']=='llama-vulkan':
+            if binary.name!='llama-server':raise ValueError('registered LLM executable must be llama-server')
+            from inference.configuration import arguments
+            from validation.stock import numerical_result
+            command=[sys.executable,'-m','inference.benchmark',spec['model_cache'],'--bin',str(binary.resolve().parent),
+                     '--backend','vulkan','--pci',spec['devices'][0]['bdf'],'--output',str(work/'inference-output')]
+            config=spec.get('configuration',{})
+            for field in ('context','batch','gpu_layers','kv_precision'):
+                if field in config:command+=['--'+field.replace('_','-'),str(config[field])]
+            if config.get('kv_on_cpu'):command.append('--kv-on-cpu')
+            sampler,policy=monitor
+            result=supervise(command,180,sampler,policy,work,canceled=canceled)
+            if result['status']=='PASS' and not numerical_result('inference',result,spec['devices'][0]['bdf']):
+                result.update(status='FAIL',failure='LLM output did not reproduce device-bound golden tokens')
+            result['scope']='attended_gpu_inference';return result
         startup=__import__('subprocess').run([str(binary.resolve()),'--describe'],capture_output=True,timeout=10,check=True)
         description=json.loads(startup.stdout)
         expected={'hip-transfers':'hip-transfers','rccl':'rccl-numerical'}[spec['kind']]
         if description.get('collector')!=expected:raise ValueError('binary collector kind differs from registered job')
-        command=[sys.executable,'-m','hip.collectors',str(binary.resolve()),'--sha256',actual,
+        command=[sys.executable,'-m','hip.collectors','--inherit-supervision',str(binary.resolve()),'--sha256',actual,
                  '--bytes',str(spec['bytes']),'--repeats',str(spec['repeats']),'--output',str(work/'native-output')]
         for d in spec['devices']:command+=['--device',str(d['hip_index']),d['bdf']]
         for directory in spec['library_dirs']:command+=['--library-dir',directory]
@@ -142,19 +161,20 @@ class Queue:
         if result['status']=='PASS':validate_result(result['result'],[(d['hip_index'],d['bdf']) for d in spec['devices']])
         result['scope']='attended_gpu_collector';return result
 
-    def run(self,*,attended=False):
+    def run(self,*,attended=False,concurrency=4):
+        if type(concurrency) is not int or not 1<=concurrency<=8:raise ValueError("one to eight independent workers required")
         if not self.simulation and not attended:raise ValueError('physical dispatch requires an attending operator')
         with lock(self.directory/'dispatch-lock'):
             current=self.read()
             if any(r['status']=='RUNNING' for r in current['jobs'].values()):raise ControlError('interrupted queue requires explicit recovery')
             active={}
-            with ThreadPoolExecutor(max_workers=4) as pool:
+            with ThreadPoolExecutor(max_workers=concurrency) as pool:
                 while True:
                     queued=[r['spec'] for r in self.read()['jobs'].values() if r['status']=='QUEUED']
                     for spec in queued:
                         if (self.directory/('cancel-'+spec['id'])).exists():
                             self.mutate(lambda v,s=spec:v['jobs'][s['id']].update(status='CANCELED'));continue
-                        if len(active)>=4:break
+                        if len(active)>=concurrency:break
                         allocation=None
                         try:
                             cards,monitor=self.cards(spec)
@@ -198,13 +218,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('directory',type=Path);p.add_argument('--simulation',action='store_true');p.add_argument('--board',action='append',type=Path,default=[])
     sub=p.add_subparsers(dest='action',required=True)
     submit=sub.add_parser('submit');submit.add_argument('manifest',type=Path)
-    sub.add_parser('show');run=sub.add_parser('run');run.add_argument('--attended',action='store_true')
+    sub.add_parser('show');run=sub.add_parser('run');run.add_argument('--attended',action='store_true');run.add_argument('--concurrency',type=int,default=4)
     cancel=sub.add_parser('cancel');cancel.add_argument('job')
     recovery=sub.add_parser('recover');recovery.add_argument('--owned-processes-stopped',action='store_true',required=True)
     a=p.parse_args()
     try:
         q=Queue(a.directory,simulation=a.simulation,boards=a.board)
-        result=q.submit(stock.document(a.manifest)) if a.action=='submit' else q.read() if a.action=='show' else q.run(attended=a.attended) if a.action=='run' else q.cancel(a.job) if a.action=='cancel' else q.recover(confirmed_processes_stopped=a.owned_processes_stopped)
+        result=q.submit(stock.document(a.manifest)) if a.action=='submit' else q.read() if a.action=='show' else q.run(attended=a.attended,concurrency=a.concurrency) if a.action=='run' else q.cancel(a.job) if a.action=='cancel' else q.recover(confirmed_processes_stopped=a.owned_processes_stopped)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,ValueError,ControlError) as exc:p.exit(2,f'Compute queue: {exc}\n')
 

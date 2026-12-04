@@ -36,3 +36,31 @@ def reviewed_profile(fingerprint, name, evidence_path: Path):
             "settings": settings, "firmware_sha256": digest, "validation_status": "EXPERIMENTAL",
             "scope": "offline_only", "certification_claims": {stage: stages[stage] for stage in required},
             "evidence_sha256": hashlib.sha256(raw).hexdigest()}
+
+RESEARCH_TARGETS_W = (150,175,200,250,300)
+RUNTIME_PROFILES = ('Stock','Efficiency','Balanced','Performance','Custom')
+
+
+def runtime_preview(gpu, name='Stock', target_w=None):
+    """Draft only. Reported ranges and user JSON never grant live admission."""
+    if name not in RUNTIME_PROFILES:raise ValueError('unknown runtime profile')
+    if name=='Stock' and target_w is not None:raise ValueError('Stock does not request a power change')
+    if name!='Stock' and (type(target_w) is not int or target_w not in RESEARCH_TARGETS_W):
+        raise ValueError('explicit research target required; no arbitrary operating limit')
+    if name=='Stock':return {'profile':name,'status':'IMPLEMENTED_UNVERIFIED','settings':{},'hardware_write_authority':False,'action':'observe factory state'}
+    readings=[monitor for monitor in gpu.get('hwmon',{}).values() if 'power1_cap' in monitor]
+    from .sysfs import number
+    reasons=[];settings={}
+    if len(readings)!=1:reasons.append('one unambiguous power controller required')
+    else:
+        current,low,high=(number(readings[0].get(key)) for key in ('power1_cap','power1_cap_min','power1_cap_max'))
+        requested=target_w*1_000_000
+        if any(value is None for value in (current,low,high)) or not 0<low<=current<=high:
+            reasons.append('valid current and driver-reported power bounds required')
+        elif not low<=requested<=high:reasons.append('target outside reported limits')
+        elif requested>current:reasons.append('existing live adapter admits reviewed reductions only; power increases are not implemented')
+        else:settings={'power_cap_uW':requested,'original_power_cap_uW':current}
+    reasons.append('separate administrator-bound admission and completed Stock/thermal evidence required')
+    return {'profile':name,'research_target_W':target_w,'settings':settings,'status':'BLOCKED',
+            'reasons':reasons,'hardware_write_authority':False,'safety_limits':'driver-reported bounds are not independently verified safe limits',
+            'rollback':'existing control.trial journal and restoration checks remain mandatory'}

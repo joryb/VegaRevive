@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "architecture": "gfx900",
+  "source_manifest": "upstream-lock.json",
+  "capabilities": [
+    {
+      "capability": "native_hip_runtime",
+      "status": "PARTIAL",
+      "scope": "BUILD",
+      "evidence": "Existing gfx900 packages/collectors compile; physical dispatch is untested."
+    },
+    {
+      "capability": "pytorch_fp32_fp16",
+      "status": "PARTIAL",
+      "scope": "CPU",
+      "evidence": "Reference operators pass on CPU; native MI25 execution is NOT_RUN."
+    },
+    {
+      "capability": "native_bf16_fp8_nvfp4",
+      "status": "UNSUPPORTED",
+      "scope": "STATIC",
+      "evidence": "No native gfx900 instruction capability or model path is established."
+    },
+    {
+      "capability": "int8_convrot_loader",
+      "status": "BLOCKED",
+      "scope": "STATIC",
+      "evidence": "gfx1100 validation does not establish gfx900 compatibility; Triton/precision contracts remain unresolved."
+    },
+    {
+      "capability": "w6a8_loader",
+      "status": "BLOCKED",
+      "scope": "STATIC",
+      "evidence": "Checkpoint availability is not a usable gfx900 kernel implementation."
+    },
+    {
+      "capability": "generic_int8_fp32_dequantization",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "scope": "CPU",
+      "evidence": "Row-scaled primitive CPU reference passes; no H3 layout compatibility is claimed."
+    },
+    {
+      "capability": "attention_math_and_slicing",
+      "status": "PARTIAL",
+      "scope": "CPU",
+      "evidence": "Existing eager chunked attention references pass; model-specific execution and memory behavior are untested."
+    },
+    {
+      "capability": "triton_torch_compile",
+      "status": "BLOCKED",
+      "scope": "STATIC",
+      "evidence": "Prior gfx900 lowering restrictions persist; no architecture spoofing or validated fix."
+    },
+    {
+      "capability": "video_vae_fp16",
+      "status": "PARTIAL",
+      "scope": "STATIC",
+      "evidence": "Native upstream VAE and tiled paths identified; no MI25 output."
+    },
+    {
+      "capability": "audio_vae_fp32",
+      "status": "PARTIAL",
+      "scope": "STATIC",
+      "evidence": "Native joint-audio graph preserved; no MI25 output."
+    },
+    {
+      "capability": "model_layer_streaming",
+      "status": "NOT_RUN",
+      "scope": "STATIC",
+      "evidence": "Planner assumptions only; H3 streaming backend is not implemented."
+    },
+    {
+      "capability": "model_tensor_pipeline_parallelism",
+      "status": "NOT_RUN",
+      "scope": "STATIC",
+      "evidence": "Planning and independent jobs are not a model-parallel execution backend."
+    },
+    {
+      "capability": "comfyui_source_and_diagnostics",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "scope": "STATIC",
+      "evidence": "Pinned source staged and optional diagnostics node installed; full application environment remains unqualified."
+    },
+    {
+      "capability": "h3_end_to_end_video_audio",
+      "status": "BLOCKED",
+      "scope": "PHYSICAL_PENDING",
+      "evidence": "No physical run or generated H3 media exists."
+    },
+    {
+      "capability": "license_eligibility",
+      "status": "BLOCKED",
+      "scope": "STATIC",
+      "evidence": "Publisher community license restricts territories and use; independent eligibility review required."
+    }
+  ],
+  "physical_gpu_execution": "NOT_RUN"
+}

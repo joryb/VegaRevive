@@ -130,3 +130,23 @@ operator tests have separate evidence. None establishes physical GPU
 correctness or performance. Full native HIP llama.cpp, complete image/video
 application environments, checkpoint conversion and device model-sharding
 remain unfinished offline tasks. See the ledger before planning deployment.
+
+## Phase 7 developer preview
+
+The runtime manager, transactional environment manager, commissioning report and
+optional ComfyUI tooling integrate the earlier labs. GPU production activation
+and MiniMax H3 execution remain unqualified. No firmware cross-flash is required
+by the Stock compute qualification path.
+
+```sh
+bash scripts/verify-phase7.sh
+python3 -m compute.runtime discover
+./install.sh --plan
+python3 -m validation.commission discover
+python3 -m inference.comfy audit
+```
+
+[Phase7 report](docs/PHASE7_REPORT.md) · [Task ledger](docs/phase7-tasks.json) ·
+[Installer](docs/INSTALLER.md) · [Runtime selection](docs/RUNTIME_MANAGER.md) ·
+[Commissioning](docs/PHASE7_COMMISSIONING.md) · [ComfyUI](docs/COMFYUI_INTEGRATION.md) ·
+[MiniMax H3 constraints](docs/MINIMAX_H3_COMPATIBILITY.md).

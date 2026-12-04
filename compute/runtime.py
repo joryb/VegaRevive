@@ -8,6 +8,8 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import subprocess
+import sys
 
 from control.sysfs import inventory, number
 
@@ -73,22 +75,36 @@ def discover():
         else:
             libraries[name] = ctypes.util.find_library(library)
     nodes = list(Path('/dev/dri').glob('renderD*'))
-    return matrix(inventory(), libraries, kfd=os.access('/dev/kfd', os.R_OK|os.W_OK),
+    report=matrix(inventory(), libraries, kfd=os.access('/dev/kfd', os.R_OK|os.W_OK),
                   render=any(os.access(n, os.R_OK|os.W_OK) for n in nodes))
+    report['python_version']=platform.python_version()
+    try:report['amdgpu_module_version']=Path('/sys/module/amdgpu/version').read_text().strip()[:256]
+    except OSError:report['amdgpu_module_version']=None
+    report['package_versions']={}
+    if platform.system()=='Linux' and shutil.which('dpkg-query'):
+        try:
+            result=subprocess.run(['dpkg-query','-W','-f=${Package} ${Version}\\n','libvulkan1','ocl-icd-libopencl1','libamdhip64-5','libhsa-runtime64-1'],capture_output=True,timeout=2)
+            if len(result.stdout)<=8192:
+                report['package_versions']=dict(line.split(' ',1) for line in result.stdout.decode().splitlines() if ' ' in line)
+        except (OSError,subprocess.SubprocessError,UnicodeError):pass
+    report['version_evidence']='Package versions are observations; API versions and isolated runtime coverage require their native collectors.'
+    return report
 
 
-def select(report, requested='auto', *, bdf=None, allow_cpu=False, experimental=False, exclude=()):
+def select(report, requested='auto', *, bdf=None, luid=None, allow_cpu=False, experimental=False, exclude=()):
     if requested not in ('auto', *RUNTIMES) or type(allow_cpu) is not bool or type(experimental) is not bool:
         raise ValueError('explicit supported runtime and boolean policy required')
     if any(key.startswith('HSA_OVERRIDE_GFX_VERSION') for key in os.environ):
         raise ValueError('architecture spoofing is prohibited')
+    if luid is not None and (bdf is not None or not isinstance(luid,str) or not re.fullmatch(r'[0-9a-f]{8}:[0-9a-f]{8}',luid)):
+        raise ValueError('one exact DXGI LUID or PCI address is required')
     if bdf is not None and (not isinstance(bdf, str) or not BDF.fullmatch(bdf)):
         raise ValueError('canonical PCI selection required')
     if any(not isinstance(item, str) or not BDF.fullmatch(item) for item in exclude):
         raise ValueError('canonical PCI exclusions required')
     all_devices = report['devices']
-    selected = [d for d in all_devices if d['bdf'] == bdf] if bdf else all_devices
-    if bdf and len(selected) != 1: raise ValueError('requested device is absent or ambiguous')
+    selected = [d for d in all_devices if d['bdf'] == bdf] if bdf else [d for d in all_devices if d.get('luid')==luid] if luid else all_devices
+    if (bdf or luid) and len(selected) != 1: raise ValueError('requested device is absent or ambiguous')
     selected = [d for d in selected if d['bdf'] not in exclude]
     if bdf and not selected: raise ValueError('requested device is excluded')
     choices = []
@@ -98,12 +114,12 @@ def select(report, requested='auto', *, bdf=None, allow_cpu=False, experimental=
                 if requested not in ('auto', candidate['runtime']): continue
                 # JSON observations never confer production hardware admission.
                 if experimental and report.get('scope') == 'live_read_only' and candidate['status'] == 'IMPLEMENTED_UNVERIFIED':
-                    choices.append((RUNTIMES.index(candidate['runtime']), device['bdf'], candidate))
+                    choices.append((RUNTIMES.index(candidate['runtime']), device['bdf'] or 'dxgi:'+device['luid'], candidate))
     if choices:
         _, address, candidate = min(choices)
-        return {'status': 'IMPLEMENTED_UNVERIFIED', 'runtime': candidate['runtime'], 'bdf': address,
+        return {'status': 'IMPLEMENTED_UNVERIFIED', 'runtime': candidate['runtime'], 'bdf': None if address.startswith('dxgi:') else address, 'luid':address[5:] if address.startswith('dxgi:') else None,
                 'experimental': True, 'cpu_fallback': False, 'execution': 'NOT_RUN', 'hardware_certification': 'NOT_RUN'}
-    if allow_cpu and requested in ('auto', 'cpu') and bdf is None:
+    if allow_cpu and requested in ('auto', 'cpu') and bdf is None and luid is None:
         return {'status': 'VERIFIED', 'runtime': 'cpu', 'bdf': None, 'cpu_fallback': True,
                 'reason': 'explicitly authorized CPU reference path', 'execution': 'NOT_RUN', 'hardware_certification': 'NOT_RUN'}
     return {'status': 'BLOCKED', 'runtime': None,
@@ -111,16 +127,38 @@ def select(report, requested='auto', *, bdf=None, allow_cpu=False, experimental=
             'hardware_certification': 'NOT_RUN'}
 
 
+def windows_matrix(observation,libraries,*,scope='imported_observation'):
+    from windows.compute.report import validate
+    validate(observation,'inventory')
+    report=matrix({'devices':[]},libraries,system='Windows',scope=scope)
+    for adapter in observation['adapters']:
+        target=not adapter['software_adapter'] and adapter['vendor_id']==0x1002 and adapter['device_id'] in (0x6860,0x6861)
+        budget=adapter['local_memory']
+        free=max(0,budget['budget_bytes']-budget['current_usage_bytes']) if budget else None
+        report['devices'].append({'bdf':None,'luid':adapter['luid'],'fingerprint':None,'identity':adapter,
+            'architecture':'gfx900' if target else None,'architecture_evidence':'PCI_ID_INFERENCE' if target else 'UNKNOWN',
+            'vram_total_bytes':adapter['dedicated_vram_bytes'],'vram_free_bytes':free,
+            'runtimes':[{'runtime':name,'status':'IMPLEMENTED_UNVERIFIED' if target and name=='directml' and libraries.get(name) else 'BLOCKED',
+                        'library':libraries.get(name),'production_eligible':False,'execution':'NOT_RUN',
+                        'reason':'Exact LUID DirectML collector available; other API mappings require independent discovery.'} for name in RUNTIMES[:-1]]})
+    report['aggregate_vram_bytes']=sum(d['vram_total_bytes'] for d in report['devices'])
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('discover', 'select'), nargs='?', default='discover')
     parser.add_argument('--runtime', choices=('auto', *RUNTIMES), default='auto')
+    parser.add_argument('--luid'); parser.add_argument('--dxgi-binary',type=Path); parser.add_argument('--binary-sha256')
     parser.add_argument('--pci'); parser.add_argument('--exclude', action='append', default=[])
     parser.add_argument('--allow-cpu', action='store_true'); parser.add_argument('--experimental', action='store_true')
     args = parser.parse_args()
     try:
-        report = discover()
-        print(json.dumps(report if args.action == 'discover' else select(report, args.runtime, bdf=args.pci,
+        if args.dxgi_binary:
+            from windows.compute.onnx_add import inventory as dxgi
+            report = windows_matrix(dxgi(args.dxgi_binary,args.binary_sha256),{'directml':'native collector configured'},scope='live_read_only')
+        else:report = discover()
+        print(json.dumps(report if args.action == 'discover' else select(report, args.runtime, bdf=args.pci,luid=args.luid,
                          allow_cpu=args.allow_cpu, experimental=args.experimental, exclude=args.exclude), indent=2, allow_nan=False))
     except (ValueError, KeyError, OSError) as exc: parser.exit(2, f'Runtime discovery: {exc}\n')
 

@@ -161,3 +161,16 @@ passed, including isolated ONNX CPU provider execution. The experimental
 SDK archive and complete provenance are recorded in benchmarks/phase6/sdk.json.
 Packaging verification repaired omitted test and knowledge-graph inputs;
 raw ROM images and proprietary driver packages remain excluded.
+
+## Phase 7 and 7B
+
+Continued from3632b392f2950fb003d2077e238ee26504ac443c on phase-7 after a clean
+remote reconciliation and passing Phase6 baseline. Added runtime/capability
+selection, journaled isolated environments, eight-device offline planning,
+commissioning integration, allocated-buffer VRAM tests and optional ComfyUI
+source/workflow/model tooling. Repaired detached nested HIP supervision.
+A real Vulkan SDK generation and pinned ComfyUI source archive were staged
+outside Git. The CPU LLM configuration and generic INT8 dequantization references
+passed. Physical GPU qualification, native H3 execution and full model sharding
+remain unqualified. Final evidence and the persistent phase7 ledger distinguish
+all static, build, synthetic and CPU results from physical results.

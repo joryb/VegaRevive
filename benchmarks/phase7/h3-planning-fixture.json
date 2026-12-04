@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "BLOCKED",
+  "memory_estimate": "ESTIMATE_FITS",
+  "scope": "offline memory estimate; capacities are caller-supplied and unverified",
+  "model": "Comfy-Org/MiniMax-H3",
+  "model_commit": "4b53a35191437de05370da548e59aeabe2a5a09a",
+  "estimated": true,
+  "requested_frames": 39,
+  "effective_frames": 39,
+  "fps": 24,
+  "video_latent_frames": 12,
+  "audio_latent_steps": 65,
+  "estimated_tokens": 2573,
+  "estimated_attention_scores_bytes": 36886528,
+  "estimated_host_required_bytes": 69315069840,
+  "host_ram_bytes": 137438953472,
+  "checkpoint_download_bytes": 53924785072,
+  "model_files": [
+    {
+      "path": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "bytes": 20970379616,
+      "sha256": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a"
+    },
+    {
+      "path": "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "bytes": 27141342152,
+      "sha256": "bc2ced0fbea64757fa9acddccfc0b3f4819d1dcf1da6c124d690d368be283923"
+    },
+    {
+      "path": "vae/minimax_h3_video_vae_fp16.safetensors",
+      "bytes": 5207808496,
+      "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522"
+    },
+    {
+      "path": "vae/minimax_h3_audio_vae_fp32.safetensors",
+      "bytes": 605254808,
+      "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48"
+    }
+  ],
+  "devices": [
+    {
+      "bdf": "0000:01:00.0",
+      "free_bytes": 17179869184,
+      "link_width": 16,
+      "numa_node": 0,
+      "estimated_required_bytes": 9977211904,
+      "estimate_fits": true,
+      "estimated_dit_shard_bytes": 10485189808,
+      "estimated_component_peak_bytes": 6755986432,
+      "assumption": "equal layer partition and explicitly bounded device weight residency; streaming/sharding backend is NOT_IMPLEMENTED"
+    },
+    {
+      "bdf": "0000:02:00.0",
+      "free_bytes": 17179869184,
+      "link_width": 8,
+      "numa_node": 0,
+      "estimated_required_bytes": 9977211904,
+      "estimate_fits": true,
+      "estimated_dit_shard_bytes": 10485189808,
+      "estimated_component_peak_bytes": 6755986432,
+      "assumption": "equal layer partition and explicitly bounded device weight residency; streaming/sharding backend is NOT_IMPLEMENTED"
+    }
+  ],
+  "unified_vram": false,
+  "native_audio": "upstream joint AV path; NOT_RUN on gfx900",
+  "blockers": [
+    "No physical gfx900 PyTorch/ConvRot/attention/audio-VAE qualification exists.",
+    "Layer-sharding and bounded weight-streaming execution backends are not implemented.",
+    "Mixed BF16 conditioning and quantized kernel layouts require audited FP32/FP16 alternatives.",
+    "Model license eligibility requires independent operator review."
+  ],
+  "execution": "NOT_RUN",
+  "hardware_certification": "NOT_RUN"
+}

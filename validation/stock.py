@@ -28,9 +28,10 @@ from validation.qualify import capture_inventory, host_identity, validate_result
 
 STAGES = {
     'board': (), 'power_cooling': ('board',), 'backup': ('power_cooling',),
-    'pci': ('backup',), 'driver': ('pci',), 'hip': ('driver',),
+    'pci': ('backup',), 'driver': ('pci',), 'vram': ('driver',), 'hip': ('driver',),
     'vulkan': ('hip',), 'opencl': ('vulkan',), 'blas': ('opencl',), 'torch': ('blas',),
     'thermal_10s': ('torch',), 'thermal_60s': ('thermal_10s',), 'thermal_30m': ('thermal_60s',),
+    'inference': ('thermal_30m','vram'), 'transfers': ('thermal_30m','vram'),
     'thermal_2h': ('thermal_30m',), 'thermal_8h': ('thermal_2h',), 'thermal_24h': ('thermal_8h',),
 }
 DURATIONS = {'thermal_10s': 10, 'thermal_60s': 60, 'thermal_30m': 1800,
@@ -106,7 +107,7 @@ def load(directory):
             raise ControlError('stage evidence belongs to another live binding')
         if any(dep not in state['passed'] for dep in STAGES[key]):
             raise ControlError('qualified stage has a missing prerequisite')
-        if key in ('hip', 'vulkan', 'opencl', 'blas', 'torch', *DURATIONS):
+        if key in ('inference', 'transfers', 'vram', 'hip', 'vulkan', 'opencl', 'blas', 'torch', *DURATIONS):
             runs = result.get('runs')
             if not isinstance(runs, list) or not runs or len(runs) > 16:
                 raise ControlError('completed execution stage lacks its collector evidence')
@@ -260,6 +261,24 @@ def monitoring_intake(directory, state, policy_path, tach):
 
 def command_for(stage, state, args):
     bdf = state['binding']['bdf']
+    if stage == 'inference':
+        if args.llama_bin is None or args.model_cache is None:
+            raise ControlError('explicit pinned llama binary directory and cached tiny models required')
+        from uuid import uuid4
+        return [sys.executable,'-m','inference.benchmark',str(args.model_cache),'--bin',str(args.llama_bin),
+                '--backend','vulkan','--pci',bdf,'--output',str(args.directory/('llama-'+uuid4().hex))]
+    if stage == 'transfers':
+        if args.transfer_binary is None or not args.transfer_sha256 or args.hip_index is None or not args.library_dir:
+            raise ControlError('hash-bound transfer executable, isolated libraries and exact index required')
+        from uuid import uuid4
+        command=[sys.executable,'-m','hip.collectors','--inherit-supervision',str(args.transfer_binary),'--sha256',args.transfer_sha256,
+                 '--device',str(args.hip_index),bdf,'--output',str(args.directory/('transfers-'+uuid4().hex))]
+        for library in args.library_dir:command+=['--library-dir',str(library)]
+        return command
+    if stage == 'vram':
+        if args.hip_lab is None or args.hip_index is None or args.hip_index < 0 or args.vram_build is None:
+            raise ControlError('VRAM stage requires the pinned HIP lab, build directory and device index')
+        return [str(PROJECT / 'hip/run-vram.sh'),str(args.hip_lab),str(args.vram_build),str(args.hip_index),bdf,'67108864']
     if stage in DURATIONS:
         if args.hip_lab is None or args.hip_index is None or args.hip_index < 0 or args.stability_build is None:
             raise ControlError('native stability requires explicit HIP lab, build directory and device index')
@@ -292,6 +311,27 @@ def numerical_result(stage, report, bdf):
     value = report.get('result')
     if not isinstance(value, dict):
         return False
+    if stage == 'transfers':
+        from hip.collectors import validate_result as transfer_validation
+        selected=value.get('devices')
+        if not isinstance(selected,list) or len(selected)!=1 or selected[0].get('bdf')!=bdf:return False
+        try:transfer_validation(value,[(selected[0]['hip_index'],bdf)])
+        except (ValueError,KeyError,TypeError):return False
+        return True
+    if stage == 'inference':
+        import json
+        reference=json.loads((PROJECT/'inference/model-lock.json').read_text())
+        measurements=value.get('measurements')
+        return (value.get('status')=='PASS' and value.get('scope')=='GPU_NUMERICAL_PASS' and value.get('backend')=='vulkan' and
+                value.get('device',{}).get('bdf')==bdf and value.get('model',{}).get('sha256')==reference['model']['sha256'] and
+                value.get('hardware_certification')=='NOT_RUN' and isinstance(measurements,list) and len(measurements)>=3 and
+                all(isinstance(r,dict) and r.get('tokens')==reference['expected_tokens']['F32'] for r in measurements))
+    if stage == 'vram':
+        return (value.get('status') == 'PASS' and value.get('scope') == 'GPU_NUMERICAL_PASS' and
+                value.get('architecture') == 'gfx900' and value.get('bdf') == bdf and
+                value.get('allocated_bytes') == 67108864 and value.get('patterns') == 6 and
+                value.get('checked_words') == 67108864//4*6 and value.get('coverage') == 'allocated_buffer_only' and
+                value.get('full_hbm_integrity') == 'NOT_TESTED')
     if stage in DURATIONS:
         return (value.get('status') == 'PASS' and value.get('scope') == 'GPU_NUMERICAL_PASS' and
                 value.get('architecture') == 'gfx900' and value.get('bdf') == bdf and
@@ -322,7 +362,7 @@ def numerical_result(stage, report, bdf):
 
 def run_stage(directory, state, stage, args, canceled=lambda: False):
     require(state, stage)
-    if stage not in ('hip', 'vulkan', 'opencl', 'blas', 'torch', *DURATIONS):
+    if stage not in ('inference', 'transfers', 'vram', 'hip', 'vulkan', 'opencl', 'blas', 'torch', *DURATIONS):
         raise ControlError('only named correctness and progressive stability stages may execute')
     if not args.attended or os.geteuid() == 0:
         raise ControlError('an unprivileged attending operator is required for physical loads')
@@ -407,12 +447,16 @@ def main():
             sub.add_argument('--policy', type=Path, required=True)
             sub.add_argument('--tach', type=Path, required=True)
         elif name == 'run':
-            sub.add_argument('stage', choices=('hip', 'vulkan', 'opencl', 'blas', 'torch', *DURATIONS))
+            sub.add_argument('stage', choices=('inference', 'transfers', 'vram', 'hip', 'vulkan', 'opencl', 'blas', 'torch', *DURATIONS))
             sub.add_argument('--attended', action='store_true', required=True)
             sub.add_argument('--hip-index', type=int)
             sub.add_argument('--hip-lab', type=Path)
             sub.add_argument('--torch-lab', type=Path)
             sub.add_argument('--stability-build', type=Path)
+            sub.add_argument('--vram-build', type=Path)
+            sub.add_argument('--llama-bin', type=Path); sub.add_argument('--model-cache', type=Path)
+            sub.add_argument('--transfer-binary', type=Path); sub.add_argument('--transfer-sha256')
+            sub.add_argument('--library-dir',type=Path,action='append')
     dual = commands.add_parser('dual-plan')
     dual.add_argument('a', type=Path); dual.add_argument('b', type=Path)
     args = parser.parse_args()

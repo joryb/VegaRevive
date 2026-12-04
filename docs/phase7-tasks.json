@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "baseline_commit": "3632b392f2950fb003d2077e238ee26504ac443c",
+  "overall": "PARTIAL",
+  "physical_gpu_execution": "NOT_RUN",
+  "tasks": [
+    {
+      "id": "VR-P7-01",
+      "description": "Previous phase reconciliation",
+      "implementation_status": "VERIFIED",
+      "execution_status": "PASS",
+      "scope": "STATIC",
+      "dependencies": [],
+      "source_files": [
+        "docs/PHASE7_REPORT.md"
+      ],
+      "test_files": [
+        "scripts/verify-phase7.sh"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          1
+        ]
+      },
+      "remaining_work": [
+        "Earlier firmware unknowns and unfinished Phase6 AI tasks remain tracked."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-02",
+      "description": "Unified runtime inventory and explicit selection",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "compute/runtime.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_runtime.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          2
+        ]
+      },
+      "remaining_work": [
+        "Actual gfx900 runtime/dispatch coverage and Windows physical discovery require hardware."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-03",
+      "description": "Eight-device topology and independent placement",
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "validation/topology.py",
+        "inference/models.py",
+        "control/engine.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_runtime.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          3
+        ],
+        "7B": [
+          3
+        ]
+      },
+      "remaining_work": [
+        "Planning and independent jobs support8 cards; current native multi-device collectors remain limited to4.",
+        "Model tensor/pipeline sharding is not implemented."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-04",
+      "description": "Structured LLM options and managed Vulkan fixture jobs",
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "CPU",
+      "dependencies": [],
+      "source_files": [
+        "inference/configuration.py",
+        "inference/benchmark.py",
+        "control/engine.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_inference.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          4
+        ]
+      },
+      "remaining_work": [
+        "Native HIP llama and multi-device model execution remain unfinished.",
+        "GPU numerical and performance measurements are NOT_RUN."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-05",
+      "description": "Transactional isolated installer with rollback/recovery",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "sdk/manager.py",
+        "install.sh",
+        "uninstall.sh"
+      ],
+      "test_files": [
+        "tests/test_phase7_install.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          5
+        ]
+      },
+      "remaining_work": [
+        "Production activation is blocked without a qualified manifest.",
+        "ComfyUI complete dependency resolution is not yet a validated installation profile."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-06",
+      "description": "Unified dashboard read APIs and authenticated selection preview",
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "dashboard/__main__.py",
+        "dashboard/platform.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_dashboard.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          6
+        ],
+        "7B": [
+          8
+        ]
+      },
+      "remaining_work": [
+        "Physical web workload launch remains disabled.",
+        "Full graphical benchmark/model management remains partial."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-07",
+      "description": "Commissioning entry point and gated Stock load stages",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "validation/commission.py",
+        "validation/stock.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_commission.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          7
+        ],
+        "7B": [
+          7
+        ]
+      },
+      "remaining_work": [
+        "Actual board records, original dumps and monitored Stock execution are required."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-08",
+      "description": "Native bounded VRAM pattern collector",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "BUILD",
+      "dependencies": [],
+      "source_files": [
+        "hip/vram.cpp",
+        "hip/build-vram.sh",
+        "hip/run-vram.sh"
+      ],
+      "test_files": [
+        "tests/test_phase7_commission.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          7
+        ]
+      },
+      "remaining_work": [
+        "Allocated-buffer testing is not full16GiB HBM integrity qualification."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-09",
+      "description": "Runtime power-profile drafts and inherited admission",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "control/profiles.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_profiles.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          8
+        ]
+      },
+      "remaining_work": [
+        "150/175/200/250/300W are research targets. No new live control is authorized."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-10",
+      "description": "Supervision and failure regression coverage",
+      "implementation_status": "VERIFIED",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "hip/collectors.py",
+        "control/thermal.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_supervision.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          9
+        ]
+      },
+      "remaining_work": [
+        "Validate physical driver termination and recovery once hardware is installed."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7-11",
+      "description": "Developer preview packaging and CI",
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "STATIC",
+      "dependencies": [],
+      "source_files": [
+        "sdk/bundle.py",
+        ".github/workflows/phase6.yml"
+      ],
+      "test_files": [
+        "scripts/verify-phase7.sh",
+        "tests/test_phase6_sdk.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7": [
+          10
+        ]
+      },
+      "remaining_work": [
+        "Final package/stage and CI results are recorded after actual execution."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7B-01",
+      "description": "Pinned upstream source, licensing and architecture audit",
+      "implementation_status": "VERIFIED",
+      "execution_status": "PASS",
+      "scope": "STATIC",
+      "dependencies": [],
+      "source_files": [
+        "inference/comfy/upstream-lock.json",
+        "docs/MINIMAX_H3_COMPATIBILITY.md"
+      ],
+      "test_files": [
+        "tests/test_phase7_comfy.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7B": [
+          1,
+          2,
+          9,
+          10
+        ]
+      },
+      "remaining_work": [
+        "License eligibility and all GPU/model compatibility remain independently reviewed requirements."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7B-02",
+      "description": "H3 memory and host-RAM profiles",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "inference/comfy/planner.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_comfy.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7B": [
+          3,
+          4
+        ]
+      },
+      "remaining_work": [
+        "Estimates assume unimplemented layer streaming/sharding; memory fit never admits a model."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7B-03",
+      "description": "Optional source staging, diagnostics node and preserved native-audio workflow",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "STATIC",
+      "dependencies": [],
+      "source_files": [
+        "inference/comfy/source.py",
+        "inference/comfy/node.py",
+        "inference/comfy/workflows/minimax_h3_native.api.json"
+      ],
+      "test_files": [
+        "tests/test_phase7_comfy.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7B": [
+          5
+        ]
+      },
+      "remaining_work": [
+        "Complete pinned ComfyUI application environment and model operators are unqualified."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7B-04",
+      "description": "Generic INT8-row dequantization FP32 reference",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "CPU",
+      "dependencies": [],
+      "source_files": [
+        "compute/quantized.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_quantized.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7B": [
+          2,
+          4
+        ]
+      },
+      "remaining_work": [
+        "This is not a ConvRot, W6A8 or NVFP4 checkpoint loader, and claims no accelerated INT8 execution."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7B-05",
+      "description": "Bounded job observations and media-integrity validation",
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "inference/comfy/benchmark.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_comfy.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7B": [
+          6
+        ]
+      },
+      "remaining_work": [
+        "Full H3 generation and per-component/per-step timing instrumentation remain unimplemented/unmeasured."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    },
+    {
+      "id": "VR-P7B-06",
+      "description": "Explicit checkpoint acquisition with hash and budget enforcement",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "dependencies": [],
+      "source_files": [
+        "inference/comfy/models.py"
+      ],
+      "test_files": [
+        "tests/test_phase7_comfy.py"
+      ],
+      "evidence": [],
+      "requirements": {
+        "7B": [
+          8
+        ]
+      },
+      "remaining_work": [
+        "No model weights downloaded; available disk is below every full H3 profile."
+      ],
+      "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
+    }
+  ]
+}

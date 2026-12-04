@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 case "${1:-}" in
-    --plan|--check|--dry-run|--runtime|--rollback|--uninstall|--recover|--verify|--root|--experimental|--bundle|--yes)
+    --plan|--check|--dry-run|--runtime|--rollback|--uninstall|--recover|--verify|--root|--experimental|--bundle|--yes|--cache|--offline|--help)
         PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m sdk.manager "$@" ;;
     --stage-vulkan) exec "$root/inference/stage-vulkan-noble.sh" "${@:2}" ;;
     --stage-hip) PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m rocm.lab stage "${@:2}" ;;

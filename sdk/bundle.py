@@ -16,7 +16,7 @@ from rocm.lab import LabError, gfx900_elf, hash_file
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "SDK-MANIFEST.json"
-VERSION = "0.6.0-dev"
+VERSION = "0.7.0-dev"
 MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",

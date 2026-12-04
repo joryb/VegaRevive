@@ -7,13 +7,13 @@ from pathlib import Path
 import re
 
 from control.sysfs import PCI_ROOT, inventory, number
-from validation.qualify import capture_inventory
 from control.sysfs import device_at
 
 LINK = re.compile(r"([0-9]+(?:\.[0-9]+)?) GT/s(?: PCIe)?")
 
 
 def discover():
+    from validation.qualify import capture_inventory
     result = []
     for row in inventory()["devices"]:
         ident = row["identity"]

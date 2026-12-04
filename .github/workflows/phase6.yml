@@ -1,10 +1,10 @@
-name: VegaRevive Phase 6
+name: VegaRevive compute verification
 on:
   workflow_dispatch:
   push:
-    branches: [phase-6]
+    branches: [phase-6, phase-7]
   pull_request:
-    branches: [phase-6]
+    branches: [phase-6, phase-7]
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,8 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
-      - run: bash scripts/verify-phase6.sh
+      - run: |
+          if [ -f scripts/verify-phase7.sh ]; then bash scripts/verify-phase7.sh; else bash scripts/verify-phase6.sh; fi
       - name: Verify relocatable SDK staging
         run: |
           python3 -m sdk.bundle package "$RUNNER_TEMP/vegarevive-sdk.tar.gz"
@@ -25,7 +26,7 @@ jobs:
           python3 -m validation.stock --help
           python3 -m windows.compute.stage_onnx --help
           python3 -m control.engine --help
-          bash scripts/verify-phase6.sh
+          if [ -f scripts/verify-phase7.sh ]; then bash scripts/verify-phase7.sh; else bash scripts/verify-phase6.sh; fi
   windows-compute:
     runs-on: windows-latest
     timeout-minutes: 15
@@ -55,6 +56,15 @@ jobs:
         run: |
           & tests/windows-compute-smoke.ps1 -BuildDirectory "$env:RUNNER_TEMP/vr-win-compute"
           & tests/windows-telemetry-smoke.ps1
+      - name: Check portable Phase 7 runtime and model contracts
+        shell: pwsh
+        run: |
+          if (Test-Path tests/test_phase7_runtime.py) {
+            python -m unittest discover -s tests -p test_phase7_runtime.py -v
+            if ($LASTEXITCODE -ne 0) { throw 'Phase7 runtime contracts failed.' }
+            python -m unittest discover -s tests -p test_phase7_comfy.py -v
+            if ($LASTEXITCODE -ne 0) { throw 'Phase7 ComfyUI contracts failed.' }
+          }
       - name: Verify isolated ONNX CPU reference
         shell: pwsh
         run: |

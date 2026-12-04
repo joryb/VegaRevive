@@ -95,12 +95,24 @@ class Manager:
 
     def read(self):
         value=document(self.root/'state.json')
-        if value.get('schema')!=1 or not isinstance(value.get('active'),dict) or not isinstance(value.get('generations'),dict):
+        if not isinstance(value,dict) or value.get('schema')!=1 or not isinstance(value.get('active'),dict) or not isinstance(value.get('generations'),dict):
             raise ValueError('malformed installation journal')
         import re
+        if len(value['generations'])>128:raise ValueError('installation journal exceeds generation limit')
         for key,row in value['generations'].items():
-            if not re.fullmatch(r'(cpu|hip|vulkan)-[a-f0-9]{32}',key) or row.get('runtime') not in RUNTIMES or not key.startswith(row['runtime']+'-'):
+            if not isinstance(row,dict) or not re.fullmatch(r'(cpu|hip|vulkan)-[a-f0-9]{32}',key) or row.get('runtime') not in RUNTIMES or not key.startswith(row['runtime']+'-'):
                 raise ValueError('invalid generation identity')
+            if row.get('status') not in ('PENDING','FAILED','INTERRUPTED','STAGED_EXPERIMENTAL','UNINSTALLED','UNINSTALLED_WITH_PRESERVED_FILES'):
+                raise ValueError('unknown generation state')
+            if row.get('previous') is not None and (row['previous'] not in value['generations'] or value['generations'][row['previous']]['runtime']!=row['runtime'] or row['previous']==key):
+                raise ValueError('invalid rollback generation')
+            if 'worker_pid' in row and (type(row['worker_pid']) is not int or row['worker_pid']<1):raise ValueError('invalid worker identity')
+            if row['status']=='STAGED_EXPERIMENTAL':
+                if not isinstance(row.get('files'),dict) or not row['files']:raise ValueError('empty or invalid completed stage inventory')
+                for name,entry in row['files'].items():
+                    if not bundle.safe_name(name) or not isinstance(entry,dict):raise ValueError('invalid managed file record')
+                    if entry.get('kind')=='file' and not re.fullmatch('[a-f0-9]{64}',str(entry.get('sha256'))):raise ValueError('invalid file digest')
+                    if entry.get('kind') not in ('file','symlink'):raise ValueError('unknown payload file kind')
         for name,key in value['active'].items():
             if name not in RUNTIMES or key not in value['generations'] or value['generations'][key]['runtime']!=name or value['generations'][key]['status']!='STAGED_EXPERIMENTAL':
                 raise ValueError('active generation is not a completed isolated stage')
@@ -148,7 +160,7 @@ class Manager:
                     name=path.relative_to(self.payload(key)).as_posix()
                     if path.is_symlink():
                         target=os.readlink(path)
-                        if Path(target).is_absolute() or not path.resolve().is_relative_to(self.payload(key)) or not path.resolve().is_file():
+                        if Path(target).is_absolute() or not path.resolve().is_relative_to(self.payload(key)):
                             raise ValueError('staged symbolic link must resolve to a file inside this payload')
                         files[name]={'kind':'symlink','target':target}
                     elif path.is_file():files[name]={'kind':'file','sha256':digest(path)}
@@ -168,7 +180,7 @@ class Manager:
             name=p.relative_to(base).as_posix()
             if p.is_symlink():
                 target=os.readlink(p)
-                if Path(target).is_absolute() or not p.resolve().is_relative_to(base) or not p.resolve().is_file():
+                if Path(target).is_absolute() or not p.resolve().is_relative_to(base):
                     raise ValueError('invalid managed payload symlink')
                 actual[name]={'kind':'symlink','target':target}
             elif p.is_file():actual[name]={'kind':'file','sha256':digest(p)}
@@ -232,6 +244,7 @@ def main():
         actions.add_argument('--'+action,action='store_true')
     parser.add_argument('--runtime',choices=RUNTIMES,default='vulkan')
     parser.add_argument('--root',type=Path,default=Path.home()/'.local/share/vegarevive/environments')
+    parser.add_argument('--output',type=Path)
     parser.add_argument('--bundle',type=Path);parser.add_argument('--cache',type=Path)
     parser.add_argument('--experimental',action='store_true');parser.add_argument('--offline',action='store_true')
     parser.add_argument('--yes',action='store_true');args=parser.parse_args()
@@ -254,7 +267,11 @@ def main():
                 if proposal['status']!='PLANNED':raise ValueError('; '.join(proposal['reasons']))
                 args.root.parent.mkdir(parents=True,exist_ok=True)
                 result=Manager(args.root,create=True).install(args.runtime,archive=args.bundle,cache=args.cache,experimental=args.experimental,offline=args.offline)
-        print(json.dumps(result,indent=2))
+        text=json.dumps(result,indent=2)+'\n'
+        if args.output:
+            if args.output.is_symlink():raise ValueError('output must not be a symlink')
+            with args.output.open('x') as handle:handle.write(text)
+        print(text,end='')
     except (ValueError,KeyError,OSError,ControlError,RuntimeError,subprocess.SubprocessError) as exc:
         parser.exit(2,f'Environment manager: {exc}\n')
 

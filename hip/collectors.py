@@ -41,7 +41,8 @@ def validate_result(report, selected):
     return report
 
 
-def launch(binary, expected_sha256, library_dirs, selected, size, repeats, output, timeout=120):
+def launch(binary, expected_sha256, library_dirs, selected, size, repeats, output, timeout=120, *, inherit_supervision=False):
+    if type(inherit_supervision) is not bool:raise ValueError('explicit supervision mode required')
     if os.environ.get('HSA_OVERRIDE_GFX_VERSION') is not None:
         raise ValueError('architecture override must be unset')
     if (not isinstance(selected,list) or not 1<=len(selected)<=4
@@ -76,7 +77,7 @@ def launch(binary, expected_sha256, library_dirs, selected, size, repeats, outpu
     (output/'request.json').write_text(json.dumps(request,indent=2)+'\n')
     with (output/'stdout.json').open('xb') as stdout,(output/'runtime.log').open('xb') as stderr:
         limited=['/usr/bin/prlimit','--fsize=8388608:8388608',f'--cpu={timeout+5}:{timeout+5}','--',*command]
-        process=subprocess.Popen(limited,stdout=stdout,stderr=stderr,env=environment,start_new_session=True)
+        process=subprocess.Popen(limited,stdout=stdout,stderr=stderr,env=environment,start_new_session=not inherit_supervision)
         started=monotonic();failure=None
         try:
             while process.poll() is None:
@@ -87,10 +88,13 @@ def launch(binary, expected_sha256, library_dirs, selected, size, repeats, outpu
                 sleep(.05)
         finally:
             if process.poll() is None:
-                os.killpg(process.pid,signal.SIGTERM)
+                if inherit_supervision:process.terminate()
+                else:os.killpg(process.pid,signal.SIGTERM)
                 try:process.wait(timeout=3)
                 except subprocess.TimeoutExpired:
-                    os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=3)
+                    if inherit_supervision:process.kill()
+                    else:os.killpg(process.pid,signal.SIGKILL)
+                    process.wait(timeout=3)
     if failure or process.returncode:
         report={'status':'FAIL','reason':failure or f'collector exited {process.returncode}',
                 'hardware_certification':'NOT_RUN','cleanup':'owned process group terminated or exited; driver state requires inspection'}
@@ -106,6 +110,7 @@ def launch(binary, expected_sha256, library_dirs, selected, size, repeats, outpu
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--inherit-supervision',action='store_true',help=argparse.SUPPRESS)
     p.add_argument('binary',type=Path);p.add_argument('--sha256',required=True)
     p.add_argument('--library-dir',type=Path,action='append',required=True)
     p.add_argument('--device',action='append',nargs=2,metavar=('HIP_INDEX','PCI_BDF'),required=True)
@@ -113,7 +118,7 @@ def main():
     p.add_argument('--timeout',type=int,default=120);p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
     try:
-        report=launch(a.binary,a.sha256,a.library_dir,[(int(i),bdf) for i,bdf in a.device],a.bytes,a.repeats,a.output,a.timeout)
+        report=launch(a.binary,a.sha256,a.library_dir,[(int(i),bdf) for i,bdf in a.device],a.bytes,a.repeats,a.output,a.timeout,inherit_supervision=a.inherit_supervision)
         print(json.dumps(report,indent=2,allow_nan=False))
         if report['status']!='PASS':raise SystemExit(2 if report['status']=='BLOCKED' else 1)
     except (OSError,ValueError,TypeError,subprocess.SubprocessError) as exc:

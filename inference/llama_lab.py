@@ -108,7 +108,7 @@ def discover_vulkan(binary, bdf):
 
 
 @contextmanager
-def server_session(binary, model, logfile, work, device=None, observer=None):
+def server_session(binary, model, logfile, work, device=None, observer=None, configuration=None):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -119,6 +119,13 @@ def server_session(binary, model, logfile, work, device=None, observer=None):
             "--device", device["name"] if device else "none", "--gpu-layers", "999" if device else "0",
             "--ctx-size", "256", "--parallel", "1",
             "--threads", "1", "--threads-batch", "1"]
+    if configuration is not None:
+        from .configuration import arguments
+        configured=arguments(configuration,gpu=device is not None)
+        # Replace existing defaults rather than passing duplicate flags.
+        for flag in ("--gpu-layers","--ctx-size"):
+            index=argv.index(flag);del argv[index:index+2]
+        argv+=configured
     with logfile.open("xb") as log, subprocess.Popen(argv, cwd=work, env=env,
             stdout=log, stderr=subprocess.STDOUT) as server:
         try:

@@ -66,3 +66,14 @@ class Installer(unittest.TestCase):
         self.assertTrue(result['preserved_files']);self.assertEqual(outside.read_text(),'preserve')
 
 if __name__=='__main__':unittest.main()
+
+class InstallerLinks(unittest.TestCase):
+    def test_internal_library_and_documentation_links_are_hashed_without_following(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)/'manager';archive=Path(t)/'sdk.tar.gz';archive.write_bytes(b'fixture')
+            def stage(a,p):
+                p.mkdir();(p/'library').write_bytes(b'library');(p/'alias').symlink_to('library');(p/'optional-doc').symlink_to('missing-doc')
+            with patch('sdk.manager.host',return_value=HOST),patch('sdk.manager.bundle.verify',return_value={'artifacts':[]}),patch('sdk.manager.bundle.stage',side_effect=stage):
+                m=Manager(root,True);row=m.install('cpu',archive=archive,experimental=True)
+                self.assertEqual(m.verify(row['generation'])['status'],'PASS')
+                self.assertEqual(m.uninstall('cpu')['removed_files'],3)
