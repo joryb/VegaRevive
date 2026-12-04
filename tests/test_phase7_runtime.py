@@ -6,9 +6,12 @@ from compute.runtime import matrix, select
 
 
 def devices(count):
-    return {'devices':[{'identity':{'bdf':f'0000:{i+1:02x}:00.0','vendor':'0x1002','device':'0x6860','driver':'amdgpu'},
+    result= {'devices':[{'identity':{'bdf':f'0000:{i+1:02x}:00.0','vendor':'0x1002','device':'0x6860','driver':'amdgpu'},
                         'fingerprint':str(i)*64,'telemetry':{'mem_info_vram_total':str(16*1024**3),'mem_info_vram_used':str(i*1024**3),
                         'current_link_width':str([16,8,4][i%3]),'numa_node':'0'}} for i in range(count)]}
+    for row in result['devices']:
+        row['access']={'scope':'synthetic_fixture','bdf':row['identity']['bdf'],'identity':row['identity'].copy(),'status':'ACCESSIBLE','render':{'status':'PASS'},'kfd':{'status':'PASS'}}
+    return result
 
 class RuntimeManager(unittest.TestCase):
     def test_one_through_eight_independent_allocations(self):
@@ -40,7 +43,7 @@ class RuntimeManager(unittest.TestCase):
 
     def test_missing_permissions_memory_and_ambiguous_identity(self):
         observation=devices(1);observation['devices'][0]['telemetry']['mem_info_vram_used']='invalid'
-        report=matrix(observation,{'hip':'found'},system='Linux',render=True,kfd=False)
+        report=matrix(observation,{'hip':'found'},system='Linux',render=True,kfd=False,accessibility={observation['devices'][0]['identity']['bdf']:{**observation['devices'][0]['access'],'kfd':{'status':'BLOCKED'}}})
         self.assertIsNone(report['devices'][0]['vram_free_bytes'])
         self.assertEqual(select(report,'hip',experimental=True)['status'],'BLOCKED')
         observation['devices'].append(deepcopy(observation['devices'][0]))

@@ -203,11 +203,13 @@ class TestEvidence(unittest.TestCase):
         self.assertEqual(power_ladder(100, 82, 5, 8), [95, 90, 85])
 
     def test_placement_cannot_merge_or_double_book_devices(self):
-        devices = [{"identity": {"bdf": f"0000:0{i}:00.0"}, "fingerprint": FINGERPRINT,
+        devices = [{"identity": {"bdf": f"0000:0{i}:00.0"}, "fingerprint": str(i)*64,
                     "telemetry": {"mem_info_vram_total": "16", "mem_info_vram_used": "1", "numa_node": "0"}}
                    for i in (3,4)]
         jobs = [{"job": "too_big", "bytes": 20}, {"job": "a", "bytes": 10},
                 {"job": "b", "bytes": 10}, {"job": "c", "bytes": 1}]
+        for row in devices:
+            row["access"]={"scope":"synthetic_fixture","bdf":row["identity"]["bdf"],"identity":row["identity"].copy(),"status":"ACCESSIBLE","render":{"status":"PASS"}}
         result = assign(devices, jobs)
         self.assertEqual([x["status"] for x in result], ["BLOCKED", "PLANNED", "PLANNED", "BLOCKED"])
         self.assertNotEqual(result[1]["bdf"], result[2]["bdf"])
@@ -233,6 +235,7 @@ class TestEvidence(unittest.TestCase):
         with tempfile.TemporaryDirectory() as location:
             state = Path(location)
             job = [{"job": "alpha", "bytes": 3}]
+            gpu["access"]={"scope":"synthetic_fixture","bdf":BDF,"identity":gpu["identity"].copy(),"status":"ACCESSIBLE","render":{"status":"PASS"}}
             first = reserve(state, [gpu], job)
             self.assertEqual(first["jobs"][0]["fingerprint"], FINGERPRINT)
             second = reserve(state, [gpu], [{"job": "beta", "bytes": 3}])

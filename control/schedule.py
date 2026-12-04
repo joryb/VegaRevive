@@ -4,14 +4,19 @@ from .sysfs import BDF, number
 
 
 def assign(devices, requests, occupied=None):
+    from .access import accessible
     occupied = set(occupied or ())
     candidates = {}
+    identities=[g.get("fingerprint") for g in devices if g.get("fingerprint")]
+    duplicate={f for f in identities if identities.count(f)>1}
+    bdfs=[g["identity"]["bdf"] for g in devices]
+    if len(bdfs)!=len(set(bdfs)):raise ValueError("ambiguous duplicate device address")
     for gpu in devices:
         identity, metrics = gpu["identity"], gpu["telemetry"]
         bdf = identity["bdf"]
         total = number(metrics.get("mem_info_vram_total"))
         used = number(metrics.get("mem_info_vram_used"))
-        if (BDF.fullmatch(bdf) and gpu.get("fingerprint") and bdf not in occupied and
+        if (gpu.get("fingerprint") not in duplicate and accessible(gpu) and BDF.fullmatch(bdf) and gpu.get("fingerprint") and bdf not in occupied and
                 total is not None and used is not None and 0 <= used <= total):
             candidates[bdf] = (total - used, number(metrics.get("numa_node")))
     jobs = set()

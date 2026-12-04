@@ -129,7 +129,7 @@ class Device:
                 return {"node": name, "value_uW": value, "label": read(location / "power1_label")}
         return None
 
-    def snapshot(self):
+    def snapshot(self, include_access=True):
         observed = {}
         for name in ATTRIBUTES:
             node = self.path / name
@@ -152,7 +152,7 @@ class Device:
             range_error = None
         except ControlError as exc:
             ranges, range_error = {}, str(exc)
-        return {"identity": fields, "fingerprint": fingerprint, "interfaces": observed,
+        result = {"identity": fields, "fingerprint": fingerprint, "interfaces": observed,
                 "od_ranges": ranges, "od_range_error": range_error,
                 "dpm_levels": {name: dpm_levels(observed[f"pp_dpm_{name}"]["text"])
                                for name in ("sclk", "mclk", "socclk")},
@@ -160,6 +160,10 @@ class Device:
                 "hwmon_write_access": access,
                 "tuning": {"power_cap": "requires per-card limits and live guarded trial",
                            "clock_voltage_soc_fan_pp_table": "observation only in this release"}}
+        if include_access:
+            from .access import inspect_device
+            result['access'] = inspect_device(self.path.name, pci_root=self.path.parent)
+        return result
 
 
 def device_at(root, bdf):
@@ -174,5 +178,10 @@ def device_at(root, bdf):
 def inventory(root=PCI_ROOT):
     devices = [Device(p) for p in sorted(root.glob("*")) if BDF.fullmatch(p.name) and
                read(p / "vendor") == "0x1002" and (read(p / "class") or "").startswith("0x03")]
-    return {"schema_version": 1, "devices": [d.snapshot() for d in devices],
+    from .access import inspect_device, inspect_kfd
+    kfd = inspect_kfd()
+    observed = [d.snapshot(include_access=False) for d in devices]
+    for row in observed:
+        row['access'] = inspect_device(row['identity']['bdf'], pci_root=root, kfd=kfd)
+    return {"schema_version": 1, "devices": observed,
             "amdgpu_ppfeaturemask": read(Path("/sys/module/amdgpu/parameters/ppfeaturemask"))}

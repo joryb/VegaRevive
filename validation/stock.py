@@ -236,7 +236,8 @@ def driver_intake(directory, state):
     require(state, 'driver')
     device = selected_device(state)
     host, observed = host_identity(), capture_inventory(device)
-    if not host['kfd_read_write'] or not any(node['read_write'] for node in observed['render']):
+    from control.access import accessible
+    if not accessible(observed,hip=True):
         raise ControlError('unprivileged KFD and the selected device render node must be readable and writable')
     return update(directory, state, 'driver', {'status': 'PASS', 'scope': 'live_device_permissions',
                                              'host': host, 'device': observed})

@@ -77,7 +77,7 @@ def versions():
 def snapshot(device, software=None):
     device_report = device.snapshot()
     return {
-        "identity": device_report["identity"], "fingerprint": device_report["fingerprint"],
+        "access":device_report.get("access"),"identity": device_report["identity"], "fingerprint": device_report["fingerprint"],
         "resources": resource_ranges(read(device.path / "resource")),
         "sensors": device_report["hwmon"], "telemetry": device_report["telemetry"],
         "iommu_group": device.path.joinpath("iommu_group").resolve().name

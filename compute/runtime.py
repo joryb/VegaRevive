@@ -18,11 +18,14 @@ LIBRARIES = {'hip': 'amdhip64', 'vulkan': 'vulkan', 'opencl': 'OpenCL', 'directm
 BDF = re.compile(r'[0-9a-f]{4}:[0-9a-f]{2}:[01][0-9a-f]\.[0-7]')
 
 
-def matrix(observation, libraries, *, system=None, kfd=False, render=False, scope='live_read_only'):
+def matrix(observation, libraries, *, system=None, kfd=False, render=False, scope='live_read_only', accessibility=None):
     system = system or platform.system()
     if not isinstance(observation, dict) or not isinstance(observation.get('devices'), list):
         raise ValueError('device inventory required')
+    from control.access import accessible, matches
     rows = []; seen = set()
+    fingerprints = [g.get('fingerprint') for g in observation['devices'] if g.get('fingerprint')]
+    duplicates = {f for f in fingerprints if fingerprints.count(f)>1}
     for gpu in observation['devices']:
         identity = gpu['identity']; bdf = identity['bdf']
         if not BDF.fullmatch(bdf) or bdf in seen:
@@ -32,17 +35,24 @@ def matrix(observation, libraries, *, system=None, kfd=False, render=False, scop
         metrics = gpu.get('telemetry', {}); total = number(metrics.get('mem_info_vram_total')); used = number(metrics.get('mem_info_vram_used'))
         total = total if total is not None and total > 0 else None
         free = total-used if total is not None and used is not None and 0 <= used <= total else None
+        observed = (accessibility or {}).get(bdf,gpu.get('access',{}))
+        checked = {**gpu,'access':observed}
+        render_access = accessible(checked)
+        hip_access = accessible(checked,hip=True)
+        duplicate = gpu.get('fingerprint') in duplicates
+        state = 'UNSUPPORTED' if not target else 'FAILED' if duplicate or (observed and not matches(gpu,observed)) else 'ACCESSIBLE' if render_access else 'BLOCKED' if observed else 'DETECTED'
         runtime_rows = []
         for name in RUNTIMES[:-1]:
             reasons = []
+            if duplicate: reasons.append('duplicate physical device identity')
             if not target: reasons.append('device is outside the admitted Vega10 PCI identity set')
             if not libraries.get(name): reasons.append('runtime library not discovered')
             if name == 'hip':
                 if system != 'Linux': reasons.append('native gfx900 Windows HIP is not established')
                 if identity.get('driver') != 'amdgpu': reasons.append('AMDGPU driver not bound')
-                if not kfd or not render: reasons.append('KFD or render-node access unavailable')
+                if not hip_access: reasons.append('KFD or render-node access unavailable')
             if name == 'directml' and system != 'Windows': reasons.append('DirectML requires Windows')
-            if name in ('vulkan', 'opencl') and system == 'Linux' and not render:
+            if name in ('vulkan', 'opencl') and system == 'Linux' and not render_access:
                 reasons.append('render-node access unavailable')
             runtime_rows.append({'runtime': name, 'status': 'BLOCKED' if reasons else 'IMPLEMENTED_UNVERIFIED',
                                  'library': libraries.get(name), 'reasons': reasons,
@@ -56,12 +66,14 @@ def matrix(observation, libraries, *, system=None, kfd=False, render=False, scop
                      'runtime_architecture_confirmation': 'NOT_RUN', 'vram_total_bytes': total,
                      'vram_free_bytes': free, 'runtimes': runtime_rows,
                      'topology': {key: metrics.get(key) for key in ('numa_node', 'current_link_width', 'current_link_speed')},
+                     'device_state': state, 'access': observed, 'compute_validation': 'NOT_RUN',
                      'health': 'DRIVER_BOUND' if identity.get('driver') else 'DRIVER_UNAVAILABLE'})
     return {'schema': 1, 'scope': scope, 'os': system, 'kernel': platform.release(),
             'devices': rows, 'cpu': {'runtime': 'cpu', 'status': 'VERIFIED', 'production_eligible': True,
                                     'scope': 'Python reference execution only; no GPU acceleration', 'precision': ['float32']},
             'aggregate_vram_bytes': sum(row['vram_total_bytes'] or 0 for row in rows),
             'aggregate_vram_complete': all(row['vram_total_bytes'] is not None for row in rows),
+            'device_states':['DETECTED','ACCESSIBLE','RUNTIME_COMPATIBLE','COMPUTE_VALIDATED','BLOCKED','FAILED','UNSUPPORTED'],
             'unified_vram': False, 'hardware_certification': 'NOT_RUN',
             'observed_at': datetime.now(timezone.utc).isoformat()}
 
@@ -74,9 +86,7 @@ def discover():
             libraries[name] = str(candidate) if candidate.is_file() else None
         else:
             libraries[name] = ctypes.util.find_library(library)
-    nodes = list(Path('/dev/dri').glob('renderD*'))
-    report=matrix(inventory(), libraries, kfd=os.access('/dev/kfd', os.R_OK|os.W_OK),
-                  render=any(os.access(n, os.R_OK|os.W_OK) for n in nodes))
+    report=matrix(inventory(), libraries)
     report['python_version']=platform.python_version()
     try:report['amdgpu_module_version']=Path('/sys/module/amdgpu/version').read_text().strip()[:256]
     except OSError:report['amdgpu_module_version']=None

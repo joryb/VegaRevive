@@ -130,6 +130,8 @@ class SysfsSampler:
     def __call__(self):
         started = time.monotonic()
         observed = self.device.snapshot()
+        from .access import accessible
+        if not accessible(observed,hip=True):raise ControlError("selected device render/KFD binding or permissions became unavailable")
         fingerprint = self.device.fingerprint()
         power = self.device.power()
         temperatures = self.device.temperatures()

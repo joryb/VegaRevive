@@ -31,6 +31,7 @@ def discover():
                        "link_width": link_width, "link_speed_gtps": float(speed[1]) if speed else None,
                        "memory_bar_bytes": sum(bar["bytes"] for bar in current["resources"][:6]
                                                if bar["flags"] & 0x200 and bar["start"]),
+                       "access":row.get("access"),"identity":ident,
                        "free_vram_bytes": capacity - used if capacity is not None and used is not None
                                           and 0 <= used <= capacity else None})
     return result
@@ -70,6 +71,9 @@ def choose(devices, job):
         raise ValueError("canonical selected PCI addresses required")
     candidates = {}
     for gpu in devices:
+        if gpu.get('access') is not None:
+            from control.access import accessible
+            if not accessible(gpu):continue
         if gpu['bdf'] in exclude or (include and gpu['bdf'] not in include):
             continue
         free, width = gpu.get("free_vram_bytes"), gpu.get("link_width")

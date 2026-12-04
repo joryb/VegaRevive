@@ -93,6 +93,7 @@ class Queue:
     def cards(self,spec):
         if self.simulation:
             return [{'identity':{'bdf':d['bdf']},'fingerprint':'synthetic-'+d['bdf'],
+                     'access':{'bdf':d['bdf'],'status':'ACCESSIBLE','identity':{},'render':{'status':'PASS'},'kfd':{'status':'PASS'}},
                      'telemetry':{'mem_info_vram_total':str(16*1024**3),'mem_info_vram_used':'0','numa_node':'0'}} for d in spec['devices']],None
         if os.geteuid()==0:raise ControlError('run attended GPU workloads as an unprivileged operator')
         live={d['identity']['bdf']:d for d in inventory()['devices']};qualified={}
@@ -105,7 +106,9 @@ class Queue:
             if not isinstance(policy,dict):raise ControlError('qualified card has no monitoring policy')
             qualified[bdf]=(SysfsSampler(device,policy['tach'],KernelFaultMonitor(bdf)),
                              ThermalPolicy.from_document(policy['document'],state['board'],device.fingerprint()))
+        from .access import accessible
         chosen=[d['bdf'] for d in spec['devices']]
+        if any(bdf not in live or not accessible(live[bdf],hip=spec['kind']!='llama-vulkan') for bdf in chosen):raise ControlError('selected card lacks its own live render/KFD access')
         if set(chosen)-qualified.keys() or set(chosen)-live.keys():raise ControlError('selected device unavailable or not independently qualified')
         monitors=[qualified[bdf] for bdf in chosen]
         class Combined:
