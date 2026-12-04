@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "id": "pro-server-17q4",
+      "download_url": "https://drivers.amd.com/drivers/firepro/windows-server-2016-radeon-pro-software-17.q4-oct25.exe",
+      "package_sha256": "55520d75c800254b28b0b560fb2ec39d4261cb2dc828b647f94a085fe48ae075",
+      "bytes": 601874312,
+      "publisher_os": "Windows Server 2016",
+      "windows11_validation": "NOT_RUN",
+      "redistribution": "NOT_APPROVED"
+    }
+  ]
+}

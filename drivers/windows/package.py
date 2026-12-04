@@ -28,7 +28,7 @@ def safe_member(name):
 
 
 @contextmanager
-def extracted(source, extractor=None):
+def extracted(source, extractor=None, *, models_only=False):
     if source.is_symlink():
         raise ValueError("driver input must not be a symbolic link")
     if source.is_dir():
@@ -50,6 +50,8 @@ def extracted(source, extractor=None):
                     if total > MAX_TOTAL or len(names) > MAX_FILES:
                         raise ValueError("archive extraction budget exceeded")
                 for item in archive.infolist():
+                    if models_only and not item.is_dir() and Path(item.filename).suffix.lower() not in (".inf", ".cat"):
+                        continue
                     target = root / safe_member(item.filename)
                     if item.is_dir():
                         target.mkdir(parents=True, exist_ok=True)
@@ -79,13 +81,21 @@ def extracted(source, extractor=None):
                 if name.casefold() in seen or props.get("Symbolic Link") or props.get("Hard Link"):
                     raise ValueError("duplicate or linked external archive member")
                 seen.add(name.casefold())
-                total += int(props.get("Size", "0"))
+                size = props.get("Size", "0")
+                if size == "":
+                    if not models_only or Path(name).suffix.lower() in (".inf", ".cat"):
+                        raise ValueError("required archive member has unknown size")
+                    # Legacy SFX archives can omit sizes for unrelated DL_ files.
+                    # Those members are never extracted in models-only mode.
+                    size = "0"
+                total += int(size)
             if len(seen) > MAX_FILES or total > MAX_TOTAL:
                 raise ValueError("external archive exceeds extraction budget")
             # Extract selected driver-analysis members only. Never run the installer.
+            patterns = (["*.inf", "*.cat"] if models_only else
+                        ["*.inf", "*.cat", "*.sys", "*.dll", "*.bin", "*.rom", "*.fw", "*license*", "*eula*"])
             command = [str(extractor), "x", "-y", "-bd", "-mmt=1", f"-o{root}", str(source.resolve()),
-                       "-ir!*.inf", "-ir!*.cat", "-ir!*.sys", "-ir!*.dll", "-ir!*.bin",
-                       "-ir!*.rom", "-ir!*.fw", "-ir!*license*", "-ir!*eula*"]
+                       *("-ir!" + pattern for pattern in patterns)]
             log = root / "extraction.log"
             with log.open("wb") as f:
                 proc = subprocess.Popen(command, stdout=f, stderr=subprocess.STDOUT)

@@ -1,0 +1,58 @@
+name: VegaRevive Phase 6
+on:
+  push:
+    branches: [phase-6]
+  pull_request:
+    branches: [phase-6]
+permissions:
+  contents: read
+jobs:
+  linux-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - run: bash scripts/verify-phase5.sh
+      - run: bash scripts/verify-phase5b.sh
+      - run: python3 -m unittest discover -s tests -p 'test_phase6*.py' -v
+  windows-compute:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Build native DXGI D3D12 and DirectML collectors
+        shell: pwsh
+        run: |
+          & windows/build-compute.ps1 -OutputDirectory "$env:RUNNER_TEMP/vr-win-compute"
+      - name: Enumerate adapters and run explicit software references
+        shell: pwsh
+        run: |
+          $build = Get-Content "$env:RUNNER_TEMP/vr-win-compute/build.json" -Raw | ConvertFrom-Json
+          & windows/run-compute.ps1 -Executable $build.executable -ExpectedSha256 $build.executable_sha256 -Probe inventory -OutputPath "$env:RUNNER_TEMP/vr-win-compute/dxgi.json"
+          & windows/run-compute.ps1 -Executable $build.executable -ExpectedSha256 $build.executable_sha256 -Probe d3d12 -SoftwareFixture -OutputPath "$env:RUNNER_TEMP/vr-win-compute/d3d12.json"
+          & windows/run-compute.ps1 -Executable $build.executable -ExpectedSha256 $build.executable_sha256 -Probe directml -SoftwareFixture -OutputPath "$env:RUNNER_TEMP/vr-win-compute/directml.json"
+      - name: Verify original historical catalog and INF under kernel policy
+        shell: pwsh
+        run: |
+          $record = (Get-Content drivers/windows/historical-lock.json -Raw | ConvertFrom-Json).packages | Where-Object id -eq 'pro-server-17q4'
+          $archive = "$env:RUNNER_TEMP/pro-server-17q4.exe"
+          Invoke-WebRequest -Uri $record.download_url -Headers @{Referer='https://www.amd.com/'} -OutFile $archive -TimeoutSec 240
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $record.package_sha256) { throw 'Original package digest differs.' }
+          $directory = "$env:RUNNER_TEMP/driver-models"
+          & 'C:/Program Files/7-Zip/7z.exe' x -y "-o$directory" $archive '-ir!*.inf' '-ir!*.cat'
+          if ($LASTEXITCODE -ne 0) { throw 'Driver metadata extraction failed.' }
+          $signTool = Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/signtool.exe' | Sort-Object FullName | Select-Object -Last 1
+          if (-not $signTool) { throw 'Windows SDK SignTool unavailable.' }
+          & windows/catalog-verify.ps1 -InfPath "$directory/Packages/Drivers/Display/WT6A_INF/C0319369.inf" -CatalogPath "$directory/Packages/Drivers/Display/WT6A_INF/C0319369.cat" -SignTool $signTool.FullName -OutputPath "$env:RUNNER_TEMP/vr-win-compute/catalog.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-compute-evidence
+          path: |
+            ${{ runner.temp }}/vr-win-compute/*.json
+            ${{ runner.temp }}/vr-win-compute/compile.log
+          if-no-files-found: warn
