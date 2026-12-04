@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "phase": 8,
+  "overall": "PARTIAL",
+  "offline_implementation": "PARTIAL",
+  "mandatory_per_device_regression": "PASS",
+  "sdk_version": "0.8.0-dev",
+  "physical_gpu_execution": "NOT_RUN",
+  "multi_gpu_execution": "NOT_RUN",
+  "h3_model_execution": "BLOCKED",
+  "alternative_video_execution": "NOT_RUN",
+  "firmware_changes": "NOT_RUN",
+  "runtime_tuning": "NOT_RUN",
+  "host_driver_changes": false,
+  "model_weights_acquired": false,
+  "hardware_certification": "NOT_RUN",
+  "remaining_offline_work": [
+    "Full ComfyUI deployment replay",
+    "Native HIP llama development package",
+    "Complete checkpoint/model partition integration",
+    "Multi-Vulkan per-device utilization proof",
+    "Async/P2P/RCCL pipeline transport integration",
+    "Video model qualification and stage-level transfer/attention instrumentation"
+  ],
+  "remaining_physical_work": "Original-firmware commissioning independently for every MI25 before concurrent workloads"
+}

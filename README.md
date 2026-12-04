@@ -1,15 +1,16 @@
 # VegaRevive
 
 VegaRevive develops a native Vega 10 compute stack and firmware research
-tools for the AMD Instinct MI25. Phase 6 adds native HIP transfer/RCCL
-collectors, Windows DXGI/D3D12/DirectML collectors, attended Stock firmware
-qualification, thermal supervision and managed benchmark jobs. The SDK is
-`0.6.0-dev`, experimental. Two physical cards are available; their target
+tools for the AMD Instinct MI25. Phase 8 fixes per-device DRM accessibility,
+adds native gfx900 compute primitives, pinned optional ComfyUI environments,
+explicit H3 operator adapters and distributed memory/inference preparation.
+Stock commissioning, thermal supervision and Windows collectors are retained.
+The SDK is `0.8.0-dev`, experimental. Two physical cards are available; their target
 workstation is still being assembled. MI25 execution, Windows driver
 initialization and hardware certification remain unqualified.
 
 ```sh
-bash scripts/verify-phase6.sh
+bash scripts/verify-phase8.sh
 python3 -m validation.hardware discover
 python3 -m control list
 python3 -m dashboard
@@ -20,6 +21,26 @@ artifacts report a skip. See the [Phase 3 task ledger](docs/phase3-tasks.json),
 [Phase 2 baseline coverage](docs/phase2-coverage.json),
 [native build instructions](docs/COMPUTE_COMPATIBILITY.md) and
 [attended first-boot runbook](docs/FIRST_BOOT_RUNBOOK.md).
+The [Phase 8 report](docs/PHASE8_REPORT.md), [task ledger](docs/phase8-tasks.json)
+and [independent QA handoff](docs/PHASE8_QA.md) distinguish CPU/source/build
+evidence from unexecuted physical GPU qualification. Three MI25s have distributed
+48GB nominal memory; individual allocations must fit on their selected cards.
+
+Optional application staging uses the existing isolated TheRock base. It neither
+replaces host drivers nor downloads models:
+
+```sh
+python3 -m inference.comfy.environment plan --profile headless-api --cache CACHE
+python3 -m inference.comfy.environment fetch --profile headless-api --cache CACHE
+python3 -m inference.comfy.environment stage --profile headless-api --cache CACHE \
+    --base THEROCK_ENV --destination NEW_COMFY_ENV
+python3 -m inference.comfy.environment verify NEW_COMFY_ENV
+python3 -m inference.comfy.environment remove NEW_COMFY_ENV
+```
+
+The headless profile excludes sample workflow media, embedded docs and frontend
+assets. ComfyUI startup and a weight-free image workflow passed on CPU; complete
+GPU model generation, H3 authorization and model sharding remain unqualified.
 
 ```sh
 cd VegaRevive

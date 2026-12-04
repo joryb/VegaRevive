@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_SOFTWARE_VERIFICATION",
+  "base_commit": "f289bdc755f27ce7b18614377e1ad403a87d591c",
+  "tested_working_tree": "adds component observer, access CLI and Phase8 QA/ledger; committed in the next source commit",
+  "full_suite": {
+    "tests": 220,
+    "skipped": 12
+  },
+  "phase8_subset": {
+    "tests": 22,
+    "skipped": 5
+  },
+  "optional_cpu_torch": {
+    "tests": 18,
+    "skipped": 0,
+    "scope": "CPU_REFERENCE",
+    "log_sha256": "79494ebf5fb7bb2c4503d3b8da1160cc937b474ed9fa03b9179a31089206c85b"
+  },
+  "prior_phase_verification": "PASS, including deterministic firmware replays and overlapping historical subsets",
+  "log_sha256": "89c76dee6d1b970c9f0dfc6c1edc5e75173436ca92495d81e4c73a2507ad01a4",
+  "physical_gpu_execution": "NOT_RUN",
+  "skips": "System Python lacks Torch: seven prior CPU execution tests plus five Phase8 Torch execution tests. All corresponding operator paths were exercised separately in the isolated CPU candidate; no physical GPU tests passed.",
+  "resource_configuration": "TMPDIR=/srv/host/apps/rea/vegarevive-phase8/tmp; UPP source and PowerShell reuse existing external caches",
+  "upstream_comparison": {
+    "tests": 15,
+    "values": 5261,
+    "scope": "CPU_REFERENCE",
+    "status": "PASS"
+  },
+  "comfy_workflow": {
+    "pixels_checked": 4096,
+    "scope": "CPU_WORKFLOW_EXECUTION",
+    "status": "PASS"
+  }
+}

@@ -1,5 +1,20 @@
 # Changelog
 
+## Phase 8 — SDK 0.8.0-dev
+
+- Bound every Linux compute device to its own DRM render node, character-device
+  identity, permissions and separate KFD observation. Rejected inaccessible and
+  duplicated devices in runtime selection, scheduling and collectors.
+- Added reusable gfx900 LDS-tiled FP32/FP16-input GEMM, FP32 reduction,
+  normalization, softmax, SiLU and signed INT8 dequantization primitives.
+- Added per-device memory accounting, guarded tensor pipeline/output-row
+  partitioning and explicit host-staged transfers, with CPU reference coverage.
+- Staged pinned headless ComfyUI dependencies and ran an exact-pixel CPU API
+  workflow. Added independently verified H3 VAE padding and ConvRot operators.
+- Added explicit multi-Vulkan layer split options and repaired portable LLM
+  imports without bypassing POSIX build locks.
+- Preserved physical qualification, firmware recovery and production gates.
+
 ## Phase 3
 
 - Reconstructed the MI25 SMC DPM 3.1 candidates and verified their sizes

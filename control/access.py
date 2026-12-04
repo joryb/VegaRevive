@@ -86,3 +86,17 @@ def accessible(gpu, *, hip=False):
     return (matches(gpu,observed) and observed.get('status')=='ACCESSIBLE' and
             observed.get('render',{}).get('status')=='PASS' and
             (not hip or observed.get('kfd',{}).get('status')=='PASS'))
+
+
+def main():
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('bdf');parser.add_argument('--hip',action='store_true',help='also require independently accessible KFD')
+    args=parser.parse_args();observed=inspect_device(args.bdf)
+    passed=observed['status']=='ACCESSIBLE' and (not args.hip or observed['kfd']['status']=='PASS')
+    print(json.dumps({'status':'PASS' if passed else 'BLOCKED','scope':'READ_ONLY_CHARACTER_DEVICE_ACCESS',
+                      'gpu_execution':'NOT_RUN','require_kfd':args.hip,'device':observed},indent=2))
+    if not passed:raise SystemExit(2)
+
+
+if __name__=='__main__':main()

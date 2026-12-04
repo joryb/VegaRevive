@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "baseline_commit": "07a68c6f38bcad77af11d8d4fb46c78b119a54be",
+  "overall": "PARTIAL",
+  "physical_gpu_execution": "NOT_RUN",
+  "tasks": [
+    {
+      "id": "VR-P8-01",
+      "description": "Reconcile Phase7 source, remote and SDK integrity",
+      "dependencies": [],
+      "implementation_status": "VERIFIED",
+      "execution_status": "PASS",
+      "scope": "STATIC",
+      "source_files": [
+        "sdk/bundle.py"
+      ],
+      "test_files": [
+        "scripts/verify-phase7.sh"
+      ],
+      "evidence": [
+        "benchmarks/phase7/sdk.json"
+      ],
+      "acceptance_criteria": [
+        "Previous history and deterministic reports preserved; original SDK digest independently checked"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "No physical qualification implied"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-02",
+      "description": "Independent per-device DRM/KFD access and scheduler admission",
+      "dependencies": [
+        "VR-P8-01"
+      ],
+      "implementation_status": "VERIFIED",
+      "execution_status": "PASS",
+      "scope": "SYNTHETIC",
+      "source_files": [
+        "control/access.py",
+        "compute/runtime.py",
+        "control/schedule.py",
+        "control/engine.py"
+      ],
+      "test_files": [
+        "tests/test_phase8_access.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/verification.json"
+      ],
+      "acceptance_criteria": [
+        "All seven per-device regression fixtures pass; no global permission can admit another GPU"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "Real MI25 character devices and restarts NOT_RUN"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-03",
+      "description": "Native runtime manifests and modern development dependencies",
+      "dependencies": [
+        "VR-P8-02"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "STATIC",
+      "source_files": [
+        "rocm/therock-torch-eager-lock.json",
+        "inference/comfy/environment-lock.json"
+      ],
+      "test_files": [
+        "tests/test_phase8_environment.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/environment.json"
+      ],
+      "acceptance_criteria": [
+        "Exact versions, sizes, origins and digests retained; no architecture spoofing"
+      ],
+      "implementation_commit": "250338310439b7a4ed1877cfb0ae324190b93fe9",
+      "remaining_blockers": [
+        "Modern devel wheel acquisition blocked by disk reserve; GPU runtime execution NOT_RUN"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-04",
+      "description": "Reusable gfx900 compute primitives and ISA inspection",
+      "dependencies": [
+        "VR-P8-03"
+      ],
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "BUILD",
+      "source_files": [
+        "kernels/gfx900_ops.cpp",
+        "kernels/vega_compute.hpp",
+        "compute/kernel_reference.py"
+      ],
+      "test_files": [
+        "tests/test_phase8_compute.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/kernels-build.json"
+      ],
+      "acceptance_criteria": [
+        "Native gfx900 compile and ISA checks pass; all new kernels have on-card scalar references"
+      ],
+      "implementation_commit": "d35fd715bd81fab0fa37c170910dc63b639050b9",
+      "remaining_blockers": [
+        "Every GPU kernel correctness and performance measurement NOT_RUN"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-05",
+      "description": "Pinned isolated PyTorch/ComfyUI staging and reversible removal",
+      "dependencies": [
+        "VR-P8-03"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "CPU",
+      "source_files": [
+        "inference/comfy/environment.py",
+        "inference/comfy/environment-lock.json",
+        "inference/comfy/smoke.py"
+      ],
+      "test_files": [
+        "tests/test_phase8_environment.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/environment.json",
+        "benchmarks/phase8/comfy-cpu.json"
+      ],
+      "acceptance_criteria": [
+        "Actual synthetic-wheel install/verify/remove and real headless CPU workflow pass"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "Full real locked stage and UI assets blocked by storage; base integrity remains separate"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-06",
+      "description": "H3 ConvRot and model-specific VAE operator semantics",
+      "dependencies": [
+        "VR-P8-05"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "CPU",
+      "source_files": [
+        "compute/convrot.py",
+        "compute/h3_operators.py",
+        "inference/comfy/operator_probe.py"
+      ],
+      "test_files": [
+        "tests/test_phase8_compute.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/upstream-operators-cpu.json"
+      ],
+      "acceptance_criteria": [
+        "15 pinned upstream CPU comparisons across5261 generated values pass; chunk causality preserved"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "Restricted deployment eligibility, model loading/sharding, GPU execution and full video/audio NOT_RUN"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-07",
+      "description": "Select an alternative permissively licensed video checkpoint",
+      "dependencies": [
+        "VR-P8-05"
+      ],
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "STATIC",
+      "source_files": [
+        "inference/comfy/video-alternatives-lock.json"
+      ],
+      "test_files": [
+        "tests/test_phase7_comfy.py"
+      ],
+      "evidence": [
+        "inference/comfy/video-alternatives-lock.json"
+      ],
+      "acceptance_criteria": [
+        "Pin model metadata/config/license evidence; choose CogVideoX2b FP16 candidate"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "No weights acquired; actual memory, host requirements and model output qualification NOT_RUN"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-08",
+      "description": "Per-device memory placement and tensor pipeline execution",
+      "dependencies": [
+        "VR-P8-02"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "CPU",
+      "source_files": [
+        "compute/placement.py",
+        "compute/pipeline.py"
+      ],
+      "test_files": [
+        "tests/test_phase8_compute.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/verification.json"
+      ],
+      "acceptance_criteria": [
+        "Reject oversized, inaccessible and duplicate devices; CPU pipeline and1-4 logical row partitions match references"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "Physical host-staged transport, async/P2P/RCCL integration and complete model partitioning NOT_RUN"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-09",
+      "description": "Explicit multi-Vulkan LLM options and CPU golden completions",
+      "dependencies": [
+        "VR-P8-02"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "PASS",
+      "scope": "CPU",
+      "source_files": [
+        "inference/configuration.py",
+        "inference/llama_lab.py",
+        "inference/benchmark.py"
+      ],
+      "test_files": [
+        "tests/test_phase8_llama.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/llama-cpu.json"
+      ],
+      "acceptance_criteria": [
+        "Exact BDF mapping and matching positive split weights; no row/tensor mode or CPU fallback admitted as GPU"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "HIP build dependencies and multi-GPU utilization evidence missing; managed LLM queue remains single-device"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-10",
+      "description": "Preserve and prepare attended original-firmware commissioning",
+      "dependencies": [
+        "VR-P8-02",
+        "VR-P8-04"
+      ],
+      "implementation_status": "BLOCKED",
+      "execution_status": "NOT_RUN",
+      "scope": "PHYSICAL_PENDING",
+      "source_files": [
+        "validation/stock.py",
+        "validation/commission.py",
+        "control/thermal.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_qualification.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Independently obtain three matching SPI reads and pass every Stock prerequisite for each card"
+      ],
+      "implementation_commit": "9d78867929de608c31b02944f79db3c20bd42a52",
+      "remaining_blockers": [
+        "Workstation not operational; no MI25 driver, cooling or numerical execution evidence"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "NOT_RUN"
+    },
+    {
+      "id": "VR-P8-11",
+      "description": "Power and thermal characterization",
+      "dependencies": [
+        "VR-P8-10"
+      ],
+      "implementation_status": "BLOCKED",
+      "execution_status": "NOT_RUN",
+      "scope": "PHYSICAL_PENDING",
+      "source_files": [
+        "control/thermal.py",
+        "control/trial.py"
+      ],
+      "test_files": [
+        "tests/test_phase3_runtime.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Board-specific reviewed envelopes and monitored rollback precede all runtime experiments"
+      ],
+      "implementation_commit": "9d78867929de608c31b02944f79db3c20bd42a52",
+      "remaining_blockers": [
+        "150/175/200/250/300W remain proposed targets; no operating envelope established"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "NOT_RUN"
+    },
+    {
+      "id": "VR-P8-12",
+      "description": "Windows native collectors and portable discovery contracts",
+      "dependencies": [
+        "VR-P8-01"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "NOT_RUN",
+      "scope": "STATIC",
+      "source_files": [
+        "windows/compute/probe.cpp",
+        "rocm/lab.py"
+      ],
+      "test_files": [
+        "tests/test_phase8_llama.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Windows CI native collectors, signature checks and explicit software references pass"
+      ],
+      "implementation_commit": "f289bdc755f27ce7b18614377e1ad403a87d591c",
+      "remaining_blockers": [
+        "Physical native6860 revision matching, Windows11 initialization and GPU compute NOT_RUN"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "NOT_RUN"
+    },
+    {
+      "id": "VR-P8-13",
+      "description": "Scoped image/video component benchmark instrumentation",
+      "dependencies": [
+        "VR-P8-05"
+      ],
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "PASS",
+      "scope": "CPU",
+      "source_files": [
+        "compute/measure.py",
+        "compute/model_qualification.py"
+      ],
+      "test_files": [
+        "tests/test_phase8_compute.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/verification.json"
+      ],
+      "acceptance_criteria": [
+        "Capture measured named component forwards and always remove hooks on failures"
+      ],
+      "implementation_commit": "dd662bf0da109ff1d9d5a18be2bdcb96b647c520",
+      "remaining_blockers": [
+        "Model load/denoising/video generation and physical component timings NOT_RUN; attention/transfers not separately instrumented"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "PASS"
+    },
+    {
+      "id": "VR-P8-14",
+      "description": "Prepare relocatable SDK0.8.0-dev",
+      "dependencies": [
+        "VR-P8-04",
+        "VR-P8-05",
+        "VR-P8-08",
+        "VR-P8-09"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "NOT_RUN",
+      "scope": "STATIC",
+      "source_files": [
+        "sdk/bundle.py"
+      ],
+      "test_files": [
+        "tests/test_phase4.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Package only permitted source/native tools; verify checksums and clean staged tests"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "Production activation remains BLOCKED; final artifact verification recorded separately"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "NOT_RUN"
+    },
+    {
+      "id": "VR-P8-15",
+      "description": "Independent QA and machine-readable evidence ledger",
+      "dependencies": [
+        "VR-P8-02",
+        "VR-P8-05",
+        "VR-P8-08"
+      ],
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "NOT_RUN",
+      "scope": "STATIC",
+      "source_files": [
+        "scripts/verify-phase8.sh",
+        "scripts/validate-phase8.py",
+        "docs/PHASE8_QA.md"
+      ],
+      "test_files": [
+        "tests/test_phase8_access.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Clean-clone exact reproduction, dependency validation and no synthetic-to-physical promotion"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Independent Blot execution remains NOT_RUN"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "NOT_RUN"
+    },
+    {
+      "id": "VR-P8-16",
+      "description": "Linux and Windows CI",
+      "dependencies": [
+        "VR-P8-15"
+      ],
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "execution_status": "NOT_RUN",
+      "scope": "STATIC",
+      "source_files": [
+        ".github/workflows/phase6.yml"
+      ],
+      "test_files": [
+        "tests/test_phase8_access.py",
+        "tests/test_phase8_compute.py",
+        "tests/test_phase8_llama.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Both jobs pass on an identified pushed commit; Linux-only fixtures explicitly skip on Windows"
+      ],
+      "implementation_commit": "10186484dce566d07ab23c8aa1efdbeeb3045cd4",
+      "remaining_blockers": [
+        "CI is software/build evidence, not physical AMD execution"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "NOT_RUN"
+    },
+    {
+      "id": "VR-P8-17",
+      "description": "Retain firmware research and unresolved SMU/UMC/display gates",
+      "dependencies": [
+        "VR-P8-01"
+      ],
+      "implementation_status": "PARTIAL",
+      "execution_status": "NOT_RUN",
+      "scope": "STATIC",
+      "source_files": [
+        "firmware/branches/composition.py"
+      ],
+      "test_files": [
+        "tests/test_phase5.py"
+      ],
+      "evidence": [
+        "benchmarks/phase8/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Preserve Stock/Pro/Hybrid/Universal and unknown board initialization bytes"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "No new firmware fields, SMU admission, UMC PHY or physical display behavior established"
+      ],
+      "hardware_validation": "NOT_RUN",
+      "final_status": "NOT_RUN"
+    }
+  ]
+}

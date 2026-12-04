@@ -117,7 +117,14 @@ def worker(directory,spec,output,ordinal,bdf,*,cpu=False):
     if video:args['num_frames']=spec['frames']
     started=perf_counter()
     from torch.nn.attention import SDPBackend,sdpa_kernel
-    with torch.inference_mode(),sdpa_kernel(SDPBackend.MATH):result=pipe(**args)
+    from .measure import Components
+    observed={name:getattr(pipe,name) for name in ('text_encoder','text_encoder_2','text_encoder_3','transformer','unet')
+              if isinstance(getattr(pipe,name,None),torch.nn.Module)}
+    for name in ('encoder','decoder'):
+        module=getattr(getattr(pipe,'vae',None),name,None)
+        if isinstance(module,torch.nn.Module):observed['vae.'+name]=module
+    with Components(observed,device,bdf=None if cpu else bdf) as timing:
+        with torch.inference_mode(),sdpa_kernel(SDPBackend.MATH):result=pipe(**args)
     if not cpu:torch.cuda.synchronize(device)
     elapsed=perf_counter()-started
     import numpy as np
@@ -134,6 +141,7 @@ def worker(directory,spec,output,ordinal,bdf,*,cpu=False):
             'pipeline':spec['pipeline'],'precision':spec['precision'],'bdf':bdf,'hip_index':ordinal,
             'versions':{'torch':torch.__version__,'diffusers':diffusers.__version__},'load_seconds':load_seconds,
             'generation_seconds':elapsed,'seconds_per_frame':elapsed/spec['frames'],'step_timings':steps,
+            'component_timings':timing.rows,'component_timing_coverage':'named module forwards only; model I/O, attention submodules and transfers are not separately timed',
             'peak_vram_bytes':None if cpu else torch.cuda.max_memory_allocated(device),
             'host_high_water_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
             'gpu_utilization':None,'power_W':None,'energy_J':None,

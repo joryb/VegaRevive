@@ -57,6 +57,20 @@ class Placement(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec('torch'),'isolated PyTorch environment required')
 class TensorExecution(unittest.TestCase):
+    def test_scoped_component_timing_cleanup_and_failure(self):
+        import torch
+        from compute.measure import Components
+        layer=torch.nn.Linear(3,2)
+        with Components({'text_encoder':layer},'cpu') as timing:
+            layer(torch.ones(2,3))
+        self.assertEqual(timing.rows[0]['scope'],'CPU_COMPONENT_EXECUTION');self.assertGreaterEqual(timing.rows[0]['seconds'],0)
+        self.assertIsNone(timing.rows[0]['peak_vram_bytes']);self.assertFalse(layer._forward_hooks)
+        class Broken(torch.nn.Module):
+            def forward(self,x):raise RuntimeError('fixture failure')
+        bad=Broken()
+        with self.assertRaises(RuntimeError):
+            with Components({'vae.decoder':bad},'cpu') as failed:bad(torch.ones(1))
+        self.assertEqual(failed.rows[0]['status'],'FAIL');self.assertFalse(bad._forward_hooks)
     def test_h3_zero_temporal_reflect_spatial_chunks_and_frame_norm(self):
         import torch
         import torch.nn.functional as F

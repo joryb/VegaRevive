@@ -184,3 +184,26 @@ recompilation. Real isolated installation, relocated CPU execution, verification
 rollback and managed removal passed. Runtime caches are preserved and reported.
 Physical MI25 execution and complete MiniMax H3 generation remain NOT_RUN/BLOCKED.
 See benchmarks/phase7/ and docs/PHASE7_REPORT.md for evidence and remaining work.
+
+## Phase 8
+
+Started from verified Phase7/origin07a68c6; previous branches and main retained.
+Pushed per-device DRM/KFD admission repair9d78867 and native gfx900 primitives,
+memory planning and tensor execution d35fd71. Pushed pinned optional ComfyUI,
+explicit H3/ConvRot operators and Vulkan split options1018648. Windows CI exposed
+a POSIX-only import in the portable LLM path; f289bdc repaired it without
+bypassing HIP workspace locking and subsequently passed Linux/Windows CI.
+
+The real headless ComfyUI CPU workflow checked all4096 output pixels. Fifteen
+CPU comparisons with pinned upstream functions checked5261 generated values.
+The expanded native kernel collector compiled and ISA inspection confirmed
+gfx900 packed FP16, FP32 arithmetic and LDS use. CPU fixtures validate pipeline
+and row partition orchestration, per-card memory rejection and failure cleanup.
+Scoped model-component timing hooks were added to the existing qualification
+runner. Complete model generation, HIP llama, async/P2P integration and physical
+multi-card execution remain unfinished; no synthetic evidence is certification.
+
+SDK0.8.0-dev packaging and final verification receipts are under benchmarks/phase8.
+See docs/PHASE8_REPORT.md, docs/phase8-tasks.json and docs/PHASE8_QA.md for actual
+results, reproduction commands and explicit remaining offline/hardware work.
+No board firmware, power settings, system drivers or production services changed.
