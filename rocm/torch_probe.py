@@ -22,8 +22,10 @@ class Blocked(RuntimeError):
 def select_device(torch, ordinal, bdf):
     if os.geteuid() == 0 or type(ordinal) is not int or ordinal < 0 or not BDF.fullmatch(bdf):
         raise Blocked("use an unprivileged user and an explicit nonnegative HIP index and full BDF")
-    if not os.access("/dev/kfd", os.R_OK | os.W_OK):
-        raise Blocked("read/write access to /dev/kfd is required")
+    from control.access import inspect_device
+    access = inspect_device(bdf)
+    if access['status'] != 'ACCESSIBLE' or access['kfd']['status'] != 'PASS':
+        raise Blocked("selected GPU requires its own accessible render node and separate KFD access")
     pci = Path("/sys/bus/pci/devices") / bdf
     if not pci.exists() or [(pci / key).read_text().strip() for key in ("vendor", "device")] != ["0x1002", "0x6860"]:
         raise Blocked("BDF does not identify an enumerated Stock MI25")
@@ -32,13 +34,19 @@ def select_device(torch, ordinal, bdf):
     arch = getattr(torch.cuda.get_device_properties(ordinal), "gcnArchName", "").split(":")[0]
     if arch != "gfx900":
         raise Blocked("selected PyTorch device does not report native gfx900")
-    core = Path(sysconfig.get_path("purelib")) / "_rocm_sdk_core/lib/libamdhip64.so.7"
+    from importlib.util import find_spec
+    spec = find_spec('_rocm_sdk_core')
+    if spec is None or not spec.submodule_search_locations:
+        raise Blocked('isolated TheRock HIP runtime package is missing')
+    core = Path(next(iter(spec.submodule_search_locations))) / 'lib/libamdhip64.so.7'
     hip = ctypes.CDLL(str(core))
     hip.hipDeviceGetPCIBusId.argtypes = (ctypes.POINTER(ctypes.c_char), ctypes.c_int, ctypes.c_int)
     hip.hipDeviceGetPCIBusId.restype = ctypes.c_int
     observed = ctypes.create_string_buffer(32)
     if hip.hipDeviceGetPCIBusId(observed, len(observed), ordinal) != 0 or observed.value.decode("ascii") != bdf:
         raise Blocked("HIP device index resolves to a different PCI address")
+    if inspect_device(bdf) != access:
+        raise Blocked('device identity or accessibility changed during runtime selection')
     return torch.device("cuda", ordinal)
 
 

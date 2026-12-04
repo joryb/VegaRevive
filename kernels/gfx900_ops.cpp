@@ -5,6 +5,8 @@
 #include <cstdlib>
 #include <cstdint>
 #include <cstring>
+#include <vector>
+#include "vega_compute.hpp"
 
 __global__ void packed_half_add(const __half2* a, const __half2* b, __half2* c) {
     const unsigned i = threadIdx.x;
@@ -26,6 +28,63 @@ static void check(hipError_t status) {
     }
 }
 
+static void close(float actual, float expected) {
+    if (!std::isfinite(actual) || std::fabs(actual-expected) > 2e-5f * (1+std::fabs(expected))) {
+        std::fprintf(stderr, "numerical mismatch: %.9g != %.9g\n", actual, expected);
+        std::exit(1);
+    }
+}
+
+static void library_correctness() {
+    constexpr int m=19, n=23, k=37, count=3*37;
+    std::vector<float> a(m*k), b(k*n), output(m*n);
+    std::vector<__half> ah(m*k), bh(k*n);
+    for (int i=0;i<m*k;++i) ah[i]=__float2half(a[i]=float(i%17-8)*0.125f);
+    for (int i=0;i<k*n;++i) bh[i]=__float2half(b[i]=float(i%13-6)*0.25f);
+    float *da, *db, *dc; __half *dh, *di;
+    check(hipMalloc(&da,a.size()*sizeof(float)));check(hipMalloc(&db,b.size()*sizeof(float)));
+    check(hipMalloc(&dc,output.size()*sizeof(float)));
+    check(hipMalloc(&dh,ah.size()*sizeof(__half)));check(hipMalloc(&di,bh.size()*sizeof(__half)));
+    check(hipMemcpy(da,a.data(),a.size()*sizeof(float),hipMemcpyHostToDevice));
+    check(hipMemcpy(db,b.data(),b.size()*sizeof(float),hipMemcpyHostToDevice));
+    check(hipMemcpy(dh,ah.data(),ah.size()*sizeof(__half),hipMemcpyHostToDevice));
+    check(hipMemcpy(di,bh.data(),bh.size()*sizeof(__half),hipMemcpyHostToDevice));
+    for (int half=0;half<2;++half) {
+        if (half) hipLaunchKernelGGL(vega::gemm<__half>,dim3((n+15)/16,(m+15)/16),dim3(16,16),0,0,dh,di,dc,m,n,k);
+        else hipLaunchKernelGGL(vega::gemm<float>,dim3((n+15)/16,(m+15)/16),dim3(16,16),0,0,da,db,dc,m,n,k);
+        check(hipGetLastError());check(hipMemcpy(output.data(),dc,output.size()*sizeof(float),hipMemcpyDeviceToHost));
+        for (int row=0;row<m;++row) for(int col=0;col<n;++col) {
+            float sum=0;for(int j=0;j<k;++j)sum+=a[row*k+j]*b[j*n+col];close(output[row*n+col],sum);
+        }
+    }
+    check(hipFree(da));check(hipFree(db));check(hipFree(dc));check(hipFree(dh));check(hipFree(di));
+    float x[count], y[count], scales[3]={0.125f,0.5f,2.0f};int8_t q[count];
+    for (int i=0;i<count;++i) { x[i]=float(i%29-14)*0.5f;q[i]=int8_t(i%256-128); }
+    float *dx,*dy,*ds;int8_t *dq;
+    check(hipMalloc(&dx,sizeof(x)));check(hipMalloc(&dy,sizeof(y)));
+    check(hipMalloc(&ds,sizeof(scales)));check(hipMalloc(&dq,sizeof(q)));
+    check(hipMemcpy(dx,x,sizeof(x),hipMemcpyHostToDevice));check(hipMemcpy(ds,scales,sizeof(scales),hipMemcpyHostToDevice));
+    check(hipMemcpy(dq,q,sizeof(q),hipMemcpyHostToDevice));
+    hipLaunchKernelGGL(vega::dequant_i8,dim3(2),dim3(64),0,0,dq,ds,dy,3,37);
+    check(hipGetLastError());check(hipMemcpy(y,dy,sizeof(y),hipMemcpyDeviceToHost));
+    for(int i=0;i<count;++i)close(y[i],q[i]*scales[i/37]);
+    hipLaunchKernelGGL(vega::silu,dim3(2),dim3(64),0,0,dx,dy,count);
+    check(hipGetLastError());check(hipMemcpy(y,dy,sizeof(y),hipMemcpyDeviceToHost));
+    for(int i=0;i<count;++i)close(y[i],x[i]/(1+std::exp(-x[i])));
+    for(int soft=0;soft<2;++soft) {
+        if(soft)hipLaunchKernelGGL(vega::row_reduce<true>,dim3(3),dim3(64),0,0,dx,dy,37,1e-5f);
+        else hipLaunchKernelGGL(vega::row_reduce<false>,dim3(3),dim3(64),0,0,dx,dy,37,1e-5f);
+        check(hipGetLastError());check(hipMemcpy(y,dy,sizeof(y),hipMemcpyDeviceToHost));
+        for(int row=0;row<3;++row) {
+            double sum=0,max=-INFINITY;
+            for(int j=0;j<37;++j)max=std::fmax(max,x[row*37+j]);
+            for(int j=0;j<37;++j)sum+=soft ? std::exp(double(x[row*37+j])-max) : double(x[row*37+j])*x[row*37+j];
+            for(int j=0;j<37;++j)close(y[row*37+j],soft ? std::exp(double(x[row*37+j])-max)/sum : x[row*37+j]/std::sqrt(sum/37+1e-5));
+        }
+    }
+    check(hipFree(dx));check(hipFree(dy));check(hipFree(ds));check(hipFree(dq));
+}
+
 int main(int argc, char** argv) {
     if (argc != 3 || std::getenv("HSA_OVERRIDE_GFX_VERSION")) return 2;
     char* end;
@@ -41,6 +100,7 @@ int main(int argc, char** argv) {
     check(hipDeviceGetPCIBusId(bdf, sizeof(bdf), static_cast<int>(index)));
     if (std::strcmp(bdf, argv[2])) return 2;
     check(hipSetDevice(static_cast<int>(index)));
+    library_correctness();
 
     __half2 a[64], b[64], c[64];
     for (int i = 0; i < 64; ++i) {
@@ -84,5 +144,6 @@ int main(int argc, char** argv) {
         if (observed[i] != (q - 8) * scales[i / 16]) return 1;
     }
     std::printf("{\"status\":\"PASS\",\"architecture\":\"gfx900\",\"bdf\":\"%s\","
-                "\"fp16_values\":128,\"q4_values\":64}\n", bdf);
+                "\"fp16_values\":128,\"q4_values\":64,\"gemm_values\":874,"
+                "\"dequant_i8_values\":111,\"silu_values\":111,\"softmax_values\":111,\"rms_norm_values\":111}\n", bdf);
 }

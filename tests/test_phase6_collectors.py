@@ -111,7 +111,7 @@ class NativeCollectorLauncher(unittest.TestCase):
                 with self.subTest(name=name):
                     binary=root/name;binary.write_text('#!/usr/bin/python3\n'+source+'\n');binary.chmod(0o700)
                     digest=sha256(binary.read_bytes()).hexdigest()
-                    with patch('hip.collectors.os.access',return_value=True):
+                    with patch('hip.collectors.os.access',return_value=True),patch('control.access.inspect_device',return_value={'status':'ACCESSIBLE','kfd':{'status':'PASS'}}):
                         result=launch(binary,digest,[root],[(0,'0000:03:00.0')],4096,3,root/(name+'-out'),timeout=1)
                     self.assertEqual(result['status'],'FAIL')
                     self.assertEqual(result['hardware_certification'],'NOT_RUN')

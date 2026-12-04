@@ -68,6 +68,12 @@ def launch(binary, expected_sha256, library_dirs, selected, size, repeats, outpu
     if not os.access('/dev/kfd',os.R_OK|os.W_OK):
         return {'status':'BLOCKED','scope':'device_access_gate','reason':'read/write /dev/kfd access required',
                 'hardware_certification':'NOT_RUN','selected_devices':selected,'binary_sha256':actual}
+    from control.access import inspect_device
+    for _,bdf in selected:
+        access=inspect_device(bdf)
+        if access['status']!='ACCESSIBLE' or access['kfd']['status']!='PASS':
+            return {'status':'BLOCKED','scope':'device_access_gate','reason':f'independent DRM/KFD access failed for {bdf}',
+                    'hardware_certification':'NOT_RUN','selected_devices':selected,'binary_sha256':actual}
     output.mkdir(parents=False,exist_ok=False)
     environment={'PATH':'/usr/bin:/bin','LD_LIBRARY_PATH':':'.join(str(d) for d in library_dirs),
                  'LC_ALL':'C','OMP_NUM_THREADS':'1','NCCL_DEBUG':'INFO','NCCL_DEBUG_SUBSYS':'INIT,GRAPH,P2P,COLL',

@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "scope": "NATIVE_GFX900_COMPILE_AND_ISA_INSPECTION",
+  "gpu_correctness": "NOT_RUN",
+  "gpu_performance": "NOT_RUN",
+  "command": "bash kernels/build-gfx900-ops.sh /tmp/vegarevive-phase3-hipblas NEW_OUTPUT_DIRECTORY",
+  "architecture": "gfx900",
+  "compiler": "Ubuntu Noble clang17 isolated HIP5 lab",
+  "source_sha256": {
+    "kernels/gfx900_ops.cpp": "3b322f7e39b0682509d4d5de0c4d83376c4f6d2ddbca9340e9add24c90c20b07",
+    "kernels/vega_compute.hpp": "fe524d44c2538a65757c91ea029a13794eb35ad27bfcaf2df0cfd9d6f876ee9b"
+  },
+  "artifacts": {
+    "gfx900-ops": {
+      "sha256": "e28a6c67eef3bf6585e9a4641be54cfe8e5c64022b5b775c7da189bf0a22af00",
+      "bytes": 56352
+    },
+    "gfx900_ops-hip-amdgcn-amd-amdhsa-gfx900.s": {
+      "sha256": "796ae49db4687944b9b54cc091506f46af78bda102abe3352ca129e5c7cefe80",
+      "bytes": 52334
+    },
+    "gfx900_ops-hip-amdgcn-amd-amdhsa-gfx900.out": {
+      "sha256": "00c2515a2cd54bf071e76b99508705df03b7a5360aca333f30675c492782815e",
+      "bytes": 14720
+    }
+  },
+  "instruction_counts": {
+    "v_pk_add_f16": 1,
+    "v_fma_f32": 54,
+    "v_cvt_f32_f16": 0,
+    "ds_write_b32": 25,
+    "ds_read_b128": 8
+  },
+  "operations": [
+    "FP32 LDS-tiled GEMM",
+    "FP16 inputs with FP32 accumulation GEMM",
+    "signed INT8 row-scale dequantization to FP32",
+    "FP32 SiLU",
+    "FP32 stable row softmax",
+    "FP32 RMS normalization",
+    "packed FP16 add",
+    "Q4 unpack"
+  ],
+  "limitations": [
+    "Compilation is not GPU execution or optimization measurement",
+    "No native INT8 dot-product, BF16, FP8 or matrix-core claim",
+    "Finite input precondition for row softmax and RMS kernels"
+  ]
+}

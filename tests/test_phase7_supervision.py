@@ -17,7 +17,7 @@ class NestedSupervision(unittest.TestCase):
                          'median_seconds':1,'payload_GB_per_s':4096/1e9}]}
             binary.write_text('#!/usr/bin/python3\nimport os,json\nr='+repr(report)+'\nr["fixture_process_group"]=os.getpgrp()\nprint(json.dumps(r))\n')
             binary.chmod(0o700);digest=sha256(binary.read_bytes()).hexdigest()
-            with patch('hip.collectors.os.access',return_value=True):
+            with patch('hip.collectors.os.access',return_value=True),patch('control.access.inspect_device',return_value={'status':'ACCESSIBLE','kfd':{'status':'PASS'}}):
                 for inherit in (False,True):
                     result=launch(binary,digest,[root],[(0,'0000:03:00.0')],4096,3,root/str(inherit),inherit_supervision=inherit)
                     self.assertEqual(result['fixture_process_group']==os.getpgrp(),inherit)
