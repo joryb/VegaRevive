@@ -7,6 +7,7 @@
 #include <d3d12.h>
 #include <d3dcompiler.h>
 #include <directml.h>
+#include <bcrypt.h>
 #include <wrl/client.h>
 #include <algorithm>
 #include <array>
@@ -15,6 +16,8 @@
 #include <cstdint>
 #include <cstring>
 #include <iomanip>
+#include <fstream>
+#include <filesystem>
 #include <iostream>
 #include <regex>
 #include <sstream>
@@ -252,9 +255,44 @@ struct Library {
     HMODULE value = nullptr;
     ~Library() { if (value) FreeLibrary(value); }
 };
-void directml(Context& context, unsigned repeats, std::vector<double>& times) {
+std::wstring wide(const std::string& text) {
+    const int size = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, text.data(), static_cast<int>(text.size()), nullptr, 0);
+    if (!size) throw std::runtime_error("Invalid UTF-8 path");
+    std::wstring result(static_cast<size_t>(size), L'\0');
+    if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, text.data(), static_cast<int>(text.size()), result.data(), size))
+        throw std::runtime_error("Runtime path conversion failed");
+    return result;
+}
+void verify_runtime(const std::wstring& path, const std::string& expected) {
+    std::ifstream input(std::filesystem::path(path), std::ios::binary | std::ios::ate);
+    const auto size = input.tellg();
+    if (size <= 0 || size > 64*1024*1024) throw std::runtime_error("Runtime DLL has invalid size");
+    std::vector<BYTE> bytes(static_cast<size_t>(size));
+    input.seekg(0);
+    if (!input.read(reinterpret_cast<char*>(bytes.data()), size)) throw std::runtime_error("Runtime DLL read failed");
+    BCRYPT_ALG_HANDLE algorithm = nullptr;
+    if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0) != 0)
+        throw std::runtime_error("SHA-256 provider unavailable");
+    std::array<BYTE,32> digest{};
+    const auto status = BCryptHash(algorithm, nullptr, 0, bytes.data(), static_cast<ULONG>(bytes.size()), digest.data(), static_cast<ULONG>(digest.size()));
+    BCryptCloseAlgorithmProvider(algorithm, 0);
+    if (status != 0) throw std::runtime_error("Runtime SHA-256 calculation failed");
+    std::ostringstream out;
+    for (BYTE value : digest) out << std::hex << std::setfill('0') << std::setw(2) << static_cast<unsigned>(value);
+    if (out.str() != expected) throw std::runtime_error("Runtime DLL digest mismatch");
+}
+void directml(Context& context, unsigned repeats, std::vector<double>& times,
+              const std::string& runtime_path, const std::string& expected_runtime) {
     Library runtime;
-    runtime.value = LoadLibraryExW(L"DirectML.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+    if (runtime_path.empty()) {
+        runtime.value = LoadLibraryExW(L"DirectML.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+    } else {
+        if (!std::regex_match(runtime_path, std::regex("[A-Za-z]:[\\\\/].+")))
+            throw std::runtime_error("Runtime DLL needs an absolute local drive path");
+        const auto path = wide(runtime_path);
+        verify_runtime(path, expected_runtime);
+        runtime.value = LoadLibraryExW(path.c_str(), nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
+    }
     if (!runtime.value) throw Unavailable("System DirectML runtime is unavailable");
     using Create = HRESULT(WINAPI*)(ID3D12Device*, DML_CREATE_DEVICE_FLAGS, REFIID, void**);
     auto create = reinterpret_cast<Create>(GetProcAddress(runtime.value, "DMLCreateDevice"));
@@ -353,23 +391,34 @@ void directml(Context& context, unsigned repeats, std::vector<double>& times) {
     }
 }
 
-int main(int argc, char** argv) try {
+int wmain(int argc, wchar_t** wide_argv) try {
+    std::vector<std::string> utf8_args;
+    for (int i = 0; i < argc; ++i) utf8_args.push_back(utf8(wide_argv[i]));
+    std::vector<const char*> argv;
+    for (const auto& arg : utf8_args) argv.push_back(arg.c_str());
     if (argc < 2) throw std::runtime_error("Expected inventory, d3d12 or directml command");
     const std::string command = argv[1];
     if (command != "inventory" && command != "d3d12" && command != "directml") throw std::runtime_error("Unknown collector");
     bool fixture = false;
-    std::string luid;
+    std::string luid, runtime_path, expected_runtime;
     unsigned repeats = 3;
+    bool repeats_selected = false;
     for (int index = 2; index < argc; ++index) {
         const std::string arg = argv[index];
         if (arg == "--software-fixture" && !fixture) fixture = true;
         else if (arg == "--luid" && index+1 < argc && luid.empty()) luid = argv[++index];
-        else if (arg == "--repeats" && index+1 < argc) {
+        else if (arg == "--directml-runtime" && index+1 < argc && runtime_path.empty()) runtime_path = argv[++index];
+        else if (arg == "--runtime-sha256" && index+1 < argc && expected_runtime.empty()) expected_runtime = argv[++index];
+        else if (arg == "--repeats" && index+1 < argc && !repeats_selected) {
+            repeats_selected = true;
             const std::string value = argv[++index];
             if (!std::regex_match(value,std::regex("[1-9]|10"))) throw std::runtime_error("Repeats must be 1 to 10");
             repeats = static_cast<unsigned>(std::stoul(value));
         } else throw std::runtime_error("Unknown, duplicate or incomplete option");
     }
+    if ((!runtime_path.empty() || !expected_runtime.empty()) && (command != "directml" || runtime_path.empty() ||
+            !std::regex_match(expected_runtime,std::regex("[0-9a-f]{64}"))))
+        throw std::runtime_error("Explicit DirectML runtime requires its exact SHA-256");
     auto source = factory();
     if (command == "inventory") {
         if (fixture || !luid.empty() || argc != 2) throw std::runtime_error("Inventory takes no selection options");
@@ -385,7 +434,7 @@ int main(int argc, char** argv) try {
     Context context(adapter.Get());
     std::vector<double> times;
     if (command == "d3d12") hlsl(context,repeats,times);
-    else directml(context,repeats,times);
+    else directml(context,repeats,times,runtime_path,expected_runtime);
     std::cout << "{\"schema\":1,\"status\":\"PASS\",\"backend\":" << quoted(command)
               << ",\"scope\":" << quoted(fixture ? "software_fixture" : "physical_gpu")
               << ",\"evidence_class\":" << quoted(fixture ? "CPU_NUMERICAL_PASS" : "GPU_NUMERICAL_PASS")

@@ -18,7 +18,11 @@ def main():
             p.add_argument("other", type=Path)
     commands.add_parser("report")
     fetch = commands.add_parser("fetch")
-    fetch.add_argument("candidate", choices=("azure-mi25", "pro-vega"))
+    known=[r["id"] for r in json.loads(Path(__file__).with_name("candidates.json").read_text())["candidates"]]
+    historical=Path(__file__).with_name("historical-lock.json")
+    if historical.is_file():
+        known.extend(r["id"] for r in json.loads(historical.read_text())["packages"])
+    fetch.add_argument("candidate", choices=known)
     fetch.add_argument("directory", type=Path)
     args = parser.parse_args()
     try:

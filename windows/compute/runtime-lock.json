@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "package": "Microsoft.AI.DirectML",
+  "version": "1.15.4",
+  "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ai.directml/1.15.4/microsoft.ai.directml.1.15.4.nupkg",
+  "bytes": 202292617,
+  "sha256": "4e7cb7ddce8cf837a7a75dc029209b520ca0101470fcdf275c1f49736a3615b9",
+  "member": "bin/x64-win/DirectML.dll",
+  "member_sha256": "9c9e6d822561c6c41b90e6994b3e8857cf1d66dbfb1e0c4c799c7c89b4e92da1",
+  "license_member": "LICENSE.txt",
+  "license_sha256": "a05138e3a085ff60a44881eedfa58dccb03ecc1d7b1f6ae888418e8c2fec4b8d",
+  "hash_provenance": "Observed complete publisher-hosted package and member digest; no publisher-published SHA-256 assertion.",
+  "distribution": "Optional acquisition into local build workspace; binaries are not committed or redistributed by this project."
+}
