@@ -77,3 +77,19 @@ class InstallerLinks(unittest.TestCase):
                 m=Manager(root,True);row=m.install('cpu',archive=archive,experimental=True)
                 self.assertEqual(m.verify(row['generation'])['status'],'PASS')
                 self.assertEqual(m.uninstall('cpu')['removed_files'],3)
+
+class RuntimeGeneratedFiles(unittest.TestCase):
+    def test_python_bytecode_is_reported_without_mistaking_it_for_source_corruption(self):
+        import contextlib,importlib.util,io
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)/'manager';archive=Path(t)/'sdk.tar.gz';archive.write_bytes(b'fixture')
+            def stage(a,p):p.mkdir();(p/'tool.py').write_text('value=42\n')
+            with patch('sdk.manager.host',return_value=HOST),patch('sdk.manager.bundle.verify',return_value={'artifacts':[]}),patch('sdk.manager.bundle.stage',side_effect=stage):
+                m=Manager(root,True);row=m.install('cpu',archive=archive,experimental=True)
+                specification=importlib.util.spec_from_file_location('vr_test_fixture',Path(row['path'])/'tool.py')
+                module=importlib.util.module_from_spec(specification);specification.loader.exec_module(module)
+                self.assertEqual(module.value,42)
+                result=m.verify(row['generation'])
+                self.assertEqual(result['status'],'PASS');self.assertTrue(result['untracked_files'])
+                self.assertEqual(result['runtime_execution_integrity'],'NOT_VERIFIED')
+                removed=m.uninstall('cpu');self.assertTrue(removed['preserved_files'])
