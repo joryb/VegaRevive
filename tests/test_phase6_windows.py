@@ -44,10 +44,10 @@ class WindowsCollectorContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Ambiguous'):validate(document,'inventory')
 
     def test_timing_and_output_coverage_are_strict(self):
-        for value in (float('nan'),float('inf'),-1,0,True,'1'):
+        for value in (float('nan'),float('inf'),10**1000,-1,0,True,'1'):
             document=result();document['repeated_ms'][0]=value
             with self.assertRaises(ValueError):validate(document,'d3d12',luid='00000000:00000123')
-        for field,value in [('checked_elements_per_dispatch',63),('warmup_dispatches',0),('timing_scope','GPU-only'),
+        for field,value in [('checked_elements_per_dispatch',63),('checked_elements_per_dispatch',64.0),('warmup_dispatches',0),('timing_scope','GPU-only'),
                             ('repeated_ms',[1.0]),('backend','cuda')]:
             document=result();document[field]=value
             with self.assertRaises(ValueError):validate(document,'d3d12',luid='00000000:00000123')

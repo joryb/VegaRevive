@@ -1,15 +1,16 @@
 """Validate native collector result contracts; imported JSON never certifies hardware."""
 import argparse
 import json
-import math
 from pathlib import Path
 import re
+from control.stability import finite
 
 LUID = re.compile(r"[0-9a-f]{8}:[0-9a-f]{8}")
 
 
 def _adapter(value):
-    if not isinstance(value, dict) or not isinstance(value.get('name'), str) or not LUID.fullmatch(value.get('luid', '')):
+    if (not isinstance(value, dict) or not isinstance(value.get('name'), str)
+            or not isinstance(value.get('luid'), str) or not LUID.fullmatch(value['luid'])):
         raise ValueError('Adapter identity is malformed')
     if type(value.get('software_adapter')) is not bool:
         raise ValueError('Adapter software status must be a boolean')
@@ -32,14 +33,14 @@ def validate(report, backend, *, luid=None, software_fixture=False, repeats=3, b
     if (not isinstance(report, dict) or backend not in ('inventory', 'd3d12', 'directml')
             or report.get('hardware_certification') != 'NOT_RUN' or report.get('status') not in ('PASS', 'FAIL', 'BLOCKED')):
         raise ValueError('Unsupported collector report or hardware certification claim')
-    if binary_sha256 is not None and (not re.fullmatch(r'[a-f0-9]{64}', binary_sha256)
+    if binary_sha256 is not None and (not isinstance(binary_sha256, str) or not re.fullmatch(r'[a-f0-9]{64}', binary_sha256)
                                      or report.get('collector_binary_sha256') != binary_sha256):
         raise ValueError('Collector executable digest differs')
     if report['status'] != 'PASS':
         if not isinstance(report.get('error'), str) or not report['error']:
             raise ValueError('Failure report requires a reason')
         return {'status': report['status'], 'scope': 'imported_report_structure', 'hardware_certification': 'NOT_RUN'}
-    if report.get('schema') != 1:
+    if type(report.get('schema')) is not int or report['schema'] != 1:
         raise ValueError('Unsupported collector schema')
     if backend == 'inventory':
         if luid is not None or software_fixture:
@@ -57,7 +58,8 @@ def validate(report, backend, *, luid=None, software_fixture=False, repeats=3, b
         if software_fixture == (luid is not None) or type(repeats) is not int or not 1 <= repeats <= 10:
             raise ValueError('Exactly one valid selector and a bounded repetition count are required')
         if (report.get('backend') != backend or report.get('precision') != 'FP32'
-                or report.get('checked_elements_per_dispatch') != 64 or report.get('warmup_dispatches') != 1
+                or type(report.get('checked_elements_per_dispatch')) is not int or report['checked_elements_per_dispatch'] != 64
+                or type(report.get('warmup_dispatches')) is not int or report['warmup_dispatches'] != 1
                 or report.get('timing_scope') != 'host_dispatch_copy_readback_wait'):
             raise ValueError('Numerical workload or timing scope differs')
         _adapter(report.get('adapter'))
@@ -74,7 +76,7 @@ def validate(report, backend, *, luid=None, software_fixture=False, repeats=3, b
             raise ValueError('Hardware execution identity or scope differs')
         values = report.get('repeated_ms')
         if (not isinstance(values, list) or len(values) != repeats
-                or any(type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in values)):
+                or any(not finite(v) or v <= 0 for v in values)):
             raise ValueError('Invalid repeated timing measurements')
     return {'status': 'PASS', 'scope': 'imported_report_structure', 'original_scope': report['scope'],
             'evidence_class': 'STATIC_VERIFIED', 'hardware_certification': 'NOT_RUN'}

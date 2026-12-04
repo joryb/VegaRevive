@@ -16,11 +16,40 @@ if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
     if ($LASTEXITCODE -ne 0 -or -not $installation) { throw "No existing x64 MSVC installation found." }
     $setup = Join-Path $installation "Common7/Tools/VsDevCmd.bat"
     if (-not (Test-Path -LiteralPath $setup -PathType Leaf)) { throw "Visual Studio environment script is unavailable." }
-    # This shell command only captures the installed compiler environment. Its
-    # executable path is supplied by Microsoft's installed vswhere utility.
-    $environmentCommand = '""' + $setup + '" -arch=x64 -host_arch=x64 >nul && set"'
-    $environment = & (Join-Path $env:SystemRoot "System32/cmd.exe") /d /s /c $environmentCommand
-    if ($LASTEXITCODE -ne 0) { throw "MSVC environment initialization failed." }
+    # Keep PowerShell's native argument quoting out of the batch-script path.
+    # The temporary script executes only the installed Microsoft toolchain setup.
+    $temporary = Join-Path ([IO.Path]::GetTempPath()) ("vr-msvc-" + [guid]::NewGuid())
+    $null = New-Item -ItemType Directory -Path $temporary
+    $bootstrap = Join-Path $temporary "bootstrap.cmd"
+    @("@echo off", ('call "' + $setup + '" -arch=x64 -host_arch=x64 >nul'),
+      "if errorlevel 1 exit /b 1", "set") | Set-Content -LiteralPath $bootstrap -Encoding ascii
+    $startup = [Diagnostics.ProcessStartInfo]::new()
+    $startup.FileName = Join-Path $env:SystemRoot "System32/cmd.exe"
+    $startup.Arguments = '/d /s /c ""' + $bootstrap + '""'
+    $startup.UseShellExecute = $false
+    $startup.RedirectStandardOutput = $true
+    $startup.RedirectStandardError = $true
+    $setupProcess = [Diagnostics.Process]::new()
+    $setupProcess.StartInfo = $startup
+    try {
+        if (-not $setupProcess.Start()) { throw "MSVC environment process did not start." }
+        $environmentOutput = $setupProcess.StandardOutput.ReadToEndAsync()
+        $environmentError = $setupProcess.StandardError.ReadToEndAsync()
+        if (-not $setupProcess.WaitForExit(60000)) {
+            $setupProcess.Kill()
+            if (-not $setupProcess.WaitForExit(3000)) { throw "MSVC environment timeout; cleanup failed." }
+            throw "MSVC environment setup timed out."
+        }
+        if (-not $environmentOutput.Wait(3000) -or -not $environmentError.Wait(3000)) { throw "MSVC environment streams did not close." }
+        if ($setupProcess.ExitCode -ne 0) { throw ("MSVC environment initialization failed: " + $environmentError.Result) }
+        $environment = $environmentOutput.Result -split "`r?`n"
+    } finally {
+        try {
+            if (-not $setupProcess.HasExited) { $setupProcess.Kill(); $null = $setupProcess.WaitForExit(3000) }
+        } catch { Write-Warning "MSVC setup process cleanup failed." }
+        $setupProcess.Dispose()
+        Remove-Item -LiteralPath $temporary -Recurse -Force
+    }
     foreach ($line in $environment) {
         if ($line -match '^([^=]+)=(.*)$') { Set-Item -LiteralPath ("Env:" + $matches[1]) -Value $matches[2] }
     }

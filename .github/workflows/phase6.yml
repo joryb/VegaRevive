@@ -25,14 +25,6 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
-      - name: Build native DXGI D3D12 and DirectML collectors
-        shell: pwsh
-        run: |
-          & windows/build-compute.ps1 -OutputDirectory "$env:RUNNER_TEMP/vr-win-compute" -WithPinnedDirectML
-      - name: Enumerate adapters and run explicit software references
-        shell: pwsh
-        run: |
-          & tests/windows-compute-smoke.ps1 -BuildDirectory "$env:RUNNER_TEMP/vr-win-compute"
       - name: Verify original historical catalog and INF under kernel policy
         shell: pwsh
         run: |
@@ -45,12 +37,21 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Driver metadata extraction failed.' }
           $signTool = Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/signtool.exe' | Sort-Object FullName | Select-Object -Last 1
           if (-not $signTool) { throw 'Windows SDK SignTool unavailable.' }
-          & windows/catalog-verify.ps1 -InfPath "$directory/Packages/Drivers/Display/WT6A_INF/C0319369.inf" -CatalogPath "$directory/Packages/Drivers/Display/WT6A_INF/C0319369.cat" -SignTool $signTool.FullName -OutputPath "$env:RUNNER_TEMP/vr-win-compute/catalog.json"
+          & windows/catalog-verify.ps1 -InfPath "$directory/Packages/Drivers/Display/WT6A_INF/C0319369.inf" -CatalogPath "$directory/Packages/Drivers/Display/WT6A_INF/C0319369.cat" -SignTool $signTool.FullName -OutputPath "$env:RUNNER_TEMP/catalog.json"
+      - name: Build native DXGI D3D12 and DirectML collectors
+        shell: pwsh
+        run: |
+          & windows/build-compute.ps1 -OutputDirectory "$env:RUNNER_TEMP/vr-win-compute" -WithPinnedDirectML
+      - name: Enumerate adapters and run explicit software references
+        shell: pwsh
+        run: |
+          & tests/windows-compute-smoke.ps1 -BuildDirectory "$env:RUNNER_TEMP/vr-win-compute"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: windows-compute-evidence
           path: |
+            ${{ runner.temp }}/catalog.json
             ${{ runner.temp }}/vr-win-compute/*.json
             ${{ runner.temp }}/vr-win-compute/compile.log
           if-no-files-found: warn
