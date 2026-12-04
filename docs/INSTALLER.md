@@ -37,3 +37,9 @@ follows external symlinks. Safe internal library/documentation links are retaine
 
 Full ComfyUI dependency installation remains BLOCKED pending a coherent pinned
 framework lock; source staging and compatibility planning are separate commands.
+
+Verification covers the originally recorded managed files. New runtime-generated
+files, including Python bytecode caches, are reported as untracked; they are not
+an execution-integrity certification. Modified or missing managed files fail
+verification. Uninstall preserves and reports untracked files as well as changed
+managed files. Production activation remains blocked in every case.

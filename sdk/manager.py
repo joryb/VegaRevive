@@ -184,8 +184,12 @@ class Manager:
                     raise ValueError('invalid managed payload symlink')
                 actual[name]={'kind':'symlink','target':target}
             elif p.is_file():actual[name]={'kind':'file','sha256':digest(p)}
-        if actual!=row['files']:raise ValueError('installed payload changed or is incomplete')
-        return {'status':'PASS','generation':key,'files':len(actual),'hardware_certification':'NOT_RUN'}
+        if any(actual.get(name)!=expected for name,expected in row['files'].items()):
+            raise ValueError('installed managed payload changed or is incomplete')
+        extra=sorted(set(actual)-set(row['files']))
+        return {'status':'PASS','scope':'recorded managed-file content integrity only',
+                'generation':key,'files':len(row['files']),'untracked_files':extra,
+                'runtime_execution_integrity':'NOT_VERIFIED','hardware_certification':'NOT_RUN'}
 
     def rollback(self,runtime):
         with lock(self.root/'transaction-lock'):
@@ -217,6 +221,10 @@ class Manager:
             for key,row in state['generations'].items():
                 if row['runtime']!=runtime or row['status']!='STAGED_EXPERIMENTAL':continue
                 base=self.payload(key)
+                for path in base.rglob('*'):
+                    name=path.relative_to(base).as_posix()
+                    if (path.is_file() or path.is_symlink()) and name not in row['files']:
+                        preserved.append(key+'/'+name)
                 for name,expected in row['files'].items():
                     path=base/name
                     # Derive deletion authority from safe relative paths and actual digests.
