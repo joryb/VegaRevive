@@ -17,8 +17,8 @@ def plan(spec):
     batch=positive(spec['batch'],'batch');heads=positive(spec['kv_heads'],'KV heads');dim=positive(spec['head_dimension'],'head dimension')
     scalar={'float16':2,'float32':4}.get(spec['kv_precision'])
     if scalar is None:raise ValueError('only explicit F16/F32 KV cache encodings are budgeted')
-    if not isinstance(weights,list) or not 1<=len(weights)<=256 or not isinstance(cards,list) or not 1<=len(cards)<=4:
-        raise ValueError('explicit per-layer weights and one to four cards required')
+    if not isinstance(weights,list) or not 1<=len(weights)<=256 or not isinstance(cards,list) or not 1<=len(cards)<=8:
+        raise ValueError('explicit per-layer weights and one to eight cards required')
     for weight in weights:positive(weight,'layer weights')
     if spec.get('partition','layer')!='layer':raise ValueError('tensor and pipeline execution need separately qualified backends')
     allocated=set();identities=set();rows=[]

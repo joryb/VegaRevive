@@ -36,7 +36,7 @@ STAGES = {
 DURATIONS = {'thermal_10s': 10, 'thermal_60s': 60, 'thermal_30m': 1800,
              'thermal_2h': 7200, 'thermal_8h': 28800, 'thermal_24h': 86400}
 REQUIRED_STOCK = ('hip', 'vulkan', 'opencl', 'blas', 'torch', 'thermal_30m')
-BOARD_IDS = ('MI25-A', 'MI25-B', 'MI25-C', 'MI25-D')
+BOARD_IDS = tuple('MI25-'+letter for letter in 'ABCDEFGH')
 
 
 def stamp():

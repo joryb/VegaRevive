@@ -48,7 +48,7 @@ def relations(devices):
 def choose(devices, job):
     count = job["gpus"]
     shards = job["per_gpu_bytes"]
-    if type(count) is not int or not 1 <= count <= 4 or not isinstance(shards, list) or len(shards) != count:
+    if type(count) is not int or not 1 <= count <= 8 or not isinstance(shards, list) or len(shards) != count:
         raise ValueError("expected one explicit allocation per selected device")
     values = (*shards, job["host_free_bytes"], job["host_staging_bytes"], job["minimum_link_width"])
     if any(type(i) is not int or i < 0 for i in values) or any(size < 1 for size in shards):
@@ -60,8 +60,18 @@ def choose(devices, job):
         return {"status": "BLOCKED", "reason": "physical P2P qualification is not available"}
     if mode == "host-mediated" and job["host_staging_bytes"] == 0:
         return {"status": "BLOCKED", "reason": "host-mediated execution requires a staging allocation"}
+    if len(devices) > 8 or len({gpu['bdf'] for gpu in devices}) != len(devices):
+        raise ValueError("at most eight unambiguous devices are supported")
+    include, exclude = job.get('include', []), job.get('exclude', [])
+    if not isinstance(include, list) or not isinstance(exclude, list):
+        raise ValueError("explicit device inclusion and exclusion lists required")
+    from control.sysfs import BDF
+    if any(not isinstance(item, str) or not BDF.fullmatch(item) for item in include+exclude):
+        raise ValueError("canonical selected PCI addresses required")
     candidates = {}
     for gpu in devices:
+        if gpu['bdf'] in exclude or (include and gpu['bdf'] not in include):
+            continue
         free, width = gpu.get("free_vram_bytes"), gpu.get("link_width")
         if gpu.get("fingerprint") and type(free) is int and type(width) is int and width >= job["minimum_link_width"]:
             candidates[gpu["bdf"]] = gpu
