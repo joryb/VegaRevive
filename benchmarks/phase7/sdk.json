@@ -1,0 +1,31 @@
+{
+  "archive": "/srv/host/apps/rea/vegarevive-phase7/VegaRevive-SDK-0.7.0-dev-ca91d50.tar.gz",
+  "sha256": "3d2f4879f125bb6edecfe9d62aced6e7b29e784039800bbb1b21e2128a6c51ee",
+  "bytes": 23363915,
+  "commit": "ca91d506aaff897c6b4f3053c896dfaec1bb5beb",
+  "members": 912,
+  "schema": 1,
+  "version": "0.7.0-dev",
+  "release_status": "EXPERIMENTAL",
+  "hardware_certification": "NOT_RUN",
+  "deterministic_replay": "BYTE_IDENTICAL",
+  "archive_verification": "PASS",
+  "full_staged_verification": "PASS",
+  "stage": "/srv/host/apps/rea/vegarevive-phase7/sdk-ca91d50-stage",
+  "contents": [
+    "source/tooling and tests",
+    "locked dependency manifests",
+    "existing native packed-FP16/Q4 kernels",
+    "native gfx900 VRAM pattern collector and source/build hashes",
+    "pinned llama.cpp CPU/Vulkan binaries and licenses",
+    "read-only Control Center",
+    "commissioning tools",
+    "optional ComfyUI diagnostics, workflows and metadata"
+  ],
+  "exclusions": [
+    "original or physical-card firmware backups",
+    "AMD proprietary Windows driver archives",
+    "model checkpoints",
+    "a complete preinstalled ROCm/ComfyUI application environment"
+  ]
+}

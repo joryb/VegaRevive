@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "BUILD_PASS",
+  "startup": "STARTUP_PASS",
+  "physical_execution": "NOT_RUN",
+  "hardware_certification": "NOT_RUN",
+  "coverage_if_executed": "allocated-buffer six-pattern test; not full16GiB HBM integrity",
+  "build_command": "hip/build-vram.sh /tmp/vegarevive-phase3-hipblas /srv/host/apps/rea/vegarevive-phase7/vram-verified",
+  "architecture": {
+    "osabi": 64,
+    "abi_version": 2,
+    "machine": 224,
+    "type": 3,
+    "flags": "0x12c"
+  },
+  "executable": "/srv/host/apps/rea/vegarevive-phase7/vram-verified/gfx900-vram",
+  "executable_sha256": "bde687f1ac5b1bcea2eeb8f6d7d93c2b7e86053064258ab115fe8444bfa83fe9",
+  "object": "/srv/host/apps/rea/vegarevive-phase7/vram-verified/vram-hip-amdgcn-amd-amdhsa-gfx900.out",
+  "object_sha256": "64fe6cb3d2702bcc9b6bdcfca428fae6757acca116254a8b2dcf757dfb32e175",
+  "source_sha256": {
+    "hip/vram.cpp": "16eff3eabae27fac406bcabaf98bb0f0057e150e3cba17230cf68704b9e85d60",
+    "hip/collector_common.hpp": "e977407b66d5e050cdce9424265332e8e8013076d500b9d05b0ce73300cd3c22",
+    "hip/build-vram.sh": "52296d2b6b3afb28769265f11831d201e63c000f87d733fc49143df225c1d8db",
+    "hip/run-vram.sh": "8c25c0f27d261f7214696788971639507211f572a27dc7553e150c92e75360b4"
+  }
+}

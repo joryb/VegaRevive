@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "phase": "7/7B",
+  "overall": "PARTIAL",
+  "source_commit": "ca91d506aaff897c6b4f3053c896dfaec1bb5beb",
+  "verification": "PASS",
+  "ci": "PASS",
+  "sdk": "EXPERIMENTAL_STAGING_PASS",
+  "hardware_commissioning_infrastructure": "IMPLEMENTED_UNVERIFIED",
+  "physical_gpu_execution": "NOT_RUN",
+  "h3_end_to_end_execution": "BLOCKED",
+  "model_weights_acquired": false,
+  "firmware_writes": "NOT_RUN",
+  "runtime_power_changes": "NOT_RUN",
+  "remaining_offline_work": [
+    "Complete coherent pinned ComfyUI application environments",
+    "Model-specific mixed-precision and ConvRot/W6A8/NVFP4 kernel adaptation",
+    "Full H3 component/denoising timing and numerical instrumentation",
+    "Native HIP llama integration",
+    "Operational model layer/tensor/pipeline distribution beyond planning and independent jobs"
+  ],
+  "resource_constraint": "Development host has less than2GiB free storage; the smallest audited H3 diffusion checkpoint alone exceeds15GB."
+}

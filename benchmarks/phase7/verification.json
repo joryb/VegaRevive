@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "source_commit": "ca91d506aaff897c6b4f3053c896dfaec1bb5beb",
+  "status": "PASS",
+  "scope": "offline/build/synthetic/CPU only",
+  "physical_gpu_execution": "NOT_RUN",
+  "runs": [
+    {
+      "command": "bash scripts/verify-phase7.sh",
+      "context": "local ROM artifacts and pinned UPP",
+      "log_path": "/tmp/vega-phase7-ca91d50.log",
+      "log_sha256": "5d8846b8cb4870d63a82ba846a93639a15222f743915160db014eaf5a29a091b",
+      "suites": [
+        {
+          "ran": 198,
+          "skipped": 7,
+          "status": "PASS",
+          "skip_details": [
+            {
+              "test": "test_isolated_torch_composition_and_edge_cases (test_phase4.OperatorTest.test_isolated_torch_composition_and_edge_cases)",
+              "reason": "isolated Torch candidate absent"
+            },
+            {
+              "test": "test_grouped_attention_chunks_preserve_global_causality_and_cache_offset (test_phase6_operators.ChunkedInference.test_grouped_attention_chunks_preserve_global_causality_and_cache_offset)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_invalid_precision_dimensions_gradients_and_shapes_fail (test_phase6_operators.ChunkedInference.test_invalid_precision_dimensions_gradients_and_shapes_fail)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_nan_propagation_and_native_eager_convolutions (test_phase6_operators.ChunkedInference.test_nan_propagation_and_native_eager_convolutions)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_temporal_chunks_match_whole_causal_convolution_at_every_boundary (test_phase6_operators.ChunkedInference.test_temporal_chunks_match_whole_causal_convolution_at_every_boundary)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_chunked_noncontiguous_fp32_reference (test_phase7_quantized.RowQuantization.test_chunked_noncontiguous_fp32_reference)",
+              "reason": "isolated Torch candidate required for actual quantization reference execution"
+            },
+            {
+              "test": "test_dtype_device_invalid_scales_and_cpu_fallback_are_explicit (test_phase7_quantized.RowQuantization.test_dtype_device_invalid_scales_and_cpu_fallback_are_explicit)",
+              "reason": "isolated Torch candidate required for actual quantization reference execution"
+            }
+          ]
+        },
+        {
+          "ran": 18,
+          "skipped": 0,
+          "status": "PASS",
+          "skip_details": []
+        },
+        {
+          "ran": 48,
+          "skipped": 4,
+          "status": "PASS",
+          "skip_details": [
+            {
+              "test": "test_grouped_attention_chunks_preserve_global_causality_and_cache_offset (test_phase6_operators.ChunkedInference.test_grouped_attention_chunks_preserve_global_causality_and_cache_offset)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_invalid_precision_dimensions_gradients_and_shapes_fail (test_phase6_operators.ChunkedInference.test_invalid_precision_dimensions_gradients_and_shapes_fail)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_nan_propagation_and_native_eager_convolutions (test_phase6_operators.ChunkedInference.test_nan_propagation_and_native_eager_convolutions)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_temporal_chunks_match_whole_causal_convolution_at_every_boundary (test_phase6_operators.ChunkedInference.test_temporal_chunks_match_whole_causal_convolution_at_every_boundary)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            }
+          ]
+        },
+        {
+          "ran": 31,
+          "skipped": 2,
+          "status": "PASS",
+          "skip_details": [
+            {
+              "test": "test_chunked_noncontiguous_fp32_reference (test_phase7_quantized.RowQuantization.test_chunked_noncontiguous_fp32_reference)",
+              "reason": "isolated Torch candidate required for actual quantization reference execution"
+            },
+            {
+              "test": "test_dtype_device_invalid_scales_and_cpu_fallback_are_explicit (test_phase7_quantized.RowQuantization.test_dtype_device_invalid_scales_and_cpu_fallback_are_explicit)",
+              "reason": "isolated Torch candidate required for actual quantization reference execution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "command": "bash scripts/verify-phase7.sh",
+      "context": "relocated developer SDK without private ROMs",
+      "log_path": "/tmp/vega-phase7-sdk-ca91d50.log",
+      "log_sha256": "11cace90201823621c93e07be4a0bc3e51c456565b6335bba3ca6f3f33c02b99",
+      "suites": [
+        {
+          "ran": 198,
+          "skipped": 28,
+          "status": "PASS",
+          "skip_details": [
+            {
+              "test": "test_branch_intake_identity_and_no_flashable_artifact (test_phase2.TestAnalysis.test_branch_intake_identity_and_no_flashable_artifact)",
+              "reason": "local WX9100 ROM required"
+            },
+            {
+              "test": "test_display_and_gfx_decoder (test_phase2.TestAnalysis.test_display_and_gfx_decoder)",
+              "reason": "local WX9100 ROM required"
+            },
+            {
+              "test": "test_dry_run_rejects_allowlisted_overlap_with_psp_directory (test_phase2.TestAnalysis.test_dry_run_rejects_allowlisted_overlap_with_psp_directory)",
+              "reason": "local WX9100 ROM required"
+            },
+            {
+              "test": "test_gop_guid_uses_extracted_file_coordinates (test_phase2.TestAnalysis.test_gop_guid_uses_extracted_file_coordinates)",
+              "reason": "local WX9100 EFI extraction required"
+            },
+            {
+              "test": "test_powerplay_edit_preview_and_stale_preimage (test_phase2.TestAnalysis.test_powerplay_edit_preview_and_stale_preimage)",
+              "reason": "local WX9100 ROM required"
+            },
+            {
+              "test": "test_phy_difference_matches_indirect_umc_entry (test_phase3_firmware.TestReferenceFirmware.test_phy_difference_matches_indirect_umc_entry)",
+              "reason": "local WX9100 and MI25 ROM fixtures required"
+            },
+            {
+              "test": "test_pinned_upp_has_matching_named_field_spans_and_values (test_phase3_firmware.TestReferenceFirmware.test_pinned_upp_has_matching_named_field_spans_and_values)",
+              "reason": "local WX9100 and MI25 ROM fixtures required"
+            },
+            {
+              "test": "test_smc_mi25_layout_anchors_and_wx_absence (test_phase3_firmware.TestReferenceFirmware.test_smc_mi25_layout_anchors_and_wx_absence)",
+              "reason": "local WX9100 and MI25 ROM fixtures required"
+            },
+            {
+              "test": "test_isolated_torch_composition_and_edge_cases (test_phase4.OperatorTest.test_isolated_torch_composition_and_edge_cases)",
+              "reason": "isolated Torch candidate absent"
+            },
+            {
+              "test": "test_grouped_attention_chunks_preserve_global_causality_and_cache_offset (test_phase6_operators.ChunkedInference.test_grouped_attention_chunks_preserve_global_causality_and_cache_offset)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_invalid_precision_dimensions_gradients_and_shapes_fail (test_phase6_operators.ChunkedInference.test_invalid_precision_dimensions_gradients_and_shapes_fail)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_nan_propagation_and_native_eager_convolutions (test_phase6_operators.ChunkedInference.test_nan_propagation_and_native_eager_convolutions)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_temporal_chunks_match_whole_causal_convolution_at_every_boundary (test_phase6_operators.ChunkedInference.test_temporal_chunks_match_whole_causal_convolution_at_every_boundary)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_chunked_noncontiguous_fp32_reference (test_phase7_quantized.RowQuantization.test_chunked_noncontiguous_fp32_reference)",
+              "reason": "isolated Torch candidate required for actual quantization reference execution"
+            },
+            {
+              "test": "test_dtype_device_invalid_scales_and_cpu_fallback_are_explicit (test_phase7_quantized.RowQuantization.test_dtype_device_invalid_scales_and_cpu_fallback_are_explicit)",
+              "reason": "isolated Torch candidate required for actual quantization reference execution"
+            },
+            {
+              "test": "test_atom_inventory_matches_rea (test_rom.TestRom.test_atom_inventory_matches_rea)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_backup_manifest_and_refusal_to_overwrite (test_rom.TestRom.test_backup_manifest_and_refusal_to_overwrite)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_backup_rejects_same_file_and_wrong_board (test_rom.TestRom.test_backup_rejects_same_file_and_wrong_board)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_board_differences (test_rom.TestRom.test_board_differences)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_checksum_mutations_are_reported (test_rom.TestRom.test_checksum_mutations_are_reported)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_comparison_partitions_and_reports_relocations (test_rom.TestRom.test_comparison_partitions_and_reports_relocations)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_dry_run_refuses_unapproved_revisions (test_rom.TestRom.test_dry_run_refuses_unapproved_revisions)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_every_field_reconciles_to_wire_value (test_rom.TestRom.test_every_field_reconciles_to_wire_value)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_extraction_uses_exact_declared_spans (test_rom.TestRom.test_extraction_uses_exact_declared_spans)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_gfxclk_revision_1_uses_v2_record_stride (test_rom.TestRom.test_gfxclk_revision_1_uses_v2_record_stride)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_malformed_pci_and_atom_rejected (test_rom.TestRom.test_malformed_pci_and_atom_rejected)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_mi25_identity_and_integrity (test_rom.TestRom.test_mi25_identity_and_integrity)",
+              "reason": "local Vega ROM references required"
+            },
+            {
+              "test": "test_wx_identity_and_integrity (test_rom.TestRom.test_wx_identity_and_integrity)",
+              "reason": "local Vega ROM references required"
+            }
+          ]
+        },
+        {
+          "ran": 18,
+          "skipped": 0,
+          "status": "PASS",
+          "skip_details": []
+        },
+        {
+          "ran": 48,
+          "skipped": 4,
+          "status": "PASS",
+          "skip_details": [
+            {
+              "test": "test_grouped_attention_chunks_preserve_global_causality_and_cache_offset (test_phase6_operators.ChunkedInference.test_grouped_attention_chunks_preserve_global_causality_and_cache_offset)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_invalid_precision_dimensions_gradients_and_shapes_fail (test_phase6_operators.ChunkedInference.test_invalid_precision_dimensions_gradients_and_shapes_fail)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_nan_propagation_and_native_eager_convolutions (test_phase6_operators.ChunkedInference.test_nan_propagation_and_native_eager_convolutions)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            },
+            {
+              "test": "test_temporal_chunks_match_whole_causal_convolution_at_every_boundary (test_phase6_operators.ChunkedInference.test_temporal_chunks_match_whole_causal_convolution_at_every_boundary)",
+              "reason": "isolated Torch candidate required for actual operator execution"
+            }
+          ]
+        },
+        {
+          "ran": 31,
+          "skipped": 2,
+          "status": "PASS",
+          "skip_details": [
+            {
+              "test": "test_chunked_noncontiguous_fp32_reference (test_phase7_quantized.RowQuantization.test_chunked_noncontiguous_fp32_reference)",
+              "reason": "isolated Torch candidate required for actual quantization reference execution"
+            },
+            {
+              "test": "test_dtype_device_invalid_scales_and_cpu_fallback_are_explicit (test_phase7_quantized.RowQuantization.test_dtype_device_invalid_scales_and_cpu_fallback_are_explicit)",
+              "reason": "isolated Torch candidate required for actual quantization reference execution"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "counting": "Inherited full suite includes the phase6 and phase7 subsets; counts are not additive.",
+  "baseline": {
+    "command": "bash scripts/verify-phase6.sh",
+    "log_sha256": "94cfd04464e60da322f652bb3dad8e593df1a40f286d5ee684f977f7c4b172ea",
+    "status": "PASS",
+    "baseline_commit": "3632b392f2950fb003d2077e238ee26504ac443c"
+  },
+  "supplemental_torch": {
+    "command": "PYTHONPATH=tests OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TORCH_ENV/bin/python -m unittest test_phase4 test_phase6_operators test_phase7_quantized -v",
+    "ran": 19,
+    "skipped": 0,
+    "status": "PASS",
+    "scope": "CPU_NUMERICAL_PASS",
+    "log_sha256": "02897e87182cdf8276da779634be84544d910357dd0d9042853eedd035bcd104",
+    "limitation": "Existing isolated Torch reports missing NumPy integration; these tensor references do not use NumPy."
+  }
+}

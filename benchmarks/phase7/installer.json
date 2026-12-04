@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "source_commit": "ca91d506aaff897c6b4f3053c896dfaec1bb5beb",
+  "scope": "real isolated developer-preview SDK transaction, no host drivers changed",
+  "status": "PASS",
+  "evidence": {
+    "install": {
+      "status": "STAGED_EXPERIMENTAL",
+      "runtime": "vulkan",
+      "generation": "vulkan-3ad74b83496241f69b8bc190cb8282d0",
+      "path": "/srv/host/apps/rea/vegarevive-phase7/environment-final/generations/vulkan-3ad74b83496241f69b8bc190cb8282d0/payload",
+      "production_activation": "BLOCKED",
+      "hardware_certification": "NOT_RUN"
+    },
+    "verify": {
+      "status": "PASS",
+      "scope": "recorded managed-file content integrity only",
+      "generation": "vulkan-3ad74b83496241f69b8bc190cb8282d0",
+      "files": 913,
+      "untracked_files": [
+        "compute/__pycache__/runtime.cpython-312.pyc",
+        "control/__pycache__/__init__.cpython-312.pyc",
+        "control/__pycache__/sysfs.cpython-312.pyc",
+        "inference/__pycache__/benchmark.cpython-312.pyc",
+        "inference/__pycache__/configuration.cpython-312.pyc",
+        "inference/__pycache__/llama_lab.cpython-312.pyc",
+        "rocm/__pycache__/lab.cpython-312.pyc"
+      ],
+      "runtime_execution_integrity": "NOT_VERIFIED",
+      "hardware_certification": "NOT_RUN"
+    },
+    "rollback": {
+      "status": "ROLLED_BACK",
+      "active_generation": null,
+      "payloads_preserved": true
+    },
+    "uninstall": {
+      "status": "UNINSTALLED_MANAGED_FILES",
+      "removed_files": 913,
+      "preserved_files": [
+        "vulkan-3ad74b83496241f69b8bc190cb8282d0/control/__pycache__/sysfs.cpython-312.pyc",
+        "vulkan-3ad74b83496241f69b8bc190cb8282d0/control/__pycache__/__init__.cpython-312.pyc",
+        "vulkan-3ad74b83496241f69b8bc190cb8282d0/inference/__pycache__/benchmark.cpython-312.pyc",
+        "vulkan-3ad74b83496241f69b8bc190cb8282d0/inference/__pycache__/configuration.cpython-312.pyc",
+        "vulkan-3ad74b83496241f69b8bc190cb8282d0/inference/__pycache__/llama_lab.cpython-312.pyc",
+        "vulkan-3ad74b83496241f69b8bc190cb8282d0/rocm/__pycache__/lab.cpython-312.pyc",
+        "vulkan-3ad74b83496241f69b8bc190cb8282d0/compute/__pycache__/runtime.cpython-312.pyc"
+      ],
+      "logs_and_partial_generations_preserved": true
+    }
+  },
+  "physical_gpu_execution": "NOT_RUN"
+}

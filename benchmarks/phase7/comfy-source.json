@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "scope": "static source extraction and owned diagnostics-node copy only",
+  "source_stage": {
+    "status": "VERIFIED",
+    "scope": "source archive and extraction only",
+    "commit": "46cae1dcdc9aa948ab48af9a894005fb48956f70",
+    "files": 1379,
+    "directory": "/srv/host/apps/rea/vegarevive-phase7/ComfyUI-source",
+    "application_startup": "NOT_RUN",
+    "hardware_execution": "NOT_RUN"
+  },
+  "node_stage": {
+    "status": "IMPLEMENTED_UNVERIFIED",
+    "directory": "/srv/host/apps/rea/vegarevive-phase7/ComfyUI-source/custom_nodes/VegaRevive",
+    "upstream_core_modified": false,
+    "launch_requirement": "VegaRevive source or SDK must be on PYTHONPATH",
+    "controls": "read-only diagnostics"
+  },
+  "source_archive_sha256": "a401b04f902de72579fdaba61c840f623d8ed5e25710e4156e0c1c18a41d7e88",
+  "full_application_startup": "NOT_RUN",
+  "model_execution": "NOT_RUN",
+  "audit_boundary": "Pinned provenance, license and selected architecture/interface review; no comprehensive security certification of all upstream code."
+}

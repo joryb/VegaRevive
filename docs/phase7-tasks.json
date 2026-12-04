@@ -17,7 +17,9 @@
       "test_files": [
         "scripts/verify-phase7.sh"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7": [
           1
@@ -41,7 +43,9 @@
       "test_files": [
         "tests/test_phase7_runtime.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7": [
           2
@@ -67,7 +71,9 @@
       "test_files": [
         "tests/test_phase7_runtime.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7": [
           3
@@ -97,7 +103,10 @@
       "test_files": [
         "tests/test_phase7_inference.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json",
+        "benchmarks/phase7/llama-cpu.json"
+      ],
       "requirements": {
         "7": [
           4
@@ -124,7 +133,10 @@
       "test_files": [
         "tests/test_phase7_install.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json",
+        "benchmarks/phase7/installer.json"
+      ],
       "requirements": {
         "7": [
           5
@@ -150,7 +162,9 @@
       "test_files": [
         "tests/test_phase7_dashboard.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7": [
           6
@@ -179,7 +193,9 @@
       "test_files": [
         "tests/test_phase7_commission.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7": [
           7
@@ -208,7 +224,10 @@
       "test_files": [
         "tests/test_phase7_commission.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json",
+        "benchmarks/phase7/native-vram.json"
+      ],
       "requirements": {
         "7": [
           7
@@ -232,7 +251,9 @@
       "test_files": [
         "tests/test_phase7_profiles.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7": [
           8
@@ -257,7 +278,9 @@
       "test_files": [
         "tests/test_phase7_supervision.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7": [
           9
@@ -271,7 +294,7 @@
     {
       "id": "VR-P7-11",
       "description": "Developer preview packaging and CI",
-      "implementation_status": "PARTIAL",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
       "execution_status": "PASS",
       "scope": "STATIC",
       "dependencies": [],
@@ -283,14 +306,18 @@
         "scripts/verify-phase7.sh",
         "tests/test_phase6_sdk.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json",
+        "benchmarks/phase7/sdk.json",
+        "benchmarks/phase7/ci.json"
+      ],
       "requirements": {
         "7": [
           10
         ]
       },
       "remaining_work": [
-        "Final package/stage and CI results are recorded after actual execution."
+        "Physical qualification and production certification remain blocked; no release was published."
       ],
       "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
     },
@@ -308,7 +335,9 @@
       "test_files": [
         "tests/test_phase7_comfy.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7B": [
           1,
@@ -335,7 +364,9 @@
       "test_files": [
         "tests/test_phase7_comfy.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7B": [
           3,
@@ -362,7 +393,10 @@
       "test_files": [
         "tests/test_phase7_comfy.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json",
+        "benchmarks/phase7/comfy-source.json"
+      ],
       "requirements": {
         "7B": [
           5
@@ -386,7 +420,9 @@
       "test_files": [
         "tests/test_phase7_quantized.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7B": [
           2,
@@ -411,7 +447,10 @@
       "test_files": [
         "tests/test_phase7_comfy.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json",
+        "benchmarks/phase7/media-fixture.json"
+      ],
       "requirements": {
         "7B": [
           6
@@ -435,7 +474,9 @@
       "test_files": [
         "tests/test_phase7_comfy.py"
       ],
-      "evidence": [],
+      "evidence": [
+        "benchmarks/phase7/verification.json"
+      ],
       "requirements": {
         "7B": [
           8
@@ -446,5 +487,6 @@
       ],
       "physical_validation": "Independent Stock MI25-A/B qualification and board-bound evidence required before physical load."
     }
-  ]
+  ],
+  "verified_source_commit": "ca91d506aaff897c6b4f3053c896dfaec1bb5beb"
 }

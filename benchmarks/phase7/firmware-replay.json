@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "static report replay; no firmware writes",
+  "reports": [
+    {
+      "report": "firmware/analysis/phase2/wx9100.json",
+      "sha256": "15e9d9a87db41c71b8d0a26ff92508c7cefd5110bf0110fe51cb60be3b4b89bb",
+      "comparison": "BYTE_IDENTICAL",
+      "command": [
+        "python3",
+        "-m",
+        "firmware.parser",
+        "inspect",
+        "../AMD.WX9100.16384.180922.rom"
+      ]
+    },
+    {
+      "report": "firmware/analysis/phase2/mi25-community.json",
+      "sha256": "5dae1cec5851ee4c5c04e8ee9b724d64e46b88e892bb5d87ae36c9cd9597188b",
+      "comparison": "BYTE_IDENTICAL",
+      "command": [
+        "python3",
+        "-m",
+        "firmware.parser",
+        "inspect",
+        "firmware/reference/mi25-community.local.rom"
+      ]
+    },
+    {
+      "report": "firmware/analysis/phase2/wx9100-vs-mi25.json",
+      "sha256": "abb28ff16ce2867f2de77792770c0552a9c10b59882c35aceb61770864b6fb39",
+      "comparison": "BYTE_IDENTICAL",
+      "command": [
+        "python3",
+        "-m",
+        "firmware.parser",
+        "compare",
+        "../AMD.WX9100.16384.180922.rom",
+        "firmware/reference/mi25-community.local.rom"
+      ]
+    },
+    {
+      "report": "firmware/analysis/phase2/gop.json",
+      "sha256": "7d88232129fd89ecbf924900406cd8e86a00554846419618281db652d59ec04f",
+      "comparison": "BYTE_IDENTICAL",
+      "command": [
+        "python3",
+        "-m",
+        "firmware.gop",
+        "../wx9100-decompiled/images/uefi-driver.efi"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "source_commit": "ca91d506aaff897c6b4f3053c896dfaec1bb5beb",
+  "run_id": 47343796701,
+  "status": "PASS",
+  "url": "https://github.com/joryb/VegaRevive/actions/runs/47343796701",
+  "jobs": [
+    {
+      "name": "windows-compute",
+      "status": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "success"
+        },
+        {
+          "name": "Verify original historical catalog and INF under kernel policy",
+          "status": "success"
+        },
+        {
+          "name": "Build native DXGI D3D12 and DirectML collectors",
+          "status": "success"
+        },
+        {
+          "name": "Enumerate adapters and run explicit software references",
+          "status": "success"
+        },
+        {
+          "name": "Check portable Phase 7 runtime and model contracts",
+          "status": "success"
+        },
+        {
+          "name": "Verify isolated ONNX CPU reference",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "name": "linux-offline",
+      "status": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "success"
+        },
+        {
+          "name": "Run if [ -f scripts/verify-phase7.sh ]; then bash scripts/verify-phase7.sh; else bash scripts/verify-phase6.sh; fi",
+          "status": "success"
+        },
+        {
+          "name": "Verify relocatable SDK staging",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "Hosted Linux/Windows offline, software-adapter and CPU references; no MI25 hardware execution"
+}

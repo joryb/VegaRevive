@@ -174,3 +174,13 @@ outside Git. The CPU LLM configuration and generic INT8 dequantization reference
 passed. Physical GPU qualification, native H3 execution and full model sharding
 remain unqualified. Final evidence and the persistent phase7 ledger distinguish
 all static, build, synthetic and CPU results from physical results.
+
+Phase 7 final implementation source ca91d50 passed Linux and Windows CI. Local
+verification ran 198 tests with 7 optional Torch skips; the staged SDK ran 198
+with 28 explicit local-firmware/environment skips. Supplemental Torch execution
+passed 19 CPU references. The final SDK package is byte-reproducible and its
+native VRAM collector/build hashes are included for commissioning without
+recompilation. Real isolated installation, relocated CPU execution, verification,
+rollback and managed removal passed. Runtime caches are preserved and reported.
+Physical MI25 execution and complete MiniMax H3 generation remain NOT_RUN/BLOCKED.
+See benchmarks/phase7/ and docs/PHASE7_REPORT.md for evidence and remaining work.
