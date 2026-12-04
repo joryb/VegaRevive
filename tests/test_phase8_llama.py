@@ -7,6 +7,21 @@ from rocm.lab import LabError
 
 
 class MultiVulkan(unittest.TestCase):
+    def test_portable_imports_do_not_require_posix_build_locks(self):
+        import subprocess,sys
+        code="""import sys
+sys.modules['fcntl']=None
+from inference.llama_lab import discover_vulkan_group
+from rocm.lab import use_workspace,LabError
+from pathlib import Path
+try:
+    with use_workspace(Path('must-not-be-created'),create=True):
+        raise AssertionError('unsupported lock must not be bypassed')
+except LabError as error:
+    assert 'POSIX file locking' in str(error)
+assert not Path('must-not-be-created').exists()
+"""
+        subprocess.run([sys.executable,'-c',code],check=True,timeout=10)
     def test_noncontiguous_names_and_layer_split_arguments(self):
         output='Vulkan3\t0000:04:00.0\t100\t200\nVulkan0\t0000:01:00.0\t100\t200\n'
         with patch('inference.llama_lab.subprocess.check_output',return_value=output):

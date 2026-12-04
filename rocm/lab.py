@@ -2,7 +2,6 @@
 
 import argparse
 from contextlib import contextmanager
-import fcntl
 import hashlib
 import json
 import os
@@ -72,6 +71,10 @@ def ensure_outside_repo(path):
 
 @contextmanager
 def use_workspace(where, create=False):
+    try:
+        import fcntl
+    except ImportError as exc:
+        raise LabError('the isolated HIP build workspace requires POSIX file locking') from exc
     work = ensure_outside_repo(where)
     if create and not work.exists():
         work.mkdir(mode=0o700)
