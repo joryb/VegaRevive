@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "scope": "compile/startup and explicitly CPU Vulkan fixture evidence, not MI25 execution",
+  "builds": [
+    {
+      "name": "noble-transfers",
+      "path": "/srv/host/apps/rea/vegarevive-phase6/collectors/noble-final/hip-transfers",
+      "sha256": "50143b29e2e282aeee2f7bb0af7fb929f693f093b12ec1610fa817d59d28a4f5",
+      "build": "BUILD_PASS",
+      "startup": "STARTUP_PASS",
+      "startup_result": {
+        "collector": "hip-transfers",
+        "architecture": "gfx900",
+        "device_selection": "explicit index and PCI BDF",
+        "maximum_bytes": 67108864,
+        "gpu_execution": "NOT_RUN"
+      },
+      "device_execution": "BLOCKED",
+      "physical_certification": "NOT_RUN",
+      "library_directories": [
+        "/tmp/vegarevive-phase3-hipblas/root/usr/lib/x86_64-linux-gnu"
+      ]
+    },
+    {
+      "name": "therock-transfers",
+      "path": "/srv/host/apps/rea/vegarevive-phase6/collectors/therock-final-api/hip-transfers",
+      "sha256": "2a3a40cfbbd6e3753a8f1161b1f0de306d97840e5a8501666f7d4c2bf1fb2e80",
+      "build": "BUILD_PASS",
+      "startup": "STARTUP_PASS",
+      "startup_result": {
+        "collector": "hip-transfers",
+        "architecture": "gfx900",
+        "device_selection": "explicit index and PCI BDF",
+        "maximum_bytes": 67108864,
+        "gpu_execution": "NOT_RUN"
+      },
+      "device_execution": "BLOCKED",
+      "physical_certification": "NOT_RUN",
+      "library_directories": [
+        "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib",
+        "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib",
+        "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_libraries/lib"
+      ]
+    },
+    {
+      "name": "therock-rccl",
+      "path": "/srv/host/apps/rea/vegarevive-phase6/collectors/therock-final-api/rccl-probe",
+      "sha256": "688a643a5d5d411f6b9ec6841e73732dbe64b93b066fc89a7775ec398d4c91c9",
+      "build": "BUILD_PASS",
+      "startup": "STARTUP_PASS",
+      "startup_result": {
+        "collector": "rccl-numerical",
+        "collectives": [
+          "all_reduce",
+          "all_gather",
+          "reduce_scatter",
+          "broadcast",
+          "point_to_point"
+        ],
+        "maximum_devices": 4,
+        "gpu_execution": "NOT_RUN"
+      },
+      "device_execution": "BLOCKED",
+      "physical_certification": "NOT_RUN",
+      "library_directories": [
+        "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib",
+        "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib/rocm_sysdeps/lib",
+        "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_libraries/lib"
+      ],
+      "runtime_api_startup": {
+        "status": "PASS",
+        "scope": "RUNTIME_API_STARTUP",
+        "rccl_version": 23007,
+        "gpu_execution": "NOT_RUN"
+      }
+    },
+    {
+      "name": "noble-stability",
+      "path": "/srv/host/apps/rea/vegarevive-phase6/collectors/stability-verified/gfx900-stability",
+      "sha256": "616f490cb72b056e5aa0647275ccd7785c8a6be2e9480181fdad45a0fb7cdcad",
+      "build": "BUILD_PASS",
+      "startup": "STARTUP_PASS",
+      "startup_result": {
+        "collector": "gfx900-tiled-fp32-stability",
+        "maximum_seconds": 86400,
+        "matrix_sizes": [
+          256,
+          512,
+          1024
+        ],
+        "gpu_execution": "NOT_RUN"
+      },
+      "device_execution": "BLOCKED",
+      "physical_certification": "NOT_RUN",
+      "library_directories": [
+        "/tmp/vegarevive-phase3-hipblas/root/usr/lib/x86_64-linux-gnu"
+      ]
+    }
+  ],
+  "stability_code_object": {
+    "osabi": 64,
+    "abi_version": 2,
+    "machine": 224,
+    "type": 3,
+    "flags": "0x12c"
+  },
+  "stability_isa_observations": {
+    "wave64_metadata": true,
+    "lds_declared": true,
+    "fma_f32": true
+  },
+  "source_sha256": {
+    "hip/collector_common.hpp": "e977407b66d5e050cdce9424265332e8e8013076d500b9d05b0ce73300cd3c22",
+    "hip/transfers.cpp": "968175ac041ba03afdcd71a8a9e3eee5906494a7ce07f149ff29b8e456697bb8",
+    "hip/rccl_probe.cpp": "7c3259da68886a9695324c517b346eaafa201e511b6d784631082a88184ea454",
+    "hip/rccl_reference.hpp": "62599e975ceda34c19c593dbb81e5b208b3d1e959b9bf3d447cfd8c16896b543",
+    "hip/stability.cpp": "ee31abfc85650138c59deb1dff9bc764425324aec8011f66a7b36a2ee01c677e",
+    "compute/opencl_bench.py": "beea7997746ad539ae57c6342a9ada94bc1e7a47a9e4c9e3aea0d2685382b526",
+    "kernels/vulkan_probe.cpp": "cb0e5b6d235728c623fb8426830fed033104b5774706baecea86381d732a7a35",
+    "hip/collectors.py": "8ecd056e15607bbe6bdeaf01404e6f82c7a101f73a7b42f820d0766053fc2593"
+  },
+  "rccl_abi_source": {
+    "url": "https://raw.githubusercontent.com/ROCm/rccl/2f7ac66cd64c68d4af8bb4562ce193778a7e470e/src/nccl.h.in",
+    "sha256": "c4095a4e92ab6fefd818abc7a55b2c6ddebfa9a377944adc26f02ac4c6c446dc",
+    "declaration_scope": "stable communicator, float32 sum, grouped collective and P2P ABI subset"
+  },
+  "runtime_library_sha256": {
+    "noble_hip": "32b6be1d8bc0050141002366dd426671bf49ebaad3dc701d93b944a89b409602",
+    "therock_hip": "e49faf9a2be46fa42b6a1a927c68148ba2a9b04d835df4ee5311311badac9805",
+    "therock_rccl": "f5802e6184b2cee690cd3c349943ca0939326d4df4528d64932a4e5b479069c5"
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -p test_phase6_collectors.py -v",
+    "ran": 7,
+    "skipped": 0,
+    "result": "PASS"
+  },
+  "resolved_build_failures": [
+    {
+      "error": "ld.lld: unable to find library -lamdhip64",
+      "cause": "TheRock runtime package includes the versioned SONAME libamdhip64.so.7 but no libamdhip64.so development linker alias.",
+      "fix": "Use explicit -l:libamdhip64.so.7 when that versioned runtime is selected; preserve separate Noble prefix."
+    }
+  ]
+}

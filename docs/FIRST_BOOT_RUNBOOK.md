@@ -1,0 +1,176 @@
+# Attended first boot with MI25-A and MI25-B
+
+The `validation.stock` runner prepares each physical board independently.
+Keep both cards on their original firmware during initial qualification.
+The procedure does not install a driver, flash firmware, tune voltage or
+change a power limit. Production installation and runtime controls retain
+their independent gates.
+
+Run from the VegaRevive source or staged SDK using an unprivileged account.
+Use a diagnostic display card if needed. Confirm exact board identity,
+serial, manufacturing identifier and observed PCB color separately.
+
+Create a private evidence parent outside the source repository. Replace
+capitalized values with observations, never assumed values from the other
+card. Board state and original backups occupy separate directories.
+
+```sh
+umask 077
+VEGA_EVIDENCE="$HOME/vegarevive-evidence"
+mkdir -p "$VEGA_EVIDENCE/originals"
+chmod 700 "$VEGA_EVIDENCE" "$VEGA_EVIDENCE/originals"
+
+python3 -m validation.stock init "$VEGA_EVIDENCE/state-MI25-A" \
+  --board MI25-A --serial ACTUAL_SERIAL_A --manufacturing ACTUAL_MFG_A \
+  --pcb-color OBSERVED_COLOR_A --operator OPERATOR_NAME
+python3 -m validation.stock plan "$VEGA_EVIDENCE/state-MI25-A"
+```
+
+Before running load, verify PSU capacity, actual connector wiring, dedicated
+forced airflow and a safe external tachometer/controller. The following
+attestation records the physical inspection; it proves no thermal capacity.
+
+```sh
+python3 -m validation.stock inspect "$VEGA_EVIDENCE/state-MI25-A" \
+  --psu-verified --connectors-verified --forced-airflow --attended
+```
+
+Identify the exact SPI chip, capacity and required voltage. Measure programmer
+power and logic voltage, verify pin orientation and assess in-circuit
+backfeeding. Establish external recovery before modification research.
+Obtain three genuinely independent read files per board. Do not reuse the
+same file, hard links or one read copied three times. Software checks distinct
+files, complete byte equality, format and hashes; physical independence is
+operator-attested. The existing [CH341A guide](../firmware/recovery/CH341A.md)
+provides the electrical prerequisites. No programming command is included.
+
+```sh
+python3 -m validation.stock backup "$VEGA_EVIDENCE/state-MI25-A" \
+  --archive "$VEGA_EVIDENCE/originals/MI25-A" \
+  --chip-model EXACT_CHIP_MODEL --chip-bytes ACTUAL_CAPACITY_BYTES \
+  --independent-reads --programmer-voltage-verified --recovery-verified \
+  /path/to/MI25-A-read1.rom /path/to/MI25-A-read2.rom /path/to/MI25-A-read3.rom
+```
+
+The runner reuses the original three-read verifier and creates a new
+read-only original archive. It refuses to overwrite an existing archive.
+Copy the verified backup to independent storage. Filesystem read-only modes
+are not proof against an administrator changing the files; hashes are checked
+again before numerical execution.
+
+Install one original-firmware MI25 after the physical preparation and backup.
+Discover the actual BDF and bind it to that board record. Do not infer HIP
+index from PCI order or from the diagnostic GPU.
+
+```sh
+python3 -m validation.stock discover
+python3 -m validation.stock pci "$VEGA_EVIDENCE/state-MI25-A" 0000:03:00.0
+python3 -m validation.stock driver "$VEGA_EVIDENCE/state-MI25-A"
+python3 -m validation.stock show "$VEGA_EVIDENCE/state-MI25-A"
+```
+
+Replace `0000:03:00.0` with the observed address. PCI qualification requires
+native `1002:6860`, initialized AMDGPU identity, a unique device fingerprint
+and assigned BAR memory. Driver qualification requires unprivileged KFD and
+that device's render-node access. A device, kernel or boot identity change blocks
+reuse of live execution evidence until explicit PCI and later stages are repeated.
+The PCI rebind accepts the same physical fingerprint and original firmware
+and invalidates later results; it rejects a different card. The archived original SPI is bound
+to the operator-controlled stock setup; it is not an independent live full-chip
+reread after boot.
+
+Prepare each isolated pinned HIP/hipBLAS and TheRock PyTorch environment using
+the existing [compute compatibility instructions](COMPUTE_COMPATIBILITY.md).
+No global driver installation occurs in this runbook. Check that the selected
+HIP index maps to the same BDF. Native collectors enforce this mapping.
+
+Create a reviewed monitoring JSON outside the repository. Its required keys
+are shown below. Null values deliberately fail admission and must be replaced
+with independently reviewed abort criteria. Enumerate actual exposed sensors;
+include a threshold for every one, with edge temperature mandatory. Missing
+sensors must not be invented.
+
+```json
+{
+  "board": "MI25-A",
+  "fingerprint": "COPY_LIVE_FINGERPRINT_FROM_STATE",
+  "temperatures_mC": {"temp1_input": null},
+  "power_max_uW": null,
+  "minimum_rpm": null,
+  "maximum_age_s": null,
+  "evidence": "Record who reviewed the board-specific cooling and monitoring criteria"
+}
+```
+
+The external tachometer path must be identified independently. The kernel
+journal must be readable without sudo. Arrange missing operating-system
+permissions separately rather than treating unavailable fault monitoring as
+success. Then verify live monitoring before any numerical load.
+
+```sh
+python3 -m validation.stock monitoring "$VEGA_EVIDENCE/state-MI25-A" \
+  --policy /path/to/reviewed-MI25-A-monitoring.json \
+  --tach /sys/class/hwmon/hwmonN/fanM_input
+```
+
+Replace `hwmonN/fanM_input` with the verified numeric hwmon path. Set runtime
+paths and the explicitly mapped HIP index. Run only while attending the
+system. Invalid readback, thermal/cooling faults, changed device identity,
+driver faults and lost monitoring abort workloads. Ctrl-C cancels and cleans
+up the owned process/session.
+
+```sh
+HIP_LAB=/path/to/pinned-noble-hipblas-lab
+TORCH_LAB=/path/to/pinned-therock-eager-lab
+HIP_INDEX=0
+STABILITY_BUILD=/path/outside/source/to/native-stability-build
+
+python3 -m validation.stock run "$VEGA_EVIDENCE/state-MI25-A" hip \
+  --hip-index "$HIP_INDEX" --hip-lab "$HIP_LAB" --attended
+python3 -m validation.stock run "$VEGA_EVIDENCE/state-MI25-A" vulkan --attended
+python3 -m validation.stock run "$VEGA_EVIDENCE/state-MI25-A" opencl --attended
+python3 -m validation.stock run "$VEGA_EVIDENCE/state-MI25-A" blas \
+  --hip-index "$HIP_INDEX" --hip-lab "$HIP_LAB" --attended
+python3 -m validation.stock run "$VEGA_EVIDENCE/state-MI25-A" torch \
+  --hip-index "$HIP_INDEX" --torch-lab "$TORCH_LAB" --attended
+
+python3 -m validation.stock run "$VEGA_EVIDENCE/state-MI25-A" thermal_10s \
+  --hip-index "$HIP_INDEX" --hip-lab "$HIP_LAB" --stability-build "$STABILITY_BUILD" --attended
+python3 -m validation.stock run "$VEGA_EVIDENCE/state-MI25-A" thermal_60s \
+  --hip-index "$HIP_INDEX" --hip-lab "$HIP_LAB" --stability-build "$STABILITY_BUILD" --attended
+python3 -m validation.stock run "$VEGA_EVIDENCE/state-MI25-A" thermal_30m \
+  --hip-index "$HIP_INDEX" --hip-lab "$HIP_LAB" --stability-build "$STABILITY_BUILD" --attended
+```
+
+Stability stages use the source-owned native gfx900 tiled GEMM collector.
+Its build wrapper verifies source and executable digests and checks every
+output. Build artifacts remain outside the repository. Timed work does not
+start until live monitoring admission succeeds. Actual throughput, clock
+stability and thermal equilibrium remain measured outcomes, not consequences
+of successful compilation. Later 2h/8h/24h stages require successful earlier
+stages and adequate attended operating arrangements.
+
+Repeat the entire sequence for MI25-B with its own serial, manufacturing
+identifier, PCB observation, original reads, archive, BDF, HIP index and
+monitoring policy. Matching part numbers do not establish matching firmware
+or operating limits. Keep one board's original firmware as the comparison
+reference during any later separately authorized research.
+
+```sh
+python3 -m validation.stock dual-plan \
+  "$VEGA_EVIDENCE/state-MI25-A" "$VEGA_EVIDENCE/state-MI25-B"
+```
+
+The dual plan requires both independent stock records before transfers,
+RCCL and concurrent workloads. It declares no unified VRAM or proven P2P.
+Runtime experiments require a subsequent independently reviewed hardware
+policy and explicit authorization. Firmware experiments remain separate and
+no flashing is authorized by these records.
+
+If a stage fails, stop load and inspect its attempt JSON, stdout/stderr,
+compressed telemetry JSONL and kernel faults. Preserve original archives. Correct the
+physical or software cause, rerun the failed stage and its dependents, and
+retain prior evidence. The runner invalidates later results when an earlier
+stage is rerun. Its state hashes detect accidental or unreviewed evidence
+changes. Operator-supplied records are not an independent trust authority;
+physical certification remains NOT_RUN pending review.

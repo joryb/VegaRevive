@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "entries": [],
+  "upstream_patches_applied": false,
+  "compatibility_constraints": [
+    {
+      "id": "VR-CC-HIP-RCCL-SONAME",
+      "description": "A preserved Noble HIP5 runtime cannot be mixed with the TheRock RCCL library requiring libamdhip64.so.7. The build wrapper rejects mismatched SONAMEs.",
+      "implementation": "hip/build-collectors.sh",
+      "source_lock_refs": [
+        "rocm/noble-hip-lock.json",
+        "rocm/therock-torch-eager-lock.json"
+      ],
+      "evidence": "benchmarks/phase6/collector-builds.json",
+      "physical_validation": "BLOCKED"
+    },
+    {
+      "id": "VR-CC-NATIVE-GFX900",
+      "description": "Runtime collectors require gcnArchName gfx900 and exact requested PCI BDF; HSA architecture spoofing is rejected.",
+      "implementation": "hip/collector_common.hpp",
+      "tests": "tests/test_phase6_collectors.py",
+      "physical_validation": "BLOCKED"
+    }
+  ]
+}

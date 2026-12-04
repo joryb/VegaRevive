@@ -1,5 +1,7 @@
 #include <vulkan/vulkan.h>
 #include <array>
+#include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -61,7 +63,14 @@ bool matches(VkPhysicalDevice gpu, bool fixture, const std::array<unsigned, 4>& 
 }
 
 int main(int argc, char** argv) try {
-    if (argc != 3) throw std::runtime_error("expected shader SPIR-V and BDF or --cpu-fixture");
+    if (argc != 3 && argc != 4) throw std::runtime_error("expected shader SPIR-V, BDF or --cpu-fixture, and optional timed repeats");
+    int repeats = 0;
+    if (argc == 4) {
+        char* end = nullptr;
+        const long parsed = std::strtol(argv[3], &end, 10);
+        if (!*argv[3] || *end || parsed < 3 || parsed > 50) throw std::runtime_error("timed repeats must be 3 to 50");
+        repeats = static_cast<int>(parsed);
+    }
     bool fixture = std::string(argv[2]) == "--cpu-fixture";
     std::array<unsigned, 4> bdf{};
     int consumed = 0;
@@ -82,7 +91,9 @@ int main(int argc, char** argv) try {
     std::vector<VkPhysicalDevice> devices(count);
     if (count) VK_CHECK(vkEnumeratePhysicalDevices(r.instance, &count, devices.data()));
     VkPhysicalDevice physical{};
-    for (auto gpu : devices) if (matches(gpu, fixture, bdf)) { physical = gpu; break; }
+    unsigned matched = 0;
+    for (auto gpu : devices) if (matches(gpu, fixture, bdf)) { physical = gpu; ++matched; }
+    if (matched > 1) throw std::runtime_error("ambiguous Vulkan device identity");
     if (!physical) {
         std::puts("{\"status\":\"BLOCKED\",\"reason\":\"matching Vulkan device not found\"}");
         return 2;
@@ -182,6 +193,9 @@ int main(int argc, char** argv) try {
     VK_CHECK(vkAllocateCommandBuffers(r.device, &commands, &cmd));
     VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
     VK_CHECK(vkBeginCommandBuffer(cmd, &begin));
+    VkMemoryBarrier host_written{VK_STRUCTURE_TYPE_MEMORY_BARRIER, nullptr, VK_ACCESS_HOST_WRITE_BIT, VK_ACCESS_SHADER_WRITE_BIT};
+    vkCmdPipelineBarrier(cmd, VK_PIPELINE_STAGE_HOST_BIT, VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+                         0, 1, &host_written, 0, nullptr, 0, nullptr);
     vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, r.pipeline);
     vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, r.pipeline_layout, 0, 1, &set, 0, nullptr);
     vkCmdDispatch(cmd, 1, 1, 1);
@@ -192,17 +206,38 @@ int main(int argc, char** argv) try {
     VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
     submit.commandBufferCount = 1;
     submit.pCommandBuffers = &cmd;
-    VK_CHECK(vkQueueSubmit(queue, 1, &submit, {}));
-    VK_CHECK(vkQueueWaitIdle(queue));
-    void* mapped{};
-    VK_CHECK(vkMapMemory(r.device, r.memory, 0, bytes, 0, &mapped));
-    std::array<float, 64> values{};
-    std::memcpy(values.data(), mapped, bytes);
-    vkUnmapMemory(r.device, r.memory);
-    for (unsigned i = 0; i < values.size(); ++i) {
-        if (values[i] != float(i) * 2 + 1) throw std::runtime_error("numerical mismatch at " + std::to_string(i));
+    std::vector<double> seconds;
+    const int runs = repeats ? repeats + 1 : 1;
+    for (int trial = 0; trial < runs; ++trial) {
+        void* mapped{};
+        VK_CHECK(vkMapMemory(r.device, r.memory, 0, bytes, 0, &mapped));
+        std::memset(mapped, 0xcd, bytes);
+        vkUnmapMemory(r.device, r.memory);
+        const auto start = std::chrono::steady_clock::now();
+        VK_CHECK(vkQueueSubmit(queue, 1, &submit, {}));
+        VK_CHECK(vkQueueWaitIdle(queue));
+        const double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+        VK_CHECK(vkMapMemory(r.device, r.memory, 0, bytes, 0, &mapped));
+        std::array<float, 64> values{};
+        std::memcpy(values.data(), mapped, bytes);
+        vkUnmapMemory(r.device, r.memory);
+        for (unsigned i = 0; i < values.size(); ++i) {
+            if (values[i] != float(i) * 2 + 1) throw std::runtime_error("numerical mismatch at " + std::to_string(i));
+        }
+        if (!std::isfinite(elapsed) || elapsed <= 0) throw std::runtime_error("invalid Vulkan host duration");
+        if (repeats && trial) seconds.push_back(elapsed);
     }
-    if (fixture) {
+    if (repeats) {
+        std::printf("{\"status\":\"PASS\",\"backend\":\"%s\",\"scope\":\"%s\","
+                    "\"operation\":\"fixed_fp32_dispatch\",\"checked_elements_per_trial\":64,"
+                    "\"timing\":\"submit_and_wait_host_monotonic\",\"gpu_timestamp_measurement\":\"NOT_RUN\","
+                    "\"hardware_certification\":\"NOT_RUN\",\"warmup_trials_excluded\":1,\"bdf\":%s,\"seconds\":[",
+                    fixture ? "vulkan-cpu-fixture" : "vulkan-amd-explicit-pci",
+                    fixture ? "CPU_FIXTURE_EXECUTION" : "GPU_BENCHMARK_PASS",
+                    fixture ? "null" : (std::string("\"")+argv[2]+"\"").c_str());
+        for (size_t i = 0; i < seconds.size(); ++i) std::printf("%s%.12g", i ? "," : "", seconds[i]);
+        std::puts("]}");
+    } else if (fixture) {
         std::puts("{\"status\":\"PASS\",\"backend\":\"vulkan-cpu-fixture\",\"checked_elements\":64}");
     } else {
         std::printf("{\"status\":\"PASS\",\"backend\":\"vulkan-amd-explicit-pci\","

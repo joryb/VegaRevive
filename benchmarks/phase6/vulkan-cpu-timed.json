@@ -1,0 +1,1 @@
+{"status":"PASS","backend":"vulkan-cpu-fixture","scope":"CPU_FIXTURE_EXECUTION","operation":"fixed_fp32_dispatch","checked_elements_per_trial":64,"timing":"submit_and_wait_host_monotonic","gpu_timestamp_measurement":"NOT_RUN","hardware_certification":"NOT_RUN","warmup_trials_excluded":1,"bdf":null,"seconds":[5.7839e-05,5.5554e-05,4.7309e-05]}

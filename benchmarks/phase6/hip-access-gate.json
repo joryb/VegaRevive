@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "scope": "device_access_gate",
+  "reason": "read/write /dev/kfd access required",
+  "hardware_certification": "NOT_RUN",
+  "selected_devices": [
+    [
+      0,
+      "0000:03:00.0"
+    ]
+  ],
+  "binary_sha256": "688a643a5d5d411f6b9ec6841e73732dbe64b93b066fc89a7775ec398d4c91c9"
+}
