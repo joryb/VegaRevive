@@ -1,0 +1,16 @@
+[
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :512,"ts" :79,"ph" : "X","name" :"model_loading_array","args" : {}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :3985,"ts" :650,"ph" : "X","name" :"session_initialization","args" : {}},
+{"cat" : "Node","pid" :3132,"tid" :8248,"dur" :104,"ts" :4869,"ph" : "X","name" :"Add_0_kernel_time","args" : {"parameter_size" : "0","provider" : "CPUExecutionProvider","op_name" : "Add","input_type_shape" : [{"float":[64]},{"float":[64]}],"node_index" : "0","output_type_shape" : [{"float":[64]}],"activation_size" : "512","output_size" : "256","thread_scheduling_stats" : ""}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :135,"ts" :4849,"ph" : "X","name" :"SequentialExecutor::Execute","args" : {}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :194,"ts" :4803,"ph" : "X","name" :"model_run","args" : {}},
+{"cat" : "Node","pid" :3132,"tid" :8248,"dur" :6,"ts" :5295,"ph" : "X","name" :"Add_0_kernel_time","args" : {"parameter_size" : "0","provider" : "CPUExecutionProvider","op_name" : "Add","input_type_shape" : [{"float":[64]},{"float":[64]}],"node_index" : "0","output_type_shape" : [{"float":[64]}],"activation_size" : "512","output_size" : "256","thread_scheduling_stats" : ""}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :15,"ts" :5292,"ph" : "X","name" :"SequentialExecutor::Execute","args" : {}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :21,"ts" :5288,"ph" : "X","name" :"model_run","args" : {}},
+{"cat" : "Node","pid" :3132,"tid" :8248,"dur" :3,"ts" :5335,"ph" : "X","name" :"Add_0_kernel_time","args" : {"parameter_size" : "0","provider" : "CPUExecutionProvider","op_name" : "Add","input_type_shape" : [{"float":[64]},{"float":[64]}],"node_index" : "0","output_type_shape" : [{"float":[64]}],"activation_size" : "512","output_size" : "256","thread_scheduling_stats" : ""}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :8,"ts" :5334,"ph" : "X","name" :"SequentialExecutor::Execute","args" : {}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :13,"ts" :5332,"ph" : "X","name" :"model_run","args" : {}},
+{"cat" : "Node","pid" :3132,"tid" :8248,"dur" :6,"ts" :5371,"ph" : "X","name" :"Add_0_kernel_time","args" : {"parameter_size" : "0","provider" : "CPUExecutionProvider","op_name" : "Add","input_type_shape" : [{"float":[64]},{"float":[64]}],"node_index" : "0","output_type_shape" : [{"float":[64]}],"activation_size" : "512","output_size" : "256","thread_scheduling_stats" : ""}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :59,"ts" :5369,"ph" : "X","name" :"SequentialExecutor::Execute","args" : {}},
+{"cat" : "Session","pid" :3132,"tid" :8248,"dur" :65,"ts" :5367,"ph" : "X","name" :"model_run","args" : {}}
+]

@@ -138,7 +138,10 @@
       "test_files": [
         "tests/test_phase6_collectors.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json",
+        "benchmarks/phase6/collector-builds.json"
+      ],
       "remaining_blockers": [
         "Physical numerical and performance measurement required"
       ],
@@ -162,7 +165,9 @@
       "test_files": [
         "tests/test_phase6_collectors.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json"
+      ],
       "remaining_blockers": [
         "No OpenCL device available on development host",
         "MI25 timing and correctness unmeasured"
@@ -189,7 +194,9 @@
         "tests/test_phase3_compute.py",
         "tests/test_phase6_collectors.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json"
+      ],
       "remaining_blockers": [
         "Native PyTorch GPU execution and missing dispatch kernels require physical tests",
         "Triton gfx900 lowering remains unsupported for prior tested kernel"
@@ -214,7 +221,10 @@
       "test_files": [
         "tests/test_phase6_collectors.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json",
+        "benchmarks/phase6/collector-builds.json"
+      ],
       "remaining_blockers": [
         "Two qualified cards needed",
         "Peer-enabled route does not independently prove direct PCIe transport"
@@ -241,7 +251,10 @@
       "test_files": [
         "tests/test_phase6_collectors.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json",
+        "benchmarks/phase6/collector-builds.json"
+      ],
       "remaining_blockers": [
         "Device collectives and selected transport unobserved"
       ],
@@ -264,7 +277,9 @@
       "test_files": [
         "tests/test_phase6_qualification.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json"
+      ],
       "remaining_blockers": [
         "Target workstation assembly and original per-card dumps required"
       ],
@@ -290,7 +305,9 @@
       "test_files": [
         "tests/test_phase6_qualification.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json"
+      ],
       "remaining_blockers": [
         "Reviewed per-board thresholds and external airflow feedback required",
         "Fresh read completion does not independently timestamp hardware sensor data"
@@ -316,7 +333,9 @@
       "test_files": [
         "tests/test_phase6_engine.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json"
+      ],
       "remaining_blockers": [
         "Physical dispatch untested",
         "Current registry supports HIP/RCCL benchmark jobs; AI job integration and model sharding remain unfinished"
@@ -389,17 +408,20 @@
       "priority": "P1",
       "description": "Experimental SDK0.6 packaging and integrity",
       "dependencies": [],
-      "implementation_status": "PARTIAL",
-      "execution_status": "NOT_RUN",
+      "implementation_status": "IMPLEMENTED",
+      "execution_status": "CPU_NUMERICAL_PASS",
       "source_files": [
         "sdk/bundle.py"
       ],
       "test_files": [
         "tests/test_phase5.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/sdk.json"
+      ],
       "remaining_blockers": [
-        "New SDK package/stage validation pending"
+        "Production certification requires independent physical GPU validation",
+        "Complete image/video application environments remain separate unfinished work"
       ],
       "physical_validation_requirements": [
         "Independently identified MI25-A and MI25-B",
@@ -422,7 +444,9 @@
       "test_files": [
         "tests/test_phase6_dashboard.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json"
+      ],
       "remaining_blockers": [
         "Physical web dispatch intentionally disabled",
         "Full model/job dashboards and historical graph UI remain partial"
@@ -478,7 +502,9 @@
         "tests/test_phase3_runtime.py",
         "tests/test_phase5.py"
       ],
-      "supporting_evidence": [],
+      "supporting_evidence": [
+        "benchmarks/phase6/verification.json"
+      ],
       "remaining_blockers": [
         "Both Stock baselines needed",
         "Separate device-bound reviewed limits and authorization required"
@@ -497,7 +523,7 @@
         "VR-P6B-03"
       ],
       "implementation_status": "IMPLEMENTED",
-      "execution_status": "NOT_RUN",
+      "execution_status": "CPU_NUMERICAL_PASS",
       "source_files": [
         "windows/compute/onnx_add.py",
         "windows/compute/stage_onnx.py"
@@ -506,10 +532,10 @@
         "tests/test_phase6_onnx.py"
       ],
       "supporting_evidence": [
-        "windows/compute/onnx-lock.json"
+        "benchmarks/phase6/windows-onnx-cpu.json",
+        "benchmarks/phase6/windows-onnx-profile.json"
       ],
       "remaining_blockers": [
-        "Hosted Windows CPU reference pending",
         "Actual DirectML provider selection and MI25 execution untested"
       ],
       "physical_validation_requirements": [

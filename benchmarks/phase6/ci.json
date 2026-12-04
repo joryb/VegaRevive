@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "tested_commit": "babbd2df768eddc78e01f0481d45dcdb271d89aa",
+  "run_id": 47296761048,
+  "url": "https://github.com/joryb/VegaRevive/actions/runs/47296761048",
+  "jobs": [
+    {
+      "name": "linux-offline",
+      "status": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "success"
+        },
+        {
+          "name": "Run bash scripts/verify-phase6.sh",
+          "status": "success"
+        },
+        {
+          "name": "Verify relocatable SDK staging",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "name": "windows-compute",
+      "status": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "success"
+        },
+        {
+          "name": "Verify original historical catalog and INF under kernel policy",
+          "status": "success"
+        },
+        {
+          "name": "Build native DXGI D3D12 and DirectML collectors",
+          "status": "success"
+        },
+        {
+          "name": "Enumerate adapters and run explicit software references",
+          "status": "success"
+        },
+        {
+          "name": "Verify isolated ONNX CPU reference",
+          "status": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+          "status": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "windows_artifact_sha256": "263ab7c713f80f000ac27add20b25a7d0e97d47b56734a0df4bbe42e04cdd2ff",
+  "evidence_scope": "Hosted Linux offline and Windows software/CPU execution, never physical MI25 qualification"
+}

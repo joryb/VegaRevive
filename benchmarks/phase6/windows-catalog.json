@@ -6,6 +6,8 @@
   "catalog_sha256": "c94503c0a7dd5515392c3bcc58eb3e34bb07173dcee0f07365e8bd999618e4ad",
   "signtool_sha256": "0d0189af3356554a462c2a60d0d59f6006b68d743f5c0cc93c530b083706f075",
   "inf_catalog_membership": {
+    "exit_code": 0,
+    "status": "PASS",
     "output": [
       "",
       "",
@@ -110,11 +112,11 @@
       "",
       "Number of errors: 0",
       ""
-    ],
-    "status": "PASS",
-    "exit_code": 0
+    ]
   },
   "catalog_kernel_policy": {
+    "exit_code": 0,
+    "status": "PASS",
     "output": [
       "",
       "",
@@ -220,9 +222,7 @@
       "",
       "Number of errors: 0",
       ""
-    ],
-    "status": "PASS",
-    "exit_code": 0
+    ]
   },
   "authenticode": {
     "signer": "CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
@@ -234,6 +234,6 @@
   "mi25_gpu_execution": "NOT_RUN",
   "windows11_target_validation": "NOT_RUN",
   "hardware_write_authority": false,
-  "source_ci_run": "https://github.com/joryb/VegaRevive/actions/runs/47238853700",
-  "source_commit": "e38d5ae85d49a83368d0bf19029264705f18fa42"
+  "source_ci_run": 47296761048,
+  "source_commit": "babbd2df768eddc78e01f0481d45dcdb271d89aa"
 }

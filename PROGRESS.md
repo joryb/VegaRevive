@@ -152,3 +152,12 @@ and authenticated cancellation; physical job dispatch remains an attended
 CLI operation. SDK packaging advances to 0.6.0-dev. Full Phase 6 coverage,
 results and remaining offline engineering are recorded in the Phase 6 report
 and task ledger; this phase remains PARTIAL.
+
+Phase 6 source verification at `babbd2d` passed 167 local tests (5 optional
+Torch skips), 18 Phase 5B tests, and the overlapping 48-test Phase 6 subset
+(4 optional Torch skips). Staged SDK verification passed 167 tests with 26
+explicit ROM/optional-environment skips. Linux and Windows CI run 47296761048
+passed, including isolated ONNX CPU provider execution. The experimental
+SDK archive and complete provenance are recorded in benchmarks/phase6/sdk.json.
+Packaging verification repaired omitted test and knowledge-graph inputs;
+raw ROM images and proprietary driver packages remain excluded.

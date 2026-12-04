@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "backend": "onnxruntime-CPUExecutionProvider",
+  "scope": "cpu_reference",
+  "evidence_class": "CPU_NUMERICAL_PASS",
+  "hardware_certification": "NOT_RUN",
+  "cpu_fallback": true,
+  "versions": {
+    "numpy": "2.2.6",
+    "onnx": "1.18.0",
+    "onnxruntime-directml": "1.22.0"
+  },
+  "checked_elements_per_call": 64,
+  "warmup_calls": 1,
+  "repeated_ms": [
+    0.03839999999399879,
+    0.02250000000003638,
+    0.09479999999939537
+  ],
+  "timing_scope": "host_session_run_including_copy_and_sync",
+  "model_sha256": "172e32e6e0e41e30245841917eb98914d040956e8ecbae3c1017055274dcbe87",
+  "profile_sha256": "f82709b7c638c9e34485bb4c02379ce1960e1efe46846ebbfab620d2984ce584",
+  "executed_nodes": [
+    {
+      "provider": "CPUExecutionProvider",
+      "name": "Add_0_kernel_time",
+      "duration_us": 104,
+      "operation": "Add"
+    },
+    {
+      "provider": "CPUExecutionProvider",
+      "name": "Add_0_kernel_time",
+      "duration_us": 6,
+      "operation": "Add"
+    },
+    {
+      "provider": "CPUExecutionProvider",
+      "name": "Add_0_kernel_time",
+      "duration_us": 3,
+      "operation": "Add"
+    },
+    {
+      "provider": "CPUExecutionProvider",
+      "name": "Add_0_kernel_time",
+      "duration_us": 6,
+      "operation": "Add"
+    }
+  ],
+  "adapter": null,
+  "native_collector_sha256": null,
+  "source_ci_run": 47296761048,
+  "source_commit": "babbd2df768eddc78e01f0481d45dcdb271d89aa"
+}

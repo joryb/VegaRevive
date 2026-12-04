@@ -11,15 +11,16 @@
   "precision": "FP32",
   "timing_scope": "host_dispatch_copy_readback_wait",
   "repeated_ms": [
-    0.0982,
-    0.0721,
-    0.0678
+    0.1543,
+    0.1037,
+    0.1168
   ],
   "adapter": {
     "name": "Microsoft Basic Render Driver",
-    "luid": "00000000:00006647",
+    "luid": "00000000:000065b5",
     "vendor_id": 5140,
     "device_id": 140,
+    "ort_adapter_index": null,
     "subsystem_id": 0,
     "revision": 0,
     "software_adapter": true,
@@ -42,10 +43,10 @@
     "power_W": null,
     "gpu_utilization": null
   },
-  "collector_binary_sha256": "b6b938ec66aee739d8ed2545eae8435c38440e103713e1cb76afd37e419d3927",
+  "collector_binary_sha256": "230a91c33a007e74c57a60bc5fda9b52221091a2252d12efc4a3646a23dc2e25",
   "collector_exit_code": 0,
   "directml_runtime_version": "1.15.4+241025-1615.1.dml-1.15.fac7597",
   "directml_runtime_sha256": "9c9e6d822561c6c41b90e6994b3e8857cf1d66dbfb1e0c4c799c7c89b4e92da1",
-  "source_ci_run": "https://github.com/joryb/VegaRevive/actions/runs/47238853700",
-  "source_commit": "e38d5ae85d49a83368d0bf19029264705f18fa42"
+  "source_ci_run": 47296761048,
+  "source_commit": "babbd2df768eddc78e01f0481d45dcdb271d89aa"
 }

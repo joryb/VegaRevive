@@ -1,0 +1,28 @@
+{
+  "archive": "/srv/host/apps/rea/vegarevive-phase6/vegarevive-sdk-0.6.0-dev-babbd2d.tar.gz",
+  "sha256": "2b98b55d6cba6ee4491cfa5886dee4f989268b154b06badc589a655edc56b745",
+  "bytes": 23160015,
+  "commit": "babbd2df768eddc78e01f0481d45dcdb271d89aa",
+  "members": 835,
+  "schema": 1,
+  "version": "0.6.0-dev",
+  "status": "PASS",
+  "release_status": "EXPERIMENTAL",
+  "hardware_certification": "NOT_RUN",
+  "stage": "/srv/host/apps/rea/vegarevive-phase6/sdk-babbd2d-stage",
+  "archive_verification": "PASS",
+  "full_staged_verification": "PASS",
+  "staged_test_evidence": "benchmarks/phase6/verification.json",
+  "included_compiled_components": [
+    "native packed-half and Q4 kernels (compile evidence)",
+    "pinned llama.cpp CPU/Vulkan executables and libraries"
+  ],
+  "other_runtime_components": "Version-pinned acquisition/staging manifests; not a complete preinstalled ROCm or model environment",
+  "licensing": "No original ROM, physical-card backup or proprietary AMD Windows driver archive included. Checked-in text analyses and llama.cpp notices are retained.",
+  "relocated_llama_cpu": {
+    "status": "PASS",
+    "report_path": "/srv/host/apps/rea/vegarevive-phase6/sdk-babbd2d-llama.json",
+    "report_sha256": "2e8a3419585045e3053852a177fe7c1969b953ed6e11167e89c4c857a3b7797e",
+    "scope": "CPU_NUMERICAL_PASS"
+  }
+}

@@ -2,12 +2,22 @@
   "schema": 1,
   "phase": "6",
   "overall": "PARTIAL",
-  "offline_implementation": "IN_PROGRESS",
+  "offline_implementation": "PARTIAL",
   "physical_mi25_execution": "BLOCKED",
   "boards_available": "USER_REPORTED_TWO_D05133",
   "workstation": "USER_REPORTED_ASSEMBLY_IN_PROGRESS",
   "firmware_writes": "NOT_RUN",
   "runtime_tuning": "NOT_RUN",
   "hardware_certification": "NOT_RUN",
-  "evidence_scope_rules": "Static, build, synthetic, CPU and physical evidence remain separate."
+  "evidence_scope_rules": "Static, build, synthetic, CPU and physical evidence remain separate.",
+  "last_source_verification_commit": "babbd2df768eddc78e01f0481d45dcdb271d89aa",
+  "tests": "PASS",
+  "ci": "PASS",
+  "sdk": "EXPERIMENTAL_STAGING_PASS",
+  "details": [
+    "verification.json",
+    "ci.json",
+    "sdk.json",
+    "windows-onnx-cpu.json"
+  ]
 }
