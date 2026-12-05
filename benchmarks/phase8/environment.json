@@ -40,5 +40,10 @@
     "benchmarks/phase8/comfy-cpu.json",
     "benchmarks/phase8/upstream-operators-cpu.json",
     "tests/test_phase8_environment.py"
-  ]
+  ],
+  "candidate_state": "ARCHIVED_AFTER_CPU_VALIDATION",
+  "archive": "/srv/host/apps/rea/vegarevive-phase8/comfy-environment-snapshot.tar.zst",
+  "archive_sha256": "08bc9445559a738862120a8a89f221fc9005234c92102c24941d5b2013fec2ce",
+  "unpacked_directory_present": false,
+  "archive_notes": "All22363 candidate files/symlinks verified against the compressed archive before removing only task-created unpacked files. Existing base and unrelated artifacts preserved; archive is not a portable runtime."
 }

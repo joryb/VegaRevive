@@ -1,24 +1,24 @@
 {
   "status": "PASS",
   "scope": "GITHUB_LINUX_AND_WINDOWS_SOFTWARE_CI",
-  "url": "https://github.com/joryb/VegaRevive/actions/runs/47449886501",
-  "source_commit": "f289bdc755f27ce7b18614377e1ad403a87d591c",
+  "source_commit": "9f960527f27056e1bdb61cd12953fca3cdd868ac",
+  "url": "https://github.com/joryb/VegaRevive/actions/runs/47451197150",
   "jobs": [
     {
       "name": "linux-offline",
-      "status": "completed",
-      "conclusion": "success"
+      "conclusion": "success",
+      "status": "completed"
     },
     {
       "name": "windows-compute",
-      "status": "completed",
-      "conclusion": "success"
+      "conclusion": "success",
+      "status": "completed"
     }
   ],
   "physical_mi25_execution": "NOT_RUN",
-  "previous_failed_run": {
+  "earlier_failed_run": {
     "id": 47449614115,
-    "cause": "Portable LLM import reached unconditional fcntl import; fixed with lazy mandatory POSIX workspace locking",
-    "repair_commit": "f289bdc755f27ce7b18614377e1ad403a87d591c"
+    "cause": "unconditional POSIX fcntl import in portable LLM path",
+    "repaired_by": "f289bdc755f27ce7b18614377e1ad403a87d591c"
   }
 }

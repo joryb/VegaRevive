@@ -1,0 +1,48 @@
+{
+  "archive": "/srv/host/apps/rea/vegarevive-phase8/VegaRevive-SDK-0.8.0-dev-9f960527f270.tar.gz",
+  "sha256": "b11719bd6a8423410507e25d82c9750bec778d996a7bdc0e608ea1373c3d05ae",
+  "bytes": 23455321,
+  "commit": "9f960527f27056e1bdb61cd12953fca3cdd868ac",
+  "members": 956,
+  "status": "PASS",
+  "scope": "EXPERIMENTAL_SDK_PACKAGE_STAGE_AND_CPU_EXECUTION",
+  "version": "0.8.0-dev",
+  "byte_reproducibility": {
+    "status": "PASS",
+    "scope": "FULL_SDK_BYTE_REPRODUCIBILITY",
+    "commit": "9f960527f27056e1bdb61cd12953fca3cdd868ac",
+    "sha256": "b11719bd6a8423410507e25d82c9750bec778d996a7bdc0e608ea1373c3d05ae",
+    "bytes": 23455321,
+    "members": 956,
+    "scratch": "bounded RAM-backed temporary directory; identical replay copy removed",
+    "primary_archive": "/srv/host/apps/rea/vegarevive-phase8/VegaRevive-SDK-0.8.0-dev-9f960527f270.tar.gz"
+  },
+  "staged_verification": {
+    "tests": 221,
+    "skipped": 33,
+    "phase8_subset_tests": 23,
+    "phase8_subset_skips": 5,
+    "status": "PASS",
+    "log_sha256": "44ae1352c1ac73a6938d70d8bd312e953da103198c2709dfd62334f5c842bcdf",
+    "skip_reasons": "12 optional Torch CPU tests plus21 local-ROM/extracted-firmware tests unavailable in the redistributable SDK"
+  },
+  "contents": [
+    "source and tests",
+    "pinned dependency/model metadata manifests",
+    "native gfx900 ops and VRAM collectors",
+    "pinned llama.cpp Vulkan/CPU executables and permitted shared libraries",
+    "qualification and recovery tools"
+  ],
+  "excluded": [
+    "original ROMs and board backups",
+    "driver packages",
+    "Torch/ROCm runtime binaries",
+    "model weights",
+    "credentials"
+  ],
+  "production_activation": "BLOCKED",
+  "physical_gpu_execution": "NOT_RUN",
+  "stage_directory": "/srv/host/apps/rea/vegarevive-phase8/sdk-stage-final",
+  "relocated_cpu_result_sha256": "f82207c3500d60b53794ed68f79ebc12795d18c93e63bed8045911f788bd0fcb",
+  "source_vs_receipts": "Archive binds the final code commit; subsequent commits update engineering receipts only."
+}

@@ -44,6 +44,10 @@ NEW_COMFY_ENV/bin/python -m unittest tests.test_phase4.OperatorTest \
 The test environment is explicitly a base overlay; verify the base separately.
 Removal refuses modified or untracked files. An executed environment may contain
 new bytecode; preserve and inspect it rather than forcing removal.
+The original session's candidate is now a verified local archive, not an active
+environment. Its source and compressed-file digests are recorded under
+`benchmarks/phase8/environment-archive.json`; it references the original separate
+TheRock base and must not be treated as a self-contained runtime distribution.
 
 Stage pinned ComfyUI source using the existing `inference.comfy stage-source`
 command. No model download is needed:

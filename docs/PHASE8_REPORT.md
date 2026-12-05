@@ -82,7 +82,12 @@ Full profile download is 898,775,098 bytes; headless is 234,143,465 bytes.
 The full profile is BLOCKED_STORAGE on this host.
 
 The real headless environment was staged from the resolver's pinned URLs and
-moved to `/tmp/vegarevive-phase8-comfy-env` to preserve workspace free space.
+moved to `/tmp/vegarevive-phase8-comfy-env` during testing. After numerical
+validation, all22,363 files/symlinks were compared with a compressed snapshot
+before removing only that task-created unpacked environment. The verified
+snapshot is preserved at
+`/srv/host/apps/rea/vegarevive-phase8/comfy-environment-snapshot.tar.zst`;
+its digest and base dependency are in `environment-archive.json`.
 It layers over the pre-existing base and is not a self-contained distribution.
 Torch, TorchVision, TorchAudio and NumPy imports passed. TorchAudio's version
 differs from Torch; import alone does not establish audio model compatibility.
@@ -149,6 +154,31 @@ from physical AMD execution.
 See `verification.json`, `ci.json`, `sdk.json` and `STATUS.json` under
 `benchmarks/phase8/` for final counts, skips, artifact hashes and commit binding.
 The independent reproduction sequence is in `PHASE8_QA.md`.
+
+Final source verification ran221 tests with12 optional Torch skips; all12 skipped
+CPU operator paths were exercised within the separate18-test isolated Torch
+suite, which had no skips. The Phase8 subset ran23 tests with5 Torch skips.
+Staged SDK verification ran221 tests with33 skips: the12 optional Torch tests
+and21 local ROM/extracted-firmware tests excluded from redistribution.
+The native kernel collector compiled; no physical GPU numerical test passed.
+
+Linux and Windows CI passed for final code commit
+`9f960527f27056e1bdb61cd12953fca3cdd868ac` in
+[run47451197150](https://github.com/joryb/VegaRevive/actions/runs/47451197150).
+The final SDK is23,455,321 bytes with956 manifest artifact entries:
+
+`/srv/host/apps/rea/vegarevive-phase8/VegaRevive-SDK-0.8.0-dev-9f960527f270.tar.gz`
+
+SHA-256: `b11719bd6a8423410507e25d82c9750bec778d996a7bdc0e608ea1373c3d05ae`.
+A second complete package build on bounded RAM-backed scratch produced the
+identical bytes/digest. Relocated CPU inference with `--bin bin/llama`
+reproduced golden tokens after repairing caller-relative executable/model paths
+before the server changes working directory. The SDK binds the code commit;
+subsequent commits contain final receipts and documentation only.
+
+Source commits:9d78867 (access),d35fd71 (native kernels/placement),1018648
+(Comfy/H3/LLM),f289bdc (portable imports),e6249b0 (instrumentation/QA),9f96052
+(relocated inference/build blockers). No main history was rewritten or merged.
 
 No new firmware fields or SMU/UMC semantics were established in this phase.
 Stock/Pro/Hybrid/Universal remain research foundations without a selected winner.

@@ -207,3 +207,13 @@ SDK0.8.0-dev packaging and final verification receipts are under benchmarks/phas
 See docs/PHASE8_REPORT.md, docs/phase8-tasks.json and docs/PHASE8_QA.md for actual
 results, reproduction commands and explicit remaining offline/hardware work.
 No board firmware, power settings, system drivers or production services changed.
+
+Final code9f960527f27056e1bdb61cd12953fca3cdd868ac passed Linux and Windows CI
+run47451197150. Local verification ran221 tests with12 optional Torch skips;
+the isolated CPU operator suite ran18 with no skips. The staged SDK ran221
+with33 explicit environment/local-ROM skips. Full SDK byte reproduction passed,
+as did relocated golden-token CPU inference after the relative-path repair.
+The0.8.0-dev archive digest and source binding are in benchmarks/phase8/sdk.json.
+The tested headless environment was byte-verified into a local compressed archive
+before its task-created unpacked files were removed to restore disk headroom.
+Only final receipts/documentation follow the packaged code commit.

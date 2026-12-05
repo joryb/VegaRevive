@@ -1,14 +1,12 @@
 {
   "status": "PASS",
   "scope": "LOCAL_SOFTWARE_VERIFICATION",
-  "base_commit": "f289bdc755f27ce7b18614377e1ad403a87d591c",
-  "tested_working_tree": "adds component observer, access CLI and Phase8 QA/ledger; committed in the next source commit",
   "full_suite": {
-    "tests": 220,
+    "tests": 221,
     "skipped": 12
   },
   "phase8_subset": {
-    "tests": 22,
+    "tests": 23,
     "skipped": 5
   },
   "optional_cpu_torch": {
@@ -18,7 +16,7 @@
     "log_sha256": "79494ebf5fb7bb2c4503d3b8da1160cc937b474ed9fa03b9179a31089206c85b"
   },
   "prior_phase_verification": "PASS, including deterministic firmware replays and overlapping historical subsets",
-  "log_sha256": "89c76dee6d1b970c9f0dfc6c1edc5e75173436ca92495d81e4c73a2507ad01a4",
+  "log_sha256": "b9e9e9a8f06827775698ced74ecd3e00436718e350fe7495a8176fd1ae7807bb",
   "physical_gpu_execution": "NOT_RUN",
   "skips": "System Python lacks Torch: seven prior CPU execution tests plus five Phase8 Torch execution tests. All corresponding operator paths were exercised separately in the isolated CPU candidate; no physical GPU tests passed.",
   "resource_configuration": "TMPDIR=/srv/host/apps/rea/vegarevive-phase8/tmp; UPP source and PowerShell reuse existing external caches",
@@ -32,5 +30,22 @@
     "pixels_checked": 4096,
     "scope": "CPU_WORKFLOW_EXECUTION",
     "status": "PASS"
-  }
+  },
+  "source_commit": "9f960527f27056e1bdb61cd12953fca3cdd868ac",
+  "staged_sdk": {
+    "tests": 221,
+    "skipped": 33,
+    "phase8_subset_tests": 23,
+    "phase8_subset_skips": 5,
+    "status": "PASS",
+    "log_sha256": "44ae1352c1ac73a6938d70d8bd312e953da103198c2709dfd62334f5c842bcdf",
+    "skip_reasons": "12 optional Torch CPU tests plus21 local-ROM/extracted-firmware tests unavailable in the redistributable SDK"
+  },
+  "remaining_hardware_tests": "NOT_RUN; workstation not commissioned",
+  "repaired_defects": [
+    "Per-GPU DRM/KFD admission inherited global access",
+    "Portable LLM import depended unconditionally on fcntl",
+    "Relative SDK inference binary paths were resolved after cwd change"
+  ],
+  "relocated_cpu_inference": "PASS: fixture golden tokens reproduced after package staging with --bin bin/llama"
 }

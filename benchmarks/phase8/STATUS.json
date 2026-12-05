@@ -22,5 +22,13 @@
     "Async/P2P/RCCL pipeline transport integration",
     "Video model qualification and stage-level transfer/attention instrumentation"
   ],
-  "remaining_physical_work": "Original-firmware commissioning independently for every MI25 before concurrent workloads"
+  "remaining_physical_work": "Original-firmware commissioning independently for every MI25 before concurrent workloads",
+  "final_code_commit": "9f960527f27056e1bdb61cd12953fca3cdd868ac",
+  "source_tests": "PASS",
+  "staged_tests": "PASS",
+  "linux_windows_ci": "PASS",
+  "sdk_integrity": "PASS",
+  "sdk_byte_reproducibility": "PASS",
+  "relocated_cpu_inference": "PASS",
+  "independent_blot_review": "NOT_RUN"
 }

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_EXPERIMENT_ARCHIVE_BYTE_VERIFICATION",
+  "archive": "/srv/host/apps/rea/vegarevive-phase8/comfy-environment-snapshot.tar.zst",
+  "sha256": "08bc9445559a738862120a8a89f221fc9005234c92102c24941d5b2013fec2ce",
+  "bytes": 228847959,
+  "files": 22363,
+  "tree_sha256": "46c0651855b2ba0edf1fde096d1394a7078ab04f2c868b50b988aa19b3cd61b7",
+  "base": "existing pinned TheRock base referenced by .pth; not included",
+  "portable_runtime_bundle": false,
+  "unpacked_candidate_removed_after_verified_archive": true,
+  "original_firmware_or_unrelated_files_removed": false,
+  "scratch_reserve_bytes": 805306368,
+  "installer_reserve_bytes": 1073741824,
+  "previous_attempt": "gzip snapshot exceeded1GiB workspace reserve; partial archive removed and original retained before this bounded zstd retry",
+  "persistent_workspace_copy": true
+}
