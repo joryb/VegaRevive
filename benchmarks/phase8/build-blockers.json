@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scope": "RESOURCE_AND_DEPENDENCY_ADMISSION",
+  "modern_hip_llama": {
+    "status": "BLOCKED",
+    "reason": "The existing native Noble lab is HIP5; pinned modern llama requires newer development metadata. TheRock runtime package lacks hip/hip-lang/BLAS CMake development configuration.",
+    "development_package": {
+      "version": "10.1.0a20260823",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-devel/rocm_sdk_devel-10.1.0a20260823-py3-none-linux_x86_64.whl",
+      "head_content_length_bytes": 611346229,
+      "package_sha256": null,
+      "acquired": false,
+      "expanded_size_bytes": null
+    },
+    "disk_policy": "1GiB reserve plus archive and expanded contents; do not expand the preserved runtime base in place",
+    "next_step": "Acquire and hash the pinned development wheel on a larger isolated build volume, construct a separate development environment and retry the pinned llama build with gfx900"
+  },
+  "full_comfy_environment": {
+    "status": "BLOCKED",
+    "download_bytes": 898775098,
+    "headless_download_bytes": 234143465,
+    "reason": "Full frontend/docs/sample-media assets exceed current staging budget; headless CPU pathway passed separately"
+  },
+  "gpu_execution": {
+    "status": "BLOCKED",
+    "reason": "No commissioned MI25 workstation; current host KFD access unavailable. No GPU kernel/model execution attempted."
+  }
+}

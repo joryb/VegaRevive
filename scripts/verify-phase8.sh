@@ -9,4 +9,4 @@ python3 -m inference.comfy.operator_probe --help >/dev/null
 python3 -m inference.benchmark --help >/dev/null
 python3 -m control.access --help >/dev/null
 python3 scripts/validate-phase8.py
-while IFS= read -r source; do bash -n "$source"; done < <(git ls-files '*.sh' 2>/dev/null || find scripts -name '*.sh')
+while IFS= read -r -d '' source; do bash -n "$source"; done < <(find . -type f -name '*.sh' -not -path './.git/*' -print0)

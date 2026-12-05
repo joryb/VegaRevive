@@ -117,6 +117,9 @@ def discover_vulkan_group(binary, bdfs):
 
 @contextmanager
 def server_session(binary, model, logfile, work, device=None, observer=None, configuration=None):
+    # Popen changes cwd to the run directory. Bind caller-relative artifacts
+    # before that transition so a relocated SDK can use --bin bin/llama.
+    binary=Path(binary).absolute();model=Path(model).absolute()
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
