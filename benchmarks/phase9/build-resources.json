@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "READ_ONLY_RESOURCE_ADMISSION",
+  "locations": {
+    "build": "/srv/host/apps/rea/vegarevive-work/build",
+    "cache": "/srv/host/apps/rea/vegarevive-work/cache",
+    "artifact": "/srv/host/apps/rea/vegarevive-work/artifact",
+    "tmp": "/srv/host/apps/rea/vegarevive-work/tmp"
+  },
+  "filesystems": [
+    {
+      "filesystem_device": "2050",
+      "observed_at": "/srv/host/apps/rea",
+      "roles": [
+        "build",
+        "cache",
+        "artifact",
+        "tmp"
+      ],
+      "free_bytes": 13515407360,
+      "required_bytes": 3569119029,
+      "reserve_bytes": 1073741824,
+      "status": "PASS"
+    }
+  ],
+  "memory": {
+    "available_bytes": 2941227008,
+    "required_bytes": 1073741824,
+    "reserve_bytes": 1073741824,
+    "status": "PASS"
+  },
+  "build_jobs": 1,
+  "cpu_count": 8,
+  "resources_reserved": false,
+  "host_mutations": false,
+  "hardware_execution": "NOT_RUN",
+  "limitations": [
+    "Point-in-time inspection; recheck immediately before allocating",
+    "Role requirements on the same filesystem are added, not admitted independently",
+    "Does not enforce process memory or cgroup limits; existing lab concurrency remains separate"
+  ]
+}

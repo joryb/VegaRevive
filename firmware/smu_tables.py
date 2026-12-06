@@ -3,7 +3,9 @@ import argparse
 from hashlib import sha256
 import json
 import math
+import os
 from pathlib import Path
+import stat
 import struct
 from .parser.layouts import LINUX
 
@@ -76,8 +78,16 @@ def main():
     p.add_argument('--driver-if',type=lambda x:int(x,0),default=ABI);p.add_argument('--base-offset',type=lambda x:int(x,0),default=0)
     a=p.parse_args()
     try:
-        if a.file.is_symlink() or not a.file.is_file() or a.file.stat().st_size>4096:raise ValueError('bounded regular offline table file required')
-        print(json.dumps(decode(a.file.read_bytes(),a.kind,driver_if=a.driver_if,base_offset=a.base_offset),indent=2,allow_nan=False))
+        if a.file.is_symlink():raise ValueError('offline table symlink rejected')
+        # Bound the actual read as well as the initial metadata; a file can grow
+        # or be replaced between stat and open. Never follow a final symlink.
+        fd=os.open(a.file,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0))
+        with os.fdopen(fd,'rb') as stream:
+            before=os.fstat(stream.fileno())
+            if not stat.S_ISREG(before.st_mode) or before.st_size>4096:raise ValueError('bounded regular offline table file required')
+            raw=stream.read(4097);after=os.fstat(stream.fileno())
+            if (before.st_ino,before.st_size,before.st_mtime_ns)!=(after.st_ino,after.st_size,after.st_mtime_ns):raise ValueError('offline table changed while reading')
+        print(json.dumps(decode(raw,a.kind,driver_if=a.driver_if,base_offset=a.base_offset),indent=2,allow_nan=False))
     except (OSError,ValueError,TypeError) as e:p.exit(2,f'AVFS offline decode: {e}\n')
 
 

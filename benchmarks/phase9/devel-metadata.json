@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "HTTP_RANGE_ZIP_CENTRAL_DIRECTORY_ONLY",
+  "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-devel/rocm_sdk_devel-10.1.0a20260823-py3-none-linux_x86_64.whl",
+  "permitted_resolved_url": "https://nightly.repo.amd.com/rocm/core/whl-next/rocm-sdk-devel/rocm_sdk_devel-10.1.0a20260823-py3-none-linux_x86_64.whl",
+  "package_bytes": 611346229,
+  "metadata_download_bytes": 66242,
+  "central_sha256": "805ae39b4b8d8979e169c389a1a4276850b357a395e9674407297ee0395f7504",
+  "uncompressed_zip_member_bytes": 2957793377,
+  "entries": [
+    {
+      "path": "rocm_sdk_devel/__init__.py",
+      "compressed_bytes": 104,
+      "uncompressed_bytes": 109,
+      "compression_method": 8,
+      "crc32": "b956a67e",
+      "local_header_offset": 0
+    },
+    {
+      "path": "rocm_sdk_devel/_cli.py",
+      "compressed_bytes": 366,
+      "uncompressed_bytes": 609,
+      "compression_method": 8,
+      "crc32": "02e1f1a1",
+      "local_header_offset": 160
+    },
+    {
+      "path": "rocm_sdk_devel/_devel.tar",
+      "compressed_bytes": 611338721,
+      "uncompressed_bytes": 2957772800,
+      "compression_method": 8,
+      "crc32": "1fb2ee61",
+      "local_header_offset": 578
+    },
+    {
+      "path": "rocm_sdk_devel/_dist_info.py",
+      "compressed_bytes": 5182,
+      "uncompressed_bytes": 18977,
+      "compression_method": 8,
+      "crc32": "830b11dd",
+      "local_header_offset": 611339374
+    },
+    {
+      "path": "rocm_sdk_devel-10.1.0a20260823.dist-info/METADATA",
+      "compressed_bytes": 63,
+      "uncompressed_bytes": 68,
+      "compression_method": 8,
+      "crc32": "ca4240f5",
+      "local_header_offset": 611344614
+    },
+    {
+      "path": "rocm_sdk_devel-10.1.0a20260823.dist-info/WHEEL",
+      "compressed_bytes": 100,
+      "uncompressed_bytes": 100,
+      "compression_method": 8,
+      "crc32": "16127740",
+      "local_header_offset": 611344756
+    },
+    {
+      "path": "rocm_sdk_devel-10.1.0a20260823.dist-info/top_level.txt",
+      "compressed_bytes": 17,
+      "uncompressed_bytes": 15,
+      "compression_method": 8,
+      "crc32": "e24de45e",
+      "local_header_offset": 611344932
+    },
+    {
+      "path": "rocm_sdk_devel-10.1.0a20260823.dist-info/RECORD",
+      "compressed_bytes": 412,
+      "uncompressed_bytes": 699,
+      "compression_method": 8,
+      "crc32": "c221ebca",
+      "local_header_offset": 611345033
+    }
+  ],
+  "package_sha256": null,
+  "package_integrity": "NOT_VERIFIED",
+  "full_download": "NOT_RUN",
+  "installation": "NOT_RUN",
+  "hardware_execution": "NOT_RUN",
+  "limitations": [
+    "Nested tar expansion requires additional storage beyond these ZIP member sizes",
+    "No usable development environment or package-integrity claim follows from metadata"
+  ]
+}
