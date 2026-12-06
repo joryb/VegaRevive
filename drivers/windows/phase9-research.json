@@ -29,11 +29,12 @@
       "signature_verification": "NOT_RUN",
       "status": "ORIGINAL_PACKAGE_MODELS_ANALYZED",
       "url": "https://www.amd.com/en/resources/support-articles/release-notes/RN-PRO-WIN-23-Q3-1.html",
-      "version": "31.0.21018.6001",
+      "version": "31.0.21018.6011",
       "package_bytes": 670842512,
       "download_url": "https://drivers.amd.com/drivers/prographics/amd-software-pro-edition-23.q3.1-win10-win11-sep-2023.exe",
       "observed_driverver": "08/24/2023,31.0.21018.6011",
-      "report": "drivers/windows/research/pro-23q3-1.json"
+      "report": "drivers/windows/research/pro-23q3-1.json",
+      "previous_unverified_version_lead": "31.0.21018.6001"
     }
   ],
   "catalog_detail_observations": [
