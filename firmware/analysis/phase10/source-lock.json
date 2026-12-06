@@ -1,0 +1,65 @@
+{
+  "commit": "adc218676eef25575469234709c2d87185ca223a",
+  "files": [
+    {
+      "path": "include/vega10_ip_offset.h",
+      "file": "vega10_ip_offset.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/vega10_ip_offset.h",
+      "bytes": 55954,
+      "sha256": "0eafce93ac395bf5d20fdb2a227fc320ec21d3d67be8c4f0d252cfe1ee9dbead"
+    },
+    {
+      "path": "include/asic_reg/umc/umc_6_0_offset.h",
+      "file": "umc_6_0_offset.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/asic_reg/umc/umc_6_0_offset.h",
+      "bytes": 2169,
+      "sha256": "ba6817a0afe193639cf6892897d57b8e82aa37c1b799af887b527f2944365e9a"
+    },
+    {
+      "path": "include/asic_reg/umc/umc_6_0_sh_mask.h",
+      "file": "umc_6_0_sh_mask.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/asic_reg/umc/umc_6_0_sh_mask.h",
+      "bytes": 1616,
+      "sha256": "b653721b5ae175f3f6d6203eb7a79e6003f2a1228e68ebb79572706cecfa9408"
+    },
+    {
+      "path": "amdgpu/atom.c",
+      "file": "atom.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/atom.c",
+      "bytes": 40284,
+      "sha256": "b1ab6cc60d67d21691a4d0c265bca4fa3c63665fd8926de97986ed914e22627d"
+    },
+    {
+      "path": "amdgpu/atom.h",
+      "file": "atom.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/atom.h",
+      "bytes": 4992,
+      "sha256": "1b1682ac01d0d2a8f16ef66107903d37184c8a284da4f833a249b9cadfa33f77"
+    },
+    {
+      "path": "amdgpu/gmc_v9_0.c",
+      "file": "gmc_v9_0.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/gmc_v9_0.c",
+      "bytes": 69763,
+      "sha256": "dd72626461d40fd3132550a38c9178c87404fbf790837bbe89d6877d5ed0e0c1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c",
+      "sha256": "ae8a41ffd9baafeeedd213b589389eca8be6cf68fe8c33f837b7d5ec63d64113",
+      "bytes": 58764,
+      "path": "amdgpu_atombios.c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_9_0_offset.h",
+      "sha256": "5ba77de30c7c0d749b84b79a59866fb067fa02271fb931926d073fffaa681c6c",
+      "bytes": 766150,
+      "path": "gc_9_0_offset.h"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_9_0_sh_mask.h",
+      "sha256": "e8e56c241d1c5a743c02ddabca3f39185feca62483c829ebf4c1589e91cf0604",
+      "bytes": 3177996,
+      "path": "gc_9_0_sh_mask.h"
+    }
+  ]
+}

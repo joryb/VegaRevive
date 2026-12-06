@@ -1,0 +1,2987 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "OFFLINE_INTEGRITY_INTERSECTIONS",
+  "rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+  "size": 1048576,
+  "tables": [
+    {
+      "kind": "data_tables",
+      "name": "multimedia_info",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "a30a18927c6fd02d15b1b5102caf1dbba2bde80e35943bc0a7c7ac0894d42154",
+      "offset": 39360,
+      "size": 24,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "smc_dpm_info",
+      "revision": [
+        3,
+        1
+      ],
+      "sha256": "df20cf0858447a3bcbed8ec486420c14532cca0b6f66e2639ffb8d5bdeb47333",
+      "offset": 39796,
+      "size": 960,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "table_03",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "5d4c7b358e4e9bb09cbebbeff5e9fee4105c2a70989a1845f66a07ff84ce5878",
+      "offset": 36606,
+      "size": 200,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "firmwareinfo",
+      "revision": [
+        3,
+        1
+      ],
+      "sha256": "55f0028b7f98053869ca30f9199c82331a2dc524de5be61f614e5ed356d5e52f",
+      "offset": 36806,
+      "size": 72,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "table_05",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "2f2b2f0fc009749c60c2812b6f0fc9c973e51b65550e65cc177163860a7c0b18",
+      "offset": 36878,
+      "size": 52,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "lcd_info",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "104ff9324f9a4a981ab31d0678d1702a31773141532cbdf25fe93f3ae78514f1",
+      "offset": 36930,
+      "size": 92,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "smu_info",
+      "revision": [
+        3,
+        1
+      ],
+      "sha256": "e192c98478a4fa9fb5dc21ee306579611ac727b8168eab88ae37345033330ee4",
+      "offset": 39288,
+      "size": 28,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "table_09",
+      "revision": [
+        2,
+        2
+      ],
+      "sha256": "91bb1ce2978e33642d740268461f4ea6d927a3c18834cd8cd4929f7648972c88",
+      "offset": 39384,
+      "size": 412,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        },
+        {
+          "kind": "PSP_DIRECTORY_FLETCHER32",
+          "offset": 39412,
+          "size": 376,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        },
+        {
+          "entry_index": 8,
+          "entry_type": 9,
+          "offset": 39788,
+          "size": 8,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "vram_usagebyfirmware",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "ea7e661cade68eb43baae980d74b702a3b1383c1ab12ac3a7c60b7a5cd03fee8",
+      "offset": 37022,
+      "size": 12,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "gpio_pin_lut",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "279de2d7b3cfc502bbac18ce0e4d64ae513174fca2e59a347af147c0cb649420",
+      "offset": 37034,
+      "size": 116,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "table_0d",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "3db280ebe98aca9e5e2a4ea1207d6a2ac24267e72e74e33151298ca03e0f10cf",
+      "offset": 37150,
+      "size": 116,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "gfx_info",
+      "revision": [
+        2,
+        2
+      ],
+      "sha256": "a947903094b7dc5d8f434437ef62ebd0e83154210efdedafb8c88264b3cd7e98",
+      "offset": 39316,
+      "size": 44,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "powerplayinfo",
+      "revision": [
+        8,
+        1
+      ],
+      "sha256": "87adbd7dec9615e6455fed3ef31b468f5c49063e40f27061f672b06b057c7784",
+      "offset": 37266,
+      "size": 661,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "table_11",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "0372e4ae7ed72a01344bc6410497b7deb931f7db9349be288f0c86ee3ea477f6",
+      "offset": 37928,
+      "size": 20,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "displayobjectinfo",
+      "revision": [
+        1,
+        4
+      ],
+      "sha256": "8902d64ec1d968aa473bf4867a5fd7ab5f101fe9cdbe4e3b9e089fc15c3258cd",
+      "offset": 37948,
+      "size": 8,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "indirectioaccess",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "21d081aeb9e00b701b24012425c3ef11ec09b6b2bf7e87ed36e2654b6dd3d756",
+      "offset": 37988,
+      "size": 5,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "umc_info",
+      "revision": [
+        3,
+        1
+      ],
+      "sha256": "d63fea06de4b3f5d1ff117dbb778074576d2d8706811a61127c67226341064cc",
+      "offset": 37956,
+      "size": 32,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "dce_info",
+      "revision": [
+        4,
+        1
+      ],
+      "sha256": "50155ddbb66dea99626d1195617d3c546bc5f9133091d923f7eab966e8092e01",
+      "offset": 39232,
+      "size": 56,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "vram_info",
+      "revision": [
+        2,
+        3
+      ],
+      "sha256": "ba2043fb15179521e0b47bae18ba591d65bcc07d65c4cc0f63e6fbc246451098",
+      "offset": 37994,
+      "size": 816,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "asic_profiling_info",
+      "revision": [
+        4,
+        1
+      ],
+      "sha256": "1731cf431e523aa11db05933695a50895934bab6f406c899d159e6a8becd6f6a",
+      "offset": 38810,
+      "size": 136,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "data_tables",
+      "name": "voltageobject_info",
+      "revision": [
+        4,
+        1
+      ],
+      "sha256": "4c33230953c17f52509e9ae31cecb45f85881c4e8e41b26bdc6f70cbd4167948",
+      "offset": 38946,
+      "size": 286,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "asic_init",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "cd59d4e0d234a8ab0d9ccc87b920b559a89972d6f2043dc580018a540fea0e03",
+      "offset": 40756,
+      "size": 368,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_02",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "24ee19887efbafa13ff000d76c5f50d6ed71081934b765347189904319b2ad65",
+      "offset": 43806,
+      "size": 75,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_03",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "a048a9a26232b51ceb66a1643422fbd60ad69abc629a6528190e78b4aec3f3a0",
+      "offset": 52126,
+      "size": 77,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "digxencodercontrol",
+      "revision": [
+        1,
+        5
+      ],
+      "sha256": "cffe0fab8b76136fa70f1ae90a2fe4f1930c753d6eda277c43583396c44a2978",
+      "offset": 57034,
+      "size": 615,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_05",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "93cc186f1df28162d46548a590f5dc839689be7fbdac808699e536a14af72848",
+      "offset": 43882,
+      "size": 219,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_06",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "d0f8165b52dd31ad8c7241dc085d430190e0f5c0aec63fd85f8c320309289621",
+      "offset": 44102,
+      "size": 75,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_07",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "592f7c01d545a30bf07fa330e4f5fe597795f33296f25dff66138b0e255b7751",
+      "offset": 52204,
+      "size": 305,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_08",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "c6e01fee332540cf6c3d66028c63c5f1790e19cf4a438934294e68ecef676bf4",
+      "offset": 43524,
+      "size": 282,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_09",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "59fcf793f556cae3dc3d1d895651044d868b76676d77dbb376c54d85fc38a20c",
+      "offset": 47026,
+      "size": 202,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "setengineclock",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "eda75fd1126a51a2a0fdda46f37ab1deda4b713c79579973feee81f6ff9f365f",
+      "offset": 47228,
+      "size": 50,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "setmemoryclock",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "a7dff0c27159f8445bfe7f7572fc6c0b5f2523898f16f869cb1628c5e512118f",
+      "offset": 47278,
+      "size": 41,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "setpixelclock",
+      "revision": [
+        1,
+        7
+      ],
+      "sha256": "3bd9ff3bd541ae4684d642dbf180e54ae321d142ebf688ef005bacae950b65c2",
+      "offset": 47320,
+      "size": 1359,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "enabledisppowergating",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "e354dd9c488c3a1264fcc3c1c3eb2b7b5f810c781807b63b8b3ebb93c39d7bcd",
+      "offset": 48852,
+      "size": 305,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_0e",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "516c05fec8f115a77cecc8951c0424dbfc21deaa14f6096c3ef2139a0d61ca85",
+      "offset": 49158,
+      "size": 14,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_10",
+      "revision": [
+        1,
+        3
+      ],
+      "sha256": "d4c4704bd7fe18ae2b4c060b10cd3d03dcfec22c898440d2c40c2032e19ab76f",
+      "offset": 56502,
+      "size": 48,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_12",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "a81581ee4a0e6d17d1801a64942bc29419566060eec4acb2140004ec55c2834c",
+      "offset": 49528,
+      "size": 238,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_13",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "4a7e635c475287b2e122f4ba49cb376bf540766ad743dc3052fe668288e72e73",
+      "offset": 49766,
+      "size": 84,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_14",
+      "revision": [
+        1,
+        2
+      ],
+      "sha256": "ce43deeb995dc7aeee23ff4848b0025be84526cf02d47feadeaa3af5ea82219e",
+      "offset": 49850,
+      "size": 142,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_15",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "ec077f9a062ab9fd30086b96fe6116feb73d9ce8ae5f1ca28dfa04367de9052c",
+      "offset": 44178,
+      "size": 833,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_16",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "779cbd9da515216e138b40899c00cb442beef277d451917bd63fb5bd9ca3d7d2",
+      "offset": 45012,
+      "size": 1151,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_17",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "ce1c6ef1564376ad9a0ad1991582e661ea0cc2106f66cf7d936198fbd3ef83bc",
+      "offset": 48680,
+      "size": 172,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_18",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "537ed7528d7add46d7a426ef45b90b8b14d12892814f26f8870cb210e69f5904",
+      "offset": 46164,
+      "size": 23,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_19",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "19bca254e01aea1be047f45e91df4c01a9e634dc88600c123fb4dc55d113cbd2",
+      "offset": 46188,
+      "size": 18,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_1a",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "03e572fe6095e34ff8788fd7e2c45fb2024dc6977547c421ac31ced65d4f0d20",
+      "offset": 46206,
+      "size": 142,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_1b",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "69a7484b757a8fe833292275a11572022f3be0458b2f9d146f4368fe4dbb0cc0",
+      "offset": 46348,
+      "size": 677,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_1c",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "b26f55cc8dbbdb56c9d22d18acb1adaa1df26d6fc77402cd4500da99ba180ee7",
+      "offset": 41124,
+      "size": 2399,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_1d",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "995e29e011c8ba35e9f3aeb2d96baad54a3a0c6e2a027dda476209b57db2e53c",
+      "offset": 60590,
+      "size": 2848,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_1e",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "3cd981b4a271e25625a2ab0142de69c195ae77e98193173b031481d8b98c1d78",
+      "offset": 59522,
+      "size": 120,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_1f",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "7523268d7bb1a4f18c164d2ee1e3c335836b8a3028f7e2987dd946f56e1d86fe",
+      "offset": 59642,
+      "size": 138,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_20",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "9d192ad1600d30399ce672fef02d320777325b34b6264dd7753d52c3a3366a75",
+      "offset": 59780,
+      "size": 219,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_21",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "b23426741dabd217b3b54dc849a46699dd86a754d75e5fa03bc4c809910531ff",
+      "offset": 49992,
+      "size": 120,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "blankcrtc",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "d9261aba132b9fe061b8585c63fee6e8bd5b162be71566e27e7dab5e93dd47c8",
+      "offset": 50112,
+      "size": 116,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "enablecrtc",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "4db5d26495af8de8abd0a3b6a5b0938b18e7734b9e5d760d52c7be1de6307a7f",
+      "offset": 50228,
+      "size": 62,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_25",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "3c2f5212f47df0f87c6f37dbcbeeeb112578182b044be998038a37ba6f3e5a8e",
+      "offset": 50290,
+      "size": 44,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_29",
+      "revision": [
+        3,
+        1
+      ],
+      "sha256": "c9df4e784bf20cfe4f01f2f4313776ddd491e5439d6bd54d29a35bf942b70612",
+      "offset": 50334,
+      "size": 463,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_2a",
+      "revision": [
+        1,
+        3
+      ],
+      "sha256": "62e89c00db010b3f402bb918ebbec11639ce42c3b88666e4ae4c21dc6cdc8622",
+      "offset": 50798,
+      "size": 198,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_2b",
+      "revision": [
+        1,
+        4
+      ],
+      "sha256": "e55c481977ab86b4a802ffd558d1c7bb7aa67008fe741edae636e917bfdf362b",
+      "offset": 50996,
+      "size": 424,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_2c",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "277e0e9f71f12b19843ff7741177ab8f62a389df57429244d2dde5d0bdb83b3a",
+      "offset": 51420,
+      "size": 73,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_2d",
+      "revision": [
+        1,
+        3
+      ],
+      "sha256": "d1d279b3087a95ae41cd71bf88c45831352b013b539c6ea5bff2d5af2eba3072",
+      "offset": 51494,
+      "size": 149,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_2e",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "afdfa14dcb7069ffa7201991583987797c75e0769d66ac0c2b42fd32d6fa1099",
+      "offset": 63612,
+      "size": 765,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_2f",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "7516baee041cfac1dfb60339b0135713e31500d54ebccfbbe2e287f72a766aca",
+      "offset": 51644,
+      "size": 27,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_30",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "fa590f42af78396dc9d85e7b30206f2ad7c0659764c1a45e0e978cc4b761df91",
+      "offset": 51672,
+      "size": 30,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_31",
+      "revision": [
+        2,
+        3
+      ],
+      "sha256": "2c7df16f5cd7098bac96c4b8286c06a12ae30a71a78fe4b005ed98874a03dbb1",
+      "offset": 51702,
+      "size": 339,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_33",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "df9c7a1138d1dfb85c084d29fe6c78c264bd58c3538703b7b759125ae3e7f460",
+      "offset": 60000,
+      "size": 457,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_34",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "f88a0c900109a4abcee981559c644ff68e03ce8aaaf3bfd17796f85edde141d7",
+      "offset": 52042,
+      "size": 84,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_35",
+      "revision": [
+        3,
+        1
+      ],
+      "sha256": "bda458180c6e9468ae0c7a48e961072d4465de4e9d622b0226ec7a49eb5b0807",
+      "offset": 63438,
+      "size": 174,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_36",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "08c1fddeec40905dbb1bcf3297140a499fd078a505f4d13b060afbc8fdee1a69",
+      "offset": 52510,
+      "size": 561,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_38",
+      "revision": [
+        2,
+        2
+      ],
+      "sha256": "31dc9c77c930d75eec07a7cf8f9b7aab6af001743fc47b880d823a0968f19381",
+      "offset": 53072,
+      "size": 70,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_39",
+      "revision": [
+        1,
+        2
+      ],
+      "sha256": "c4779cfde6508e25e09d08da1e25913e652dd0d7d1747dce28d6f6a4293fb13f",
+      "offset": 53142,
+      "size": 10,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_3a",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "ca59bf6c6473ce2db3e542e60b195285e5192ff09f9dd5d9cdc42c3e0a07aece",
+      "offset": 53152,
+      "size": 10,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_3b",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "f321c2f791ac45856294452dd7f7448c8b7b9fd0865fb4a41fbcd57246c71293",
+      "offset": 53162,
+      "size": 2359,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_3c",
+      "revision": [
+        1,
+        8
+      ],
+      "sha256": "e00bcacd82d38610142a0fd6dccdee7e3e1444aea6108b4863beb24d462c9489",
+      "offset": 55522,
+      "size": 335,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_3d",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "a3d8f8139f6e1d3a3177638bbba5ef8cfe794df9eba9d4cbd4dc8dae3b51dd1e",
+      "offset": 55858,
+      "size": 90,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_3e",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "9879485e80e37183ac7fd6dcc0e877ce2891d6bac244723d93b93966abaa847a",
+      "offset": 57650,
+      "size": 41,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_3f",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "b4cf241b2c139330059fed5eb8fe6889d526cb8370154eddaaa3fac4c586fda2",
+      "offset": 55948,
+      "size": 274,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_40",
+      "revision": [
+        1,
+        2
+      ],
+      "sha256": "1fec42d3d91bab94eaae50c487952ba1c6016666300bc2a505930e2f8d6f5200",
+      "offset": 56222,
+      "size": 279,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_43",
+      "revision": [
+        1,
+        4
+      ],
+      "sha256": "04d7588ebf6e7e56cc81b431c3bdad698e0a58bf2a8c2a238ece5dcaaa4a7302",
+      "offset": 56550,
+      "size": 354,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_45",
+      "revision": [
+        3,
+        1
+      ],
+      "sha256": "8abc1606e0974111f78a3611f9882a5bdf954883846e52b5d1524b4a62dfbd19",
+      "offset": 60458,
+      "size": 131,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_46",
+      "revision": [
+        2,
+        2
+      ],
+      "sha256": "9d9f5b238bc4c53ec2dfce529becd22cca3e4823c2bec498dbb87a626ab5ce1f",
+      "offset": 57026,
+      "size": 7,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_47",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "8c4f144d6a32fe840ec02ade7595194090f5e7b6d97b41c2aaaac3c23d377f9b",
+      "offset": 49172,
+      "size": 348,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_48",
+      "revision": [
+        1,
+        1
+      ],
+      "sha256": "6510944b26589069beff8964d7fa304352b1d8d6a3ec78507c4feffcd0c3af29",
+      "offset": 49520,
+      "size": 7,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_4c",
+      "revision": [
+        1,
+        6
+      ],
+      "sha256": "38e17cff02f86c024ad5439341fe6851fbc4d154a0a72eb77012b978fd346335",
+      "offset": 57692,
+      "size": 326,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_4d",
+      "revision": [
+        2,
+        1
+      ],
+      "sha256": "30085b2a50e7985ef3d2539ca5053bb2a40002352c15dd96e9f9f179f45f32e1",
+      "offset": 58018,
+      "size": 824,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_4e",
+      "revision": [
+        1,
+        2
+      ],
+      "sha256": "bfa57b690c996daa4dab956b6b353a9f90112877cebf8c55fec722ce38e5a8ba",
+      "offset": 58842,
+      "size": 588,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_4f",
+      "revision": [
+        1,
+        2
+      ],
+      "sha256": "fac4d950a42391d0493ff39bd6609ff11022c6c4cec8274f7aeb056a22020a91",
+      "offset": 59430,
+      "size": 92,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    },
+    {
+      "kind": "command_tables",
+      "name": "table_50",
+      "revision": [
+        1,
+        3
+      ],
+      "sha256": "8986666d7017541367acafdcd672c48452b1f864898a3c8780758d3f30165ce4",
+      "offset": 56904,
+      "size": 121,
+      "checksum_intersections": [
+        {
+          "kind": "LEGACY_SUM8",
+          "offset": 0,
+          "size": 64512,
+          "valid": true
+        }
+      ],
+      "psp_payload_intersections": [
+        {
+          "entry_index": 4,
+          "entry_type": 4,
+          "offset": 0,
+          "size": 64512,
+          "location_status": "bounded_rom_relative_candidate",
+          "ps1_header_fields": {},
+          "authentication_coverage": "UNKNOWN",
+          "signature_verified": false
+        }
+      ],
+      "cryptographic_coverage": "UNKNOWN",
+      "mutation_authorized": false,
+      "limitation": "No intersection is not evidence of absent authentication. PSP entries may alias the legacy ROM. Raw PS1 lengths do not establish authenticated byte ranges."
+    }
+  ],
+  "query": null,
+  "physical_execution": "NOT_RUN",
+  "signature_verification": "UNKNOWN",
+  "hardware_write_authority": false
+}

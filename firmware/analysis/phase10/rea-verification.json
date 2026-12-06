@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "ACTUAL_ISOLATED_CLI_AND_MCP_NATIVE_DECOMPILATION",
+  "runs": [
+    {
+      "status": "PASS",
+      "scope": "REA_OFFLINE_ANALYSIS",
+      "target_sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100",
+      "ghidra_version": "12.1.4",
+      "rea_version": "6.7.0",
+      "evidence_sha256": "486761e52fa58c011bbb95a0cd95cda376383b72710dd1c8fe0978fdcea9e731",
+      "firmware_execution": "NOT_RUN",
+      "hardware_write_authority": false,
+      "client_configuration_changed": false,
+      "output_validation": {
+        "status": "PASS",
+        "kind": "SUBJECT_BOUND_PROCEDURE_PSEUDOCODE",
+        "ghidra_version": "12.1.4",
+        "subject_sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100",
+        "pseudocode_characters": 702
+      },
+      "evidence_id": "ev_c4ee661beeb957704a946781f222ecd4a93924ef36dc1c60c31b28cd547a706c",
+      "procedure": "0x14e4",
+      "external_evidence_directory": "/srv/host/apps/rea/vegarevive-phase10/rea-gop-entry",
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "shared-library",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v5",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86_64",
+          "available_architectures": [
+            "x86_64"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "23500ca49a1d1c30ade9499cc7ce87c5376277a0bb16225ff60f763f2dcfb2e2"
+      },
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ],
+      "artifact_provenance": "Private supplied WX9100 ROM; extracted EFI input not redistributed",
+      "outputs": {
+        "evidence.json": {
+          "bytes": 4727,
+          "sha256": "486761e52fa58c011bbb95a0cd95cda376383b72710dd1c8fe0978fdcea9e731"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "RUN.json": {
+          "bytes": 784,
+          "sha256": "5ff2dded352c192d8819716a00d288f9a1646bd82eccf486380e9f3208924f09"
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "scope": "REA_OFFLINE_ANALYSIS",
+      "target_sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100",
+      "ghidra_version": "12.1.4",
+      "rea_version": "6.7.0",
+      "evidence_sha256": "b2f828e429584e058d14c9a001a30bb6086d32570d7882ef98dc3e85070827fa",
+      "firmware_execution": "NOT_RUN",
+      "hardware_write_authority": false,
+      "client_configuration_changed": false,
+      "output_validation": {
+        "status": "PASS",
+        "kind": "SUBJECT_BOUND_PROCEDURE_PSEUDOCODE",
+        "ghidra_version": "12.1.4",
+        "subject_sha256": "e941ec7b857c6b4581223a916375425bd306a60094f322501cc57756ad540100",
+        "pseudocode_characters": 2488
+      },
+      "evidence_id": "ev_34fcb2fe0b783ef65194121d14c6cc0b9e906c91e75b42d12acd2b0c9ab59bc9",
+      "procedure": "0x15c4",
+      "external_evidence_directory": "/srv/host/apps/rea/vegarevive-phase10/rea-mcp-supported",
+      "analysis_profile": {
+        "provider": {
+          "id": "ghidra",
+          "name": "Ghidra",
+          "version": "12.1.4"
+        },
+        "parameters": {
+          "target_kind": "executable",
+          "target_format": "pe",
+          "executable_role": "shared-library",
+          "managed": false,
+          "native_aot_metadata": {
+            "contract_revision": "rtr-9.1-x64-pe-read-only-v5",
+            "source_bytes": 134217728,
+            "work_units": 67108864,
+            "working_memory_bytes": 67108864,
+            "report_bytes": 4194304
+          },
+          "architecture": "x86_64",
+          "available_architectures": [
+            "x86_64"
+          ],
+          "import_mode": "ephemeral-source-immutable",
+          "pdb_observations": "program-info-v5",
+          "annotation_policy": "atomic-function-entry-metadata-v1",
+          "load_image_observations": "source-mappings-entry-context-v2",
+          "function_body_evidence": "complete-inclusive-ranges-v1",
+          "function_references": "complete-body-and-entry-reference-manager-v2",
+          "call_relationship_coverage": "function-body-call-coverage-v5",
+          "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+          "string_inventory_evidence": "defined-data-coverage-v1",
+          "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+          "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+          "instruction_flow_evidence": "decoded-return-pcode-v1",
+          "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+          "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+          "no_return_repair": "returning-imports-decoded-return-v2",
+          "process_launch": "inspected-jvm-launch-support-v1",
+          "jump_table_evidence": "typed-case-default-blocks-v1",
+          "decompiler_jump_loads": true,
+          "loader": "auto-from-header",
+          "language_id": "auto-from-header",
+          "compiler_spec_id": "auto-default",
+          "analyzer_preset": "ghidra-default"
+        },
+        "digest": "23500ca49a1d1c30ade9499cc7ce87c5376277a0bb16225ff60f763f2dcfb2e2"
+      },
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ],
+      "artifact_provenance": "Private supplied WX9100 ROM; extracted EFI input not redistributed",
+      "outputs": {
+        "evidence.json": {
+          "bytes": 8934,
+          "sha256": "b2f828e429584e058d14c9a001a30bb6086d32570d7882ef98dc3e85070827fa"
+        },
+        "stderr.log": {
+          "bytes": 1081,
+          "sha256": "d884fdede18061e13a7951df217dfa684e60b7be2199e5fb4391081a865a9c24"
+        },
+        "RUN.json": {
+          "bytes": 1079,
+          "sha256": "f9c9ea8b2e3145acdd521933dd9cd595eecede91e2c1be0d9a8be75f9447402c"
+        },
+        "open_binary.json": {
+          "bytes": 716,
+          "sha256": "154ed5944fe5e3f4066552ed8c1f9c6530b3362921a2e0c087155d3904516ed8"
+        },
+        "procedure_assembly.json": {
+          "bytes": 24194,
+          "sha256": "4155997070bf9e532e9a0c603903c5d5f371884916bcb7b4f62f935c02a5a754"
+        },
+        "MCP.json": {
+          "bytes": 2260082,
+          "sha256": "17e3316adcff82e7ec661ca28cb2abd1506c833668b0331c4eba5cfee027a096"
+        },
+        "close_binary.json": {
+          "bytes": 251,
+          "sha256": "fb3beac94c0871148d4cdb98bf38d13aafaa4e281a422cb0995a943c16648a51"
+        },
+        "procedure_pseudo_code.json": {
+          "bytes": 18077,
+          "sha256": "fe1a6e1aecaeb75b37b292489e8e343d2adbbef31b3db74eebc2674557d9f4ff"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "analyze_function.json": {
+          "bytes": 1117846,
+          "sha256": "5ce1cfe837d526fe798acf3c0d9c6b8dd575b7ece7f7e652b3fb137c0992be37"
+        },
+        "procedure_callees.json": {
+          "bytes": 9157,
+          "sha256": "364c2e509b37c0fb66427838d951fe3fe52767b3d192f2baea61e4ac667065f9"
+        }
+      }
+    }
+  ],
+  "connected_legacy_mcp_reconfigured": false,
+  "physical_execution": "NOT_RUN"
+}

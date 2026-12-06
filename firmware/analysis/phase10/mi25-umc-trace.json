@@ -1,0 +1,1134 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "HASH_BOUND_OFFLINE_ATOM_PATH",
+  "rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+  "command": {
+    "index": 18,
+    "offset": 49528,
+    "size": 238,
+    "revision": [
+      1,
+      1
+    ],
+    "sha256": "a81581ee4a0e6d17d1801a64942bc29419566060eec4acb2140004ec55c2834c"
+  },
+  "rows": [
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38666,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89167,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89167,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38738,
+        "size": 4,
+        "data_type": "u32",
+        "value": 1642798686,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 1642798686,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89167,
+          "value": 1642798686
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356668
+        },
+        {
+          "atom_register": 1,
+          "value": 1642798686
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38670,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89168,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89168,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[1]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38742,
+        "size": 4,
+        "data_type": "u32",
+        "value": 32772,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 32772,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89168,
+          "value": 32772
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356672
+        },
+        {
+          "atom_register": 1,
+          "value": 32772
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38674,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89169,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89169,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[2]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38746,
+        "size": 4,
+        "data_type": "u32",
+        "value": 0,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 0,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89169,
+          "value": 0
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356676
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38678,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89170,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89170,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[3]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38750,
+        "size": 4,
+        "data_type": "u32",
+        "value": 288,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 288,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89170,
+          "value": 288
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356680
+        },
+        {
+          "atom_register": 1,
+          "value": 288
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38682,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89171,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89171,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[4]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38754,
+        "size": 4,
+        "data_type": "u32",
+        "value": 0,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 0,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89171,
+          "value": 0
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356684
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38686,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89172,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89172,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[5]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38758,
+        "size": 4,
+        "data_type": "u32",
+        "value": 0,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 0,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89172,
+          "value": 0
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356688
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38690,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89173,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89173,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[6]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38762,
+        "size": 4,
+        "data_type": "u32",
+        "value": 0,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 0,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89173,
+          "value": 0
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356692
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38694,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89174,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89174,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[7]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38766,
+        "size": 4,
+        "data_type": "u32",
+        "value": 0,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 0,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89174,
+          "value": 0
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356696
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38698,
+        "size": 4,
+        "data_type": "u32",
+        "value": 89175,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 89175,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[8]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38770,
+        "size": 4,
+        "data_type": "u32",
+        "value": 0,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 0,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 155,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89175,
+          "value": 0
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356700
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": null,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38702,
+        "size": 4,
+        "data_type": "u32",
+        "value": 16777216,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 16777216,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[9]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38774,
+        "size": 4,
+        "data_type": "u32",
+        "value": 79360,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 79360,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 184,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89224,
+          "value": 0
+        },
+        {
+          "register_index": 89225,
+          "value": 79360
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356896
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        },
+        {
+          "atom_register": 0,
+          "value": 356900
+        },
+        {
+          "atom_register": 1,
+          "value": 79360
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": 0,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38706,
+        "size": 4,
+        "data_type": "u32",
+        "value": 16777217,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 16777217,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[10]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38778,
+        "size": 4,
+        "data_type": "u32",
+        "value": 117440512,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 117440512,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 184,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89224,
+          "value": 1
+        },
+        {
+          "register_index": 89225,
+          "value": 117440512
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356896
+        },
+        {
+          "atom_register": 1,
+          "value": 1
+        },
+        {
+          "atom_register": 0,
+          "value": 356900
+        },
+        {
+          "atom_register": 1,
+          "value": 117440512
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": 1,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38710,
+        "size": 4,
+        "data_type": "u32",
+        "value": 16777218,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 16777218,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[11]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38782,
+        "size": 4,
+        "data_type": "u32",
+        "value": 3435984332,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 3435984332,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 184,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89224,
+          "value": 2
+        },
+        {
+          "register_index": 89225,
+          "value": 3435984332
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356896
+        },
+        {
+          "atom_register": 1,
+          "value": 2
+        },
+        {
+          "atom_register": 0,
+          "value": 356900
+        },
+        {
+          "atom_register": 1,
+          "value": 3435984332
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": 2,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38714,
+        "size": 4,
+        "data_type": "u32",
+        "value": 16777219,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 16777219,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[12]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38786,
+        "size": 4,
+        "data_type": "u32",
+        "value": 1437204728,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 1437204728,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 184,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89224,
+          "value": 3
+        },
+        {
+          "register_index": 89225,
+          "value": 1437204728
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356896
+        },
+        {
+          "atom_register": 1,
+          "value": 3
+        },
+        {
+          "atom_register": 0,
+          "value": 356900
+        },
+        {
+          "atom_register": 1,
+          "value": 1437204728
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": 3,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38718,
+        "size": 4,
+        "data_type": "u32",
+        "value": 16777220,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 16777220,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[13]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38790,
+        "size": 4,
+        "data_type": "u32",
+        "value": 0,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 0,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 184,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89224,
+          "value": 4
+        },
+        {
+          "register_index": 89225,
+          "value": 0
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356896
+        },
+        {
+          "atom_register": 1,
+          "value": 4
+        },
+        {
+          "atom_register": 0,
+          "value": 356900
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": 4,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38722,
+        "size": 4,
+        "data_type": "u32",
+        "value": 16777221,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 16777221,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[14]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38794,
+        "size": 4,
+        "data_type": "u32",
+        "value": 0,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 0,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 184,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89224,
+          "value": 5
+        },
+        {
+          "register_index": 89225,
+          "value": 0
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356896
+        },
+        {
+          "atom_register": 1,
+          "value": 5
+        },
+        {
+          "atom_register": 0,
+          "value": 356900
+        },
+        {
+          "atom_register": 1,
+          "value": 0
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": 5,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38726,
+        "size": 4,
+        "data_type": "u32",
+        "value": 16777222,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 16777222,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[15]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38798,
+        "size": 4,
+        "data_type": "u32",
+        "value": 33686018,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 33686018,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 184,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89224,
+          "value": 6
+        },
+        {
+          "register_index": 89225,
+          "value": 33686018
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356896
+        },
+        {
+          "atom_register": 1,
+          "value": 6
+        },
+        {
+          "atom_register": 0,
+          "value": 356900
+        },
+        {
+          "atom_register": 1,
+          "value": 33686018
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": 6,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    },
+    {
+      "block": "settings_candidate[0]",
+      "descriptor": {
+        "offset": 38730,
+        "size": 4,
+        "data_type": "u32",
+        "value": 16777223,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "high",
+        "original_value": 16777223,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/register[16]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "VERIFIED",
+        "unit": null
+      },
+      "value": {
+        "offset": 38802,
+        "size": 4,
+        "data_type": "u32",
+        "value": 1048576,
+        "source_reference": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "confidence": "medium",
+        "original_value": 1048576,
+        "proposed_value": null,
+        "structure_owner": "vram_info/mc_phyinit/settings_candidate[0]",
+        "dependencies": [],
+        "potential_consequences": [],
+        "validation_status": "UNKNOWN",
+        "unit": null
+      },
+      "command_offset": 49528,
+      "command_relative_branch": 184,
+      "symbolic_mmio_dword_writes": [
+        {
+          "register_index": 89224,
+          "value": 7
+        },
+        {
+          "register_index": 89225,
+          "value": 1048576
+        }
+      ],
+      "symbolic_atom_bus_writes": [
+        {
+          "atom_register": 0,
+          "value": 356896
+        },
+        {
+          "atom_register": 1,
+          "value": 7
+        },
+        {
+          "atom_register": 0,
+          "value": 356900
+        },
+        {
+          "atom_register": 1,
+          "value": 1048576
+        }
+      ],
+      "symbolic_bus_requires_reg_block": 0,
+      "actual_caller_reg_block": "UNKNOWN",
+      "selector": 7,
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_register_semantics": "UNKNOWN",
+      "units": "raw bits; MMIO dword indexes; not a timing or voltage unit",
+      "hardware_execution": "NOT_RUN",
+      "modification_eligible": false
+    }
+  ],
+  "source_references": [
+    "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/atom.c#L454-L500",
+    "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/atom.c#L901-L919",
+    "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c#L1755-L1787",
+    "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/atom.c#L628-L644",
+    "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/atom.c#L1287-L1306",
+    "firmware/analysis/rea-wx9100/atombios/command-12-bea6.txt"
+  ],
+  "conditions": [
+    "Matching command12 body, VRAM_Info2.3 and selected settings candidate",
+    "Symbolic index/data bus writes require inherited reg_block==0; actual caller state is UNKNOWN",
+    "The pinned top-level interpreter resets reg_block to0, but nested table calls inherit state and command12 does not reset it",
+    "Logical conditional path only; no claim that this candidate runs on a physical card",
+    "Selector0 bit15 meaning and board-specific consequences remain UNKNOWN"
+  ],
+  "physical_execution": "NOT_RUN",
+  "hardware_write_authority": false
+}
