@@ -1,23 +1,40 @@
 {
-  "archive": "/srv/host/apps/rea/vegarevive-phase9/VegaRevive-SDK-0.9.0-dev-2b3f40c.tar.gz",
-  "sha256": "d8e0fcbdfaa3086ccd8bffdf056d1002e3e329354ee0075402aad7dee3629380",
-  "bytes": 23632663,
-  "commit": "2b3f40c2d1bca6874365f0d140d8f32c7f305cb2",
-  "members": 1022,
+  "archive": "/srv/host/apps/rea/vegarevive-phase9/VegaRevive-SDK-0.9.0-dev-789ef73.tar.gz",
+  "sha256": "479f6a011f1fc0c63b4d75bfa55f4fb0383e62fdf31edc85afabfc911fdfc99e",
+  "bytes": 23638493,
+  "commit": "789ef73a7801f9ef9838f92e00bfa46e69e146e8",
+  "members": 1024,
   "status": "PASS",
   "scope": "EXPERIMENTAL_SDK_PACKAGE_STAGE_AND_OFFLINE_TESTS",
   "version": "0.9.0-dev",
-  "byte_reproducibility": "PASS: independent package replay matched every archive byte",
-  "stage_directory": "/srv/host/apps/rea/vegarevive-phase9/sdk-final",
+  "byte_reproducibility": "PASS: independent archive replay matched every byte",
+  "stage_directory": "/srv/host/apps/rea/vegarevive-phase9/sdk-release",
   "staged_tests": {
     "tests": 281,
     "skipped": 36,
     "phase9_tests": 60,
     "phase9_skips": 3,
     "status": "PASS",
-    "skip_reasons": "12 optional Torch checks plus24 local ROM/extraction-dependent checks absent from the redistributable SDK"
+    "log_sha256": "983d6f2e3e270632c4d6fa2103303729862c68453ecdf36f36f8d603f28afdcd",
+    "skip_reasons": [
+      "12 optional Torch CPU cases run separately in the preserved isolated environment",
+      "24 local firmware/EFI-dependent cases absent from redistributable archive"
+    ],
+    "powershell_staged_local": "NOT_RUN: pwsh absent from the staging PATH; synthetic smoke passed in root environment and Windows CI"
   },
   "hardware_execution": "NOT_RUN",
   "production_activation": "BLOCKED",
-  "source_vs_receipts": "Archive binds the named code commit; subsequent research and receipts are separately committed; final archive receipt will supersede this snapshot"
+  "source_vs_receipts": "Archive binds789ef73 source; final subsequent commit updates delivery receipts only",
+  "contents": [
+    "source, tests, pinned dependency/acquisition manifests",
+    "native gfx900 operator and VRAM collectors retained from verified builds",
+    "llama.cpp Vulkan/CPU executables and notices",
+    "firmware/SMU/display analysis, Windows metadata, qualification and recovery tools"
+  ],
+  "excluded": [
+    "proprietary ROMs, board backups and driver packages",
+    "AMD runtime binaries",
+    "model weights",
+    "large HIP binary library (provided separately)"
+  ]
 }

@@ -25,6 +25,7 @@
   "source_tests": "PASS",
   "staged_sdk_tests": "PASS",
   "sdk_byte_reproducibility": "PASS",
-  "linux_windows_ci": "PASS_AT_2b3f40c",
-  "production_activation": "BLOCKED"
+  "linux_windows_ci": "PASS_AT_789ef73",
+  "production_activation": "BLOCKED",
+  "sdk_code_commit": "789ef73a7801f9ef9838f92e00bfa46e69e146e8"
 }

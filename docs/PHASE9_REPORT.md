@@ -77,8 +77,8 @@ isolated CPU supplement ran18 tests with no skips. The Phase9 subset ran60
 tests with no local skips. The relocated SDK ran281 tests with36 explicit
 local-firmware/environment skips, including60 Phase9 tests with3 local-ROM
 skips. The synthetic PowerShell intake smoke passed locally and in Windows CI.
-Linux and Windows CI passed on packaged code2b3f40c; later receipts identify the
-final exact branch state. The additional catalog job also passed independently.
+Linux and Windows CI passed on final packaged code789ef73; subsequent receipts
+identify the exact archive digest and branch state. The additional catalog job also passed independently.
 
 `benchmarks/phase9/sdk.json` identifies the exact source-bound SDK archive,
 SHA-256, byte-identical replay and staging result. `hip-artifacts.json` describes

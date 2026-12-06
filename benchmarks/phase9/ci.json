@@ -1,0 +1,19 @@
+{
+  "scope": "GITHUB_ACTIONS_OFFLINE_AND_WINDOWS_CPU_REFERENCES",
+  "source_commit": "789ef73a7801f9ef9838f92e00bfa46e69e146e8",
+  "run_id": 47654156077,
+  "url": "https://github.com/joryb/VegaRevive/actions/runs/47654156077",
+  "status": "PASS",
+  "jobs": [
+    {
+      "name": "linux-offline",
+      "status": "success"
+    },
+    {
+      "name": "windows-compute",
+      "status": "success"
+    }
+  ],
+  "hardware_execution": "NOT_RUN",
+  "separate_catalog_run": 47654156117
+}

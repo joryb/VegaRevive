@@ -331,7 +331,7 @@
         "benchmarks/phase9/sdk.json",
         "benchmarks/phase9/verification.json"
       ],
-      "implementation_commit": "2b3f40c2d1bca6874365f0d140d8f32c7f305cb2",
+      "implementation_commit": "789ef73a7801f9ef9838f92e00bfa46e69e146e8",
       "remaining_blockers": [
         "Physical production activation remains blocked; archive binds code before the final receipt-only update"
       ],
