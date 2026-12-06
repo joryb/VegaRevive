@@ -31,7 +31,9 @@ class BuildResources(unittest.TestCase):
     def test_environment_overrides_bounds_and_symlink_rejection(self):
         with tempfile.TemporaryDirectory() as t:
             env={'VEGAREVIVE_WORK_ROOT':t,'VEGAREVIVE_CACHE_DIR':str(Path(t)/'other-cache')}
-            self.assertEqual(resources.locations(env)['cache'],env['VEGAREVIVE_CACHE_DIR'])
+            # Windows may expose TEMP using an8.3 short name. Admission returns
+            # the canonical path, so compare canonical identities on both sides.
+            self.assertEqual(resources.locations(env)['cache'],str(Path(env['VEGAREVIVE_CACHE_DIR']).resolve()))
             for value in ('relative','',str(resources.REPO)):
                 with self.assertRaises(LabError):resources.locations({**env,'VEGAREVIVE_CACHE_DIR':value})
             link=Path(t)/'link'
