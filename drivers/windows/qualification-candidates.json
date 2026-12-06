@@ -1,0 +1,294 @@
+{
+  "candidates": [
+    {
+      "driver_initialization": "NOT_RUN",
+      "id": "pro-server-17q4",
+      "matches": [
+        {
+          "captured_list": "hardware_ids",
+          "captured_position": 0,
+          "description": "Radeon Pro V320",
+          "driverver": "10/12/2017, 22.19.640.2",
+          "inf": "Packages/Drivers/Display/WT6A_INF/C0319369.inf",
+          "inf_sha256": "31dd0b39029fb214408154ed8b4b7eed607ee4c98baa276bfdc72d510907276e",
+          "install_section": "ati2mtag_R7500DS",
+          "line": 4615,
+          "matched_id": "PCI\\VEN_1002&DEV_6860&REV_01",
+          "model_coverage": "RECORDED_QUERY_MATCHES_ONLY",
+          "section": "ati.mfg.ntamd64.10.0...14310",
+          "section_selection": {
+            "groups": [
+              {
+                "evidence": [
+                  {
+                    "architecture": "amd64",
+                    "build_minimum": 14310,
+                    "product_type": null,
+                    "raw": "NTamd64.10.0...14310",
+                    "reasons": [],
+                    "selection_key": [
+                      10,
+                      0,
+                      14310,
+                      1
+                    ],
+                    "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/combining-platform-extensions-with-operating-system-versions",
+                    "status": "APPLICABLE",
+                    "suite_mask": null,
+                    "version": [
+                      10,
+                      0
+                    ]
+                  },
+                  {
+                    "architecture": "amd64",
+                    "build_minimum": null,
+                    "product_type": null,
+                    "raw": "NTamd64.10.0",
+                    "reasons": [],
+                    "selection_key": [
+                      10,
+                      0,
+                      0,
+                      1
+                    ],
+                    "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/combining-platform-extensions-with-operating-system-versions",
+                    "status": "APPLICABLE",
+                    "suite_mask": null,
+                    "version": [
+                      10,
+                      0
+                    ]
+                  },
+                  {
+                    "architecture": "amd64",
+                    "build_minimum": null,
+                    "product_type": null,
+                    "raw": "NTamd64.6.0",
+                    "reasons": [],
+                    "selection_key": [
+                      6,
+                      0,
+                      0,
+                      1
+                    ],
+                    "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/combining-platform-extensions-with-operating-system-versions",
+                    "status": "APPLICABLE",
+                    "suite_mask": null,
+                    "version": [
+                      6,
+                      0
+                    ]
+                  },
+                  {
+                    "architecture": "amd64",
+                    "build_minimum": null,
+                    "product_type": null,
+                    "raw": "NTamd64.6.1",
+                    "reasons": [],
+                    "selection_key": [
+                      6,
+                      1,
+                      0,
+                      1
+                    ],
+                    "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/combining-platform-extensions-with-operating-system-versions",
+                    "status": "APPLICABLE",
+                    "suite_mask": null,
+                    "version": [
+                      6,
+                      1
+                    ]
+                  },
+                  {
+                    "architecture": "amd64",
+                    "build_minimum": null,
+                    "product_type": null,
+                    "raw": "NTamd64.6.2",
+                    "reasons": [],
+                    "selection_key": [
+                      6,
+                      2,
+                      0,
+                      1
+                    ],
+                    "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/combining-platform-extensions-with-operating-system-versions",
+                    "status": "APPLICABLE",
+                    "suite_mask": null,
+                    "version": [
+                      6,
+                      2
+                    ]
+                  },
+                  {
+                    "architecture": "amd64",
+                    "build_minimum": null,
+                    "product_type": null,
+                    "raw": "NTamd64.6.3",
+                    "reasons": [],
+                    "selection_key": [
+                      6,
+                      3,
+                      0,
+                      1
+                    ],
+                    "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/combining-platform-extensions-with-operating-system-versions",
+                    "status": "APPLICABLE",
+                    "suite_mask": null,
+                    "version": [
+                      6,
+                      3
+                    ]
+                  }
+                ],
+                "manufacturer_row": 0,
+                "selected": [
+                  "ati.mfg.ntamd64.10.0...14310"
+                ],
+                "status": "SOURCE_SUPPORTED"
+              }
+            ],
+            "scope": "OFFLINE_MODELS_SECTION_SELECTION",
+            "selected_sections": [
+              "ati.mfg.ntamd64.10.0...14310"
+            ],
+            "target": {
+              "architecture": "amd64",
+              "build": 22631,
+              "major": 10,
+              "minor": 0,
+              "product_type": 1,
+              "suite_mask": 256
+            },
+            "unresolved": false,
+            "windows_driver_initialization": "NOT_RUN"
+          },
+          "signature": {
+            "observations": [
+              {
+                "catalog_sha256": "c94503c0a7dd5515392c3bcc58eb3e34bb07173dcee0f07365e8bd999618e4ad",
+                "fresh_target_policy_verification": "NOT_RUN",
+                "inf_sha256": "31dd0b39029fb214408154ed8b4b7eed607ee4c98baa276bfdc72d510907276e",
+                "observed_os": "Microsoft Windows NT 10.0.26100.0",
+                "scope": "IMPORTED_PRIOR_WINDOWS_POLICY_OBSERVATION"
+              }
+            ],
+            "status": "PRIOR_OBSERVATION_BOUND",
+            "trust_warning": "Imported evidence does not verify signatures on this target and grants no installation or hardware authority."
+          }
+        }
+      ],
+      "package_sha256": "55520d75c800254b28b0b560fb2ec39d4261cb2dc828b647f94a085fe48ae075",
+      "physical_gpu_execution": "NOT_RUN",
+      "prior_signature_bound": true,
+      "publisher_os": "Windows Server 2016",
+      "research_priority": 1,
+      "status": "METADATA_MATCH_REQUIRES_HARDWARE"
+    },
+    {
+      "driver_initialization": "NOT_RUN",
+      "id": "pro-vega",
+      "matches": [],
+      "package_sha256": "282c2cfa41e6257f6489c1891844217f86ebb614cf7ce9e133203ee6f994d11d",
+      "physical_gpu_execution": "NOT_RUN",
+      "prior_signature_bound": false,
+      "publisher_os": "Windows 10/11 x64, pre-RDNA professional",
+      "research_priority": 2,
+      "status": "NO_RECORDED_MATCH"
+    },
+    {
+      "driver_initialization": "NOT_RUN",
+      "id": "pro-server2022-24q2",
+      "matches": [],
+      "package_sha256": "f2ce762a3c99884f92b581dde7e6a4d56ea9697539d36c55e3a2914078425197",
+      "physical_gpu_execution": "NOT_RUN",
+      "prior_signature_bound": false,
+      "publisher_os": "Windows Server 2022 x64",
+      "research_priority": 3,
+      "status": "NO_RECORDED_MATCH"
+    },
+    {
+      "driver_initialization": "NOT_RUN",
+      "id": "pro-24q2",
+      "matches": [],
+      "package_sha256": "e4931b2ad18cede1f5a45b2abb0fa45ac1edc232b34b29b525f44051d7c304f1",
+      "physical_gpu_execution": "NOT_RUN",
+      "prior_signature_bound": false,
+      "publisher_os": "Windows 10 and 11 x64; pre-RDNA and RDNA combined",
+      "research_priority": 4,
+      "status": "NO_RECORDED_MATCH"
+    },
+    {
+      "driver_initialization": "NOT_RUN",
+      "id": "enterprise-18q4",
+      "matches": [],
+      "package_sha256": "000bb22f8a96e3cbadf59d34a5084664ebeb0eeccba93fef9da026e0ac47d5ad",
+      "physical_gpu_execution": "NOT_RUN",
+      "prior_signature_bound": false,
+      "publisher_os": "Windows 10 x64",
+      "research_priority": 5,
+      "status": "NO_RECORDED_MATCH"
+    },
+    {
+      "driver_initialization": "NOT_RUN",
+      "id": "consumer-20.11.2",
+      "matches": [],
+      "package_sha256": "2be458bcb870e3ba208ea166a06b81f4050bb0e927013aab8fe61abaf3b06f17",
+      "physical_gpu_execution": "NOT_RUN",
+      "prior_signature_bound": false,
+      "publisher_os": "Windows 10 x64",
+      "research_priority": 6,
+      "status": "NO_RECORDED_MATCH"
+    },
+    {
+      "driver_initialization": "NOT_RUN",
+      "id": "azure-mi25",
+      "matches": [],
+      "package_sha256": "5bcc1d7b5f6097438f076aa0d63875a316d41217079154ed1e68cc9ba314b554",
+      "physical_gpu_execution": "NOT_RUN",
+      "prior_signature_bound": false,
+      "publisher_os": "Azure NVv4 guest, Windows 11 24H2 / current publisher page",
+      "research_priority": 7,
+      "status": "NO_RECORDED_MATCH"
+    }
+  ],
+  "exact_metadata_candidate_ids": [
+    "pro-server-17q4"
+  ],
+  "hardware_write_authority": false,
+  "historical_signature_evidence": "benchmarks/phase6/windows-catalog.json",
+  "identity": {
+    "compatible_ids": [],
+    "hardware_ids": [
+      "PCI\\VEN_1002&DEV_6860&REV_01"
+    ]
+  },
+  "identity_evidence": "SYNTHETIC_IDENTITY; not collected from a physical MI25",
+  "installation_authority": false,
+  "physical_gpu_execution": "NOT_RUN",
+  "revision_boundaries": {
+    "00": {
+      "exact_metadata_candidate_ids": [],
+      "trial_decision": "BLOCKED_NO_RECORDED_MATCH"
+    },
+    "06": {
+      "exact_metadata_candidate_ids": [],
+      "trial_decision": "BLOCKED_NO_RECORDED_MATCH"
+    }
+  },
+  "schema": 1,
+  "scope": "OFFLINE_DRIVER_RESEARCH_PRIORITY",
+  "selection_boundary": "Only retained original package inventories are ranked; not an exhaustive search of AMD/OEM/Catalog releases.",
+  "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/combining-platform-extensions-with-operating-system-versions",
+  "target": {
+    "architecture": "amd64",
+    "build": 22631,
+    "major": 10,
+    "minor": 0,
+    "product_type": 1,
+    "suite_mask": 256
+  },
+  "target_evidence": "SYNTHETIC_WINDOWS11_23H2_TARGET; NT10.0.22631",
+  "trial_decision": "SOURCE_METADATA_CANDIDATE_ONLY",
+  "windows_pnp_rank": "NOT_RUN; observed SetupAPI rank is authoritative"
+}
