@@ -23,13 +23,17 @@
     },
     {
       "id": "amd-pro23q3-1",
-      "native_6860_inf_match": "UNKNOWN",
-      "package_sha256": null,
+      "native_6860_inf_match": false,
+      "package_sha256": "66d66234d20a6ac211d2652faa8999a93ad505cf45320818a674b392d493f5bd",
       "publisher_scope": "WX9100 listed; Windows10/11 and Server2019/2022",
       "signature_verification": "NOT_RUN",
-      "status": "UNINSPECTED_LEAD",
+      "status": "ORIGINAL_PACKAGE_MODELS_ANALYZED",
       "url": "https://www.amd.com/en/resources/support-articles/release-notes/RN-PRO-WIN-23-Q3-1.html",
-      "version": "31.0.21018.6001"
+      "version": "31.0.21018.6001",
+      "package_bytes": 670842512,
+      "download_url": "https://drivers.amd.com/drivers/prographics/amd-software-pro-edition-23.q3.1-win10-win11-sep-2023.exe",
+      "observed_driverver": "08/24/2023,31.0.21018.6011",
+      "report": "drivers/windows/research/pro-23q3-1.json"
     }
   ],
   "catalog_detail_observations": [
@@ -543,13 +547,17 @@
   "installation_authority": false,
   "new_original_package_evidence": {
     "acquisition_lock": "drivers/windows/research-manifest.json",
-    "catalog_verification": "NOT_RUN; separate Phase9 Windows CI job prepared",
+    "catalog_verification": "PASS: both original INF memberships and catalogs under Windows CI runner kernel policy; target installation remains NOT_RUN",
     "id": "enterprise-19q1-1",
     "native_6860_revisions_matched": [
       "00"
     ],
     "physical_driver_initialization": "NOT_RUN",
-    "report": "drivers/windows/research/enterprise-19q1-1.json"
+    "report": "drivers/windows/research/enterprise-19q1-1.json",
+    "signature_receipts": [
+      "benchmarks/phase9/windows-catalog-C0339267.json",
+      "benchmarks/phase9/windows-catalog-U0339267.json"
+    ]
   },
   "observed_dates": [
     "2026-12-05",
@@ -602,8 +610,8 @@
     }
   ],
   "remaining_gaps": [
-    "No exhaustive historical OEM or Catalog CAB inventory; two PRO23Q3 packages remain unacquired.",
-    "Initial metadata searches acquired no new packages. A subsequent original AMD19.Q1.1 archive was acquired and statically inspected; signature verification remains pending.",
+    "No exhaustive historical OEM or Catalog CAB inventory; original PRO23.Q3 remains unacquired.",
+    "Subsequent original AMD19.Q1.1 acquisition yielded REV00 metadata and runner catalog verification PASS; original23.Q3.1 yielded no examined native6860 match. These are not physical installation results.",
     "Original package signatures must be checked afresh on each intended Windows OS/security policy.",
     "Physical board PCI revision, subsystem, PnP status, SetupAPI result, SMU/WDDM/API initialization and GPU correctness remain unknown.",
     "Current AMD MI25 download page does not establish a newer Windows package; Lenovo lead is Linux-only.",
@@ -616,5 +624,12 @@
   ],
   "retained_prior_signature_evidence": "benchmarks/phase6/windows-catalog.json",
   "schema": 1,
-  "scope": "BOUNDED_PHASE9_WINDOWS_METADATA_RESEARCH"
+  "scope": "BOUNDED_PHASE9_WINDOWS_METADATA_RESEARCH",
+  "negative_original_package_evidence": {
+    "id": "pro-23q3-1",
+    "report": "drivers/windows/research/pro-23q3-1.json",
+    "native_6860_revisions_matched": [],
+    "catalog_verification": "NOT_RUN; no matching native-ID row in examined package",
+    "package_sha256": "66d66234d20a6ac211d2652faa8999a93ad505cf45320818a674b392d493f5bd"
+  }
 }

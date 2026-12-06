@@ -263,3 +263,5 @@ Linux/Windows verification and separate catalog CI passed atb8cb8ff. The latest
 local source suite ran281tests with12optionalTorch skips; Phase9 ran60 tests
 with no local skips, and the isolated CPU supplement ran18 with no skips.
 Final SDK receipts and final-tree CI remain separately bound to their commits.
+
+The remaining PRO23.Q3.1 lead was acquired from AMD and models-only analyzed: package66d66234d20a6ac211d2652faa8999a93ad505cf45320818a674b392d493f5bd;525active display rows and no examined native6860 revision matches. It is retained as negative metadata evidence, with signatures NOT_RUN. Nine retained package inventories are now ranked. The SDK and separate native HIP archive both reproduced byte for byte; final source-bound receipts follow packaging.

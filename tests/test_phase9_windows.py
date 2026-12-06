@@ -154,6 +154,9 @@ class DriverEligibility(unittest.TestCase):
         found=[m for r in server['candidates'] for m in r['matches']]
         self.assertEqual({r['inf'].rsplit('/',1)[-1] for r in found},{'U0339267.inf'})
         self.assertEqual(rows[0]['driver_initialization'],'NOT_RUN');self.assertFalse(result['installation_authority'])
+        modern=next(r for r in result['candidates'] if r['id']=='pro-23q3-1')
+        self.assertEqual(modern['matches'],[])
+        self.assertEqual(modern['package_sha256'],'66d66234d20a6ac211d2652faa8999a93ad505cf45320818a674b392d493f5bd')
 
 
 if __name__=='__main__':unittest.main()

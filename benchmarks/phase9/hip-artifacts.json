@@ -7,5 +7,6 @@
   "hardware_execution": "NOT_RUN",
   "production_qualified": false,
   "upstream_source_commit": "7d58ebd90fb169f49ef5c55c953ef8c8e1413096",
-  "runtime_included": false
+  "runtime_included": false,
+  "byte_reproducibility": "PASS: independently packaged replay archive matched every byte"
 }

@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "scope": "STATIC_VERIFIED_INF_SELECTION_ONLY",
+  "source_sha256": "66d66234d20a6ac211d2652faa8999a93ad505cf45320818a674b392d493f5bd",
+  "native_6860_revisions_matched": [],
+  "matches": {
+    "PCI\\VEN_1002&DEV_6861&REV_00": [
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/u0395307.inf",
+        "section": "ati.mfg.ntamd64.10.0.1..16299",
+        "line": 200,
+        "description": "Radeon (TM) Pro WX 9100",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      }
+    ]
+  },
+  "infs": [
+    {
+      "path": "Packages/Drivers/Audio/ACPBtAfd/WT64A/amdacpbt.inf",
+      "sha256": "a97159c5aef7431893001527a50e64da13e16ad0db6729909f9aef6b2b7b7547",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "Media",
+        "classguid": "{4d36e96c-e325-11ce-bfc1-08002be10318}",
+        "provider": "AMD",
+        "catalogfile": "amdacpbt.cat",
+        "driverver": "08/04/2023, 6.0.0.43",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMD",
+          "decorations": [
+            "NTAMD64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdacpbt.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Audio/ACPBus/WT64A/amdacpbusext/amdacpbusext.inf",
+      "sha256": "585e36f02a38e7f890df5f819ff4172845dc1a88c261f2809197e42c52fae0d2",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "Extension",
+        "classguid": "{e2f84ce7-8efa-411c-aa69-97454ca4cb57}",
+        "provider": "AMD",
+        "extensionid": "{491BC072-CC32-40B2-A29E-C1C06491DA4A}",
+        "driverver": "05/09/2023,6.0.0.53",
+        "catalogfile": "amdacpbusext.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMD",
+          "decorations": [
+            "NTamd64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdacpbusext.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 3
+    },
+    {
+      "path": "Packages/Drivers/Audio/HDMI/WT64A/AtihdWT6.inf",
+      "sha256": "e05bf5d746d43d4bae44ea8f4a3863808988d9c28946e7b1b4b43d8e3135d52e",
+      "version": {
+        "signature": "$Windows NT$",
+        "class": "MEDIA",
+        "classguid": "{4d36e96c-e325-11ce-bfc1-08002be10318}",
+        "provider": "Advanced Micro Devices",
+        "catalogfile": "AtihdWT6.cat",
+        "driverver": "07/27/2023,10.0.1.30"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices",
+          "base": "AMD",
+          "decorations": [
+            "NTamd64.6.0",
+            "NTamd64.6.1",
+            "NTamd64.6.2",
+            "NTamd64.6.3",
+            "NTamd64.10.0",
+            "NTamd64.10.0...22621"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "AtihdWT6.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Audio/SAFD/WT64A/amdsafd.inf",
+      "sha256": "c275eb0a1aae32aeed6bdaa507ffdb61e0bc0f2140fc8d326ac065e7f8eee08e",
+      "version": {
+        "signature": "$Windows NT$",
+        "class": "MEDIA",
+        "provider": "AMD",
+        "classguid": "{4d36e96c-e325-11ce-bfc1-08002be10318}",
+        "driverver": "03/09/2023, 1.0.0.9",
+        "catalogfile": "amdsafd.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMD",
+          "decorations": [
+            "NTAMD64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdsafd.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/AMDOCL/amdocl.inf",
+      "sha256": "0491d989da38fad058efebe4a190e123ce05c1f3a137c626cdbf50d1d0a76744",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{5c4c3332-344d-483c-8739-259e934c9cc8}",
+        "class": "SoftwareComponent",
+        "driverver": "08/24/2023, 31.0.21018.6011",
+        "catalogfile": "amdocl.cat",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "AMD.Mfg",
+          "decorations": [
+            "NTamd64.10.0...16299"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdocl.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/AMDWIN/amdwin-u0395307.inf",
+      "sha256": "d6f18bafc2ef8dc998f39bec8a29f05513a5a0f56d486c8b9220b62f32704b82",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{5c4c3332-344d-483c-8739-259e934c9cc8}",
+        "class": "SoftwareComponent",
+        "driverver": "08/24/2023, 31.0.21018.6011",
+        "catalogfile": "amdwin-u0395307.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "AMD.Mfg",
+          "decorations": [
+            "NTamd64.10.0"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdwin-u0395307.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdafd/amdafd.inf",
+      "sha256": "3240c6fa692867c1b40179beee14d8fa2320c0e5dbe6eda35b45bd4b98a93bf4",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "System",
+        "classguid": "{4D36E97D-E325-11CE-BFC1-08002BE10318}",
+        "provider": "AMD",
+        "driverver": "09/14/2022, 22.20.0.0001",
+        "catalogfile": "amdafd.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMD_KMAFD",
+          "decorations": [
+            "NTAMD64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdafd.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdfdans/AMDFDANS.inf",
+      "sha256": "a656a433524ca4fcf1146d117b8882717a7056afb6602f24ca96154f72f10d8b",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{5c4c3332-344d-483c-8739-259e934c9cc8}",
+        "class": "SoftwareComponent",
+        "driverver": "12/12/2022, 1.0.2310.1",
+        "catalogfile": "AMDFDANS.CAT"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "AMD.Mfg",
+          "decorations": [
+            "NTamd64.10.0"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "AMDFDANS.CAT"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdfendr/amdfendr.inf",
+      "sha256": "243aca85a0c32fa87d4b16aeef332122581744f435caf5cebf1e6a1f965dd025",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "System",
+        "classguid": "{4D36E97D-E325-11CE-BFC1-08002BE10318}",
+        "provider": "AMD",
+        "driverver": "06/08/2023, 23.10.0.6",
+        "catalogfile": "amdfendr.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMDFENDR_KM",
+          "decorations": [
+            "NTAMD64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdfendr.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdpcibridge/amdpcibridgeextension.inf",
+      "sha256": "23acb88d8c893cda6e995debdd9047da5363489585bfdac71cdd9c303d36bb0b",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "Extension",
+        "classguid": "{e2f84ce7-8efa-411c-aa69-97454ca4cb57}",
+        "provider": "AMD",
+        "extensionid": "{122E82D5-85D9-4053-8EAA-E3C2051F3276}",
+        "driverver": "06/28/2021,21.30.0.0",
+        "catalogfile": "amdpcibridgeextension.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "DeviceExtensions",
+          "decorations": [
+            "NTamd64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdpcibridgeextension.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 2
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/u0395307.inf",
+      "sha256": "f5c72765d7b197ba0a6d2b667c5374bd9c5bc4e3ef350f870b3c1caa01e92e07",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{4D36E968-E325-11CE-BFC1-08002BE10318}",
+        "class": "Display",
+        "driverver": "08/24/2023, 31.0.21018.6011",
+        "catalogfile": "u0395307.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "ATI.Mfg",
+          "decorations": [
+            "NTamd64.10.0.1..16299",
+            "NTamd64.10.0.1",
+            "NTamd64.6.0.1",
+            "NTamd64.6.1.1",
+            "NTamd64.6.2.1",
+            "NTamd64.6.3.1"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "u0395307.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 525
+    },
+    {
+      "path": "Packages/Drivers/RadeonLED/WT64A/amdusbledfd.inf",
+      "sha256": "d075206d82c741fb1224a1249957a7ac53e81c7cf8593699309ede42a9af39e0",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "HIDClass",
+        "classguid": "{745a17a0-74d3-11d0-b6fe-00a0c90f57da}",
+        "provider": "AMD",
+        "driverver": "07/15/2020,20.40.0.0",
+        "catalogfile": "amdusbledfd.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMD_USBLEDFD",
+          "decorations": [
+            "NTx86",
+            "NTamd64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdusbledfd.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/SBDrv/AMDUCSI/WT64A/amducsi.inf",
+      "sha256": "65bb260931eeb3293fb9ce1d91517396ab726fd5f28fca2dc2f06ca02bb34f2e",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "UCM",
+        "classguid": "{e6f1aa1c-7f3b-4473-b2e8-c97d8ac71d53}",
+        "provider": "AMD",
+        "catalogfile": "amducsi.cat",
+        "driverver": "06/02/2022,1.0.0.33",
+        "pnplockdown": "1"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMD",
+          "decorations": [
+            "NTamd64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amducsi.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 5
+    }
+  ],
+  "catalogs": [
+    {
+      "path": "Packages/Drivers/Audio/ACPBtAfd/WT64A/amdacpbt.cat",
+      "sha256": "98d65c346eb62f2117f606c711c7754944bc67a96f8598b2baac92532966484c",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Audio/ACPBus/WT64A/amdacpbusext/amdacpbusext.cat",
+      "sha256": "317fd40dbefb47e81717390b042b3d98c201b180ee3bfa16ca791b307cc4a9b4",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Audio/HDMI/WT64A/atihdwt6.cat",
+      "sha256": "139e68a29eec9c91aaa3e6d235fddbe91f85a6d2991c829e88e9731cfc3adc20",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Audio/SAFD/WT64A/amdsafd.cat",
+      "sha256": "a9f89d6ce093b45f45ba2490afed76e698626a45e53a010d8a2f0a1b6ad97245",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/AMDOCL/amdocl.cat",
+      "sha256": "9466b47990ea67247abb154ead5abc745a3c79f626a4543277dfa05c1a18088d",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/AMDWIN/amdwin-u0395307.cat",
+      "sha256": "4c738b723daa518e90a21cf156c9c5c76f7d34c7bedca48be56c417f2c424cc5",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdafd/amdafd.cat",
+      "sha256": "1a1fe7088d28c1563f7efea5d1b84070889b9329f86b7a76025c6a1d2611a9f4",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdfdans/amdfdans.cat",
+      "sha256": "4b68d6963171b00ff2398a2b62e9ce7c808d28e32a5bda7b4d0aa1e8399060ad",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdfendr/amdfendr.cat",
+      "sha256": "5ac9eeddf7ea0694236004fa95dbedd57f16c5109a535eb354c77282a476ca24",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdpcibridge/amdpcibridgeextension.cat",
+      "sha256": "998501a77b6fdb887b1c85e3aba69b6d0c10cbb355511bd32ce81b53620f2ffb",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/u0395307.cat",
+      "sha256": "5550d0cf7f3535439fc627592877324a56ea8026189441b1484b4cebe594d86b",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/RadeonLED/WT64A/amdusbledfd.cat",
+      "sha256": "2a9bb6e4dfa314f432df06e3f46ab3d34cf08a750e3940d193502923f7e974e0",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/SBDrv/AMDUCSI/WT64A/amducsi.cat",
+      "sha256": "ec4f5f7729efab6d898bf702d3d8283e2b8caaf953aa33fd7fde6871860f81e3",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    }
+  ],
+  "signature_trust": "NOT_RUN",
+  "catalog_binding": "NOT_RUN",
+  "driver_initialization": "NOT_RUN"
+}

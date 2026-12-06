@@ -70,7 +70,38 @@ that expects12.1.x. No configuration change or redundant decompilation was
 performed. Retained REA exports/evidence were reused alongside pinned source.
 See [`PHASE9_DISPLAY.md`](PHASE9_DISPLAY.md) for exact retained evidence IDs.
 
-## First hardware work and Phase10
+## Validation and delivery
+
+Local verification ran281 tests with12 optional Torch skips. A separately
+isolated CPU supplement ran18 tests with no skips. The Phase9 subset ran60
+tests with no local skips. The relocated SDK ran281 tests with36 explicit
+local-firmware/environment skips, including60 Phase9 tests with3 local-ROM
+skips. The synthetic PowerShell intake smoke passed locally and in Windows CI.
+Linux and Windows CI passed on packaged code2b3f40c; later receipts identify the
+final exact branch state. The additional catalog job also passed independently.
+
+`benchmarks/phase9/sdk.json` identifies the exact source-bound SDK archive,
+SHA-256, byte-identical replay and staging result. `hip-artifacts.json` describes
+the separate compiled HIP artifact; its independent replay also reproduced the
+same bytes. `verification.json` records test-log digests. All files remain
+development artifacts; production installation and physical certification are
+blocked. Firmware/driver binaries, original backups and model weights are absent.
+
+All four firmware foundations remain unqualified. Stock provides the required
+factory baseline; Pro contains the examined display declarations and GOP;
+Hybrid models selective integration; Universal models native-identity OS
+compatibility. None has measured advantages. No Phase9 evidence establishes
+that a complete cross-flash is necessary for compute, tuning or Windows matching.
+
+Strictly physical work includes actual driver start, connector wiring/link
+training, sensors, safe envelopes, applied-value/restoration checks and per-card
+compute/thermal/multi-GPU qualification. Further static research remains possible
+for SMC3.1 consumption, UMC semantics, protected-region integrity and additional
+Windows/OEM releases. The connected REA provider mismatch is an engineering
+blocker for new native decompilation, not evidence that these unknowns are
+permanently unknowable. Overall Phase9 remains PARTIAL.
+
+## First hardware work and Phase10 sequence
 
 Use [`FIRST_BOOT_RUNBOOK.md`](FIRST_BOOT_RUNBOOK.md) for independently attended
 Stock commissioning, [`PHASE9_DISPLAY.md`](PHASE9_DISPLAY.md) for read-only DRM,

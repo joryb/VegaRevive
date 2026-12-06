@@ -15,11 +15,16 @@
   "modern_hip_build": "BUILD_PASS",
   "sdk": "0.9.0-dev",
   "remaining_offline_work": [
-    "Finalize0.9SDK packaging and independent QA handoff",
+    "Independent Blot QA; newer original Windows/OEM leads and unresolved SMC/UMC/integrity research",
     "Acquire and analyze remaining original Windows package leads",
     "Map unresolved SMC/UMC/signature behavior when a compatible REA engine is available",
     "Complete model sharding/async transport from previous phases (secondary Phase9 priority)"
   ],
   "linked_native_gfx900_code_objects": 143,
-  "additional_windows_REV00_catalog_checks": "PASS_RUNNER_POLICY_ONLY"
+  "additional_windows_REV00_catalog_checks": "PASS_RUNNER_POLICY_ONLY",
+  "source_tests": "PASS",
+  "staged_sdk_tests": "PASS",
+  "sdk_byte_reproducibility": "PASS",
+  "linux_windows_ci": "PASS_AT_2b3f40c",
+  "production_activation": "BLOCKED"
 }

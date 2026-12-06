@@ -295,7 +295,7 @@
         "benchmarks/phase9/hip-linked-objects.json",
         "docs/PHASE9_COMPUTE.md"
       ],
-      "implementation_commit": "d442eab138f82592920d65ebf878d59b7556ed53",
+      "implementation_commit": "2b3f40c2d1bca6874365f0d140d8f32c7f305cb2",
       "remaining_blockers": [
         "Physical HIP startup, BLAS/runtime execution and numerical validation NOT_RUN; artifact requires matching target runtime"
       ],
@@ -315,8 +315,8 @@
       "acceptance_criteria": [
         "Clean clone and relocated SDK tests preserve prior evidence and physical gates"
       ],
-      "implementation_status": "PARTIAL",
-      "status": "NOT_RUN",
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
       "evidence_scope": "OFFLINE_TESTS",
       "source_files": [
         "sdk/bundle.py",
@@ -327,11 +327,13 @@
         "scripts/validate-phase9.py"
       ],
       "evidence": [
-        "docs/PHASE9_QA.md"
+        "docs/PHASE9_QA.md",
+        "benchmarks/phase9/sdk.json",
+        "benchmarks/phase9/verification.json"
       ],
-      "implementation_commit": "b8cb8ff2ac4b8f9ba68e3a564d704ad8cacd0518",
+      "implementation_commit": "2b3f40c2d1bca6874365f0d140d8f32c7f305cb2",
       "remaining_blockers": [
-        "Final0.9SDK archive staging/receipt pending; production activation requires hardware qualification"
+        "Physical production activation remains blocked; archive binds code before the final receipt-only update"
       ],
       "physical_validation": "NOT_RUN"
     },

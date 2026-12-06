@@ -408,13 +408,24 @@
     },
     {
       "driver_initialization": "NOT_RUN",
+      "id": "pro-23q3-1",
+      "matches": [],
+      "package_sha256": "66d66234d20a6ac211d2652faa8999a93ad505cf45320818a674b392d493f5bd",
+      "physical_gpu_execution": "NOT_RUN",
+      "prior_signature_bound": false,
+      "publisher_os": "Windows10 and Windows11 x64 workstation original",
+      "research_priority": 6,
+      "status": "NO_RECORDED_MATCH"
+    },
+    {
+      "driver_initialization": "NOT_RUN",
       "id": "enterprise-18q4",
       "matches": [],
       "package_sha256": "000bb22f8a96e3cbadf59d34a5084664ebeb0eeccba93fef9da026e0ac47d5ad",
       "physical_gpu_execution": "NOT_RUN",
       "prior_signature_bound": false,
       "publisher_os": "Windows 10 x64",
-      "research_priority": 6,
+      "research_priority": 7,
       "status": "NO_RECORDED_MATCH"
     },
     {
@@ -425,7 +436,7 @@
       "physical_gpu_execution": "NOT_RUN",
       "prior_signature_bound": false,
       "publisher_os": "Windows 10 x64",
-      "research_priority": 7,
+      "research_priority": 8,
       "status": "NO_RECORDED_MATCH"
     },
     {
@@ -436,7 +447,7 @@
       "physical_gpu_execution": "NOT_RUN",
       "prior_signature_bound": false,
       "publisher_os": "Azure NVv4 guest, Windows 11 24H2 / current publisher page",
-      "research_priority": 8,
+      "research_priority": 9,
       "status": "NO_RECORDED_MATCH"
     }
   ],

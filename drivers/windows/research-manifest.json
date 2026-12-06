@@ -25,6 +25,21 @@
           "sha256": "ddce2d85b3e9bf3b724104966daa25857fce3fe6e6f5e39068bdb2f67e60ba69"
         }
       ]
+    },
+    {
+      "id": "pro-23q3-1",
+      "download_url": "https://drivers.amd.com/drivers/prographics/amd-software-pro-edition-23.q3.1-win10-win11-sep-2023.exe",
+      "package_sha256": "66d66234d20a6ac211d2652faa8999a93ad505cf45320818a674b392d493f5bd",
+      "bytes": 670842512,
+      "publisher_os": "Windows10 and Windows11 x64 workstation original",
+      "release_notes": "https://www.amd.com/en/resources/support-articles/release-notes/RN-PRO-WIN-23-Q3-1.html",
+      "windows11_validation": "NOT_RUN",
+      "redistribution": "NOT_APPROVED",
+      "hash_provenance": "Complete original AMD HTTPS acquisition; not an independently published digest",
+      "report": "drivers/windows/research/pro-23q3-1.json",
+      "report_sha256": "a2b6a7283aaf43e1198c9b9cf942a527ef665d41017d12a0b8a66f3bc7c395be",
+      "signature_status": "NOT_RUN; no native6860 matching rule found",
+      "driver_initialization": "NOT_RUN"
     }
   ]
 }
