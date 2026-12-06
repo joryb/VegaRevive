@@ -13,6 +13,11 @@
 - Configurable storage admission and isolated matching TheRock development
   staging, preserving existing runtime environments and all physical gates.
 - Expanded portable/CI regression verification and dedicated independent QA.
+- Completed native gfx900 HIP llama-cli/bench/server compilation and inventory
+  of all143 linked GPU objects; added a separately verified optional MIT binary
+  artifact without AMD runtime redistribution or claims of GPU execution.
+- Added the original2019 nativeREV00 Windows metadata candidate and successful
+  current-runner catalog/INF checks, preserving target hardware qualification.
 
 ## Phase 8 — SDK 0.8.0-dev
 

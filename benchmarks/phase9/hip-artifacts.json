@@ -1,0 +1,11 @@
+{
+  "path": "/srv/host/apps/rea/vegarevive-phase9/llama-hip-gfx900-7d58ebd.tar.gz",
+  "sha256": "c43d177bec0e5913d356dd231d2297a77c3b45f3a26403b732ef1ee1e933aebd",
+  "bytes": 76708478,
+  "status": "PASS",
+  "scope": "CONTENT_VERIFIED_COMPILED_HIP_ARTIFACT_PACKAGE",
+  "hardware_execution": "NOT_RUN",
+  "production_qualified": false,
+  "upstream_source_commit": "7d58ebd90fb169f49ef5c55c953ef8c8e1413096",
+  "runtime_included": false
+}

@@ -81,6 +81,7 @@ def stage_plan():
                        "offline_tuning": "python3 -m control.capabilities inspect DEVICE_SNAPSHOT.json",
                        "resources": "python3 -m rocm.resources",
                        "modern_hip_development": "python3 -m rocm.hip_devel --help",
+                       "compiled_hip_artifact": "python3 -m inference.hip_package --help (separate optional archive; matching runtime required)",
                        "qualification": "Physical MI25 execution NOT_RUN; no firmware or tuning authority"},
             "host_installation": "user workspace only", "firmware_writes": "disabled"}
 

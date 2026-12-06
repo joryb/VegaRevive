@@ -76,3 +76,29 @@ the filesystem changed during this session independently of VegaRevive.
 Primary hypotheses still needing physical evidence: accepted clock/voltage
 states, actual power scope, SMU admission, SMC3.1 consumption, UMC bit meaning,
 physical connector wiring, GOP/OS visible output and Windows device start.
+
+Additional acceptance checks:
+
+```sh
+python3 -m unittest discover -s tests -p test_phase9_linked.py -v
+python3 -m rocm.inventory --linked-library /external/hip-build/bin/libggml-hip.so.1.1.1
+python3 -m inference.hip_package verify /external/llama-hip-gfx900.tar.gz
+```
+
+Expect143 native gfx900 HSA images for the recorded linked-library digest.
+Other builds may differ; compare exact compiler/source/flags before interpreting
+a count difference. Reject truncated, overlapping or architecture-mismatched
+images. Verify artifact content and licensing without loading its libraries.
+Compilation and archive integrity must leave hardware execution NOT_RUN.
+
+Two portability defects were repaired using actual Windows CI evidence:
+short8.3 TEMP names must compare by canonical identity, and SHA-bound research
+JSON must retain LF bytes on checkout. `.gitattributes` enforces the latter;
+the digest comparison remains strict. A transient raw GitHub HTTP429 caused a
+source-oracle job failure; bounded retry and superseded-run cancellation were
+added without skipping acquisition, hashing, oracle compilation or failures.
+
+The reviewed resource API now rejects unsafe direct-call paths, nonfinite
+available-memory claims and aliases that could overwrite extracted files.
+Source readers reject FIFOs, symlinks, growth and out-of-range table offsets.
+Verify these regressions on the final checkout as well as the original tests.

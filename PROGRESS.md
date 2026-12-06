@@ -246,3 +246,20 @@ into a new external development tree and preserved the prior runtime base.
 Modern HIP llama configures natively for gfx900 after explicit device-library
 paths; compilation is tracked separately in the Phase9 compute receipt.
 See docs/PHASE9_REPORT.md, docs/phase9-tasks.json and docs/PHASE9_QA.md.
+
+The native HIP build completed all three requested llama targets. Static linked
+inventory checked all143 embedded GPU objects: gfx900 HSA, numeric ABI4. No GPU
+startup or execution occurred. The separately packaged MIT build is76,708,478
+bytes and requires the preserved matching runtime; it is not a standalone ROCm
+distribution. Exact binaries, dependencies and failed/resolved configuration
+attempts are recorded in benchmarks/phase9/hip-llama.json and hip-artifacts.json.
+
+Original Enterprise19.Q1.1 added a native6860REV00 candidate, with distinct C/U
+Models sections. Both original INF memberships and catalogs passed Windows CI
+kernel-policy verification (run47619448624). Signature receipts never grant
+hardware authority. Resource/path/reader/extraction defects were repaired;
+CI exposed and verified the short-name and LF digest portability fixes.
+Linux/Windows verification and separate catalog CI passed atb8cb8ff. The latest
+local source suite ran281tests with12optionalTorch skips; Phase9 ran60 tests
+with no local skips, and the isolated CPU supplement ran18 with no skips.
+Final SDK receipts and final-tree CI remain separately bound to their commits.

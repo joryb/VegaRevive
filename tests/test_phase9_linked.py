@@ -1,9 +1,14 @@
 import struct
+from hashlib import sha256
+import io
+import json
+import tarfile
 import tempfile
 from pathlib import Path
 import unittest
 from rocm.inventory import CLANG_BUNDLE,linked_bundle,linked_library
 from rocm.lab import LabError
+from inference.hip_package import verify as verify_package
 
 
 def gpu(flags=0x12c):
@@ -41,6 +46,30 @@ class LinkedObjectAudit(unittest.TestCase):
             self.assertEqual(report['gpu_execution'],'NOT_RUN')
             p.write_bytes(raw[:-1])
             with self.assertRaises(LabError):linked_library(p)
+
+
+class HipArtifactIntegrity(unittest.TestCase):
+    def test_content_verification_cannot_claim_hardware_certification(self):
+        manifest={'schema':1,'hardware_execution':'NOT_RUN','production_qualified':False,
+                  'files':[{'path':'bin/fixture','bytes':1,'mode':0o644,'sha256':sha256(b'x').hexdigest()}]}
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'package.tar.gz'
+            bool_bytes=[{**manifest['files'][0],'bytes':True}]
+            for change,passed in [({},True),({'production_qualified':True},False),({'hardware_execution':'PASS'},False),({'schema':True},False),({'files':[None]},False),({'files':bool_bytes},False)]:
+                with tarfile.open(p,'w:gz') as archive:
+                    for name,data in [('bin/fixture',b'x'),('HIP-ARTIFACTS.json',json.dumps({**manifest,**change}).encode())]:
+                        member=tarfile.TarInfo(name);member.size=len(data);member.mode=0o644;archive.addfile(member,io.BytesIO(data))
+                if passed:self.assertFalse(verify_package(p)['production_qualified'])
+                else:
+                    with self.assertRaises(LabError):verify_package(p)
+
+    def test_unsafe_member_paths_and_links_fail_content_validation(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'unsafe.tar.gz'
+            for name,kind in [('../escape',tarfile.REGTYPE),('link',tarfile.SYMTYPE)]:
+                with tarfile.open(p,'w:gz') as archive:
+                    member=tarfile.TarInfo(name);member.type=kind;member.linkname='outside';archive.addfile(member)
+                with self.assertRaises(LabError):verify_package(p)
 
 
 if __name__=='__main__':unittest.main()

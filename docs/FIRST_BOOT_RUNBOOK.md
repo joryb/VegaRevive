@@ -174,3 +174,30 @@ retain prior evidence. The runner invalidates later results when an earlier
 stage is rerun. Its state hashes detect accidental or unreviewed evidence
 changes. Operator-supplied records are not an independent trust authority;
 physical certification remains NOT_RUN pending review.
+
+## Phase9 additions — read-only discovery after Stock prerequisites
+
+Do not execute these on the development host as a substitute for the actual
+workstation. After each card has its independently verified identity, cooling,
+power, three matching original SPI reads and completed Stock driver stage:
+
+```sh
+python3 -m validation.commission procedure > commissioning-procedure.json
+python3 -m compute.runtime discover > runtime-devices.json
+python3 -m control list > observed-controls.json
+python3 -m validation.display ACTUAL_PCI_BDF > stock-display.json
+```
+
+Use `control.capabilities inspect` on an individual captured device snapshot,
+not the whole fleet envelope. Unsupported controls remain disabled. Preserve
+per-device DRM/KFD access results; no card inherits another card's permission.
+Follow `PHASE9_DISPLAY.md` for separate UEFI, DRM/EDID, link and visible-output
+checks and `PHASE9_WINDOWS.md` for captured revision/INF/SetupAPI procedures.
+The new REV00 Enterprise19.Q1.1 and existing REV01 Server17.Q4 candidates require
+exact captured identity and a fresh target-policy check before a separately
+authorized attended driver trial. A signed INF is not successful device start.
+
+Modern HIP binaries are now available as an optional local artifact; they
+require the matching isolated runtime. Use the existing named numerical
+collectors under the reviewed monitoring policy before any model execution.
+No Phase9 command authorizes clocks, voltage, permanent power or firmware writes.

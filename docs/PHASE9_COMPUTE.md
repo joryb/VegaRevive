@@ -70,3 +70,44 @@ See the build receipt under `benchmarks/phase9/` for final compilation status,
 exact flags, build logs and remaining errors. A successful build cannot establish
 GPU library coverage or model inference. No GPU startup or benchmark is allowed
 by this Phase9 offline experiment.
+
+## Completed native build and artifact delivery
+
+`llama-cli`, `llama-bench` and `llama-server` compiled and linked successfully.
+An incremental replay through the reviewed builder also passed. The build used
+one job, low scheduling priority and a2GiB virtual-address-space limit. The
+updated builder directs compiler temporary files into a private build-local
+directory, or a validated `VEGAREVIVE_TMP_DIR`, instead of relying on `/tmp`.
+
+```sh
+bash inference/build-llama-hip.sh /external/pinned-llama-source \
+  /external/development-tree/_rocm_sdk_devel /external/new-or-bound-build
+python3 -m rocm.inventory --linked-library \
+  /external/new-or-bound-build/bin/libggml-hip.so.1.1.1
+python3 -m inference.hip_package package --source /external/pinned-llama-source \
+  --build /external/new-or-bound-build --output /external/llama-hip-gfx900.tar.gz
+python3 -m inference.hip_package verify /external/llama-hip-gfx900.tar.gz
+```
+
+All143 explicit GPU objects in the newly linked HIP library were inspected,
+including their declared targets and ELF flags. All are gfx900 HSA code objects
+with ABI4. This is complete coverage of the recognized `.hip_fatbin` bundles
+in **that library**, not every dependent ROCm library. Static softmax ISA was
+also inspected. No improvement in performance or numerical GPU correctness is
+claimed. Unsupported container forms fail rather than being silently skipped.
+
+The local optional build archive is
+`/srv/host/apps/rea/vegarevive-phase9/llama-hip-gfx900-7d58ebd.tar.gz`:
+76,708,478 bytes, SHA-256
+`c43d177bec0e5913d356dd231d2297a77c3b45f3a26403b732ef1ee1e933aebd`.
+It contains VegaRevive's pinned MIT llama build and required upstream notices.
+No AMD runtime, driver, firmware or weights are included. Manifest validation
+rejects unsafe paths, links and claims of hardware certification. The large HIP
+library is delivered separately so the standard SDK's strict size bounds stay
+intact. Neither archive is a hardware-qualified production installation.
+
+The retained ELF RUNPATHs refer partly to the development runtime. On the target,
+stage the matching runtime separately and configure its approved library search
+paths; validate relocation and dependencies before admitting GPU execution.
+This archive therefore saves compilation work but is not a complete standalone
+ROCm distribution. No startup, GPU probe, inference or benchmark was executed.

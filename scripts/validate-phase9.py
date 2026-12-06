@@ -39,4 +39,13 @@ for label in ('mi25','wx9100'):
 status=json.loads((ROOT/'benchmarks/phase9/STATUS.json').read_text())
 assert status['hardware_execution']==status['firmware_writes']==status['runtime_tuning']=='NOT_RUN'
 assert not status['host_driver_changes']
+linked=json.loads((ROOT/'benchmarks/phase9/hip-linked-objects.json').read_text())
+assert linked['status']=='PASS' and linked['scope']=='ALL_EXPLICIT_LINKED_HIP_FATBIN_OBJECTS'
+assert linked['bundle_count']==len(linked['code_objects'])==143 and linked['all_native_gfx900']
+assert all(r['native_gfx900_hsa'] and r['arch']=='gfx900' for r in linked['code_objects'])
+assert linked['gpu_execution']=='NOT_RUN'
+for name in ('C0339267','U0339267'):
+    signature=json.loads((ROOT/f'benchmarks/phase9/windows-catalog-{name}.json').read_text())
+    assert signature['inf_catalog_membership']['status']==signature['catalog_kernel_policy']['status']=='PASS'
+    assert signature['mi25_gpu_execution']=='NOT_RUN' and not signature['hardware_write_authority']
 print(f'PASS: {len(tasks)} Phase9 tasks; source/CPU/synthetic evidence separated from physical qualification.')

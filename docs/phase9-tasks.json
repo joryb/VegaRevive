@@ -168,9 +168,13 @@
       ],
       "evidence": [
         "drivers/windows/qualification-candidates.json",
-        "drivers/windows/phase9-research.json"
+        "drivers/windows/phase9-research.json",
+        "drivers/windows/research-manifest.json",
+        "drivers/windows/research/enterprise-19q1-1.json",
+        "benchmarks/phase9/windows-catalog-C0339267.json",
+        "benchmarks/phase9/windows-catalog-U0339267.json"
       ],
-      "implementation_commit": "18d09f7b25fc75b449fa8ca787bda1bc7019bf57",
+      "implementation_commit": "b8cb8ff2ac4b8f9ba68e3a564d704ad8cacd0518",
       "remaining_blockers": [
         "Physical revision and signed-driver initialization on Windows10/11 unknown; newer packages remain uninspected"
       ],
@@ -258,7 +262,7 @@
         "benchmarks/phase9/devel-metadata.json",
         "benchmarks/phase9/build-resources.json"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "d442eab138f82592920d65ebf878d59b7556ed53",
       "remaining_blockers": [
         "Resource observations expire; development dependency links require retained base"
       ],
@@ -273,21 +277,27 @@
       "acceptance_criteria": [
         "Use matching development metadata and nativegfx900; preserve exact failing logs"
       ],
-      "implementation_status": "PARTIAL",
-      "status": "NOT_RUN",
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
       "evidence_scope": "COMPILE_ONLY",
       "source_files": [
-        "rocm/hip_devel.py"
+        "rocm/hip_devel.py",
+        "inference/build-llama-hip.sh",
+        "rocm/inventory.py",
+        "inference/hip_package.py"
       ],
       "test_files": [
-        "tests/test_phase9_resources.py"
+        "tests/test_phase9_resources.py",
+        "tests/test_phase9_linked.py"
       ],
       "evidence": [
+        "benchmarks/phase9/hip-llama.json",
+        "benchmarks/phase9/hip-linked-objects.json",
         "docs/PHASE9_COMPUTE.md"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "d442eab138f82592920d65ebf878d59b7556ed53",
       "remaining_blockers": [
-        "Build investigation ongoing; GPU execution NOT_RUN"
+        "Physical HIP startup, BLAS/runtime execution and numerical validation NOT_RUN; artifact requires matching target runtime"
       ],
       "physical_validation": "NOT_RUN"
     },
@@ -319,9 +329,9 @@
       "evidence": [
         "docs/PHASE9_QA.md"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "b8cb8ff2ac4b8f9ba68e3a564d704ad8cacd0518",
       "remaining_blockers": [
-        "Final CI and SDK receipt pending; production activation remains gated"
+        "Final0.9SDK archive staging/receipt pending; production activation requires hardware qualification"
       ],
       "physical_validation": "NOT_RUN"
     },
