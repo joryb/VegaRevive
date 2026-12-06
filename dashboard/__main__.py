@@ -18,6 +18,7 @@ from .research import snapshot as research_snapshot
 from control.platform import windows_report
 from .compute import History, jobs as job_view
 from .platform import overview as platform_overview, models as model_inventory
+from .hardware import overview as hardware_overview, configuration as hardware_configuration
 
 HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -28,6 +29,9 @@ HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
 <section><h2>Firmware and qualification</h2><pre id="research">Loading research results…</pre></section>
 <section id="windows-panel" hidden><h2>Imported Windows observations</h2><pre id="windows-evidence"></pre></section>
 <section><h2>Runtime and platform</h2><pre id="platform">Loading capability matrix…</pre></section>
+<section><h2>Hardware capabilities and tuning</h2><p>Phase 9 is offline-only. Reported driver ranges are not verified electrical limits.</p>
+<button disabled title="Physical tuning is not authorized in Phase9">Apply hardware settings — disabled</button>
+<pre id="hardware">Loading source-supported and unresolved controls…</pre></section>
 <section><h2>AI model compatibility</h2><pre id="models">Loading model inventory…</pre></section>
 <section><h2>Recorded telemetry</h2><p>Read-only observations; missing sensors stay unavailable.</p><pre id="history">No observations yet.</pre></section>
 <section><h2>Compute queue</h2><pre id="jobs">Reading queue…</pre>
@@ -94,7 +98,7 @@ async function refresh() {
 }
 refresh();
 async function platformRefresh() {
-  for (const [path,id] of [["/api/platform","platform"],["/api/models","models"],["/api/history","history"]]) {
+  for (const [path,id] of [["/api/platform","platform"],["/api/hardware","hardware"],["/api/models","models"],["/api/history","history"]]) {
     try {
       const response = await fetch(path,{cache:"no-store"});
       if (!response.ok) throw new Error();
@@ -188,6 +192,8 @@ class Handler(BaseHTTPRequestHandler):
             mime, content = "application/json", json.dumps(observed)
         elif self.path in ("/api/platform", "/api/diagnostics"):
             mime, content = "application/json", json.dumps(platform_overview())
+        elif self.path == "/api/hardware":
+            mime, content = "application/json", json.dumps(hardware_overview())
         elif self.path == "/api/models":
             mime, content = "application/json", json.dumps(model_inventory())
         elif self.path == "/api/history":
@@ -209,6 +215,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_content(mime, content)
 
     def do_POST(self):
+        if self.path == "/api/hardware/preview":
+            return self.hardware_preview()
         if self.path == "/api/runtime/select":
             return self.runtime_selection()
         if self.path == "/api/jobs/cancel":
@@ -247,6 +255,28 @@ class Handler(BaseHTTPRequestHandler):
         result = sim.run(body["workload"])
         self.log_message("simulation trial %s %s %s", result["id"], result["workload"], result["status"])
         self.send_content("application/json", json.dumps(result))
+
+    def hardware_preview(self):
+        token=getattr(self.server,'control_token',None)
+        if token is None:self.send_error(501);return
+        if (not self.local_host() or self.headers.get_all('Origin')!=['http://'+self.headers['Host']] or
+                self.headers.get('Sec-Fetch-Site') not in (None,'same-origin')):
+            self.send_error(403);return
+        authorization=self.headers.get_all('Authorization',[])
+        if len(authorization)!=1 or not compare_digest(authorization[0].encode('latin-1'),b'Bearer '+token):
+            self.send_error(401);return
+        length=self.headers.get_all('Content-Length',[])
+        if (len(length)!=1 or not re.fullmatch(r'[1-9][0-9]{0,4}',length[0]) or int(length[0])>16384 or
+                self.headers.get('Transfer-Encoding') is not None or self.headers.get_all('Content-Type')!=['application/json']):
+            self.send_error(400);return
+        self.connection.settimeout(3)
+        try:
+            from control.capabilities import decode
+            body=decode(self.rfile.read(int(length[0])))
+            result=hardware_configuration(body)
+        except (OSError,ValueError,KeyError,TypeError,ControlError):self.send_error(400);return
+        self.log_message('offline hardware preview; no settings applied or persisted')
+        self.send_content('application/json',json.dumps(result,allow_nan=False))
 
     def runtime_selection(self):
         token=getattr(self.server,"control_token",None)

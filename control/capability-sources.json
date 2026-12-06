@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "linux": {
+    "repository": "https://github.com/torvalds/linux",
+    "commit": "adc218676eef25575469234709c2d87185ca223a",
+    "files": [
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h",
+        "file": "vega10_ppsmc.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "bytes": 6851
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/smu9_driver_if.h",
+        "file": "smu9_driver_if.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9_driver_if.h",
+        "sha256": "c5c7b206334a31ea786bf2abc17c970d53a8de88420d38e916a016e4dc04cbc9",
+        "bytes": 15105
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/smumgr/smu9_smumgr.c",
+        "file": "smu9_smumgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/smu9_smumgr.c",
+        "sha256": "18b1834e8af5005747e948a0fda04c5176bfe1b5b9f2560500d2a0a6b7dacae5",
+        "bytes": 5064
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c",
+        "file": "vega10_smumgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c",
+        "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+        "bytes": 12056
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c",
+        "file": "vega10_hwmgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c",
+        "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+        "bytes": 187383
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c",
+        "file": "vega10_powertune.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c",
+        "sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+        "bytes": 98211
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c",
+        "file": "vega10_processpptables.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c",
+        "sha256": "b833353924a4b09fd2be65d5398ae49ce97e7922caeef007c3cb82182248b147",
+        "bytes": 49557
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/amdgpu_pm.c",
+        "file": "amdgpu_pm.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/amdgpu_pm.c",
+        "sha256": "d58d66ff6463886df4da951e7d4b349a18a4a2726775d179ce186894d660759f",
+        "bytes": 139245
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/smumgr/smumgr.c",
+        "file": "smumgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/smumgr.c",
+        "sha256": "80ec90cc819941fb591856155121c6dc9765e071c4e9a187374017d44952ee6d",
+        "bytes": 7050
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h",
+        "file": "smu9.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "bytes": 6776
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_inc.h",
+        "file": "vega10_inc.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_inc.h",
+        "sha256": "0d65d67d0e8e0c06b85b25e1e5e03bc99513c0d2a08b3212e534ea92c8ee94f5",
+        "bytes": 1647
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c",
+        "file": "ppatomfwctrl.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c",
+        "sha256": "09939cc2e754375e744b231d424a15d103276c6737af39fb329ceb705b6a6788",
+        "bytes": 25802
+      },
+      {
+        "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c",
+        "file": "amdgpu_atomfirmware.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c",
+        "sha256": "f34cae273f419bb0ca4cad31e356ba9ef1359dbd6ce4b484549b3320f2c46772",
+        "bytes": 30861
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c",
+        "file": "hwmgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c",
+        "sha256": "c4dcc2d0643ce5eb2032f5e1c6db91b7221e620bfd3913543ff05ae725db6ca9",
+        "bytes": 16891
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/amd_powerplay.c",
+        "file": "amd_powerplay.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/amd_powerplay.c",
+        "sha256": "8741f0fca83ba96418ceb01a3c78b2d14cdd10dd0bf006f2569fd00f5049e4a5",
+        "bytes": 40504
+      },
+      {
+        "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c",
+        "file": "amdgpu_drv.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c",
+        "sha256": "d7b7f43cfa4d4106baa80a8e3771b07ea56e0b10d6d63c1496077f88d342d9e4",
+        "bytes": 98999
+      },
+      {
+        "path": "drivers/gpu/drm/amd/include/amd_shared.h",
+        "file": "amd_shared.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/amd_shared.h",
+        "sha256": "ea11b6838d25c7cf28c93ac1bf0bd98e33d7804efc114cf3ac5f2a867effede6",
+        "bytes": 14342
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/amdgpu_dpm.c",
+        "file": "amdgpu_dpm.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c",
+        "sha256": "dd4e64c4ac506ac1b8a733b8690f6a201e782ebaca43c8467626cd6e88fc6431",
+        "bytes": 45326
+      },
+      {
+        "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+        "file": "amdgpu_device.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+        "sha256": "21aad0f99d79228ec510027bef536e28f935dd401d8f2d2dc3c105c88adb260a",
+        "bytes": 182855
+      }
+    ]
+  },
+  "windows": {
+    "repository": "GPUOpen-LibrariesAndSDKs/display-library",
+    "commit": "84c881cb2136f04287eb3af12de00a9e2867aa9e",
+    "files": [
+      {
+        "path": "Public-Documents/API List.md",
+        "url": "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/display-library/84c881cb2136f04287eb3af12de00a9e2867aa9e/Public-Documents/API%20List.md",
+        "sha256": "b23ca795b1d348b12e986bac506c5eac2fb75949577164969eb8ca3bff8d74a3",
+        "bytes": 11443
+      },
+      {
+        "path": "Public-Documents/README.md",
+        "url": "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/display-library/84c881cb2136f04287eb3af12de00a9e2867aa9e/Public-Documents/README.md",
+        "sha256": "9a8136c9c4fc8ae7201d23c4a00025605c5d08546549a3fb87a7c72777fb692b",
+        "bytes": 5109
+      },
+      {
+        "path": "Public-Documents/html/overdriveN_8h.html",
+        "url": "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/display-library/84c881cb2136f04287eb3af12de00a9e2867aa9e/Public-Documents/html/overdriveN_8h.html",
+        "sha256": "d7f99d9d54cc07cba1936f9494f82df6b93eee570aa31bc2c6ffda2621ef4a72",
+        "bytes": 34739
+      }
+    ],
+    "scope": "API declarations only; MI25/driver support unverified; SDK license/EULA independent"
+  },
+  "claims": "Source declarations/consumers only; physical MI25 tuning NOT_RUN, every Phase9 write disabled"
+}
