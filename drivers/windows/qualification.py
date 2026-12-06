@@ -159,7 +159,7 @@ def known(identity,target):
     lock=json.loads((root/'drivers/windows/historical-lock.json').read_text())
     research=root/'drivers/windows/research-manifest.json'
     if research.is_file():lock['packages']+=json.loads(research.read_text())['packages']
-    candidates=[]
+    candidates=[];signature_records=[];signature_paths=[]
     for row in lock['packages']:
         path=root/row['report'] if 'report' in row else root/'benchmarks/phase6'/f"{row['id']}.json"
         if path.is_file():
@@ -169,6 +169,13 @@ def known(identity,target):
             report=json.loads(path.read_text())
             if report['source_sha256']!=row['package_sha256']:raise ValueError('historical source digest differs from acquisition lock')
             candidates.append({'id':row['id'],'publisher_os':row['publisher_os'],'report':report})
+            for record in row.get('signature_evidence',[]):
+                from hashlib import sha256
+                selected=root/record['path'];evidence_path=selected.resolve()
+                if not evidence_path.is_relative_to(root) or selected.is_symlink() or evidence_path.stat().st_size>1024**2:raise ValueError('bounded repository signature receipt required')
+                raw=evidence_path.read_bytes()
+                if sha256(raw).hexdigest()!=record['sha256']:raise ValueError('signature receipt differs from the reviewed observation')
+                signature_records.append(json.loads(raw));signature_paths.append(record['path'])
     modern=json.loads((root/'drivers/windows/candidates.json').read_text())
     for row in modern['candidates']:
         report={'source_sha256':row['package_sha256'],'matches':row['matches'],'catalogs':row.get('catalogs',[]),'infs':[]}
@@ -178,8 +185,9 @@ def known(identity,target):
                                   'catalogs':{k:v for k,v in d['metadata'].items() if k.startswith('catalogfile')}})
         candidates.append({'id':row['id'],'publisher_os':row.get('publisher_scope','UNKNOWN'),'report':report})
     evidence=json.loads((root/'benchmarks/phase6/windows-catalog.json').read_text())
-    output=rank(candidates,identity,target,[evidence])
+    output=rank(candidates,identity,target,[evidence,*signature_records])
     output['historical_signature_evidence']='benchmarks/phase6/windows-catalog.json'
+    output['additional_signature_evidence']=signature_paths
     output['selection_boundary']='Only retained original package inventories are ranked; not an exhaustive search of AMD/OEM/Catalog releases.'
     return output
 

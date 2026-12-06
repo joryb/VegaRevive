@@ -142,7 +142,10 @@ class DriverEligibility(unittest.TestCase):
         rows=[r for r in result['candidates'] if r['matches']]
         self.assertEqual([r['id'] for r in rows],['enterprise-19q1-1'])
         self.assertEqual(rows[0]['package_sha256'],'da219f318ef46373abe98adbc0f23b6d76441d51dd62e3d4dc802493f48d6bd9')
-        self.assertFalse(rows[0]['prior_signature_bound'])
+        self.assertTrue(rows[0]['prior_signature_bound'])
+        self.assertEqual(len(result['additional_signature_evidence']),2)
+        for match in rows[0]['matches']:
+            self.assertEqual(match['signature']['status'],'PRIOR_OBSERVATION_BOUND')
         selections={(r['inf'].rsplit('/',1)[-1],r['section'],r['install_section']) for r in rows[0]['matches']}
         self.assertEqual(selections,{('C0339267.inf','ati.mfg.ntamd64.10.0.1..14310','ati2mtag_R7500DS'),
                                      ('U0339267.inf','ati.mfg.ntamd64.10.0...16299','ati2mtag_R7500')})

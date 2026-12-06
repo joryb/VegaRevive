@@ -13,8 +13,18 @@
       "hash_provenance": "Full original AMD HTTPS acquisition; independent publisher digest not available",
       "report": "drivers/windows/research/enterprise-19q1-1.json",
       "report_sha256": "ede3ee78edcd2aa5fe1bd83b74d0c224e77642ffebd78d1b71218d51f4b66751",
-      "signature_status": "NOT_RUN",
-      "driver_initialization": "NOT_RUN"
+      "signature_status": "PRIOR_CI_KERNEL_POLICY_AND_INF_MEMBERSHIP_PASS",
+      "driver_initialization": "NOT_RUN",
+      "signature_evidence": [
+        {
+          "path": "benchmarks/phase9/windows-catalog-C0339267.json",
+          "sha256": "4665da2361519eb3c536806d69a9708c524217055448bdaf3892cfb3ce58198e"
+        },
+        {
+          "path": "benchmarks/phase9/windows-catalog-U0339267.json",
+          "sha256": "ddce2d85b3e9bf3b724104966daa25857fce3fe6e6f5e39068bdb2f67e60ba69"
+        }
+      ]
     }
   ]
 }

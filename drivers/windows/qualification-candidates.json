@@ -1,4 +1,8 @@
 {
+  "additional_signature_evidence": [
+    "benchmarks/phase9/windows-catalog-C0339267.json",
+    "benchmarks/phase9/windows-catalog-U0339267.json"
+  ],
   "candidates": [
     {
       "driver_initialization": "NOT_RUN",

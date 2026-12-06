@@ -1,4 +1,8 @@
 {
+  "additional_signature_evidence": [
+    "benchmarks/phase9/windows-catalog-C0339267.json",
+    "benchmarks/phase9/windows-catalog-U0339267.json"
+  ],
   "candidates": [
     {
       "driver_initialization": "NOT_RUN",
@@ -164,8 +168,16 @@
             "windows_driver_initialization": "NOT_RUN"
           },
           "signature": {
-            "observations": [],
-            "status": "NOT_RUN",
+            "observations": [
+              {
+                "catalog_sha256": "2a2164e70f16f29de0d90aefb27ca0523aa5bab83dd1100462a60a5e892749f8",
+                "fresh_target_policy_verification": "NOT_RUN",
+                "inf_sha256": "c64975e2b4e4ca9e8a589c8bcdabe18dd40e62a6763871b47b2ff3d543993f8a",
+                "observed_os": "Microsoft Windows NT 10.0.26100.0",
+                "scope": "IMPORTED_PRIOR_WINDOWS_POLICY_OBSERVATION"
+              }
+            ],
+            "status": "PRIOR_OBSERVATION_BOUND",
             "trust_warning": "Imported evidence does not verify signatures on this target and grants no installation or hardware authority."
           }
         },
@@ -329,15 +341,23 @@
             "windows_driver_initialization": "NOT_RUN"
           },
           "signature": {
-            "observations": [],
-            "status": "NOT_RUN",
+            "observations": [
+              {
+                "catalog_sha256": "0de1d4e3e56a68e2105c93ec667e5d1b1f6e8652d1d45ffb7469ebc6c80f5180",
+                "fresh_target_policy_verification": "NOT_RUN",
+                "inf_sha256": "27a7913fd12eb9ac94ee2a5f9bcb2eaf944ae4f32f51649381a18c57ff102542",
+                "observed_os": "Microsoft Windows NT 10.0.26100.0",
+                "scope": "IMPORTED_PRIOR_WINDOWS_POLICY_OBSERVATION"
+              }
+            ],
+            "status": "PRIOR_OBSERVATION_BOUND",
             "trust_warning": "Imported evidence does not verify signatures on this target and grants no installation or hardware authority."
           }
         }
       ],
       "package_sha256": "da219f318ef46373abe98adbc0f23b6d76441d51dd62e3d4dc802493f48d6bd9",
       "physical_gpu_execution": "NOT_RUN",
-      "prior_signature_bound": false,
+      "prior_signature_bound": true,
       "publisher_os": "Windows10 x64; exact applicability inspected separately",
       "research_priority": 1,
       "status": "METADATA_MATCH_REQUIRES_HARDWARE"

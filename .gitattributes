@@ -2,3 +2,4 @@
 # reviewed original LF bytes on Windows as well as Linux; do not normalize
 # them after hashing or relax the digest comparison in the reader.
 drivers/windows/research/*.json text eol=lf
+benchmarks/phase9/windows-catalog-*.json text eol=lf
