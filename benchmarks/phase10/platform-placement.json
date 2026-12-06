@@ -1,0 +1,10 @@
+{
+  "gpus": 3,
+  "per_gpu_bytes": [12884901888, 12884901888, 8589934592],
+  "host_free_bytes": 0,
+  "host_staging_bytes": 1073741824,
+  "minimum_link_width": 8,
+  "data_path": "host-mediated",
+  "include": [],
+  "exclude": []
+}

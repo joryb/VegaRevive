@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "accounting_basis": "DC_output_reservation",
+  "host_budget_uW": null,
+  "host_reserve_uW": null,
+  "review": {"proposed_by": null, "reviewed_by": null, "evidence": null},
+  "cards": [
+    {"board": "MI25-A", "bdf": null, "fingerprint": null, "board_budget_uW": null, "monitoring_policy_sha256": null},
+    {"board": "MI25-B", "bdf": null, "fingerprint": null, "board_budget_uW": null, "monitoring_policy_sha256": null},
+    {"board": "MI25-C", "bdf": null, "fingerprint": null, "board_budget_uW": null, "monitoring_policy_sha256": null}
+  ]
+}

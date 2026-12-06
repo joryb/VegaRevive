@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "scope": "reproducible attended protocol; no physical results",
+  "hardware_execution": "NOT_RUN",
+  "target": {"cards": 3, "nominal_GiB_per_card": 16, "negotiated_widths": [16, 16, 8], "unified_vram": false},
+  "cases": [
+    {"id": "p10-stock-transfer-single", "kind": "hip-transfers", "selection": "each-card", "bytes": 4194304, "repeats": 5, "memory_bytes": 67108864},
+    {"id": "p10-stock-transfer-pair", "kind": "hip-transfers", "selection": "each-pair", "bytes": 4194304, "repeats": 5, "memory_bytes": 67108864},
+    {"id": "p10-stock-transfer-three", "kind": "hip-transfers", "selection": "all", "bytes": 4194304, "repeats": 5, "memory_bytes": 67108864},
+    {"id": "p10-stock-rccl-three", "kind": "rccl", "selection": "all", "bytes": 4194304, "repeats": 5, "memory_bytes": 67108864}
+  ],
+  "comparison": "Compare each x16/x16 and x16/x8 pair with identical payload/repeats; record measured topology. Independent single-card cases can share the existing attended queue.",
+  "required_evidence": ["source revision", "protocol digest", "binary digests", "isolated runtime versions", "all three Stock state records", "reviewed electrical policy and per-card monitoring policy digests", "observed PCI link/root/NUMA inventory", "correctness outputs", "timing samples and units", "per-card thermal/fault logs", "cleanup and recovery observations"],
+  "limits": ["Distributed memory; a 20GiB individual allocation cannot fit in a 16GiB card.", "P2P and RCCL capabilities remain NOT_RUN until measured.", "One queue owns cooperative reservations; external processes are not controlled.", "Board-envelope reservations are reviewed inputs, not measured host or board consumption."]
+}

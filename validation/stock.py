@@ -250,7 +250,8 @@ def monitoring_intake(directory, state, policy_path, tach):
     policy = ThermalPolicy.from_document(raw, state['board'], device.fingerprint())
     sampler = SysfsSampler(device, tach, KernelFaultMonitor(device.path.name))
     sample = policy.check(sampler(), time.monotonic())
-    state['monitoring_policy'] = {'document': raw, 'sha256': digest(policy_path), 'tach': str(tach)}
+    canonical = sha256(json.dumps(raw, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+    state['monitoring_policy'] = {'document': raw, 'sha256': digest(policy_path), 'document_sha256': canonical, 'tach': str(tach)}
     # Changing monitoring evidence invalidates every previous load result.
     for key in tuple(state['passed']):
         if key not in ('board', 'power_cooling', 'backup', 'pci', 'driver'):

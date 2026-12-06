@@ -48,9 +48,10 @@ def validate(spec):
 
 
 class Queue:
-    def __init__(self,directory,*,simulation=False,boards=()):
+    def __init__(self,directory,*,simulation=False,boards=(),electrical_policy=None):
         if type(simulation) is not bool:raise ValueError('explicit boolean simulation mode required')
         self.directory=Path(directory).absolute();self.simulation=simulation;self.boards=list(map(Path,boards));self.guard=threading.Lock()
+        self.electrical_policy=Path(electrical_policy) if electrical_policy is not None else None
         if self.directory.exists():stock.private_directory(self.directory)
         else:
             self.directory.mkdir(mode=0o700)
@@ -96,9 +97,10 @@ class Queue:
                      'access':{'bdf':d['bdf'],'status':'ACCESSIBLE','identity':{},'render':{'status':'PASS'},'kfd':{'status':'PASS'}},
                      'telemetry':{'mem_info_vram_total':str(16*1024**3),'mem_info_vram_used':'0','numa_node':'0'}} for d in spec['devices']],None
         if os.geteuid()==0:raise ControlError('run attended GPU workloads as an unprivileged operator')
-        live={d['identity']['bdf']:d for d in inventory()['devices']};qualified={}
+        live={d['identity']['bdf']:d for d in inventory()['devices']};qualified={};states=[]
         for path in self.boards:
             state=stock.load(path)
+            states.append(state)
             if not stock.plan(state)['stock_baseline_complete']:raise ControlError('each selected card needs its independent Stock baseline')
             device=stock.selected_device(state);bdf=device.path.name
             if bdf in qualified:raise ControlError('ambiguous duplicate physical Stock identity')
@@ -106,6 +108,18 @@ class Queue:
             if not isinstance(policy,dict):raise ControlError('qualified card has no monitoring policy')
             qualified[bdf]=(SysfsSampler(device,policy['tach'],KernelFaultMonitor(bdf)),
                              ThermalPolicy.from_document(policy['document'],state['board'],device.fingerprint()))
+        fleet=[d for d in live.values() if d['identity'].get('device') in ('0x6860','0x6861')]
+        # Reserve every installed card at its independently reviewed envelope,
+        # including idle/excluded cards. Independent jobs share this worst-case
+        # fleet calculation rather than each spending the host budget afresh.
+        if len(fleet)>=3 or self.electrical_policy is not None:
+            if self.electrical_policy is None:raise ControlError('three-card physical hosts require a reviewed fleet electrical policy')
+            from .electrical import ElectricalBudget
+            budget=ElectricalBudget(stock.document(self.electrical_policy,64*1024))
+            electrical=budget.assess(fleet);budget.bind_monitoring(states)
+            if electrical['status']!='PASS':raise ControlError(electrical['reason'])
+            if any(key not in state['passed'] for state in states for key in ('vram','transfers')):
+                raise ControlError('three-card fleet requires every independent VRAM and transfer qualification')
         from .access import accessible
         chosen=[d['bdf'] for d in spec['devices']]
         if any(bdf not in live or not accessible(live[bdf],hip=spec['kind']!='llama-vulkan') for bdf in chosen):raise ControlError('selected card lacks its own live render/KFD access')
@@ -219,6 +233,7 @@ class Queue:
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('directory',type=Path);p.add_argument('--simulation',action='store_true');p.add_argument('--board',action='append',type=Path,default=[])
+    p.add_argument('--electrical-policy',type=Path,help='independently reviewed complete installed-fleet DC reservation policy')
     sub=p.add_subparsers(dest='action',required=True)
     submit=sub.add_parser('submit');submit.add_argument('manifest',type=Path)
     sub.add_parser('show');run=sub.add_parser('run');run.add_argument('--attended',action='store_true');run.add_argument('--concurrency',type=int,default=4)
@@ -226,7 +241,7 @@ def main():
     recovery=sub.add_parser('recover');recovery.add_argument('--owned-processes-stopped',action='store_true',required=True)
     a=p.parse_args()
     try:
-        q=Queue(a.directory,simulation=a.simulation,boards=a.board)
+        q=Queue(a.directory,simulation=a.simulation,boards=a.board,electrical_policy=a.electrical_policy)
         result=q.submit(stock.document(a.manifest)) if a.action=='submit' else q.read() if a.action=='show' else q.run(attended=a.attended,concurrency=a.concurrency) if a.action=='run' else q.cancel(a.job) if a.action=='cancel' else q.recover(confirmed_processes_stopped=a.owned_processes_stopped)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,ValueError,ControlError) as exc:p.exit(2,f'Compute queue: {exc}\n')

@@ -4,7 +4,7 @@ from control.access import accessible
 FIELDS=('weights_bytes','activation_bytes','workspace_bytes','kv_bytes','communication_bytes')
 
 
-def plan(devices, components, *, host_free_bytes, host_staging_bytes, reserve_bytes=1024**3, overhead_bytes=512*1024**2):
+def plan(devices, components, *, host_free_bytes, host_staging_bytes, reserve_bytes=1024**3, overhead_bytes=512*1024**2, electrical_budget=None):
     if any(type(x) is not int or x<0 for x in (host_free_bytes,host_staging_bytes,reserve_bytes,overhead_bytes)):
         raise ValueError('nonnegative integer memory budgets required')
     if not isinstance(devices,list) or not 1<=len(devices)<=4 or len({d['identity']['bdf'] for d in devices})!=len(devices):
@@ -20,6 +20,10 @@ def plan(devices, components, *, host_free_bytes, host_staging_bytes, reserve_by
         names.add(c['name'])
     result={'status':'BLOCKED','evidence':'MEMORY_ESTIMATE','gpu_execution':'NOT_RUN','unified_memory':False,
             'host_staging_bytes':host_staging_bytes,'devices':[],'assignments':[],'transfers':[]}
+    if electrical_budget is not None:
+        from control.electrical import ElectricalBudget
+        result['electrical']=ElectricalBudget(electrical_budget).assess(devices)
+        if result['electrical']['status']!='PASS':return {**result,'reason':result['electrical']['reason']}
     if host_staging_bytes>host_free_bytes:return {**result,'reason':'host staging exceeds available RAM'}
     pool=[]
     for d in devices:

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from control.sysfs import PCI_ROOT, inventory, number
+from control.sysfs import ControlError, PCI_ROOT, inventory, number
 from control.sysfs import device_at
 
 LINK = re.compile(r"([0-9]+(?:\.[0-9]+)?) GT/s(?: PCIe)?")
@@ -32,6 +32,7 @@ def discover():
                        "memory_bar_bytes": sum(bar["bytes"] for bar in current["resources"][:6]
                                                if bar["flags"] & 0x200 and bar["start"]),
                        "access":row.get("access"),"identity":ident,
+                       "total_vram_bytes": capacity,
                        "free_vram_bytes": capacity - used if capacity is not None and used is not None
                                           and 0 <= used <= capacity else None})
     return result
@@ -47,6 +48,12 @@ def relations(devices):
 
 
 def choose(devices, job):
+    electrical = None
+    if 'electrical_budget' in job:
+        from control.electrical import ElectricalBudget
+        electrical = ElectricalBudget(job['electrical_budget']).assess(devices)
+        if electrical['status'] != 'PASS':
+            return {'status': 'BLOCKED', 'reason': electrical['reason'], 'electrical': electrical}
     count = job["gpus"]
     shards = job["per_gpu_bytes"]
     if type(count) is not int or not 1 <= count <= 8 or not isinstance(shards, list) or len(shards) != count:
@@ -94,6 +101,7 @@ def choose(devices, job):
         return {"status": "BLOCKED", "reason": "no individually fitting and identified device assignment"}
     _, pool = max(selections, key=lambda item: item[0])
     return {"status": "PLANNED", "scope": "placement estimate", "data_path": mode, "link_relations": relations(pool),
+            **({'electrical': electrical} if electrical is not None else {}),
             "assignment": [{"shard_index": index, "bdf": gpu["bdf"], "bytes": needed}
                            for gpu, (index, needed) in zip(pool, requested)],
             "gpu_execution": "NOT_RUN"}
@@ -109,7 +117,7 @@ def main():
         if args.job:
             output["placement"] = choose(entries, json.loads(args.job.read_text()))
         print(json.dumps(output, indent=2))
-    except (ValueError, KeyError, OSError) as exc:
+    except (ValueError, KeyError, ControlError, OSError) as exc:
         parser.exit(2, f"Topology: {exc}\n")
 
 

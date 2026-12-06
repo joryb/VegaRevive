@@ -53,6 +53,7 @@ def stages_for(state, *, live=True, scope='operator_report'):
                      'scope':scope})
     return {'board':state.get('board'),'serial':state.get('serial'),'stages':rows,
             'stock_baseline_complete':stock.plan(state)['stock_baseline_complete'],
+            'live_stock_baseline_complete':live and stock.plan(state)['stock_baseline_complete'],
             'allocated_vram_test':'64MiB only; complete16GiB HBM coverage is NOT_TESTED',
             'physical_certification':'NOT_RUN'}
 
@@ -68,7 +69,7 @@ def report(board_paths=()):
     board_ids=[r['board'] for r in cards];serials=[r['serial'] for r in cards]
     if len(set(board_ids))!=len(cards) or len(set(serials))!=len(cards):raise ValueError('ambiguous duplicate physical board records')
     links=topology()
-    return {'schema':1,'status':'BLOCKED' if not cards or any(not c['stock_baseline_complete'] for c in cards) else 'NOT_TESTED',
+    return {'schema':1,'status':'BLOCKED' if not cards or any(not c['live_stock_baseline_complete'] for c in cards) else 'NOT_TESTED',
             'scope':'read_only_commissioning_observation','host':host_identity(),'runtime_matrix':runtimes(),
             'topology':{'devices':links,'relations':relations(links),'unified_vram':False},'boards':cards,
             'physical_certification':'NOT_RUN','control_authority':False,
