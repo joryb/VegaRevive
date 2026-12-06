@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "status": "BUILD_PASS",
+  "scope": "NATIVE_GFX900_COMPILE_LINK_AND_STATIC_INVENTORY",
+  "source_repository": "https://github.com/ggml-org/llama.cpp",
+  "source_commit": "7d58ebd90fb169f49ef5c55c953ef8c8e1413096",
+  "upstream_source_patches": [],
+  "development_wheel_sha256": "153cfb92551f37f186f1960b94f4631eaf77079ef6fb81d07556a504cd4c622c",
+  "development_version": "10.1.0a20260823",
+  "staging": {
+    "schema": 1,
+    "status": "PASS",
+    "scope": "ISOLATED_DEVELOPMENT_STAGING",
+    "wheel_sha256": "153cfb92551f37f186f1960b94f4631eaf77079ef6fb81d07556a504cd4c622c",
+    "development_version": "10.1.0a20260823",
+    "source_base": "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages",
+    "files": 20588,
+    "extracted_member_bytes": 2922173963,
+    "base_modified": false,
+    "host_installation": false,
+    "hardware_execution": "NOT_RUN",
+    "dependencies": "Explicit read dependency on preserved TheRock core/libraries, not a portable finished distribution"
+  },
+  "build_directory": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build",
+  "native_target": "gfx900",
+  "cmake_cache_sha256": "3174c3c5b9980a56730f91ead61682f6ca4ecd5c5f7e558007532b8d1f1ce75c",
+  "compiler": "AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 0bace1908348b840e6aa1b4b6e12151dae208158)",
+  "parallel_jobs": 1,
+  "virtual_memory_limit_bytes": 2147483648,
+  "artifacts": [
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/llama-cli",
+      "bytes": 1559176,
+      "sha256": "a02d06b3c8774bfb1427cf967c1a8781783c68e78bafa273e85d264e45e3bee8",
+      "needed": [
+        "libllama-cli-impl.so",
+        "libssl.so.3",
+        "libcrypto.so.3",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "runpath": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ]
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/llama-bench",
+      "bytes": 17888,
+      "sha256": "3fcaf29aad59507efa710331a4cec22b1b937745e4306be7e80304ee452a0547",
+      "needed": [
+        "libllama-bench-impl.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ]
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/llama-server",
+      "bytes": 30872,
+      "sha256": "bbe8908d261b4ff342924e085208168eae45a328162d538be3b803d9058909a3",
+      "needed": [
+        "libllama-server-impl.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "runpath": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ]
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libggml-hip.so.1.1.1",
+      "bytes": 292222352,
+      "sha256": "f4df39c15c7e981e3cbc345cca208c70637a5a8119cea4b5189cd1a9c95ca7ea",
+      "needed": [
+        "libggml-base.so.1",
+        "libhipblas.so.3",
+        "librocblas.so.5",
+        "libamdhip64.so.7",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "runpath": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin::/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib"
+      ]
+    }
+  ],
+  "all_linked_objects": {
+    "count": 143,
+    "native_gfx900": true,
+    "ABIs": [
+      4
+    ],
+    "file_sha256": "f4df39c15c7e981e3cbc345cca208c70637a5a8119cea4b5189cd1a9c95ca7ea",
+    "receipt": "benchmarks/phase9/hip-linked-objects.json"
+  },
+  "failed_attempts": [
+    {
+      "scope": "CONFIGURE",
+      "status": "FAIL",
+      "reason": "Clang could not infer ROCm device-library location from the split development/core package layout",
+      "resolved_by": "Explicit native --rocm-path, --rocm-device-lib-path and --hip-path; no -nogpulib or architecture override"
+    }
+  ],
+  "logs": {
+    "configure.log": {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/configure.log",
+      "sha256": "e2a928e73c8cc211cd43640324c9f1777ea225a182424ae9d1e84bba82dfd761"
+    },
+    "configure2.log": {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/configure2.log",
+      "sha256": "f14f3a35f77087fcc4e8fbde91a18bc8f897d39a2ddb14b024b255ab70e1b1f9"
+    },
+    "build.log": {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/build.log",
+      "sha256": "3200f9c5772ec9ef45db373ede143f9a2c0e332885ce626262596cd0ba30a1f9"
+    },
+    "repro-build.log": {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/repro-build.log",
+      "sha256": "f433de37325d61ddd11f4561eacd89ddb97ce50d70d58a89a5bf507bbcdadcdc"
+    }
+  },
+  "incremental_builder_replay": "PASS; existing build independently bound to clean pinned source and matching staged development metadata before replay",
+  "resource_change": "Separate /srv/host filesystem confirmed by read-only inspection; no mount/partition operations performed",
+  "gpu_startup": "NOT_RUN",
+  "gpu_correctness": "NOT_RUN",
+  "gpu_benchmark": "NOT_RUN",
+  "library_runtime_coverage": "NOT_RUN; build/link and143 embedded images do not certify dependent BLAS/runtime execution",
+  "portability": "Artifacts require a matching isolated TheRock runtime. External development/base runpaths remain recorded; do not claim a standalone production runtime.",
+  "firmware_writes": false,
+  "host_driver_changes": false
+}

@@ -14,19 +14,30 @@ ROLES=('build','cache','artifact','tmp')
 GIB=1024**3
 
 
+def storage_path(value):
+    if not isinstance(value,(str,os.PathLike)) or not str(value) or not Path(value).is_absolute():
+        raise LabError('storage roles require nonempty absolute paths')
+    path=Path(value)
+    if any(p.is_symlink() for p in (path,*path.parents)):raise LabError('storage role traverses a symlink')
+    resolved=path.resolve()
+    if resolved in REPO.parents or resolved.is_relative_to(REPO):raise LabError('use external non-root storage roles')
+    return str(resolved)
+
+
 def locations(environ=None):
     env=os.environ if environ is None else environ
     base=Path(env.get('VEGAREVIVE_WORK_ROOT',str(REPO.parent/'vegarevive-work'))).absolute()
     result={}
     for role in ROLES:
         value=env.get('VEGAREVIVE_'+role.upper()+'_DIR',str(base/role))
-        if not value or not Path(value).is_absolute():raise LabError('storage roles require nonempty absolute paths')
-        path=Path(value)
-        if any(p.is_symlink() for p in (path,*path.parents)):raise LabError('storage role traverses a symlink')
-        resolved=path.resolve()
-        if resolved in REPO.parents or resolved.is_relative_to(REPO):raise LabError('use external non-root storage roles')
-        result[role]=str(resolved)
+        result[role]=storage_path(value)
     return result
+
+
+def compiler_tmp_path(build,environ=None):
+    """Compiler scratch defaults to the admitted build, with an explicit override."""
+    env=os.environ if environ is None else environ
+    return storage_path(env.get('VEGAREVIVE_TMP_DIR',str(Path(build)/'tmp')))
 
 
 def existing_parent(path):
@@ -44,10 +55,11 @@ def memory_available():
 
 
 def plan(paths,requirements=None,*,available_memory=None,memory_bytes=0,reserve_bytes=GIB,jobs=1):
-    if set(paths)!=set(ROLES):raise LabError('all four storage roles required')
+    if not isinstance(paths,dict) or set(paths)!=set(ROLES):raise LabError('all four storage roles required')
+    paths={role:storage_path(paths[role]) for role in ROLES}
     needs={role:0 for role in ROLES} if requirements is None else requirements
-    if set(needs)!=set(ROLES) or any(type(v) is not int or v<0 or v>2**63-1 for v in needs.values()):raise LabError('nonnegative bounded requirements for every role required')
-    if any(type(v) is not int or v<0 for v in (memory_bytes,reserve_bytes)) or type(jobs) is not int or not 1<=jobs<=max(1,os.cpu_count() or 1):raise LabError('invalid resource limits')
+    if not isinstance(needs,dict) or set(needs)!=set(ROLES) or any(type(v) is not int or v<0 or v>2**63-1 for v in needs.values()):raise LabError('nonnegative bounded requirements for every role required')
+    if any(type(v) is not int or not 0<=v<=2**63-1 for v in (memory_bytes,reserve_bytes)) or type(jobs) is not int or not 1<=jobs<=max(1,os.cpu_count() or 1):raise LabError('invalid resource limits')
     volumes={}
     for role in ROLES:
         p=existing_parent(paths[role]);identity=str(p.stat().st_dev);free=shutil.disk_usage(p).free
@@ -56,6 +68,7 @@ def plan(paths,requirements=None,*,available_memory=None,memory_bytes=0,reserve_
         row['roles'].append(role);row['free_bytes']=min(row['free_bytes'],free);row['required_bytes']+=needs[role]
     for row in volumes.values():row['status']='PASS' if row['free_bytes']>=row['required_bytes']+reserve_bytes else 'BLOCKED'
     if available_memory is None:available_memory=memory_available()
+    if available_memory is not None and (type(available_memory) is not int or not 0<=available_memory<=2**63-1):raise LabError('observed available memory must be bounded nonnegative integer bytes')
     # Keep a separate memory reserve; swap is not counted as available RAM.
     memory_status='UNKNOWN' if available_memory is None else ('PASS' if available_memory>=memory_bytes+GIB else 'BLOCKED')
     status='PASS' if all(r['status']=='PASS' for r in volumes.values()) and memory_status=='PASS' else 'BLOCKED'

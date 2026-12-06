@@ -1,0 +1,993 @@
+{
+  "schema_version": 1,
+  "scope": "OFFLINE_FEATURE_DEPENDENCY_MATRIX",
+  "source_rom_sha256": null,
+  "branches": {
+    "stock": {
+      "label": "VegaRevive Stock",
+      "pci_id": "1002:6860",
+      "reference_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "reference_status": "community_comparison",
+      "stage": "VR-0",
+      "stage_status": "BLOCKED"
+    },
+    "pro": {
+      "label": "VegaRevive Pro",
+      "pci_id": "1002:6861",
+      "reference_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "reference_status": "verified_local_bytes",
+      "stage": "VR-1",
+      "stage_status": "VERIFIED"
+    },
+    "hybrid": {
+      "label": "VegaRevive Hybrid",
+      "pci_id": "1002:6860",
+      "reference_sha256": null,
+      "reference_status": "verified_stock_mi25_base_required",
+      "stage": "VR-5",
+      "stage_status": "BLOCKED"
+    },
+    "universal": {
+      "label": "VegaRevive Universal",
+      "pci_id": "1002:6860",
+      "reference_sha256": null,
+      "reference_status": "native_physical_mi25_base_required",
+      "stage": "VR-5",
+      "stage_status": "BLOCKED"
+    }
+  },
+  "features": [
+    {
+      "feature": "linux_compute",
+      "modules": [
+        "powerplay",
+        "pcie"
+      ],
+      "structures": [
+        {
+          "name": "firmwareinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smc_dpm_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smu_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "gfx_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "vram_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "AMDGPU and KFD bind the physical PCI identity",
+        "native gfx900 runtime and kernel libraries",
+        "per-device DRM/KFD access"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "GetDriverIfVersion",
+          "id": 3,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "QUERY",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L43",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 43
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        },
+        {
+          "name": "EnableSmuFeatures",
+          "id": 4,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L44",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 44
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        },
+        {
+          "name": "TransferTableDram2Smu",
+          "id": 14,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L54",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 54
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "original board initialization",
+        "HBM2 capacity and integrity",
+        "cooling and power delivery"
+      ],
+      "firmware_change_necessity": "UNKNOWN; qualify stock runtime before proposing a firmware change",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "windows_native",
+      "modules": [
+        "identity",
+        "powerplay"
+      ],
+      "structures": [
+        {
+          "name": "firmwareinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smc_dpm_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "signed native6860 revision/subsystem match",
+        "device resources and proprietary driver initialization",
+        "actual API numerical execution"
+      ],
+      "linux_reference_smu_commands": [],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "physical revision identity",
+        "Windows PCI resources",
+        "Linux regression"
+      ],
+      "firmware_change_necessity": "UNKNOWN; a signed INF match does not establish a firmware defect",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "uefi_gop",
+      "modules": [
+        "gop"
+      ],
+      "structures": [
+        {
+          "name": "displayobjectinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "dce_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "firmwareinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "PCI EFI image admission",
+        "GOP protocol and framebuffer initialization"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "RequestDisplayClockByFreq",
+          "id": 76,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L116",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 116
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "PCI ROM capacity",
+        "actual GOP execution",
+        "electrical connector routing if display output requested"
+      ],
+      "firmware_change_necessity": "UNKNOWN; donor GOP includes integrity, PCI-chain and display-mask dependencies",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "mini_displayport",
+      "modules": [
+        "gop",
+        "minidp"
+      ],
+      "structures": [
+        {
+          "name": "displayobjectinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "dce_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "gpio_pin_lut",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "firmwareinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "ATOM connector/encoder path consumers",
+        "HPD/DDC/AUX mapping",
+        "Linux DRM/KMS or Windows display initialization"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "RequestDisplayClockByFreq",
+          "id": 76,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L116",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 116
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "board-specific connector electrical routing UNKNOWN",
+        "EDID and HPD observations",
+        "DisplayPort link training"
+      ],
+      "firmware_change_necessity": "UNKNOWN; display-device mask alone is not sufficient evidence",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "core_clock",
+      "modules": [
+        "core_clock"
+      ],
+      "structures": [
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smc_dpm_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "asic_profiling_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "pp_dpm_sclk state bounds",
+        "legacy Linux PP_OVERDRIVE_MASK policy bit and per-state clock/voltage tuple",
+        "manual-mode prerequisites"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "SetSoftMinGfxclkByIndex",
+          "id": 33,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L73",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 73
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        },
+        {
+          "name": "SetSoftMaxGfxclkByIndex",
+          "id": 34,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L74",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 74
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "actual applied clock",
+        "board-safe envelope",
+        "thermal/fault supervision"
+      ],
+      "firmware_change_necessity": "UNKNOWN; source supports stock runtime interfaces when exposed",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "hbm_clock",
+      "modules": [
+        "hbm_clock"
+      ],
+      "structures": [
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smc_dpm_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "vram_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "umc_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "pp_dpm_mclk state bounds",
+        "OverDrive MCLK tuple",
+        "VDDC and SoC dependency updates"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "SetSoftMinUclkByIndex",
+          "id": 36,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L76",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 76
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        },
+        {
+          "name": "SetSoftMaxUclkByIndex",
+          "id": 37,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L77",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 77
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "HBM2 identity and integrity",
+        "unidentified UMC PHY data preserved",
+        "actual clock and stability"
+      ],
+      "firmware_change_necessity": "UNKNOWN; runtime-first experiment after board qualification",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "soc_clock",
+      "modules": [
+        "soc_clock"
+      ],
+      "structures": [
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smc_dpm_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "pp_dpm_socclk source path uses indexes",
+        "SoC and memory voltage/clock dependencies"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "SetSoftMinSocclkByIndex",
+          "id": 46,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L86",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 86
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        },
+        {
+          "name": "SetSoftMaxSocclkByIndex",
+          "id": 48,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L88",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 88
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "SoC DPM availability",
+        "board-safe dependency envelope"
+      ],
+      "firmware_change_necessity": "UNKNOWN; continuous MHz control is not implied by DPM-index support",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "voltage",
+      "modules": [
+        "voltage"
+      ],
+      "structures": [
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smc_dpm_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "asic_profiling_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "voltageobject_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "legacy OverDrive VDDC tuples and Linux policy gate",
+        "AVFS/eFuse dependencies",
+        "actual regulator and rail verification"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "SetFloorSocVoltage",
+          "id": 26,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L66",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 66
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "verified VRM/rail identity",
+        "requested versus actual VDDC",
+        "VDDCI/MVDD support UNKNOWN",
+        "electrical protections retained"
+      ],
+      "firmware_change_necessity": "UNKNOWN; boot SoC-floor message is not general runtime voltage permission",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "power_cap",
+      "modules": [
+        "powerplay",
+        "thermal"
+      ],
+      "structures": [
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smc_dpm_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "hwmon power1_cap unit conversion",
+        "package power tracking feature gate",
+        "selected cap readback is cached driver state"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "SetPptLimit",
+          "id": 8,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L48",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 48
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "verified board-safe operating envelope",
+        "independent power measurements",
+        "thermal and current protections"
+      ],
+      "firmware_change_necessity": "UNKNOWN; runtime cap path exists, so firmware changes are not established as necessary",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "cooling",
+      "modules": [
+        "fan",
+        "thermal"
+      ],
+      "structures": [
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "smc_dpm_info",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "observed hwmon sensors and fan-controller interfaces",
+        "external cooling supervisor"
+      ],
+      "linux_reference_smu_commands": [
+        {
+          "name": "SetFanTemperatureTarget",
+          "id": 74,
+          "confidence": "SOURCE_SUPPORTED",
+          "kind": "MUTATING_OR_STATEFUL",
+          "mailbox_writes_required": true,
+          "physical_execution": "DISABLED",
+          "evidence": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L114",
+            "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+            "file": "vega10_ppsmc.h",
+            "line": 114
+          },
+          "admission": "HARDWARE_VALIDATION_REQUIRED"
+        }
+      ],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "verified connector voltage/pinout",
+        "independent airflow and tachometer feedback",
+        "sensor freshness and failure response"
+      ],
+      "firmware_change_necessity": "UNKNOWN; source declarations do not establish an onboard MI25 fan",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    },
+    {
+      "feature": "multi_gpu",
+      "modules": [
+        "multi_gpu",
+        "pcie"
+      ],
+      "structures": [
+        {
+          "name": "firmwareinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "vram_usagebyfirmware",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        },
+        {
+          "name": "powerplayinfo",
+          "presence": "NOT_INSPECTED",
+          "offset": null,
+          "length": null,
+          "revision": null,
+          "revision_support": "UNKNOWN",
+          "confidence": "UNKNOWN"
+        }
+      ],
+      "required_driver_behavior": [
+        "per-device AMDGPU/Windows initialization",
+        "independent resource and render-node admission",
+        "BAR/NUMA/topology and reset isolation"
+      ],
+      "linux_reference_smu_commands": [],
+      "windows_smu_behavior": "UNKNOWN; Linux ABI is not Windows driver proof",
+      "hardware_dependencies": [
+        "independently qualified cards",
+        "x16/x8/x4 link budgets",
+        "per-card cooling and recovery",
+        "peer access NOT_RUN"
+      ],
+      "firmware_change_necessity": "UNKNOWN; firmware, motherboard and driver limitations must be distinguished",
+      "implementation": "existing analysis/preview components; capability application unqualified",
+      "confidence": "SOURCE_SUPPORTED",
+      "physical_validation": "NOT_RUN",
+      "qualification": "BLOCKED",
+      "sources": [
+        "firmware/branches/catalog.json",
+        "firmware/analysis/phase9/smu-commands.json",
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c"
+      ]
+    }
+  ],
+  "module_dependencies": {
+    "gop": [
+      "pci_chain",
+      "pci_identity",
+      "display_phy",
+      "firmware_integrity"
+    ],
+    "minidp": [
+      "display_objects",
+      "display_phy",
+      "aux_hpd",
+      "asic_init",
+      "pcb_routing"
+    ],
+    "powerplay": [
+      "smu_abi",
+      "board_power",
+      "thermal_protection",
+      "firmware_integrity"
+    ],
+    "core_clock": [
+      "powerplay",
+      "voltage_dependencies",
+      "smu_abi"
+    ],
+    "hbm_clock": [
+      "powerplay",
+      "vram_module",
+      "phy_init",
+      "voltage_dependencies"
+    ],
+    "soc_clock": [
+      "powerplay",
+      "smu_abi",
+      "voltage_dependencies"
+    ],
+    "voltage": [
+      "powerplay",
+      "vrm",
+      "avfs",
+      "e_fuses"
+    ],
+    "fan": [
+      "pcb_routing",
+      "fan_feedback",
+      "verified_external_airflow"
+    ],
+    "thermal": [
+      "sensors",
+      "verified_external_airflow",
+      "thermal_protection"
+    ],
+    "pcie": [
+      "asic_init",
+      "topology",
+      "bar_resources"
+    ],
+    "identity": [
+      "pci_chain",
+      "asic_init",
+      "driver_binding"
+    ],
+    "multi_gpu": [
+      "pcie",
+      "operating_system",
+      "verified_external_airflow",
+      "reset_isolation"
+    ]
+  },
+  "production_foundation": null,
+  "hardware_qualification": "BLOCKED",
+  "firmware_mutation_enabled": false,
+  "unknown_bytes_policy": "preserve every unidentified byte; no bytes emitted by this interface",
+  "electrical_protections": "retained",
+  "original_backups": "required separately; never output or overwritten here"
+}

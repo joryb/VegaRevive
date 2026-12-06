@@ -6,8 +6,10 @@ mailbox request. Even firmware queries require writes and are disabled here.
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
+import stat
 from . import csource
 
 HERE=Path(__file__).resolve().parent
@@ -16,6 +18,23 @@ COMMIT='adc218676eef25575469234709c2d87185ca223a'
 BASE=f'https://github.com/torvalds/linux/blob/{COMMIT}/'
 CALLS=r'smum_send_msg_to_smc(?:_with_parameter)?|smu9_send_msg_to_smc(?:_with_parameter)?'
 INDEX_DOMAINS={'Gfxclk':8,'Uclk':4,'Socclk':8,'Uvd':8,'Vce':8,'Link':2}
+
+
+def bounded_read(path,limit):
+    """Reject special files before and after open, and bound the actual read."""
+    path=Path(path)
+    initial=path.lstat()
+    if not stat.S_ISREG(initial.st_mode) or initial.st_size>limit:raise ValueError('bounded regular offline input required')
+    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
+    with os.fdopen(fd,'rb') as stream:
+        before=os.fstat(stream.fileno())
+        if (not stat.S_ISREG(before.st_mode) or before.st_size>limit or
+                (initial.st_dev,initial.st_ino)!=(before.st_dev,before.st_ino)):
+            raise ValueError('offline input changed or is not a bounded regular file')
+        raw=stream.read(limit+1);after=os.fstat(stream.fileno())
+        if len(raw)>limit or (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):
+            raise ValueError('offline input changed while reading or exceeds bounds')
+    return raw
 
 
 def definitions(text,prefix):
@@ -61,17 +80,16 @@ def semantics(name):
 
 
 def generate(directory):
-    directory=Path(directory);manifest=json.loads((directory/'sources.json').read_text())
+    directory=Path(directory);manifest=json.loads(bounded_read(directory/'sources.json',512*1024))
     if manifest.get('commit')!=COMMIT:raise ValueError('pinned kernel source revision required')
-    trusted=json.loads((HERE/'analysis/phase9/smu-source-lock.json').read_text())
+    trusted=json.loads(bounded_read(HERE/'analysis/phase9/smu-source-lock.json',512*1024))
     if manifest!=trusted:raise ValueError('cached source manifest differs from the reviewed pinned source lock')
     if len({r['file'] for r in manifest['files']})!=len(manifest['files']):raise ValueError('duplicate cached source name')
     files={};refs={}
     for row in manifest['files']:
         if Path(row['file']).name!=row['file']:raise ValueError('unsafe cached source name')
         p=directory/row['file']
-        if p.is_symlink() or p.stat().st_size>2*1024**2:raise ValueError('bounded regular source file required')
-        raw=p.read_bytes()
+        raw=bounded_read(p,2*1024**2)
         if len(raw)!=row['bytes'] or sha256(raw).hexdigest()!=row['sha256']:raise ValueError('source hash differs: '+row['file'])
         files[row['file']]=raw.decode();refs[row['file']]=row
     needed={'vega10_ppsmc.h','smu9_driver_if.h','smu9_smumgr.c','vega10_hwmgr.c','vega10_powertune.c','vega10_smumgr.c','smumgr.c','smu9.h'}
@@ -122,8 +140,7 @@ def generate(directory):
 
 def load(path=INVENTORY):
     path=Path(path)
-    if path.is_symlink() or path.stat().st_size>4*1024**2:raise ValueError('bounded regular command inventory required')
-    value=json.loads(path.read_text())
+    value=json.loads(bounded_read(path,4*1024**2))
     if value.get('schema')!=1 or value.get('kernel_commit')!=COMMIT:raise ValueError('unsupported inventory revision')
     ids=[r['id'] for r in value['commands']]
     if len(ids)!=len(set(ids)):raise ValueError('duplicate command ID')
@@ -165,11 +182,26 @@ def decode(message,parameter=None,response=None,returned_argument=None,*,driver_
     return result
 
 
+def download_source(row):
+    """Bounded retries for transient origin throttling; digest checks stay mandatory."""
+    from urllib.request import urlopen
+    from urllib.error import HTTPError
+    import time
+    for attempt in range(3):
+        try:
+            with urlopen(row['url'],timeout=25) as reply:
+                if reply.geturl()!=row['url']:raise ValueError('unexpected pinned source redirect')
+                return reply.read(row['bytes']+1)
+        except HTTPError as error:
+            if error.code not in (429,500,502,503,504) or attempt==2:raise
+            delay=error.headers.get('Retry-After','') if error.headers else ''
+            time.sleep(min(10,int(delay)) if delay.isdecimal() else 2**(attempt+1))
+
+
 def fetch_sources(directory):
     import os
     import shutil
     import tempfile
-    from urllib.request import urlopen
     from urllib.parse import urlsplit
     directory=Path(directory).absolute()
     if any(p.is_symlink() for p in (directory,*directory.parents)):raise ValueError('source cache cannot traverse symbolic links')
@@ -186,9 +218,7 @@ def fetch_sources(directory):
         if u.scheme!='https' or u.hostname!='raw.githubusercontent.com' or '/'+COMMIT+'/' not in u.path:raise ValueError('pinned source origin required')
         with tempfile.TemporaryDirectory(dir=directory) as tmp:
             candidate=Path(tmp)/row['file']
-            with urlopen(row['url'],timeout=25) as reply:
-                if reply.geturl()!=row['url']:raise ValueError('unexpected pinned source redirect')
-                candidate.write_bytes(reply.read(row['bytes']+1))
+            candidate.write_bytes(download_source(row))
             verify(candidate,row)
             try:os.link(candidate,p)
             except FileExistsError:verify(p,row)

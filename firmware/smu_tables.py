@@ -38,6 +38,7 @@ def decode(raw,kind,*,driver_if=ABI,base_offset=0,provenance='UNKNOWN'):
     if spec is None or not isinstance(raw,bytes):raise ValueError('supported table kind and immutable bytes required')
     widths={'u8':1,'u16':2,'u32':4,'i32':4,'f32':4,'raw2':2,'raw28':28}
     expected=sum(widths[t] for _,t,_ in spec)
+    if base_offset>2**63-expected:raise ValueError('complete table exceeds bounded file offset range')
     if len(raw)!=expected:raise ValueError('table length differs from the exact revision-specific ABI')
     fields=[];unknown=[];offset=0
     for name,encoding,annotation in spec:
@@ -81,7 +82,7 @@ def main():
         if a.file.is_symlink():raise ValueError('offline table symlink rejected')
         # Bound the actual read as well as the initial metadata; a file can grow
         # or be replaced between stat and open. Never follow a final symlink.
-        fd=os.open(a.file,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0))
+        fd=os.open(a.file,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
         with os.fdopen(fd,'rb') as stream:
             before=os.fstat(stream.fileno())
             if not stat.S_ISREG(before.st_mode) or before.st_size>4096:raise ValueError('bounded regular offline table file required')

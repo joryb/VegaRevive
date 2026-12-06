@@ -45,6 +45,26 @@ class BuildResources(unittest.TestCase):
             report=resources.plan(resources.locations(env),available_memory=0)
             self.assertEqual(report['status'],'BLOCKED')
 
+    def test_direct_plan_rejects_unsafe_paths_and_invalid_memory_evidence(self):
+        with tempfile.TemporaryDirectory() as t:
+            paths={r:str(Path(t)/r) for r in resources.ROLES}
+            for value in ('relative','',str(resources.REPO),'/',None):
+                with self.assertRaises(LabError):resources.plan({**paths,'build':value},available_memory=2*resources.GIB)
+            for value in (True,float('inf'),float('nan'),-1,2**63):
+                with self.assertRaises(LabError):resources.plan(paths,available_memory=value)
+            link=Path(t)/'link'
+            try:link.symlink_to(Path(t),target_is_directory=True)
+            except OSError:return
+            with self.assertRaises(LabError):resources.plan({**paths,'build':str(link/'build')},available_memory=2*resources.GIB)
+
+    def test_compiler_scratch_defaults_to_build_and_validates_explicit_override(self):
+        with tempfile.TemporaryDirectory() as t:
+            build=Path(t)/'build';custom=Path(t)/'scratch'
+            self.assertEqual(resources.compiler_tmp_path(build,{}),str((build/'tmp').resolve()))
+            self.assertEqual(resources.compiler_tmp_path(build,{'VEGAREVIVE_TMP_DIR':str(custom)}),str(custom.resolve()))
+            for value in ('', 'relative', str(resources.REPO)):
+                with self.assertRaises(LabError):resources.compiler_tmp_path(build,{'VEGAREVIVE_TMP_DIR':value})
+
 
 class WheelMetadata(unittest.TestCase):
     def test_zip64_sizes_and_duplicate_truncated_unsafe_records(self):
@@ -65,6 +85,13 @@ class WheelMetadata(unittest.TestCase):
             try:link.symlink_to(p)
             except OSError:return
             self.assertNotEqual(subprocess.run(command[:-1]+[str(link)],capture_output=True).returncode,0)
+            p.write_bytes(bytes(160))
+            overflow=command+['--base-offset',str(2**63-159)]
+            self.assertNotEqual(subprocess.run(overflow,capture_output=True).returncode,0)
+            import os
+            if hasattr(os,'mkfifo'):
+                fifo=Path(t)/'fifo';os.mkfifo(fifo)
+                self.assertNotEqual(subprocess.run(command[:-1]+[str(fifo)],capture_output=True,timeout=5).returncode,0)
 
     def test_development_tar_cannot_escape_or_replace_existing_member(self):
         for names in (['../bad'],['_rocm_sdk_devel/a','_rocm_sdk_devel/a']):
@@ -75,6 +102,32 @@ class WheelMetadata(unittest.TestCase):
             stream.seek(0)
             with tempfile.TemporaryDirectory() as t:
                 with self.assertRaises(LabError):extract_archive(stream,Path(t))
+
+    def test_development_tar_preserves_existing_destination_files(self):
+        stream=io.BytesIO()
+        with tarfile.open(fileobj=stream,mode='w') as archive:
+            member=tarfile.TarInfo('_rocm_sdk_devel/keep');member.size=3
+            archive.addfile(member,io.BytesIO(b'new'))
+        stream.seek(0)
+        with tempfile.TemporaryDirectory() as t:
+            target=Path(t)/'_rocm_sdk_devel/keep';target.parent.mkdir();target.write_bytes(b'original')
+            with self.assertRaises(LabError):extract_archive(stream,Path(t))
+            self.assertEqual(target.read_bytes(),b'original')
+
+    def test_development_tar_rejects_alias_destination_overwrite(self):
+        stream=io.BytesIO()
+        with tarfile.open(fileobj=stream,mode='w') as archive:
+            member=tarfile.TarInfo('_rocm_sdk_devel/keep');member.size=3;archive.addfile(member,io.BytesIO(b'old'))
+            member=tarfile.TarInfo('_rocm_sdk_devel/alias');member.type=tarfile.SYMTYPE;member.linkname='.';archive.addfile(member)
+            member=tarfile.TarInfo('_rocm_sdk_devel/alias/keep');member.size=3;archive.addfile(member,io.BytesIO(b'new'))
+        stream.seek(0)
+        with tempfile.TemporaryDirectory() as t:
+            # Windows often requires elevated privilege for symlink creation.
+            probe=Path(t)/'probe'
+            try:probe.symlink_to(Path(t),target_is_directory=True);probe.unlink()
+            except OSError:self.skipTest('symlink creation unavailable on this host')
+            with self.assertRaises(LabError):extract_archive(stream,Path(t))
+            self.assertEqual((Path(t)/'_rocm_sdk_devel/keep').read_bytes(),b'old')
 
 
 if __name__=='__main__':unittest.main()

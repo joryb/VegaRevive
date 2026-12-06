@@ -6,14 +6,15 @@ if [[ $# -ne 3 ]]; then
     echo 'Usage: inference/build-llama-hip.sh PINNED_SOURCE STAGED_DEVEL_PREFIX NEW_OR_OWNED_BUILD' >&2
     exit 64
 fi
-python3 - "$root" "$1" "$2" "$3" <<'PY'
+compiler_tmp_dir="$(python3 - "$root" "$1" "$2" "$3" <<'PY'
 import json,os,sys
 from hashlib import sha256
 from pathlib import Path
 import subprocess
+import tempfile
 sys.path.insert(0,sys.argv[1])
 from rocm.lab import ensure_outside_repo,LabError
-from rocm.resources import locations,plan
+from rocm.resources import locations,plan,compiler_tmp_path
 repo=Path(sys.argv[1]);source,devel,build=(ensure_outside_repo(Path(p)) for p in sys.argv[2:])
 expected=json.loads((repo/'inference/model-lock.json').read_text())['llama_commit']
 observed=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
@@ -21,8 +22,8 @@ dirty=subprocess.check_output(['git','-C',str(source),'status','--porcelain','--
 if observed!=expected or dirty:raise LabError('clean pinned llama source required')
 staging=devel.parent/'STAGING.json';record=json.loads(staging.read_text())
 if record.get('wheel_sha256')!='153cfb92551f37f186f1960b94f4631eaf77079ef6fb81d07556a504cd4c622c':raise LabError('matching staged development dependency required')
-paths=locations();paths['build']=str(build)
-admission=plan(paths,dict(build=1024**3,cache=0,artifact=0,tmp=0),memory_bytes=1024**3,jobs=1)
+paths=locations();paths['build']=str(build);paths['tmp']=compiler_tmp_path(build)
+admission=plan(paths,dict(build=1024**3,cache=0,artifact=0,tmp=256*1024**2),memory_bytes=1024**3,jobs=1)
 if admission['status']!='PASS':raise LabError('build resource reserve blocked')
 binding={'schema':1,'source_commit':expected,'source':str(source),'development_prefix':str(devel),
          'development_staging_sha256':sha256(staging.read_bytes()).hexdigest(),'architecture':'gfx900'}
@@ -31,14 +32,19 @@ if not build.exists():
     build.mkdir(mode=0o700);marker.write_text(json.dumps(binding,indent=2)+'\n')
 elif marker.is_symlink() or not marker.is_file() or json.loads(marker.read_text())!=binding:
     raise LabError('existing build is not bound to this source/development pair')
+temporary=Path(paths['tmp']);temporary.mkdir(mode=0o700,parents=True,exist_ok=True)
+print(tempfile.mkdtemp(prefix='compiler.',dir=temporary))
 PY
+)"
 source_dir="$(realpath -- "$1")"
 devel_prefix="$(realpath -- "$2")"
 build_dir="$(realpath -- "$3")"
 log_dir="$(mktemp -d "$build_dir/logs.XXXXXXXX")"
 # Do not inherit architecture spoofing or injected compiler arguments.
 unset HSA_OVERRIDE_GFX_VERSION HCC_AMDGPU_TARGET HIPCC_COMPILE_FLAGS_APPEND HIPCC_LINK_FLAGS_APPEND
+unset CFLAGS CXXFLAGS CPPFLAGS LDFLAGS HIPFLAGS
 export ROCM_PATH="$devel_prefix"
+export TMPDIR="$compiler_tmp_dir"
 ulimit -v 2097152
 cmake -S "$source_dir" -B "$build_dir" \
     -DGGML_HIP=ON -DGGML_VULKAN=OFF -DGGML_NATIVE=OFF \

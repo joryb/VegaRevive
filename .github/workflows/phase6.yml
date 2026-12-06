@@ -7,6 +7,9 @@ on:
     branches: [phase-6, phase-7, phase-8, phase-9]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   linux-offline:
     runs-on: ubuntu-24.04
@@ -79,7 +82,7 @@ jobs:
       - name: Verify Phase9 portable hardware research and Windows diagnostics
         shell: pwsh
         run: |
-          foreach ($pattern in @('test_phase9_smu.py','test_phase9_windows.py','test_phase9_controls.py','test_phase9_features.py','test_phase9_resources.py')) {
+          foreach ($pattern in @('test_phase9_smu.py','test_phase9_windows.py','test_phase9_controls.py','test_phase9_features.py','test_phase9_resources.py','test_phase9_linked.py')) {
             python -m unittest discover -s tests -p $pattern -v
             if ($LASTEXITCODE -ne 0) { throw "Phase9 portable contracts failed: $pattern" }
           }

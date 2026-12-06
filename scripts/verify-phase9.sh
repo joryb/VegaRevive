@@ -8,6 +8,7 @@ for module in firmware.smu_commands firmware.smu_tables firmware.consumers firmw
     python3 -m "$module" --help >/dev/null
 done
 python3 scripts/validate-phase9.py
+python3 -m firmware.features matrix | cmp - benchmarks/phase9/firmware-features.json
 if command -v pwsh >/dev/null; then
     pwsh -NoLogo -NoProfile -File tests/windows-phase9-smoke.ps1
 else

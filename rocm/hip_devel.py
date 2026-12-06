@@ -41,11 +41,16 @@ def fetch(cache):
 
 def extract_archive(stream,root):
     count=0;total=0;names=set()
+    root=Path(root)
+    if root.is_symlink() or not root.is_dir():raise LabError('existing nonsymlink extraction directory required')
     with tarfile.open(fileobj=stream,mode='r|') as archive:
         for member in archive:
             name=member.name;path=Path(name)
             if name in names or path.is_absolute() or '..' in path.parts or not path.parts or path.parts[0]!='_rocm_sdk_devel':raise LabError('unsafe/duplicate development archive member')
             if not (member.isfile() or member.isdir() or member.issym() or member.islnk()):raise LabError('unsupported development archive member type')
+            target=root/path
+            if target.is_symlink() or (target.exists() and not (member.isdir() and target.is_dir())):
+                raise LabError('development extraction must not replace an existing destination')
             names.add(name);count+=1;total+=member.size
             if count>100000 or total>TAR_BYTES or member.size<0:raise LabError('development archive exceeds admitted budget')
             archive.extract(member,path=root,filter='data')

@@ -1,6 +1,7 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import shutil
 import struct
@@ -9,7 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from firmware import csource
-from firmware.smu_commands import load,decode,generate
+from firmware.smu_commands import load,decode,generate,bounded_read,download_source
 from firmware.smu_tables import decode as table_decode
 
 
@@ -44,6 +45,43 @@ class CommandInventory(unittest.TestCase):
 
 
 class SourceLexing(unittest.TestCase):
+    def test_transient_origin_throttling_retries_without_redirect_or_digest_bypass(self):
+        from urllib.error import HTTPError
+        from unittest.mock import MagicMock
+        row={'url':'https://raw.githubusercontent.com/locked/file','bytes':3}
+        reply=MagicMock();reply.__enter__.return_value=reply;reply.geturl.return_value=row['url'];reply.read.return_value=b'abc'
+        throttled=HTTPError(row['url'],429,'throttled',{'Retry-After':'120'},None)
+        with patch('urllib.request.urlopen',side_effect=[throttled,reply]) as request,patch('time.sleep') as pause:
+            self.assertEqual(download_source(row),b'abc');self.assertEqual(request.call_count,2);pause.assert_called_once_with(10)
+        with patch('urllib.request.urlopen',side_effect=[throttled]*3),patch('time.sleep'):
+            with self.assertRaises(HTTPError):download_source(row)
+        reply.geturl.return_value='https://unrelated.invalid/file'
+        with patch('urllib.request.urlopen',return_value=reply):
+            with self.assertRaises(ValueError):download_source(row)
+
+    def test_source_and_inventory_inputs_reject_special_files_and_growth(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'source';p.write_bytes(b'')
+            real_fstat=os.fstat;first=True
+            def grow(fd):
+                nonlocal first
+                before=real_fstat(fd)
+                if first:
+                    first=False;p.write_bytes(b'1234567')
+                return before
+            with patch('firmware.smu_commands.os.fstat',side_effect=grow):
+                with self.assertRaises(ValueError):bounded_read(p,5)
+            with self.assertRaises(ValueError):bounded_read(Path(t),1024)
+            if hasattr(os,'mkfifo'):
+                fifo=Path(t)/'fifo';os.mkfifo(fifo)
+                with self.assertRaises(ValueError):load(fifo)
+                p.unlink();os.mkfifo(p)
+                with self.assertRaises(ValueError):bounded_read(p,1024)
+            p.unlink();p.write_text('{}');link=Path(t)/'link'
+            try:link.symlink_to(p)
+            except OSError:return
+            with self.assertRaises(ValueError):load(link)
+
     def test_comments_strings_nested_calls_and_multiline_arguments(self):
         text='''// smum_send_msg_to_smc(fake, PPSMC_MSG_TestMessage, 0);
 static int selected(struct thing *x) {

@@ -272,13 +272,96 @@ def host_libraries(site_packages, objects):
     return results
 
 
+def linked_bundle(raw,start):
+    """Read one uncompressed Clang bundle at an exact section-relative offset."""
+    if raw[start:start+len(CLANG_BUNDLE)]!=CLANG_BUNDLE:raise LabError('unrecognized linked offload container')
+    at=start+len(CLANG_BUNDLE)
+    if at+8>len(raw):raise LabError('truncated linked bundle count')
+    count,=struct.unpack_from('<Q',raw,at);at+=8
+    if not 1<=count<=64:raise LabError('invalid linked bundle entry count')
+    entries=[]
+    for _ in range(count):
+        if at+24>len(raw):raise LabError('truncated linked bundle descriptor')
+        offset,size,length=struct.unpack_from('<QQQ',raw,at);at+=24
+        if not 1<=length<=512 or at+length>len(raw):raise LabError('invalid linked bundle target length')
+        try:target=raw[at:at+length].decode('ascii')
+        except UnicodeDecodeError as error:raise LabError('non-ASCII linked bundle target') from error
+        at+=length;entries.append((start+offset,size,target))
+    end=at;records=[]
+    for offset,size,target in sorted(entries):
+        if not end<=offset<=offset+size<=len(raw):raise LabError('linked bundle payload overlaps or exceeds section')
+        end=offset+size
+        if target.startswith('host-'):continue
+        if size<64:raise LabError('truncated linked GPU ELF')
+        info=elf_code_object(raw[offset:offset+64])
+        declared=target.split('--')[-1].split(':')[0]
+        if declared!=info['arch']:raise LabError('declared linked target and GPU ELF disagree')
+        records.append({'bundle_target':target,'section_relative_offset':offset,'bytes':size,
+                        'sha256':hashlib.sha256(memoryview(raw)[offset:offset+size]).hexdigest(),**info})
+    if not records:raise LabError('linked bundle contains no explicit GPU ELF')
+    return records,end
+
+
+def linked_library(path):
+    """Inventory every uncompressed Clang image in a linked ELF .hip_fatbin.
+
+    Unsupported container forms fail explicitly; no missing image is silently
+    treated as covered. Reads regular offline files, never loads the library.
+    """
+    import os
+    import stat
+    path=Path(path)
+    if path.is_symlink():raise LabError('select the actual linked regular file')
+    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
+    with os.fdopen(fd,'rb') as stream:
+        before=os.fstat(stream.fileno());size=before.st_size
+        if not stat.S_ISREG(before.st_mode) or not 64<=size<=1024**3:raise LabError('bounded linked regular ELF required')
+        header=exact_read(stream,64)
+        if header[:7]!=b'\x7fELF\x02\x01\x01':raise LabError('little-endian ELF64 required')
+        shoff,=struct.unpack_from('<Q',header,40);width,count,names_index=struct.unpack_from('<HHH',header,58)
+        if width!=64 or not 1<=count<=16384 or not 0<names_index<count or shoff+width*count>size:raise LabError('unsupported or truncated linked section table')
+        stream.seek(shoff);sections=[struct.unpack('<IIQQQQIIQQ',exact_read(stream,64)) for _ in range(count)]
+        names=sections[names_index]
+        if names[5]>4*CHUNK or names[4]+names[5]>size:raise LabError('invalid linked section names')
+        stream.seek(names[4]);strings=exact_read(stream,names[5]);records=[];bundles=0;section_count=0
+        for row in sections:
+            if row[0]>=len(strings):raise LabError('invalid linked section-name offset')
+            name=strings[row[0]:].split(b'\0',1)[0]
+            if name!=b'.hip_fatbin':continue
+            if not 1<=row[5]<=512*CHUNK or row[4]+row[5]>size:raise LabError('invalid linked fatbin extent')
+            section_count+=1;stream.seek(row[4]);raw=exact_read(stream,row[5]);at=0
+            while at<len(raw):
+                while at<len(raw) and raw[at]==0:at+=1
+                if at==len(raw):break
+                found,at=linked_bundle(raw,at);records.extend(found);bundles+=1
+                if bundles>4096:raise LabError('linked bundle count exceeds budget')
+        after=os.fstat(stream.fileno())
+        if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):raise LabError('linked ELF changed during analysis')
+        if not records:raise LabError('no recognized explicit linked GPU objects')
+        stream.seek(0);digest=hash_remaining(stream,size);final=os.fstat(stream.fileno())
+        if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(final.st_dev,final.st_ino,final.st_size,final.st_mtime_ns):raise LabError('linked ELF changed during hashing')
+    return {'schema':1,'status':'PASS','scope':'ALL_EXPLICIT_LINKED_HIP_FATBIN_OBJECTS','path':str(path),
+            'file_sha256':digest,'file_bytes':size,'fatbin_sections':section_count,'bundle_count':bundles,
+            'code_objects':records,'architectures':dict(Counter(r['arch'] for r in records)),
+            'all_native_gfx900':all(r['native_gfx900_hsa'] for r in records),'gpu_execution':'NOT_RUN',
+            'limitations':['Exact coverage of recognized uncompressed Clang bundles in this library only',
+                           'Other runtime libraries and on-device execution are separate qualification',
+                           'Kernel symbols/entry points not enumerated by this container audit']}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cache", type=Path)
+    parser.add_argument("cache", type=Path,nargs='?')
+    parser.add_argument('--linked-library',type=Path)
     parser.add_argument("--site-packages", type=Path)
     args = parser.parse_args()
     try:
-        report = inventory(args.cache)
+        if args.linked_library:
+            if args.cache or args.site_packages:raise LabError('linked library mode is separate from wheel inventory')
+            report=linked_library(args.linked_library)
+        else:
+            if args.cache is None:raise LabError('wheel cache or explicit linked library required')
+            report = inventory(args.cache)
         if args.site_packages:
             report["host_library_dependencies"] = host_libraries(args.site_packages, report["code_objects"])
     except (KeyError, TypeError, ValueError, OSError, LabError, subprocess.SubprocessError) as exc:
