@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "path": "/srv/host/apps/rea/vegarevive-phase10/hip/llama-hip-gfx900-relocated-7d58ebd.tar.gz",
+  "bytes": 76784379,
+  "sha256": "721afa523f818b307ecbea8200f8db28fc546f1497031e34efb055f9b5890e28",
+  "runtime_included": false,
+  "hardware_execution": "NOT_RUN",
+  "production_qualified": false
+}

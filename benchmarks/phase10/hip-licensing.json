@@ -1,0 +1,542 @@
+{
+  "schema": 1,
+  "status": "NOTICES_RETAINED_PRIVATE_DEPLOYMENT",
+  "input_development_wheel_sha256": "153cfb92551f37f186f1960b94f4631eaf77079ef6fb81d07556a504cd4c622c",
+  "compiler_commit": "0bace1908348b840e6aa1b4b6e12151dae208158",
+  "compiler_original_sources": [
+    {
+      "path": "LLVM-LICENSE.TXT",
+      "url": "https://raw.githubusercontent.com/ROCm/llvm-project/0bace1908348b840e6aa1b4b6e12151dae208158/llvm/LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    {
+      "path": "AMD-device-libs-LICENSE.TXT",
+      "url": "https://raw.githubusercontent.com/ROCm/llvm-project/0bace1908348b840e6aa1b4b6e12151dae208158/amd/device-libs/LICENSE.TXT",
+      "sha256": "a4e8e3ba6e9255928a29d3085f929de402e61413cb0c49276e16b558effa8a2a"
+    }
+  ],
+  "licenses": [
+    {
+      "path": "licenses/ROCm/AMD-device-libs-LICENSE.TXT",
+      "bytes": 1952,
+      "mode": 420,
+      "sha256": "a4e8e3ba6e9255928a29d3085f929de402e61413cb0c49276e16b558effa8a2a"
+    },
+    {
+      "path": "licenses/ROCm/LLVM-LICENSE.TXT",
+      "bytes": 15141,
+      "mode": 420,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    {
+      "path": "licenses/ROCm/LLVM-Support-LICENSE.TXT",
+      "bytes": 303,
+      "mode": 420,
+      "sha256": "54cbc326a78b9400065bfc5830a57fdcdaf808286d4ac35d8a9e324aa77b7241"
+    },
+    {
+      "path": "licenses/ROCm/NOTICES.txt",
+      "bytes": 40897,
+      "mode": 420,
+      "sha256": "52d2c9ea42f14953ba8383c373a41fba2d7d841dd0c2ca2e5a67833dba948b4c"
+    },
+    {
+      "path": "licenses/ROCm/amd-smi-lib/LICENSE.txt",
+      "bytes": 1088,
+      "mode": 420,
+      "sha256": "91452fe01aabb20286da0b0f4db72bec60f14beb85926befcee56814a5a09337"
+    },
+    {
+      "path": "licenses/ROCm/amd-smi-lib/README.md",
+      "bytes": 9501,
+      "mode": 420,
+      "sha256": "b180d40c90bd970da5965316d08b2d27e0fd649ce0604ed8fb52f2c8bf10e07f"
+    },
+    {
+      "path": "licenses/ROCm/amd-smi-lib/copyright",
+      "bytes": 1302,
+      "mode": 420,
+      "sha256": "2d74a3009288057b93570803847d0716484fce6565da610da33931540e7ecb78"
+    },
+    {
+      "path": "licenses/ROCm/amd_comgr/LICENSE.txt",
+      "bytes": 15014,
+      "mode": 420,
+      "sha256": "6ad4983498652cb8c73c70a705a0d9175c5e3ff5db93c799d8e09557a04af140"
+    },
+    {
+      "path": "licenses/ROCm/amd_comgr/README.md",
+      "bytes": 16167,
+      "mode": 420,
+      "sha256": "87aef7f1b4233bf166d4ad14119e6b1e93abb8595ad9e8bdb26a628674411345"
+    },
+    {
+      "path": "licenses/ROCm/half/LICENSE.txt",
+      "bytes": 1100,
+      "mode": 420,
+      "sha256": "1269110471a5506d5cc9c115c57b855206f69a90cc57bbbf27860907067ed946"
+    },
+    {
+      "path": "licenses/ROCm/hip/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/hip-asan/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/hipblas/LICENSE.md",
+      "bytes": 3479,
+      "mode": 420,
+      "sha256": "fec91d5fe42b9fef3e0d8088e769c113f8dd6eda614b6bc5a646feacb16c88a4"
+    },
+    {
+      "path": "licenses/ROCm/hipblas-common/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/hipblaslt/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/hipcc/LICENSE.txt",
+      "bytes": 1079,
+      "mode": 420,
+      "sha256": "0c421a032ba7b3ce6cc1fa0282b5d33d4a2d646404c07b90b3b2c1bd073286d6"
+    },
+    {
+      "path": "licenses/ROCm/hipcc/README.md",
+      "bytes": 2484,
+      "mode": 420,
+      "sha256": "27dd5a38b8e568d053f59c1bc8613454895fe681ba79b1fbcb7a137368cbc211"
+    },
+    {
+      "path": "licenses/ROCm/hipcub/LICENSE.txt",
+      "bytes": 1671,
+      "mode": 420,
+      "sha256": "af1b0bce89e2ab523e43a09ddb8a2e52838e8d772fe89d4c29e86965cb627bc1"
+    },
+    {
+      "path": "licenses/ROCm/hipfft/LICENSE.md",
+      "bytes": 2799,
+      "mode": 420,
+      "sha256": "dc73cef4d65dbb7ef98c9dc1af26edd3528d5d2f6dca59f78d6b5cb6940204bc"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/LICENSE.md",
+      "bytes": 1101,
+      "mode": 420,
+      "sha256": "56250d414a337255976d18006d18d92f9201eb349eee7fbfb19b67755abcbd10"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/README.md",
+      "bytes": 10295,
+      "mode": 420,
+      "sha256": "5bb89d0f0e0fab2ac5d18ed83e9f74dc7f0cbc002a72a47fa94752a6e057fa1d"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/aiscp/CMakeLists.txt",
+      "bytes": 814,
+      "mode": 420,
+      "sha256": "58dac76c0dc13f8425c7219fd14d244c905c7d7a5be484922e876cd4991525a3"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/aiscp/aiscp.cpp",
+      "bytes": 6176,
+      "mode": 420,
+      "sha256": "2b03abbabce6bf08b766d51f075ee5e4d58647f1aa0771f3afa8ec051da9fe5e"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/api/CMakeLists.txt",
+      "bytes": 956,
+      "mode": 420,
+      "sha256": "764372a477eeaac09e6df0ff3c60e3fc595ebb06b4e474ec4de68e0436cee7bf"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/api/get-version.cpp",
+      "bytes": 1060,
+      "mode": 420,
+      "sha256": "2b0e136227e787ffb17e61fbd6e1782e1175082aaf28f18d8bd10fed2d8e9438"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/async/CMakeLists.txt",
+      "bytes": 1294,
+      "mode": 420,
+      "sha256": "eb579ef6fbc3053ca2e5dba419b5cbe2a515f70c120792f3dfeb1a0126324bc4"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/async/roundtrip-async-multi-stream-registered.cpp",
+      "bytes": 12094,
+      "mode": 420,
+      "sha256": "4f7fa1eedc8ffc882f64930d78c9e62e617493cb18d9e862ad86f410e6ba428b"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/async/roundtrip-async-multi-stream.cpp",
+      "bytes": 10589,
+      "mode": 420,
+      "sha256": "2c87fe2728be4bf60338273cd5e2997c68ab89363fef09806fef0b1073b9e69a"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/async/roundtrip-async-nonblocking-stream.cpp",
+      "bytes": 9421,
+      "mode": 420,
+      "sha256": "829adf3fe2621d6931b46e21faa824f87e605712ca1a01be5b6f3e4868b6adae"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/async/roundtrip-async.cpp",
+      "bytes": 8479,
+      "mode": 420,
+      "sha256": "707cbc41f5ef718edb812474a5256edfa314c7545d0ae2c3cf1d6b80a5bf83fa"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/CMakeLists.txt",
+      "bytes": 1342,
+      "mode": 420,
+      "sha256": "8a8979caf913ff6f3b06fba37d598dde57e76d3d7228949dd5aaa1001419bdb4"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/bufregister-write.cpp",
+      "bytes": 5388,
+      "mode": 420,
+      "sha256": "cb50b78efd1a7473e5a695cb516e57c3c81236559901efc1b1dffb71ea0b2ded"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/iterative-devmem-offset-read.cpp",
+      "bytes": 8342,
+      "mode": 420,
+      "sha256": "d23d5ba36cc1809547e932d545e884c990b7355cc28c03102578228aa149e966"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/iterative-read.cpp",
+      "bytes": 7774,
+      "mode": 420,
+      "sha256": "07fa943439c26f126ab5288497dc3ddf3ce87731561c785fc5cb8641a8bda736"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/no-bufregister-write.cpp",
+      "bytes": 4892,
+      "mode": 420,
+      "sha256": "0238a38df9bc2e1fbd680db5901ab11e98f58849bf206d916dfcac8166bdbc2b"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/no-odirect-write.cpp",
+      "bytes": 6312,
+      "mode": 420,
+      "sha256": "37afe0b61126595af9f8e7160ad8f14754590bc8b5bc4d625e355aa69c619628"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/roundtrip-verify.cpp",
+      "bytes": 7265,
+      "mode": 420,
+      "sha256": "01139e2f68eadda2c5b7dc10187b2e13a42ae1a43df9c5ab4c30c3f437bec55e"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/subregion-write.cpp",
+      "bytes": 8984,
+      "mode": 420,
+      "sha256": "d5aefc3c3fa3957f23786ad5ac9cb6b1d278ff9ed454f27beea3166d0ac1b7e4"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/basics/various-mem-rw.cpp",
+      "bytes": 9029,
+      "mode": 420,
+      "sha256": "4c1e6ce53b1059119064fa9369f92034570ffef8d5fcbbebbcc9fc938e345a10"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/common/CMakeLists.txt",
+      "bytes": 973,
+      "mode": 420,
+      "sha256": "44d825268e87bf285ae7fb8b4290b5570436401381f8a357bde6964ffecf08de"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/common/examples_common.cpp",
+      "bytes": 4755,
+      "mode": 420,
+      "sha256": "94f76e198c1ac8cf6634cec2a814b8499ca3af3e5d2d3fe62534488b22b0e310"
+    },
+    {
+      "path": "licenses/ROCm/hipfile/examples/common/examples_common.h",
+      "bytes": 4958,
+      "mode": 420,
+      "sha256": "859c0bd270e0ca6c2fca3589418d4510a2f8ce4222c29cfe45d74707f6b831a2"
+    },
+    {
+      "path": "licenses/ROCm/hiprand/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/hipsolver/LICENSE.md",
+      "bytes": 1090,
+      "mode": 420,
+      "sha256": "67db69484a5bb6ec5a2d6e7738f036eb76d2d611fde7b763bab4ff1edfcd5e13"
+    },
+    {
+      "path": "licenses/ROCm/hipsparse/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/hipsparselt/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/hsa-amd-aqlprofile/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/miopen-hip/LICENSE.md",
+      "bytes": 4844,
+      "mode": 420,
+      "sha256": "f64af72ceda1fcee344f64d9dc7ebb0d3d46963d41ce2b82353858e4b59c4606"
+    },
+    {
+      "path": "licenses/ROCm/opencl/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/opencl-asan/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/origami/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rccl/LICENSE.txt",
+      "bytes": 2089,
+      "mode": 420,
+      "sha256": "44cc3e23bcaf3f152f19e5dd063cb7ffc6b91bf98309b901fca653d6a592b9a1"
+    },
+    {
+      "path": "licenses/ROCm/rccl-tests/LICENSE.txt",
+      "bytes": 1603,
+      "mode": 420,
+      "sha256": "409e811deabc267411f4e8659e7c21784d907eba90d6e5c36a709cd847d3a900"
+    },
+    {
+      "path": "licenses/ROCm/rocblas/LICENSE.md",
+      "bytes": 9200,
+      "mode": 420,
+      "sha256": "b57f384b03b348ca6dc3694dafa3ed7e69003a910fcd9e402eca514f4d86af83"
+    },
+    {
+      "path": "licenses/ROCm/rocdecode/LICENSE",
+      "bytes": 1653,
+      "mode": 420,
+      "sha256": "db7d401d14f442a8f203edd76f8d8e065d2c9882e1866b609ee1362696ee80ba"
+    },
+    {
+      "path": "licenses/ROCm/rocdxg/LICENSE.md",
+      "bytes": 2584,
+      "mode": 420,
+      "sha256": "ab34f1e9d0d9a62b6afa212caa73c23bacd152145a16c9d5cb9c4cf5ff58e9f3"
+    },
+    {
+      "path": "licenses/ROCm/rocfft/LICENSE.md",
+      "bytes": 2800,
+      "mode": 420,
+      "sha256": "bff8e2d1d03f313c95f39be2aa1fbdb545baa170bd07b077172539f1114afd0b"
+    },
+    {
+      "path": "licenses/ROCm/rocjpeg/LICENSE",
+      "bytes": 1086,
+      "mode": 420,
+      "sha256": "643a8b40f1eff8c33bd58cc611f0f808ff457b88e470d5ec1241058c56a074cb"
+    },
+    {
+      "path": "licenses/ROCm/rocm-cmake/LICENSE",
+      "bytes": 1085,
+      "mode": 420,
+      "sha256": "88d4e50ccb9e041cd667888f9639d21a9caf600b4aca5f899ea03f30752ba5f1"
+    },
+    {
+      "path": "licenses/ROCm/rocm-core/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocm-dbgapi/LICENSE.txt",
+      "bytes": 1077,
+      "mode": 420,
+      "sha256": "0c847f0b0435046afc6b47ec182f448d18ea7aed6bb3aed16aa25d40db443693"
+    },
+    {
+      "path": "licenses/ROCm/rocm-dbgapi-asan/LICENSE.txt",
+      "bytes": 1077,
+      "mode": 420,
+      "sha256": "0c847f0b0435046afc6b47ec182f448d18ea7aed6bb3aed16aa25d40db443693"
+    },
+    {
+      "path": "licenses/ROCm/rocm-debug-agent/LICENSE.txt",
+      "bytes": 1595,
+      "mode": 420,
+      "sha256": "d40e425f5a4b928d7a65474e48267053423c309c30d33145b950fc116f88eef4"
+    },
+    {
+      "path": "licenses/ROCm/rocm-debug-agent/README.md",
+      "bytes": 22792,
+      "mode": 420,
+      "sha256": "7e9da3d63cbf1ea04eb9d512d10f0ba14a887f743906a66fd874801ed34d8c58"
+    },
+    {
+      "path": "licenses/ROCm/rocm-smi-lib/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocminfo/License.txt",
+      "bytes": 1696,
+      "mode": 420,
+      "sha256": "cf5d3123797c393397bdb5b0e727b77301f2f622028b2ea580b29d825d24e8e2"
+    },
+    {
+      "path": "licenses/ROCm/rocprim/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocprofiler-register/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocprofiler-sdk/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocprofiler-sdk-rocattach/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocprofiler-sdk-rocpd/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocprofiler-sdk-roctx/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocprofiler-sdk-tests/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocr/LICENSE.md",
+      "bytes": 1770,
+      "mode": 420,
+      "sha256": "dac0a5360f50972cceaed16767bc9e94642aa497d558a74471e842f7192c7403"
+    },
+    {
+      "path": "licenses/ROCm/rocrand/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocroller/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocshmem/LICENSE.md",
+      "bytes": 1131,
+      "mode": 420,
+      "sha256": "166c8f4d2e509031b8ddb52f7b015155799e32a6cf7fab22f01bf20fc9ee53eb"
+    },
+    {
+      "path": "licenses/ROCm/rocsolver/LICENSE.md",
+      "bytes": 5128,
+      "mode": 420,
+      "sha256": "a037bdde286c83bb33b905fbabe2aa4187553b7abe41ae281aa1b2dab89ef95a"
+    },
+    {
+      "path": "licenses/ROCm/rocsparse/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rocthrust/LICENSE",
+      "bytes": 10174,
+      "mode": 420,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "licenses/ROCm/roctracer/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/roctracer-asan/LICENSE.md",
+      "bytes": 1080,
+      "mode": 420,
+      "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223"
+    },
+    {
+      "path": "licenses/ROCm/rpp/LICENSE",
+      "bytes": 1092,
+      "mode": 420,
+      "sha256": "0621988585ff502d217509d79379cfac70ea1cd3cfa29419cc2b42b5b00a6940"
+    },
+    {
+      "path": "licenses/ROCm/rpp-asan/LICENSE",
+      "bytes": 1092,
+      "mode": 420,
+      "sha256": "0621988585ff502d217509d79379cfac70ea1cd3cfa29419cc2b42b5b00a6940"
+    },
+    {
+      "path": "licenses/llama.cpp-LICENSE",
+      "bytes": 1078,
+      "mode": 420,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "path": "licenses/upstream/LICENSE-jsonhpp",
+      "bytes": 1075,
+      "mode": 420,
+      "sha256": "c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86"
+    }
+  ],
+  "runtime_redistribution_authorized": false,
+  "scope": "Original HIP/LLVM/device-library/component notices retained in private deployment and runtime-free own-code artifact",
+  "limitations": [
+    "Matching runtime is separately acquired and not included in exported application archive.",
+    "Preserving notices does not establish permission to redistribute the full runtime or proprietary drivers/firmware."
+  ]
+}

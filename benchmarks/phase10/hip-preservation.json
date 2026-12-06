@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "FINAL_ORIGINAL_INPUT_PRESERVATION_CHECK",
+  "original_build_files": [
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libggml-base.so.1.1.1",
+      "sha256": "30e85a606ad024d18a076283a60797a83ccdd315776ce89c30ace84b1c23b546"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libggml-cpu.so.1.1.1",
+      "sha256": "63a55fe0c442f8429c861c00099768aee701f772ee208a56651e17fd3845eeb9"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libggml-hip.so.1.1.1",
+      "sha256": "f4df39c15c7e981e3cbc345cca208c70637a5a8119cea4b5189cd1a9c95ca7ea"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libggml.so.1.1.1",
+      "sha256": "5a730e3ac8756192fe0518d73715c4c08de1dc572f8de8aec37e5d0f56908abc"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libllama-bench-impl.so",
+      "sha256": "4b97613686b22f57cd9e8611197fc626bcd0cfcaa5e6b430939a5fb2a81e868b"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libllama-cli-impl.so",
+      "sha256": "e8c5d26c5241a54f07134201c908b39b0fbae6171e72d93aab878f1a73d18bac"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libllama-common.so.1.1.0",
+      "sha256": "7188e19b639ebd089070699c47f1377c9273329a585b6084add59a0e3b8497dd"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libllama-server-impl.so",
+      "sha256": "1f53a0a24224ca4b52601a05126101d467e4f1e5b78ce7ef806042695100fd14"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libllama.so.1.1.0",
+      "sha256": "2251a85a1e7b22d59bfa997156a5b93d1128ae6a8aa697a3f8d77614ccd75c9a"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/libmtmd.so.1.1.0",
+      "sha256": "b9c63b67579f4624435fee42e0f435502143d08ed6c1733183f6b4eca7caeb69"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/llama-bench",
+      "sha256": "3fcaf29aad59507efa710331a4cec22b1b937745e4306be7e80304ee452a0547"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/llama-cli",
+      "sha256": "a02d06b3c8774bfb1427cf967c1a8781783c68e78bafa273e85d264e45e3bee8"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin/llama-server",
+      "sha256": "bbe8908d261b4ff342924e085208168eae45a328162d538be3b803d9058909a3"
+    }
+  ],
+  "original_runtime_files_checked": 3324,
+  "original_runtime_base": "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages",
+  "comparison": "Every selected original runtime file equals the retained private deployment baseline; original build files equal their recorded pre-relocation digests.",
+  "original_archive": "/srv/host/apps/rea/vegarevive-phase9/llama-hip-gfx900-7d58ebd.tar.gz",
+  "original_archive_sha256": "c43d177bec0e5913d356dd231d2297a77c3b45f3a26403b732ef1ee1e933aebd",
+  "gpu_execution": "NOT_RUN",
+  "host_mutations": false
+}

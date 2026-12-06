@@ -1,0 +1,883 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "FRESH_APPLICATION_ARCHIVE_EXTRACTION_WITH_EXPLICIT_MATCHING_RUNTIME",
+  "archive": "/srv/host/apps/rea/vegarevive-phase10/hip/llama-hip-gfx900-relocated-7d58ebd.tar.gz",
+  "archive_sha256": "721afa523f818b307ecbea8200f8db28fc546f1497031e34efb055f9b5890e28",
+  "destination": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction",
+  "runtime_reused": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime",
+  "runtime_manifest_sha256": "26dd300a83b07aceea95b594c091fd98f0332fdadabcbc8dedb00227df2ab701",
+  "runtime_copied": false,
+  "runtime_symlink_is_explicit_external_dependency": true,
+  "real_uid": 1000,
+  "effective_uid": 1000,
+  "real_gid": 1000,
+  "effective_gid": 1000,
+  "supplementary_groups": [
+    4,
+    24,
+    27,
+    30,
+    46,
+    100,
+    115,
+    123,
+    132,
+    988,
+    993,
+    1000,
+    1003
+  ],
+  "devices": [
+    {
+      "path": "/dev/kfd",
+      "exists": true,
+      "read_access": false,
+      "write_access": false
+    },
+    {
+      "path": "/dev/dri/renderD128",
+      "exists": true,
+      "read_access": false,
+      "write_access": false
+    },
+    {
+      "path": "/dev/dri/card0",
+      "exists": true,
+      "read_access": false,
+      "write_access": false
+    }
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin:/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/runtime/_rocm_sdk_libraries/lib:/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/runtime/_rocm_sdk_core/lib:/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib:/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/runtime/_rocm_sdk_core/lib/host-math/lib:/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/runtime/_rocm_sdk_core/lib/llvm/lib",
+    "LD_BIND_NOW": "1",
+    "HIP_VISIBLE_DEVICES": "",
+    "ROCR_VISIBLE_DEVICES": ""
+  },
+  "binaries": [
+    {
+      "binary": "llama-bench",
+      "loader_status": "PASS",
+      "loader_command": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "--list",
+        "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/llama-bench"
+      ],
+      "dependencies": [
+        {
+          "library": "libllama-bench-impl.so",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama-bench-impl.so",
+          "sha256": "eeb74ca96ceaf13f998160a2ce3ab4c60ad3c15999f85f713c5e634cfdaf479d",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libstdc++.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libgcc_s.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libc.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libllama-common.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama-common.so.1",
+          "sha256": "62cbea8c3d72820485874d1853cc497e6a74eedcf0fc1e4ccdb010fb634933b0",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libllama.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama.so.1",
+          "sha256": "a0b140a13fa42a822466a60cbd70dc37272ec0ba896c9063dede07893f4dd432",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml.so.1",
+          "sha256": "9dc8d6044e87cc0105f8a559d26c22bf6aea78d01b1b277068fd6856736da678",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml-base.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-base.so.1",
+          "sha256": "30e85a606ad024d18a076283a60797a83ccdd315776ce89c30ace84b1c23b546",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libm.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "/lib64/ld-linux-x86-64.so.2",
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libssl.so.3",
+          "path": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libcrypto.so.3",
+          "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libggml-cpu.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-cpu.so.1",
+          "sha256": "87fa2e53a8905926041e3ebf7ec9b46d834ac925236f7b9564ea0dbdd68b35e0",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml-hip.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-hip.so.1",
+          "sha256": "6ff193e7be279a7d75c96dbecfbb6734176780e5bdc277266fff6b480848fd19",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libgomp.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+          "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libhipblas.so.3",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/libhipblas.so.3",
+          "sha256": "788133695a36222bad7fbbe68b07edc5e502d6ec595e19583c9c78ac78aa48db",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocblas.so.5",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocblas.so.5",
+          "sha256": "e89ac947eb997d83cf2edf7bccd5056b7bb212be58b4b0d37413c0cdc7e8d7cc",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libamdhip64.so.7",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libamdhip64.so.7",
+          "sha256": "e49faf9a2be46fa42b6a1a927c68148ba2a9b04d835df4ee5311311badac9805",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocsolver.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocsolver.so.0",
+          "sha256": "5cb84f893b191de0f8c9575d43351984df06f7834b12ef51ef85c5ae27be103d",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libroctx64.so.4",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libroctx64.so.4",
+          "sha256": "da6258c9436fe1e1799c5966d353c69f7b300522c37cf8089d9cf0ec2dc52d21",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libhipblaslt.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/libhipblaslt.so.1",
+          "sha256": "56039b9e6f1f642e1bd9ec59f3d184e5b2ee1c37995e568c8628416d4fc49009",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libpthread.so.0",
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libdl.so.2",
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "4dbcca3c01ca84d092b5b7b2610f5835b55fc70a0288dd9d766b40ac9386e2d9",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "librocm_kpack.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/librocm_kpack.so.0",
+          "sha256": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocprofiler-register.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/librocprofiler-register.so.0",
+          "sha256": "5c1090a94786d3618a3f72fac2a4982e259014817c7c160bac95c1bf56d765ae",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librt.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "5a00236da5864e8d1123d74e616713110708d6e3e604188f4f256dab4c6941d4",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libamd_comgr.so.3",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libamd_comgr.so.3",
+          "sha256": "21c25fe59d415a37611dc9ca4f57322ab354f5820b24f1a7e68e96c35d1a4afd",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libhsa-runtime64.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libhsa-runtime64.so.1",
+          "sha256": "b3719c23d3636e9f125752c3e3505cc4de73d2566b5aedd731eaaec542f284dc",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "liborigami.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/liborigami.so.1",
+          "sha256": "fadeecd5fcb27f7fcca35ebb18dffcba88238a61f744880acbfad9f9d826edea",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_z.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1",
+          "sha256": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocroller.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocroller.so.1",
+          "sha256": "53f699d941a3c211d2ff4fe3d91b18c76bec0ae8933b9d09d769afe88d00af47",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_zstd.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1",
+          "sha256": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libclang-cpp.so.23.0git",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.23.0git",
+          "sha256": "91df348af742af0b675dfb670a01e6c0b707810c7a40501b4bdb58be63bdca22",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libLLVM.so.23.0git",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.23.0git",
+          "sha256": "dd9ef8c9bca389ba8eed4e73d50f9f53d7ffe135fd8ddee5992cb69542d87585",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_elf.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1",
+          "sha256": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_drm.so.2",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2",
+          "sha256": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_drm_amdgpu.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1",
+          "sha256": "163acff64693b08e0f88fcaee4745f67134e38a45886fed21f6ed317dab2d1c9",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_numa.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1",
+          "sha256": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_liblzma.so.5",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5",
+          "sha256": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_bz2.so",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so",
+          "sha256": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        }
+      ],
+      "startup_status": "NOT_RUN",
+      "reason": "Upstream backend initialization precedes version parsing."
+    },
+    {
+      "binary": "llama-cli",
+      "loader_status": "PASS",
+      "loader_command": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "--list",
+        "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/llama-cli"
+      ],
+      "dependencies": [
+        {
+          "library": "libllama-cli-impl.so",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama-cli-impl.so",
+          "sha256": "a7808e19ed8ed3aaf002beeb0d97cf70e77712605ea35932519b201e1aad1188",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libssl.so.3",
+          "path": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libcrypto.so.3",
+          "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libstdc++.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libgcc_s.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libc.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "/lib64/ld-linux-x86-64.so.2",
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libllama-server-impl.so",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama-server-impl.so",
+          "sha256": "1adeed264efc8471a821d1584f59fda08aab8957613f8e21ea07ab956541509d",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libllama-common.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama-common.so.1",
+          "sha256": "62cbea8c3d72820485874d1853cc497e6a74eedcf0fc1e4ccdb010fb634933b0",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libllama.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama.so.1",
+          "sha256": "a0b140a13fa42a822466a60cbd70dc37272ec0ba896c9063dede07893f4dd432",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libm.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libmtmd.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libmtmd.so.1",
+          "sha256": "63cbeda39b9159781204b953ef35a12023b820c2cc12b6092749947dab85f14a",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml.so.1",
+          "sha256": "9dc8d6044e87cc0105f8a559d26c22bf6aea78d01b1b277068fd6856736da678",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml-base.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-base.so.1",
+          "sha256": "30e85a606ad024d18a076283a60797a83ccdd315776ce89c30ace84b1c23b546",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml-cpu.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-cpu.so.1",
+          "sha256": "87fa2e53a8905926041e3ebf7ec9b46d834ac925236f7b9564ea0dbdd68b35e0",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml-hip.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-hip.so.1",
+          "sha256": "6ff193e7be279a7d75c96dbecfbb6734176780e5bdc277266fff6b480848fd19",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libgomp.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+          "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libhipblas.so.3",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/libhipblas.so.3",
+          "sha256": "788133695a36222bad7fbbe68b07edc5e502d6ec595e19583c9c78ac78aa48db",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocblas.so.5",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocblas.so.5",
+          "sha256": "e89ac947eb997d83cf2edf7bccd5056b7bb212be58b4b0d37413c0cdc7e8d7cc",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libamdhip64.so.7",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libamdhip64.so.7",
+          "sha256": "e49faf9a2be46fa42b6a1a927c68148ba2a9b04d835df4ee5311311badac9805",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocsolver.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocsolver.so.0",
+          "sha256": "5cb84f893b191de0f8c9575d43351984df06f7834b12ef51ef85c5ae27be103d",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libroctx64.so.4",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libroctx64.so.4",
+          "sha256": "da6258c9436fe1e1799c5966d353c69f7b300522c37cf8089d9cf0ec2dc52d21",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libhipblaslt.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/libhipblaslt.so.1",
+          "sha256": "56039b9e6f1f642e1bd9ec59f3d184e5b2ee1c37995e568c8628416d4fc49009",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libpthread.so.0",
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libdl.so.2",
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "4dbcca3c01ca84d092b5b7b2610f5835b55fc70a0288dd9d766b40ac9386e2d9",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "librocm_kpack.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/librocm_kpack.so.0",
+          "sha256": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocprofiler-register.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/librocprofiler-register.so.0",
+          "sha256": "5c1090a94786d3618a3f72fac2a4982e259014817c7c160bac95c1bf56d765ae",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librt.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "5a00236da5864e8d1123d74e616713110708d6e3e604188f4f256dab4c6941d4",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libamd_comgr.so.3",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libamd_comgr.so.3",
+          "sha256": "21c25fe59d415a37611dc9ca4f57322ab354f5820b24f1a7e68e96c35d1a4afd",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libhsa-runtime64.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libhsa-runtime64.so.1",
+          "sha256": "b3719c23d3636e9f125752c3e3505cc4de73d2566b5aedd731eaaec542f284dc",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "liborigami.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/liborigami.so.1",
+          "sha256": "fadeecd5fcb27f7fcca35ebb18dffcba88238a61f744880acbfad9f9d826edea",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_z.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1",
+          "sha256": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocroller.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocroller.so.1",
+          "sha256": "53f699d941a3c211d2ff4fe3d91b18c76bec0ae8933b9d09d769afe88d00af47",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_zstd.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1",
+          "sha256": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libclang-cpp.so.23.0git",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.23.0git",
+          "sha256": "91df348af742af0b675dfb670a01e6c0b707810c7a40501b4bdb58be63bdca22",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libLLVM.so.23.0git",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.23.0git",
+          "sha256": "dd9ef8c9bca389ba8eed4e73d50f9f53d7ffe135fd8ddee5992cb69542d87585",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_elf.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1",
+          "sha256": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_drm.so.2",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2",
+          "sha256": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_drm_amdgpu.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1",
+          "sha256": "163acff64693b08e0f88fcaee4745f67134e38a45886fed21f6ed317dab2d1c9",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_numa.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1",
+          "sha256": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_liblzma.so.5",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5",
+          "sha256": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_bz2.so",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so",
+          "sha256": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        }
+      ],
+      "native": {
+        "status": "PASS",
+        "command": [
+          "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/llama-cli",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "version: 1.1.0-dev (build 1, commit 7d58ebd)\nbuilt with GNU 13.3.0 for Linux x86_64\n"
+      },
+      "launcher": {
+        "status": "PASS",
+        "command": [
+          "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/llama-cli",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "version: 1.1.0-dev (build 1, commit 7d58ebd)\nbuilt with GNU 13.3.0 for Linux x86_64\n"
+      },
+      "startup_status": "PASS"
+    },
+    {
+      "binary": "llama-server",
+      "loader_status": "PASS",
+      "loader_command": [
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "--list",
+        "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/llama-server"
+      ],
+      "dependencies": [
+        {
+          "library": "libllama-server-impl.so",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama-server-impl.so",
+          "sha256": "1adeed264efc8471a821d1584f59fda08aab8957613f8e21ea07ab956541509d",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libstdc++.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+          "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libgcc_s.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libc.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libllama-common.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama-common.so.1",
+          "sha256": "62cbea8c3d72820485874d1853cc497e6a74eedcf0fc1e4ccdb010fb634933b0",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libmtmd.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libmtmd.so.1",
+          "sha256": "63cbeda39b9159781204b953ef35a12023b820c2cc12b6092749947dab85f14a",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libllama.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libllama.so.1",
+          "sha256": "a0b140a13fa42a822466a60cbd70dc37272ec0ba896c9063dede07893f4dd432",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml.so.1",
+          "sha256": "9dc8d6044e87cc0105f8a559d26c22bf6aea78d01b1b277068fd6856736da678",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml-base.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-base.so.1",
+          "sha256": "30e85a606ad024d18a076283a60797a83ccdd315776ce89c30ace84b1c23b546",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libssl.so.3",
+          "path": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libcrypto.so.3",
+          "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libm.so.6",
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "/lib64/ld-linux-x86-64.so.2",
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libggml-cpu.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-cpu.so.1",
+          "sha256": "87fa2e53a8905926041e3ebf7ec9b46d834ac925236f7b9564ea0dbdd68b35e0",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libggml-hip.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/libggml-hip.so.1",
+          "sha256": "6ff193e7be279a7d75c96dbecfbb6734176780e5bdc277266fff6b480848fd19",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libgomp.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+          "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libhipblas.so.3",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/libhipblas.so.3",
+          "sha256": "788133695a36222bad7fbbe68b07edc5e502d6ec595e19583c9c78ac78aa48db",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocblas.so.5",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocblas.so.5",
+          "sha256": "e89ac947eb997d83cf2edf7bccd5056b7bb212be58b4b0d37413c0cdc7e8d7cc",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libamdhip64.so.7",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libamdhip64.so.7",
+          "sha256": "e49faf9a2be46fa42b6a1a927c68148ba2a9b04d835df4ee5311311badac9805",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocsolver.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocsolver.so.0",
+          "sha256": "5cb84f893b191de0f8c9575d43351984df06f7834b12ef51ef85c5ae27be103d",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libroctx64.so.4",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libroctx64.so.4",
+          "sha256": "da6258c9436fe1e1799c5966d353c69f7b300522c37cf8089d9cf0ec2dc52d21",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libhipblaslt.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/libhipblaslt.so.1",
+          "sha256": "56039b9e6f1f642e1bd9ec59f3d184e5b2ee1c37995e568c8628416d4fc49009",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libpthread.so.0",
+          "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libdl.so.2",
+          "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "4dbcca3c01ca84d092b5b7b2610f5835b55fc70a0288dd9d766b40ac9386e2d9",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "librocm_kpack.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/librocm_kpack.so.0",
+          "sha256": "e2af394dea58ad53d6074c7aa9d56de5dc027ca186f6bbc27d6f32d7b8f12ac3",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocprofiler-register.so.0",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/librocprofiler-register.so.0",
+          "sha256": "5c1090a94786d3618a3f72fac2a4982e259014817c7c160bac95c1bf56d765ae",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librt.so.1",
+          "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "5a00236da5864e8d1123d74e616713110708d6e3e604188f4f256dab4c6941d4",
+          "scope": "SYSTEM_ABI"
+        },
+        {
+          "library": "libamd_comgr.so.3",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libamd_comgr.so.3",
+          "sha256": "21c25fe59d415a37611dc9ca4f57322ab354f5820b24f1a7e68e96c35d1a4afd",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libhsa-runtime64.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/libhsa-runtime64.so.1",
+          "sha256": "b3719c23d3636e9f125752c3e3505cc4de73d2566b5aedd731eaaec542f284dc",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "liborigami.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/liborigami.so.1",
+          "sha256": "fadeecd5fcb27f7fcca35ebb18dffcba88238a61f744880acbfad9f9d826edea",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_z.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_z.so.1",
+          "sha256": "e1d7568f4a0b77eeab26f30cc9d2794dfe7ffd14e34b4ae55a9f80bc4f94ba7a",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocroller.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_libraries/lib/librocroller.so.1",
+          "sha256": "53f699d941a3c211d2ff4fe3d91b18c76bec0ae8933b9d09d769afe88d00af47",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_zstd.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_zstd.so.1",
+          "sha256": "fc3edd0b74fa071079b0095abe7b3f41418ca39be138f4ec0c57d0640a0b2d8b",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libclang-cpp.so.23.0git",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/llvm/lib/libclang-cpp.so.23.0git",
+          "sha256": "91df348af742af0b675dfb670a01e6c0b707810c7a40501b4bdb58be63bdca22",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "libLLVM.so.23.0git",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/llvm/lib/libLLVM.so.23.0git",
+          "sha256": "dd9ef8c9bca389ba8eed4e73d50f9f53d7ffe135fd8ddee5992cb69542d87585",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_elf.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_elf.so.1",
+          "sha256": "692dd9fe3575a45df78b319ad0e2a58ee36814958771dd810d5d91f9616c6d8f",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_drm.so.2",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm.so.2",
+          "sha256": "b715ae24e1d62e407ffceca56b546e8a35abe37ac50878cbb16fa8b93d9c9fd5",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_drm_amdgpu.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_drm_amdgpu.so.1",
+          "sha256": "163acff64693b08e0f88fcaee4745f67134e38a45886fed21f6ed317dab2d1c9",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_numa.so.1",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_numa.so.1",
+          "sha256": "26fffd0f85369950b834cfb8f56fa9e1ea4804be8bbc40db98b788c554802bc3",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_liblzma.so.5",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_liblzma.so.5",
+          "sha256": "d17f947bfe3947db5aefee897f6d32dfe98c73bf80b477764ba7f4107594a671",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        },
+        {
+          "library": "librocm_sysdeps_bz2.so",
+          "path": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/runtime/_rocm_sdk_core/lib/rocm_sysdeps/lib/librocm_sysdeps_bz2.so",
+          "sha256": "37a39b12a7e6e9f480d10e5e139b9aedbe5824e63b6b9e12a16837baee608602",
+          "scope": "FRESH_APPLICATION_OR_EXPLICIT_RUNTIME"
+        }
+      ],
+      "native": {
+        "status": "PASS",
+        "command": [
+          "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/bin/llama-server",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "version: 1.1.0-dev (build 1, commit 7d58ebd)\nbuilt with GNU 13.3.0 for Linux x86_64\n"
+      },
+      "launcher": {
+        "status": "PASS",
+        "command": [
+          "/srv/host/apps/rea/vegarevive-phase10/hip/fresh archive extraction/llama-server",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "version: 1.1.0-dev (build 1, commit 7d58ebd)\nbuilt with GNU 13.3.0 for Linux x86_64\n"
+      },
+      "startup_status": "PASS"
+    }
+  ],
+  "gpu_execution": "NOT_RUN",
+  "production_qualified": false,
+  "limitations": [
+    "Fresh application extraction reuses separately staged matching runtime to preserve disk reserve.",
+    "This does not simulate a pristine Noble VM or prove stock Noble ROCm ABI compatibility.",
+    "Bench startup and every GPU workload remain NOT_RUN."
+  ]
+}

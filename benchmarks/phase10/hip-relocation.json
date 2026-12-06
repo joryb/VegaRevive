@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "COPIED_APPLICATION_ELF_RELOCATION_AND_PRIVATE_RUNTIME_STAGING",
+  "source_commit": "7d58ebd90fb169f49ef5c55c953ef8c8e1413096",
+  "input_archive_sha256": "c43d177bec0e5913d356dd231d2297a77c3b45f3a26403b732ef1ee1e933aebd",
+  "deployment_manifest": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900/HIP-DEPLOYMENT.json",
+  "deployment_manifest_sha256": "26dd300a83b07aceea95b594c091fd98f0332fdadabcbc8dedb00227df2ab701",
+  "deployment": "/srv/host/apps/rea/vegarevive-phase10/hip/relocation path with spaces/native gfx900",
+  "original_staging_directory_exists": false,
+  "file_count": 3426,
+  "file_bytes": 4195676323,
+  "runtime_file_count": 3324,
+  "runtime_packages": [
+    {
+      "name": "rocm-sdk-core",
+      "version": "10.1.0a20260823",
+      "file": "rocm_sdk_core-10.1.0a20260823-py3-none-linux_x86_64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-core/rocm_sdk_core-10.1.0a20260823-py3-none-linux_x86_64.whl",
+      "bytes": 416591256,
+      "sha256": "a8844a2cca38c809dbfccd59fb636cf59a3def2f279e39df6318669dfb91de97",
+      "installed_RECORD_sha256": "b0a2483aa103d80195238ae3320e0c0acea2ed724098061d55ebe9025c073d56"
+    },
+    {
+      "name": "rocm-sdk-libraries",
+      "version": "10.1.0a20260823",
+      "file": "rocm_sdk_libraries-10.1.0a20260823-py3-none-linux_x86_64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.1.0a20260823-py3-none-linux_x86_64.whl",
+      "bytes": 270346694,
+      "sha256": "df56e3483d6a8753d2ed01c6ff496989358e21eab98f80ab9517ef52fe7bb1dc",
+      "installed_RECORD_sha256": "b7d1b90570e333f3a34d90215e56502249af67f1b9e842f13caa6a96f5373845"
+    },
+    {
+      "name": "rocm-sdk-device-gfx900",
+      "version": "10.1.0a20260823",
+      "file": "rocm_sdk_device_gfx900-10.1.0a20260823-py3-none-linux_x86_64.whl",
+      "url": "https://nightly.repo.amd.com/rocm/whl-next/rocm-sdk-device-gfx900/rocm_sdk_device_gfx900-10.1.0a20260823-py3-none-linux_x86_64.whl",
+      "bytes": 363648927,
+      "sha256": "dc991a991d700d0aa9707c45d2379aa0c40043c7a450db8026b6c79e1a21f3ad",
+      "installed_RECORD_sha256": "47ea23711a471443c00ed425523c89770beb64db4a547b1305cd4add783550e9"
+    }
+  ],
+  "relocations": {
+    "bin/libggml-base.so.1": {
+      "original_sha256": "30e85a606ad024d18a076283a60797a83ccdd315776ce89c30ace84b1c23b546",
+      "sha256": "30e85a606ad024d18a076283a60797a83ccdd315776ce89c30ace84b1c23b546",
+      "before": [],
+      "after": [],
+      "method": "no search tag present; unchanged ELF"
+    },
+    "bin/libggml-cpu.so.1": {
+      "original_sha256": "63a55fe0c442f8429c861c00099768aee701f772ee208a56651e17fd3845eeb9",
+      "sha256": "87fa2e53a8905926041e3ebf7ec9b46d834ac925236f7b9564ea0dbdd68b35e0",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/libggml-hip.so.1": {
+      "original_sha256": "f4df39c15c7e981e3cbc345cca208c70637a5a8119cea4b5189cd1a9c95ca7ea",
+      "sha256": "6ff193e7be279a7d75c96dbecfbb6734176780e5bdc277266fff6b480848fd19",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin::/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/libggml.so.1": {
+      "original_sha256": "5a730e3ac8756192fe0518d73715c4c08de1dc572f8de8aec37e5d0f56908abc",
+      "sha256": "9dc8d6044e87cc0105f8a559d26c22bf6aea78d01b1b277068fd6856736da678",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/libllama-bench-impl.so": {
+      "original_sha256": "4b97613686b22f57cd9e8611197fc626bcd0cfcaa5e6b430939a5fb2a81e868b",
+      "sha256": "eeb74ca96ceaf13f998160a2ce3ab4c60ad3c15999f85f713c5e634cfdaf479d",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/libllama-cli-impl.so": {
+      "original_sha256": "e8c5d26c5241a54f07134201c908b39b0fbae6171e72d93aab878f1a73d18bac",
+      "sha256": "a7808e19ed8ed3aaf002beeb0d97cf70e77712605ea35932519b201e1aad1188",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/libllama-common.so.1": {
+      "original_sha256": "7188e19b639ebd089070699c47f1377c9273329a585b6084add59a0e3b8497dd",
+      "sha256": "62cbea8c3d72820485874d1853cc497e6a74eedcf0fc1e4ccdb010fb634933b0",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/libllama-server-impl.so": {
+      "original_sha256": "1f53a0a24224ca4b52601a05126101d467e4f1e5b78ce7ef806042695100fd14",
+      "sha256": "1adeed264efc8471a821d1584f59fda08aab8957613f8e21ea07ab956541509d",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/libllama.so.1": {
+      "original_sha256": "2251a85a1e7b22d59bfa997156a5b93d1128ae6a8aa697a3f8d77614ccd75c9a",
+      "sha256": "a0b140a13fa42a822466a60cbd70dc37272ec0ba896c9063dede07893f4dd432",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/libmtmd.so.1": {
+      "original_sha256": "b9c63b67579f4624435fee42e0f435502143d08ed6c1733183f6b4eca7caeb69",
+      "sha256": "63cbeda39b9159781204b953ef35a12023b820c2cc12b6092749947dab85f14a",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/llama-bench": {
+      "original_sha256": "3fcaf29aad59507efa710331a4cec22b1b937745e4306be7e80304ee452a0547",
+      "sha256": "2e01665ef2a5743e8078cc350cbaa61287be13981329b841fbb5f4d56b320266",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/llama-cli": {
+      "original_sha256": "a02d06b3c8774bfb1427cf967c1a8781783c68e78bafa273e85d264e45e3bee8",
+      "sha256": "dcbf94aee2d1c03c89b7542403b5a56387379d42235ffa3ace47a9057c6fa562",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    },
+    "bin/llama-server": {
+      "original_sha256": "bbe8908d261b4ff342924e085208168eae45a328162d538be3b803d9058909a3",
+      "sha256": "73c367dc5767a4a63992064a7b31707b1eb17515a6c71011c974e7ddf2768ca2",
+      "before": [
+        "/srv/host/apps/rea/vegarevive-phase9/modern-hip/llama-build/bin:/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib:"
+      ],
+      "after": [
+        "$ORIGIN"
+      ],
+      "method": "bounded existing .dynstr string rewrite; no relink or GPU code modification"
+    }
+  },
+  "linked_native_objects": 143,
+  "native_architecture": "gfx900",
+  "code_object_abis": [
+    4
+  ],
+  "failed_attempts": [
+    {
+      "status": "FAIL_CLOSED",
+      "scope": "STAGING_PREFLIGHT",
+      "reason": "Installed libraries/device distributions share an identical empty __init__.py RECORD; overly strict duplicate check corrected to permit identical records only."
+    },
+    {
+      "status": "FAIL_CLOSED",
+      "scope": "NOTICES",
+      "reason": "Core license files exposed as original devel symlinks; resolution now restricted to matching devel/runtime roots."
+    },
+    {
+      "status": "FAIL_CLOSED",
+      "scope": "ELF_COPY_RELOCATION",
+      "reason": "libggml-base.so.1 has no search tag; safe unchanged ELF is now accepted instead of requiring one."
+    },
+    {
+      "status": "FAIL_CLOSED_RESOLVED",
+      "scope": "ISOLATED_LOADER_ALLOWLIST",
+      "reason": "Interpreter mapping appeared with an absolute SONAME and GCC OpenMP was an unlisted host dependency.",
+      "resolution": "Normalize only the interpreter mapped name and permit explicit libgomp.so.1 plus existing ABI names exclusively under resolved /usr/lib; every selected file remains hashed."
+    },
+    {
+      "status": "VALIDATION_HARNESS_CORRECTED_BEFORE_FINAL_RECEIPT",
+      "scope": "PATHS_WITH_SPACES_DEPENDENCY_PARSER",
+      "reason": "Earlier non-whitespace path regex skipped private dependency paths containing spaces even though version startup succeeded.",
+      "resolution": "Parse every resolved edge including spaces; reject malformed/unresolved lines; require ggml HIP, HIP BLAS, rocBLAS and HIP runtime edges. Added regression and reran final relocation and fresh-extraction qualification."
+    }
+  ],
+  "test_command": "python3 -m unittest discover -s tests -p 'test_phase10_hip*.py' -v",
+  "focused_tests": 14,
+  "original_base_modified": false,
+  "original_build_modified": false,
+  "kernel_recompilation": false,
+  "global_installation": false,
+  "host_driver_changes": false,
+  "gpu_execution": "NOT_RUN",
+  "production_qualified": false
+}

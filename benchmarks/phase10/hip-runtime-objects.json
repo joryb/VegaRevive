@@ -1,0 +1,1630 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "ALL_EXPLICIT_STAGED_RUNTIME_KPACK_AND_LOOSE_DEVICE_FILES",
+  "manifest_sha256": "26dd300a83b07aceea95b594c091fd98f0332fdadabcbc8dedb00227df2ab701",
+  "files": [
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1010_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "e00911aecfd16d1532dbd7dba2f8f7924cf97118be261b9bb8f3543da1c693a4",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x33": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1011_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "090c85383f1fd24739bb7c3a176b54a29d369403b1ee0dc26340a1d5e11b379f",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x34": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1012_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "dbe0e020c055a587481b8d9c6d1d7aedff08211f1c8f848c6ce2c404bb8b1373",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x35": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1030_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "b9ad5b28a3e97910631c228947382538c20eff904ccd5ccfb7989a7957bfa058",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x36": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1031_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "5d073f9a1b61e667a3e6206126fa43eae32dcce0b8051ffc1ffb65ad7e312819",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x37": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1032_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "d6a8646c250223266dc7594a563bddc0a2a329f82db16203b91b3c3a0fa708cf",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x38": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1033_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "d12e7148e36ccd3ec03ea2edaff0af88aaf8506cecf57484b4c6a780bcbc34e3",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x39": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1034_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "0a851858f5bb14108e484d9b647c313887df45ea675f5bcff5a7f7834b6c245f",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x3e": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1035_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "243f1a40a47a6cfee440277354918f43edb34dafcbfcb233ae81aab44448469e",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x3d": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1036_copy.hsaco",
+      "bytes": 4512,
+      "sha256": "7b987bc35c6174de89e964f2d8139bdcf118986a46a25814f7649247eda20122",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x45": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1100_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "a68e7516cd4bae9ae9d6c7cb9d16b5eb6d05afc485a93279122aa4008c24efb4",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x41": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1101_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "6f9d28bd2859fe08168dc5cb8e6dd0406872a4f9717dcf3009b5ce8dcb0c9625",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x46": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1102_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "600083c8dde84eee9895431fccea1a4095f3397614cb5d44a7aeae84938d6e71",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x47": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1103_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "29ed37be4a0f2737b9a6de7416bd1ef6af2e8b108a5f6a91c8d0a92a04dab8dd",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x44": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1150_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "0247d9c3ba75a97984a281f553ba0b06eda58e6f2756dbfc874d5259e7587dbe",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x43": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1151_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "098189377bc9bdb891c756738275fc59d727185684259c900692983e4cbca18d",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x4a": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1152_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "2e2bb7a5ceb2ab6f551401f4b2db9acbeec74266c269a8d39548afd6eb54fcb9",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x55": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1153_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "8c6bbd7b59a7104d13b68972e5c17368fef4bc98d07da193e589dae01ee254e2",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x58": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1200_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "6c819ad1663bc7823b289d806a0f5ea6efa9aca66e158893d4b31fd04968bc3b",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x48": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1201_copy.hsaco",
+      "bytes": 4960,
+      "sha256": "32a2c667d2aab65ca9eee745afb230e71926c873be533ed1d6ff75cbc2001877",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x4e": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx1250_copy.hsaco",
+      "bytes": 4704,
+      "sha256": "1fedadf53bc27c17d776ad880baceceab99f29d6ab1ef785af21914a81756134",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x49": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx900_copy.hsaco",
+      "bytes": 4304,
+      "sha256": "73d8ceccb27be935271362b88c1d153620179c83ba142a0cbd5d7196cfeac598",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx906_copy.hsaco",
+      "bytes": 4304,
+      "sha256": "fc2ca6f67078d27f7f93b9cb7392ac1b480f9765c7c558afe03b0992ba9dd0a3",
+      "objects": 1,
+      "architectures": {
+        "gfx906": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx908_copy.hsaco",
+      "bytes": 4304,
+      "sha256": "dcf00ddba2f2a6398363f2ecdef12afc38511beeb4bcd5e23930c431ab6fc32b",
+      "objects": 1,
+      "architectures": {
+        "gfx908": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx90a_copy.hsaco",
+      "bytes": 5344,
+      "sha256": "66e95cbf2304e76b77e114f78270ab167dccfd5e06fa230fec609602c94c2036",
+      "objects": 1,
+      "architectures": {
+        "gfx90a": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx90c_copy.hsaco",
+      "bytes": 4304,
+      "sha256": "7782690926bd6af7143e505b9b2cd001475025e63c470178f3bbb22ad7904bb5",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x32": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx942_copy.hsaco",
+      "bytes": 5344,
+      "sha256": "84bb1e6100509b22b28e5c0683fb58b68d88faf76bcb377cef96e8604146fd98",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x4c": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_core/share/roctracer/gfx950_copy.hsaco",
+      "bytes": 5344,
+      "sha256": "e4a5b06cce9e6e24d065852ea494963aa4188d4de428f9003112088a817766b9",
+      "objects": 1,
+      "architectures": {
+        "amdgpu-mach-0x4f": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/.kpack/blas_lib_gfx900.kpack",
+      "bytes": 43078621,
+      "sha256": "99fb289be4efb1cb1283c51e67c965732b00a41e668cd3d3bfafa4bfb04b5700",
+      "objects": 655,
+      "architectures": {
+        "gfx900": 655
+      },
+      "abis": {
+        "4": 655
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/.kpack/fft_lib_gfx900.kpack",
+      "bytes": 2903,
+      "sha256": "989cb11a2cde64135a712e99fb761a39fd7a9ff37c2baad6b2390d13fb29b269",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/.kpack/rand_lib_gfx900.kpack",
+      "bytes": 3062100,
+      "sha256": "224af0227a6b7c3062911d6077a21783e9a8e09a46ed025914d8fe15102d4b7f",
+      "objects": 15,
+      "architectures": {
+        "gfx900": 15
+      },
+      "abis": {
+        "4": 15
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/.kpack/rccl_lib_gfx900.kpack",
+      "bytes": 15661107,
+      "sha256": "01c6bb78c960d693074d390bb4ebc09da9eb95b11fa11293136ca9067507afea",
+      "objects": 85,
+      "architectures": {
+        "gfx900": 85
+      },
+      "abis": {
+        "4": 85
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/Kernels.so-000-gfx900.hsaco",
+      "bytes": 228512,
+      "sha256": "9bf45b0551742503455219a0332e414690662e907a55f6fd8c74bd13e60f1ce6",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 285648,
+      "sha256": "00328e83659f02b90bdce7a034ab5db8589e959b07da9046400ac3412760df24",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 269088,
+      "sha256": "8067e1905fafab026224d9bb24ba6653a1485297ed759c92cf6fae6118c5569f",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 285136,
+      "sha256": "f9410943af3f308db0c6f5978ccb2cba3bb32053dd9f7da99a359a4c42205099",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 235040,
+      "sha256": "b7f2efaa14333229c61b05abfce53c161f5fd9a2fb08073227d5cbc5e1e253e9",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 461560,
+      "sha256": "4c647b3f549239dce10e1b23a5e62421bfe8024f0df9bcb8df39069347642a8f",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 474496,
+      "sha256": "084ce091990285ee71ef9d1f4f78d09cd2c9d30913f08283d163038782750d41",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 193536,
+      "sha256": "9038abcbe9342b7b31dc801f638786a39fb7e06b3c456f1486667c8d0645ba6b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 471424,
+      "sha256": "776dd50654c6635a73901f614e055cf94c7de2dfb301a024b004f0fb97502566",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 437416,
+      "sha256": "1f26d8e8c54c782f790c439f05786e781d0e6cbc9d3c1e7f0db78dc47d2a08af",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 261424,
+      "sha256": "2b9ce8ece27bf72a1eae5a3d6ea48c5850202297da67e32591b8fa104ae27712",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 82552,
+      "sha256": "b80d9bd58ebe23532249b204cc393b7960d9240ccc3c4e066124c3d12a761b4c",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 210296,
+      "sha256": "caeac3e2f34cea2ef8432203f04bfa73f3e65b3fea1699459626d0d8c388ecef",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Ailk_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 46080,
+      "sha256": "312de3c93fcaff4d554f6475fede23b2318ef5032236fb8b3573d6d6edd1b008",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45304,
+      "sha256": "bf93af417d67f664d75b9ca21d02e6fecf8994eb8639a414fde418881592a63b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 33327,
+      "sha256": "d3bb5a58327d4517cc66f309b1ac06979dae7c216acd3b0571e9993cbd90511f",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45304,
+      "sha256": "1eea962feff3d57bc89c93039531c2d741d3caadeb66c96c98453fe2e423154b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 29571,
+      "sha256": "e09a47a89a4ee4b1b9f00d2ae8e35d0cf57a86d49bfed908358eaddd34f48d82",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_AlikC_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45576,
+      "sha256": "4281c37c6e7c9bfe8371e6d49fe9b3ec28750ca563b0d7e78de8329917d47a7f",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_AlikC_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45568,
+      "sha256": "c1cd151adeeb790da0b46a34bbe558ee2ea47a0bdf21384e0027dac759c3739b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_AlikC_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45056,
+      "sha256": "c3f5f0c259a0ae33a3736fada294c8e100cf5180381ef320607dda9045b62706",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Alik_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45568,
+      "sha256": "31ce4bcd2801b48b2198a42c14e52035a80e905867f074db768bc73f7c09525e",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45304,
+      "sha256": "df14dceaa281e5efa27d2ea6a99683858cbb6f9df669398412a5f685efd47608",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 31093,
+      "sha256": "b7c9f946b212ac0f7c92d1b02b0c2bf7245d9ad0c32d37ad65d25bddfe423ff2",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 44792,
+      "sha256": "ab7f68949c0381862cc04e768b9474d816589baff18e9fb604b51d5a3f4ab788",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_CC_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 27674,
+      "sha256": "22fbeeb60393d5191a86d491b074eebd53c48f8b5608f655ecd3ea2070f3f9a7",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 19304,
+      "sha256": "08df1b08f619f1e7ff66fa9990b4ead1cc60dfe2c7bc2e7c2fdb4656be4ac3fa",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 43649,
+      "sha256": "6a74457020838726aef70e2ae557e140f5e20fac38e5a276947a2f1fb82fb529",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 28520,
+      "sha256": "4da7dc5400e04cc1fb7ed54f3567425d5638712c5b329efaa4e22654f7abb42e",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 32432,
+      "sha256": "571e5bc48b5e9136e73e00677da3622c69265db7459ed601727e980fff428a99",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 34481,
+      "sha256": "b7870a7a4e54699536646767639f5cb6e7a9c8785951df3380e6620f779cf421",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 28264,
+      "sha256": "3a90851fa4a7ab270d30df0056751cb1b52b539934f7fc7ac813920a50de0d4b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 19304,
+      "sha256": "f681eb3b070d0288f7cb284c9a587333dc7747d337d5454a59af5ae6bffc77d2",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 35968,
+      "sha256": "00135470d11133d788c316092f52a0cc1be68f6d0175495a5ced969dfab4b40e",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 28264,
+      "sha256": "d68f34544654fccac13b390aee464f75a2cfa91978a6c5b41cc31d58c581b0fa",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 18792,
+      "sha256": "6e9ed7ca101a62249c40a7acb84640e2c59beb3e7081f493d94700ee082de934",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 34158,
+      "sha256": "2f82910e17d5c8318796daa4f8c87a342cd09b6ef5df2a3909d34f693cd5d6bd",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 28008,
+      "sha256": "7833f87622f5b31a20ec9dd9e837d8574d4d18adeb97290812879d6fbb63c5a6",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 182056,
+      "sha256": "c02a59f3189d04a3fb61d9fa50c88fa14a5f1163c0e8c744e4fb77714cfca505",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 104316,
+      "sha256": "78d159637d63c0745502600e2f72e3b66f762da490f9b517de8e1eab5f57de5f",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 85640,
+      "sha256": "ddadbddddbc9075dc0fd9545ccfbb1e774b0fee96f58f3e2c9bffb608dcd97bf",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 126631,
+      "sha256": "1bd9f02afbf5d831464488e72a9ce67f49caaada7001f625fa04366102a9c1ea",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 100752,
+      "sha256": "2c26438d8d1205cd6cca81b61abeba9fe957ca823a5a559d9ccb8d942552dc8e",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 90842,
+      "sha256": "98cffc0e72a20f0c955ec6bf57af84d6af11a9477e792c1f0504747b994ffa0d",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 84616,
+      "sha256": "ee7948e735842f03d1a12aed3ffdc1b93d563ca64a5de59bf4bffb41ccfd33cc",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 80888,
+      "sha256": "8f0aba00b60eecdfc67afcdd8e7d83c8de13200ee2c530186ecb416c8d64a10b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 359864,
+      "sha256": "2d36ece687eb380ec563f15a320210a4200cb825f463423ac91e0b7c78a2b2dd",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 112952,
+      "sha256": "5553eedaa81535a3409f6a95d96092631415b6432462100143f3826f173491c6",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 584024,
+      "sha256": "62178806b5900a18d569042a1209837eeeb2bfa42e49b7821c9d1d76af512566",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 199984,
+      "sha256": "0993325e29105ae37ac918188007d62bb2cf69ae6521554e1181e12bb0c23e01",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 117876,
+      "sha256": "f0fb57c0e2f19c62b2daf08ec0d088c3297aedc2e32d556caa9def32ad55b1b8",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 599200,
+      "sha256": "01a261b675545e60b469b6557577aaeb894c874a3ec452bfd270c1731941dd0b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 108432,
+      "sha256": "4cfde92cf3fa1099b9dd5835a1370d0673f664d72f271af6afcbc0c744f45281",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 93757,
+      "sha256": "0fa4cf0c85cc35f3edcd201ccb606a4968476a52bcd30f1d8c862b861538103d",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 449664,
+      "sha256": "ab1a8832292615b6fb1fac04b40701865a486c5e1f614c83d09da8020bafce1b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 167576,
+      "sha256": "6f7353761ebdff9c2dde4f16016d3678f812c3b8a37722cdbd159feb21dc324f",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 83198,
+      "sha256": "cfb3a9c9a89a1b61b42b91f14f1f4f11e6361683740440af2280625e555f2730",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 475088,
+      "sha256": "9996599e19f4a0641f47e58c9ad1cd0d75bde1a08f1f6add0b623f26de75743f",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 304176,
+      "sha256": "62a7ea1d98d25599ca5ec5e58624db653f1bdb97ebc0760ad7ccad3639d073a5",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 78305,
+      "sha256": "5eb3c316629c0fad9d1015fd175b2575a3c7c9b69ecba321b843cffa398546e6",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 1248152,
+      "sha256": "90dfecef187ce051558a668e55c54757f5f42253911c51f57d6c708736e4edbf",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 210048,
+      "sha256": "57cc22ea12d1bfe74efdeed382b4e89141fffa3e5dca23808c6bbfbcbae428fc",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 88534,
+      "sha256": "31596ad899d9f61211c57f82e160bbc29948c7237ad1fd29f3150cbda48c7017",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 790128,
+      "sha256": "542feec4e7a8b8a261f0f10e761511d92a515d660742b8aa6708749b35293017",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 103200,
+      "sha256": "ecbf08d6b840210209dda129d11cf6e30a149d73e1d1c3d0d875754ab857f969",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 86082,
+      "sha256": "869b0dfcdce32fccb93f0bdc9cbc01a58762a0be5425175c14cc8b86c271f4e5",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 1282192,
+      "sha256": "ce5a39de7fd5a5aefbd0ac4dc5f69a04040f584cae589b5569c9b013135ade9e",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 246832,
+      "sha256": "6f021a5296085a5f845228db03917ea7901949f6e1598449c0dfc5bafcd9e1af",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 65392,
+      "sha256": "ada9cbe9ea7361759beb168fd5c853f4d00c8fa263d13bb64d7b7644e1a7aea6",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 1143432,
+      "sha256": "13a58aaa387faa9f3c0a8b659fbe71b6f8f8ac9d70dceb2c2e08c9110e9a8856",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 570064,
+      "sha256": "a57d647c5775c5d96b6fe7f6d084580a2002f4291d935913b687b62073dc8458",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 385072,
+      "sha256": "417dee1d12c7f97af2d33c27e421c9874309aee14b8a09296fb9f7ab000dd374",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 545312,
+      "sha256": "fe76593477b1cf0cbfa9e1f1ba0e7380acccbf8dd4d5e96f2649a4389804fd26",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 478656,
+      "sha256": "5227039fb758e70842d5a4075ea58df13bbe790c48d965457b2fe3a1156a0a6f",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 56432,
+      "sha256": "4f5e4f4a9147131124064be757b86807fe99e52e34b89bd69d302dfc15c0daba",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 192141,
+      "sha256": "d6c7f6581229a346e699448a4fdf206cc64a0a19ceb890d55f8efd355d528533",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 202680,
+      "sha256": "2cc300cd8a5ed6b44716b64ea1bb86880980f4402126ca38ef33a3fae3521f11",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 36464,
+      "sha256": "161e51fe6f6efac16a7c751e8dd6c09a1facdf65b650f513e3b3caa5a90c4836",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 399303,
+      "sha256": "8b9ff703a0b6937e204e75b730a4d2cd95b9d1eb004998ed9379adb8dd128ee5",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 269392,
+      "sha256": "75853ad29b06f49e66652d42421861520345ca07cdbfaf8887c5b3b6aa39c54c",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 35440,
+      "sha256": "98eccb38a3e62b6a716bb5464af1e4e506602fa5d4eadedafdad489d0cbc41db",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 86680,
+      "sha256": "65d6dc0ab7f21c40d7e27e97b2d9baad9789f699fe56eb75fce55b37c668356b",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 191048,
+      "sha256": "ff7bcd04d61d666b7321243217049229c91691a407133d7e449e116bbb8ef1de",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 48240,
+      "sha256": "4cb5890c44f28dd1c1a2e494ac8b6882a8ed984d439f89b40ff477e5b91db748",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 355737,
+      "sha256": "ce00056f7fd727839c14ec90247f3b569ba3813cde72a9f253163d1d822ce386",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+      "bytes": 339600,
+      "sha256": "a20756bd327383224af4f131f914db8486a398041bb4fc40c625003e1159aff9",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Ailk_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 46592,
+      "sha256": "1c7ad26c7679449aceabc3b89abbf38e88d3dd63e0a4b6067875465f2a9c8cc0",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 46584,
+      "sha256": "8337d6233e87157c87c0b0c6985b88caf177c617dcc4b354b82cee0169343fff",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 13801,
+      "sha256": "801c6049f8a95191bf555bbfd8a6e6d4c84a1056868aa0eb2a52bb97573a6ec8",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 46072,
+      "sha256": "9676ba761258d22abbd881d1a28403e5dbbf6d9f3039348a26d1acf3446b5019",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 16241,
+      "sha256": "8a7555a42b314b809e508a1d695549f1ed568a2014440d67780c70c6bdfbbefa",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_AlikC_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 46088,
+      "sha256": "7813ae54c298096d31f5b9c73dae133babd032101eaa629c54b7da32a9f47f42",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_AlikC_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 46080,
+      "sha256": "91167babf342b77463641804a0b99bb5aa0da68c6ff1225fd2f3d54b4172ab03",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_AlikC_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45568,
+      "sha256": "b03d12532233497e08867dfd726565037f2ecfbd7e85c32bf355f4ad24289cb3",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Alik_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 46080,
+      "sha256": "b24c719e0f6587f2a11c0f094a4422c0873a14f37f3e839b08e9496c26583acb",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 46072,
+      "sha256": "fba471a78d1a90f8cbf294605d39c13ee8b295de02cd95f61516e125485b9140",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+      "bytes": 16150,
+      "sha256": "69c4b81d0af6f59ce2905cdebb2d2e6308f36a30b53185bd3cc750f85334af9d",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+      "bytes": 45560,
+      "sha256": "8548ae22e71b3d62a2c20e36b30d8dfe309471b97600a5248e4833e470420dc7",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "4": 1
+      }
+    },
+    {
+      "path": "runtime/_rocm_sdk_libraries/lib/rocblas/library/gfx900/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+      "bytes": 13765,
+      "sha256": "7d1b4d08eb98ec8f93f38e66af8568422a947f7deb4f93cb1c993c988163ea0c",
+      "objects": 1,
+      "architectures": {
+        "gfx900": 1
+      },
+      "abis": {
+        "2": 1
+      }
+    }
+  ],
+  "architectures": {
+    "amdgpu-mach-0x33": 1,
+    "amdgpu-mach-0x34": 1,
+    "amdgpu-mach-0x35": 1,
+    "amdgpu-mach-0x36": 1,
+    "amdgpu-mach-0x37": 1,
+    "amdgpu-mach-0x38": 1,
+    "amdgpu-mach-0x39": 1,
+    "amdgpu-mach-0x3e": 1,
+    "amdgpu-mach-0x3d": 1,
+    "amdgpu-mach-0x45": 1,
+    "amdgpu-mach-0x41": 1,
+    "amdgpu-mach-0x46": 1,
+    "amdgpu-mach-0x47": 1,
+    "amdgpu-mach-0x44": 1,
+    "amdgpu-mach-0x43": 1,
+    "amdgpu-mach-0x4a": 1,
+    "amdgpu-mach-0x55": 1,
+    "amdgpu-mach-0x58": 1,
+    "amdgpu-mach-0x48": 1,
+    "amdgpu-mach-0x4e": 1,
+    "amdgpu-mach-0x49": 1,
+    "gfx900": 856,
+    "gfx906": 1,
+    "gfx908": 1,
+    "gfx90a": 1,
+    "amdgpu-mach-0x32": 1,
+    "amdgpu-mach-0x4c": 1,
+    "amdgpu-mach-0x4f": 1
+  },
+  "abis": {
+    "4": 855,
+    "2": 28
+  },
+  "gfx900_abis": {
+    "4": 828,
+    "2": 28
+  },
+  "blas_kpack_images": 655,
+  "blas_all_native_gfx900_abi4": true,
+  "all_native_gfx900": false,
+  "gpu_execution": "NOT_RUN",
+  "limitations": [
+    "Full SDK contains multiarch and legacy code objects; not every runtime image targets gfx900.",
+    "Host ELF inline runtime offload sections are outside this explicit-file pass.",
+    "Static headers do not establish dispatcher coverage, ABI execution compatibility or numerical correctness."
+  ],
+  "explicit_image_count": 883,
+  "full_inventory_path": "/srv/host/apps/rea/vegarevive-phase10/hip/runtime-objects.json",
+  "full_inventory_sha256": "8fb44be1c6beefa4f7c49ccf581eb3332c3375804c5838adaf535fced421bfe5"
+}
