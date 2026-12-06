@@ -27,6 +27,9 @@ def main():
     historical=Path(__file__).with_name("historical-lock.json")
     if historical.is_file():
         known.extend(r["id"] for r in json.loads(historical.read_text())["packages"])
+    research=Path(__file__).with_name("research-manifest.json")
+    if research.is_file():
+        known.extend(r["id"] for r in json.loads(research.read_text())["packages"])
     fetch.add_argument("candidate", choices=known)
     fetch.add_argument("directory", type=Path)
     args = parser.parse_args()

@@ -157,10 +157,15 @@ def known(identity,target):
     from pathlib import Path
     root=Path(__file__).resolve().parents[2]
     lock=json.loads((root/'drivers/windows/historical-lock.json').read_text())
+    research=root/'drivers/windows/research-manifest.json'
+    if research.is_file():lock['packages']+=json.loads(research.read_text())['packages']
     candidates=[]
     for row in lock['packages']:
-        path=root/'benchmarks/phase6'/f"{row['id']}.json"
+        path=root/row['report'] if 'report' in row else root/'benchmarks/phase6'/f"{row['id']}.json"
         if path.is_file():
+            if 'report_sha256' in row:
+                from hashlib import sha256
+                if sha256(path.read_bytes()).hexdigest()!=row['report_sha256']:raise ValueError('research report digest differs from acquisition lock')
             report=json.loads(path.read_text())
             if report['source_sha256']!=row['package_sha256']:raise ValueError('historical source digest differs from acquisition lock')
             candidates.append({'id':row['id'],'publisher_os':row['publisher_os'],'report':report})

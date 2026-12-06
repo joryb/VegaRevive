@@ -31,6 +31,7 @@ VERIFICATION_INPUTS = {
     ".github/workflows/phase3.yml", ".github/workflows/phase4-clean.yml",
     ".github/workflows/phase4-sdk.yml", ".github/workflows/phase5.yml",
     ".github/workflows/phase6.yml",
+    ".github/workflows/phase9-windows-catalog.yml",
 }
 TOP = {"README.md", "diagnose.sh", "install.sh", "uninstall.sh", "CHANGELOG.md", "PROGRESS.md"}
 LLAMA_EXECUTABLES = {"llama-server", "llama-cli", "llama-bench", "llama-quantize", "vr-vulkan-devices"}

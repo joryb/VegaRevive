@@ -13,6 +13,9 @@ def fetch(name, directory):
     historical=Path(__file__).with_name("historical-lock.json")
     if historical.is_file():
         records+=json.loads(historical.read_text())["packages"]
+    research=Path(__file__).with_name("research-manifest.json")
+    if research.is_file():
+        records+=json.loads(research.read_text())["packages"]
     item=next((r for r in records if r["id"]==name),None)
     if item is None:
         raise ValueError("unknown pinned candidate")

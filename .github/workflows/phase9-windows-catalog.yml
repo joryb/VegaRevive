@@ -1,0 +1,49 @@
+name: Phase9 original MI25 REV00 catalog verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [phase-9]
+  pull_request:
+    branches: [phase-9]
+permissions:
+  contents: read
+jobs:
+  original-package-catalog:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Acquire pinned original AMD package without executing it
+        shell: pwsh
+        run: |
+          python -m drivers.windows fetch enterprise-19q1-1 "$env:RUNNER_TEMP/driver-cache"
+          if ($LASTEXITCODE -ne 0) { throw 'Original AMD acquisition or package digest failed.' }
+          $directory = "$env:RUNNER_TEMP/enterprise-19q1-1-models"
+          & 'C:/Program Files/7-Zip/7z.exe' x -y "-o$directory" "$env:RUNNER_TEMP/driver-cache/enterprise-19q1-1.exe" '-ir!*.inf' '-ir!*.cat'
+          if ($LASTEXITCODE -ne 0) { throw 'Metadata-only extraction failed.' }
+          $expected = Get-Content drivers/windows/research/enterprise-19q1-1.json -Raw | ConvertFrom-Json
+          foreach ($row in @($expected.infs) + @($expected.catalogs)) {
+            if ((Get-FileHash -LiteralPath (Join-Path $directory $row.path) -Algorithm SHA256).Hash -ne $row.sha256) { throw "Original metadata digest mismatch: $($row.path)" }
+          }
+      - name: Verify both original INF memberships and catalogs under current kernel policy
+        shell: pwsh
+        run: |
+          $directory = "$env:RUNNER_TEMP/enterprise-19q1-1-models/Packages/Drivers/Display/WT6A_INF"
+          $signTool = Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/signtool.exe' | Sort-Object FullName | Select-Object -Last 1
+          if (-not $signTool) { throw 'Windows SDK SignTool unavailable.' }
+          $failed = $false
+          foreach ($stem in @('C0339267','U0339267')) {
+            $output = "$env:RUNNER_TEMP/phase9-$stem-catalog.json"
+            & windows/catalog-verify.ps1 -InfPath "$directory/$stem.inf" -CatalogPath "$directory/$stem.cat" -SignTool $signTool.FullName -OutputPath $output
+            $result = Get-Content $output -Raw | ConvertFrom-Json
+            if ($result.inf_catalog_membership.status -ne 'PASS' -or $result.catalog_kernel_policy.status -ne 'PASS') { $failed = $true }
+          }
+          if ($failed) { throw 'One or more original catalogs failed current kernel policy or INF membership verification. Driver installation and physical GPU execution remain NOT_RUN.' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase9-original-mi25-rev00-catalog-evidence
+          path: ${{ runner.temp }}/phase9-*-catalog.json
+          if-no-files-found: warn

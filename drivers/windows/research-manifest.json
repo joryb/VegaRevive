@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "ADDITIONAL_PHASE9_ORIGINAL_PACKAGE_RESEARCH",
+  "packages": [
+    {
+      "id": "enterprise-19q1-1",
+      "download_url": "https://drivers.amd.com/drivers/firepro/win10-64bit-radeon-pro-software-enterprise-19.q1.1-feb19.exe",
+      "package_sha256": "da219f318ef46373abe98adbc0f23b6d76441d51dd62e3d4dc802493f48d6bd9",
+      "bytes": 341988840,
+      "publisher_os": "Windows10 x64; exact applicability inspected separately",
+      "windows11_validation": "NOT_RUN",
+      "redistribution": "NOT_APPROVED",
+      "hash_provenance": "Full original AMD HTTPS acquisition; independent publisher digest not available",
+      "report": "drivers/windows/research/enterprise-19q1-1.json",
+      "report_sha256": "ede3ee78edcd2aa5fe1bd83b74d0c224e77642ffebd78d1b71218d51f4b66751",
+      "signature_status": "NOT_RUN",
+      "driver_initialization": "NOT_RUN"
+    }
+  ]
+}

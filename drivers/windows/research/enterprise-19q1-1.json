@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "scope": "STATIC_VERIFIED_INF_SELECTION_ONLY",
+  "source_sha256": "da219f318ef46373abe98adbc0f23b6d76441d51dd62e3d4dc802493f48d6bd9",
+  "native_6860_revisions_matched": [
+    "00"
+  ],
+  "matches": {
+    "PCI\\VEN_1002&DEV_6860&REV_00": [
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/C0339267.inf",
+        "section": "ati.mfg.ntamd64.10.0.1",
+        "line": 232,
+        "description": "Radeon Instinct MI25",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6860&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6860&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      },
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/C0339267.inf",
+        "section": "ati.mfg.ntamd64.10.0.1..14310",
+        "line": 5667,
+        "description": "Radeon Instinct MI25",
+        "install_section": "ati2mtag_R7500DS",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6860&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6860&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      },
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/U0339267.inf",
+        "section": "ati.mfg.ntamd64.10.0...16299",
+        "line": 202,
+        "description": "Radeon Instinct MI25",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6860&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6860&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      }
+    ],
+    "PCI\\VEN_1002&DEV_6861&REV_00": [
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/C0339267.inf",
+        "section": "ati.mfg.ntamd64.10.0.1",
+        "line": 233,
+        "description": "Radeon (TM) Pro WX 9100",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      },
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/C0339267.inf",
+        "section": "ati.mfg.ntamd64.10.0.1..14310",
+        "line": 5668,
+        "description": "Radeon (TM) Pro WX 9100",
+        "install_section": "ati2mtag_R7500DS",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      },
+      {
+        "inf": "Packages/Drivers/Display/WT6A_INF/U0339267.inf",
+        "section": "ati.mfg.ntamd64.10.0...16299",
+        "line": 203,
+        "description": "Radeon (TM) Pro WX 9100",
+        "install_section": "ati2mtag_R7500",
+        "hardware_ids": [
+          "PCI\\VEN_1002&DEV_6861&REV_00"
+        ],
+        "matched_id": "PCI\\VEN_1002&DEV_6861&REV_00",
+        "specificity": 2,
+        "status": "INF_COMPONENT_MATCH",
+        "driver_initialization": "NOT_RUN",
+        "pnp_rank": "NOT_RUN; compare against actual Windows HardwareIds and CompatibleIds"
+      }
+    ]
+  },
+  "infs": [
+    {
+      "path": "Packages/Drivers/Audio/HDMI/WT64A/AtihdWT6.inf",
+      "sha256": "866b14d745a757c4043dd9f02a83317832d72ee0df31b6f67d814b8145cf3b6c",
+      "version": {
+        "signature": "$Windows NT$",
+        "class": "MEDIA",
+        "classguid": "{4d36e96c-e325-11ce-bfc1-08002be10318}",
+        "provider": "Advanced Micro Devices",
+        "catalogfile": "AtihdWT6.cat",
+        "driverver": "03/30/2018,10.0.1.07"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices",
+          "base": "AMD",
+          "decorations": [
+            "NTamd64.10.0",
+            "NTamd64.6.3",
+            "NTamd64.6.0",
+            "NTamd64.6.1",
+            "NTamd64.6.2"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "AtihdWT6.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/C0339267.inf",
+      "sha256": "c64975e2b4e4ca9e8a589c8bcdabe18dd40e62a6763871b47b2ff3d543993f8a",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{4D36E968-E325-11CE-BFC1-08002BE10318}",
+        "class": "Display",
+        "driverver": "01/23/2019, 25.20.15016.9",
+        "catalogfile": "C0339267.CAT"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "ATI.Mfg",
+          "decorations": [
+            "NTamd64.10.0.1..14310",
+            "NTamd64.10.0.1",
+            "NTamd64.6.0.1",
+            "NTamd64.6.1.1",
+            "NTamd64.6.2.1",
+            "NTamd64.6.3.1"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "C0339267.CAT"
+      },
+      "native_id_or_product_labels": [
+        {
+          "section": "ati.mfg.ntamd64.10.0.1",
+          "line": 232,
+          "key": "\"%AMD6860.1%\"",
+          "value": "ati2mtag_R7500, PCI\\VEN_1002&DEV_6860&REV_00"
+        },
+        {
+          "section": "strings",
+          "line": 5505,
+          "key": "AMD6860.1",
+          "value": "\"Radeon Instinct MI25\""
+        },
+        {
+          "section": "ati.mfg.ntamd64.10.0.1..14310",
+          "line": 5667,
+          "key": "\"%AMD6860.1%\"",
+          "value": "ati2mtag_R7500DS, PCI\\VEN_1002&DEV_6860&REV_00"
+        }
+      ],
+      "active_model_count": 792
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/U0339267.inf",
+      "sha256": "27a7913fd12eb9ac94ee2a5f9bcb2eaf944ae4f32f51649381a18c57ff102542",
+      "version": {
+        "signature": "$Windows NT$",
+        "provider": "Advanced Micro Devices, Inc.",
+        "classguid": "{4D36E968-E325-11CE-BFC1-08002BE10318}",
+        "class": "Display",
+        "driverver": "01/23/2019, 25.20.15016.9",
+        "catalogfile": "U0339267.CAT"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "ATI.Mfg",
+          "decorations": [
+            "NTamd64.10.0...16299",
+            "NTamd64.10.0",
+            "NTamd64.6.0",
+            "NTamd64.6.1",
+            "NTamd64.6.2",
+            "NTamd64.6.3"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "U0339267.CAT"
+      },
+      "native_id_or_product_labels": [
+        {
+          "section": "ati.mfg.ntamd64.10.0...16299",
+          "line": 202,
+          "key": "\"%AMD6860.1%\"",
+          "value": "ati2mtag_R7500, PCI\\VEN_1002&DEV_6860&REV_00"
+        },
+        {
+          "section": "strings",
+          "line": 4477,
+          "key": "AMD6860.1",
+          "value": "\"Radeon Instinct MI25\""
+        }
+      ],
+      "active_model_count": 396
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdafd/amdafd.inf",
+      "sha256": "c3795d5a140ec7770f15532206bbb8864fb06d08fd042a66f4e26b91181b7203",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "System",
+        "classguid": "{4D36E97D-E325-11CE-BFC1-08002BE10318}",
+        "provider": "AMD",
+        "driverver": "01/08/2019, 18.41.0.0000",
+        "catalogfile": "amdafd.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "AMD",
+          "base": "AMD_KMAFD",
+          "decorations": [
+            "NTAMD64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdafd.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    },
+    {
+      "path": "Packages/Drivers/SSG/WT64A/amdssg64.inf",
+      "sha256": "a5d9986c46b564db4a2a75823f0edb9bfc04bd703ae056ed57eef88931fa4d01",
+      "version": {
+        "signature": "$WINDOWS NT$",
+        "class": "SSG",
+        "classguid": "{76169EBC-3383-48BF-84BD-834F280534F2}",
+        "provider": "Advanced Micro Devices, Inc.",
+        "driverver": "05/04/2016,1.00.2016.05106",
+        "catalogfile": "amdssg64.cat"
+      },
+      "manufacturers": [
+        {
+          "name": "Advanced Micro Devices, Inc.",
+          "base": "Standard",
+          "decorations": [
+            "NTamd64"
+          ]
+        }
+      ],
+      "catalogs": {
+        "catalogfile": "amdssg64.cat"
+      },
+      "native_id_or_product_labels": [],
+      "active_model_count": 0
+    }
+  ],
+  "catalogs": [
+    {
+      "path": "Packages/Drivers/Audio/HDMI/WT64A/atihdwt6.cat",
+      "sha256": "1a45f5cf9d9fbcf3d4da10d3a2c65a0dba378f58aa10d574eb3a41d8456d409e",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/amdafd/amdafd.cat",
+      "sha256": "571b8ee29664857b089147dab028a042b45cd63f8c250ec7ce9004ba6815fbfc",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/c0339267.cat",
+      "sha256": "2a2164e70f16f29de0d90aefb27ca0523aa5bab83dd1100462a60a5e892749f8",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/Display/WT6A_INF/u0339267.cat",
+      "sha256": "0de1d4e3e56a68e2105c93ec667e5d1b1f6e8652d1d45ffb7469ebc6c80f5180",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    },
+    {
+      "path": "Packages/Drivers/SSG/WT64A/amdssg64.cat",
+      "sha256": "5a53d22b8a044c2301b3d9750e3fad6c12d97d82cdd2e0b739055ca70e121825",
+      "trust": "NOT_RUN",
+      "membership": "NOT_RUN"
+    }
+  ],
+  "signature_trust": "NOT_RUN",
+  "catalog_binding": "NOT_RUN",
+  "driver_initialization": "NOT_RUN"
+}

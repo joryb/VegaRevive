@@ -1,6 +1,6 @@
 # Phase 9 Windows driver qualification
 
-The original AMD PRO Server 17.Q4 package remains a **static native-ID candidate** for a device that actually reports `PCI\VEN_1002&DEV_6860&REV_01`. Windows driver initialization, WDDM, display output and physical GPU numerical execution remain **NOT_RUN**. No new signed native-ID candidate was established by the bounded Phase 9 searches.
+The original AMD PRO Server 17.Q4 package remains a **static native-ID candidate** for a device that actually reports `PCI\VEN_1002&DEV_6860&REV_01`. Phase9 additionally acquired original AMD Enterprise19.Q1.1, which contains native **REV00** matching rows. Its catalog/signature verification is pending a separate Windows CI job; it must not yet be called a signed-qualified candidate. Windows driver initialization, WDDM, display output and physical GPU numerical execution remain **NOT_RUN** for both packages.
 
 ## Implemented tools
 
@@ -42,7 +42,22 @@ For the retained original PRO Server17.Q4 INF, the selected section for the test
 | Fresh target signature verification | NOT_RUN |
 | Physical revision, initialization and compute | NOT_RUN |
 
-`drivers/windows/qualification-candidates.json` reproducibly ranks seven retained original-package inventories using an explicitly synthetic REV01 identity and Windows11 target. Only17.Q4 matches in that scenario. Synthetic REV00 and REV06 scenarios have no retained match. These fixtures do not identify either physical card. `benchmarks/phase6/windows-catalog.json` binds the original INF and catalog digests; imported JSON evidence grants no install, firmware or hardware authority.
+`drivers/windows/qualification-candidates.json` reproducibly ranks eight original-package inventories using an explicitly synthetic REV01 identity and Windows11 target. Only17.Q4 matches in that scenario. Synthetic REV00 now matches Enterprise19.Q1.1; REV06 still has no retained match. `qualification-rev00.json` records the separate REV00 scenario. These fixtures do not identify either physical card. `benchmarks/phase6/windows-catalog.json` binds only the original17.Q4 INF and catalog digests; imported JSON evidence grants no install, firmware or hardware authority.
+
+### New original Enterprise19.Q1.1 metadata candidate
+
+The full original [AMD Enterprise19.Q1.1 archive](https://drivers.amd.com/drivers/firepro/win10-64bit-radeon-pro-software-enterprise-19.q1.1-feb19.exe) was acquired into an external cache:341,988,840 bytes, SHA-256 `da219f318ef46373abe98adbc0f23b6d76441d51dd62e3d4dc802493f48d6bd9`. This is an observed acquisition digest, not an independently published AMD digest. `drivers/windows/research-manifest.json` pins this acquisition and the digest of the models-only report, leaving historical Phase6 evidence unchanged. No package code was executed. Redistribution is not approved.
+
+Both display INFs report `DriverVer=01/23/2019,25.20.15016.9` and describe the matching device as Radeon Instinct MI25. For synthetic Windows11 NT10.0.22631, ProductType1:
+
+| Original INF | Selected Models section | Exact matching ID | Install section |
+|---|---|---|---|
+| `C0339267.inf` | `ati.mfg.ntamd64.10.0.1..14310` | `PCI\VEN_1002&DEV_6860&REV_00` | `ati2mtag_R7500DS` |
+| `U0339267.inf` | `ati.mfg.ntamd64.10.0...16299` | `PCI\VEN_1002&DEV_6860&REV_00` | `ati2mtag_R7500` |
+
+C's ProductType1 restriction excludes it from a ProductType3 server scenario; U's generic section remains a metadata match. This does not establish publisher support or successful installation on any server or Windows11 version. Actual PnP rank, selected package, service initialization and GPU execution remain unknown. No nativeREV01 row is recorded in this package.
+
+`drivers/windows/research/enterprise-19q1-1.json` preserves exact INF/catalog hashes and original matching rows. `.github/workflows/phase9-windows-catalog.yml` separately reacquires the pinned original archive, validates every retained INF/catalog digest and invokes the existing read-only SignTool verifier for **both** C0339267 and U0339267 catalogs. It uploads only JSON evidence, not proprietary package contents. A signature failure fails that job; hardware execution remains NOT_RUN regardless of signature outcome. Prior17.Q4 catalog evidence must never be applied to these different files.
 
 ## Additional bounded research
 
@@ -55,7 +70,7 @@ For the retained original PRO Server17.Q4 INF, the selected section for the test
 - Official Catalog queries for the exact6860 ID, Radeon Instinct MI25 and Radeon Pro V320 returned the no-results literal. A version31.0.21916.2 lead returned eight official detail records; their listed IDs concern APUs15D8/15E7/1636/164C, with none6860. Product labels and matching version strings cannot replace exact hardware matching. No corresponding CAB/INF/catalog was acquired or signature-verified in this phase. Catalog's “Driver Model” field lists products; it is not a WDDM version.
 - The retained Azure MR5 package matches686C in its NVv4 guest context. [Microsoft's driver instructions](https://learn.microsoft.com/en-us/azure/virtual-machines/windows/n-series-amd-driver-setup) do not demonstrate initialization of a physical native6860 MI25.
 
-This is not an exhaustive historical OEM or Windows Update package inventory. The newest technically viable native-ID signed driver remains unresolved. INF eligibility, security-policy admission, driver initialization, display support and each compute API require separate evidence. No Phase9 evidence currently justifies a PCI-ID firmware change or a complete WX9100 cross-flash as a Windows prerequisite.
+This is not an exhaustive historical OEM or Windows Update package inventory. Enterprise19.Q1.1 is a newer nativeREV00 metadata candidate with signature verification pending; the newest physically viable native-ID signed driver remains unresolved. INF eligibility, security-policy admission, driver initialization, display support and each compute API require separate evidence. No Phase9 evidence currently justifies a PCI-ID firmware change or a complete WX9100 cross-flash as a Windows prerequisite.
 
 ## Attended Windows 10/11 runbook
 
@@ -72,9 +87,10 @@ This is not an exhaustive historical OEM or Windows Update package inventory. Th
 
    ```sh
    python3 -m drivers.windows fetch pro-server-17q4 /external/driver-cache
+   python3 -m drivers.windows fetch enterprise-19q1-1 /external/driver-cache
    ```
 
-   Extract the original package using the trusted extractor and preserve the original INF/catalog paths. Current storage-constrained research did not repeat this download. Verify the original catalog and INF membership on the actual intended Windows security policy:
+   Choose the package corresponding to the actual captured revision and selected OS section. Extract using the trusted extractor and preserve original INF/catalog paths. Verify the relevant original catalog and INF membership on the actual intended Windows security policy; this17.Q4 example must use C0339267/U0339267 paths when qualifying Enterprise19.Q1.1:
 
    ```powershell
    .\windows\catalog-verify.ps1 -InfPath 'D:\original\Packages\Drivers\Display\WT6A_INF\C0319369.inf' -CatalogPath 'D:\original\Packages\Drivers\Display\WT6A_INF\c0319369.cat' -SignTool 'C:\trusted-sdk\signtool.exe' -OutputPath 'D:\evidence\fresh-catalog.json'

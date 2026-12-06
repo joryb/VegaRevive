@@ -535,12 +535,22 @@
     }
   ],
   "conclusions": [
-    "No additional signed native6860 candidate was established by these bounded searches.",
+    "The initial bounded Catalog/OEM metadata search did not establish an additional signed candidate. Subsequent original AMD Enterprise19.Q1.1 acquisition establishes nativeREV00 INF metadata; fresh signature verification is pending.",
     "The retained original PRO Server17.Q4 package remains a metadata candidate for exact captured REV01, subject to selected TargetOSVersion Models section and original catalog evidence.",
     "Eight official Catalog records for31.0.21916.2 list APU hardware IDs, none6860; a version number or product label alone does not establish matching.",
     "Search no-results is an observation of this index query, not proof that no AMD/OEM signed driver exists."
   ],
   "installation_authority": false,
+  "new_original_package_evidence": {
+    "acquisition_lock": "drivers/windows/research-manifest.json",
+    "catalog_verification": "NOT_RUN; separate Phase9 Windows CI job prepared",
+    "id": "enterprise-19q1-1",
+    "native_6860_revisions_matched": [
+      "00"
+    ],
+    "physical_driver_initialization": "NOT_RUN",
+    "report": "drivers/windows/research/enterprise-19q1-1.json"
+  },
   "observed_dates": [
     "2026-12-05",
     "2026-12-06"
@@ -593,7 +603,7 @@
   ],
   "remaining_gaps": [
     "No exhaustive historical OEM or Catalog CAB inventory; two PRO23Q3 packages remain unacquired.",
-    "No new CAB/executable/catalog downloads or signature checks were performed in Phase9 metadata research.",
+    "Initial metadata searches acquired no new packages. A subsequent original AMD19.Q1.1 archive was acquired and statically inspected; signature verification remains pending.",
     "Original package signatures must be checked afresh on each intended Windows OS/security policy.",
     "Physical board PCI revision, subsystem, PnP status, SetupAPI result, SMU/WDDM/API initialization and GPU correctness remain unknown.",
     "Current AMD MI25 download page does not establish a newer Windows package; Lenovo lead is Linux-only.",
@@ -601,7 +611,8 @@
   ],
   "retained_package_inventory": [
     "drivers/windows/historical-lock.json",
-    "drivers/windows/candidates.json"
+    "drivers/windows/candidates.json",
+    "drivers/windows/research-manifest.json"
   ],
   "retained_prior_signature_evidence": "benchmarks/phase6/windows-catalog.json",
   "schema": 1,

@@ -136,5 +136,21 @@ class DriverEligibility(unittest.TestCase):
         document['devices'].append(deepcopy(document['devices'][0]))
         with self.assertRaises(ValueError):captured(document,INSTANCE)
 
+    def test_original_19q1_native_rev00_is_separate_unverified_candidate(self):
+        target=deepcopy(TARGET)
+        result=known({'hardware_ids':[ID.replace('REV_01','REV_00')],'compatible_ids':[]},target)
+        rows=[r for r in result['candidates'] if r['matches']]
+        self.assertEqual([r['id'] for r in rows],['enterprise-19q1-1'])
+        self.assertEqual(rows[0]['package_sha256'],'da219f318ef46373abe98adbc0f23b6d76441d51dd62e3d4dc802493f48d6bd9')
+        self.assertFalse(rows[0]['prior_signature_bound'])
+        selections={(r['inf'].rsplit('/',1)[-1],r['section'],r['install_section']) for r in rows[0]['matches']}
+        self.assertEqual(selections,{('C0339267.inf','ati.mfg.ntamd64.10.0.1..14310','ati2mtag_R7500DS'),
+                                     ('U0339267.inf','ati.mfg.ntamd64.10.0...16299','ati2mtag_R7500')})
+        target['product_type']=3
+        server=known({'hardware_ids':[ID.replace('REV_01','REV_00')],'compatible_ids':[]},target)
+        found=[m for r in server['candidates'] for m in r['matches']]
+        self.assertEqual({r['inf'].rsplit('/',1)[-1] for r in found},{'U0339267.inf'})
+        self.assertEqual(rows[0]['driver_initialization'],'NOT_RUN');self.assertFalse(result['installation_authority'])
+
 
 if __name__=='__main__':unittest.main()
