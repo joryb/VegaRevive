@@ -2,9 +2,9 @@ name: VegaRevive compute verification
 on:
   workflow_dispatch:
   push:
-    branches: [phase-6, phase-7, phase-8]
+    branches: [phase-6, phase-7, phase-8, phase-9]
   pull_request:
-    branches: [phase-6, phase-7, phase-8]
+    branches: [phase-6, phase-7, phase-8, phase-9]
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,12 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          if [ -f scripts/verify-phase8.sh ]; then bash scripts/verify-phase8.sh; elif [ -f scripts/verify-phase7.sh ]; then bash scripts/verify-phase7.sh; else bash scripts/verify-phase6.sh; fi
+          if [ -f scripts/verify-phase9.sh ]; then bash scripts/verify-phase9.sh; elif [ -f scripts/verify-phase8.sh ]; then bash scripts/verify-phase8.sh; elif [ -f scripts/verify-phase7.sh ]; then bash scripts/verify-phase7.sh; else bash scripts/verify-phase6.sh; fi
+      - name: Compile pinned SMU source oracle without GPU access
+        run: |
+          python3 -m firmware.smu_commands fetch-sources "$RUNNER_TEMP/smu-sources"
+          python3 -m firmware.smu_commands generate "$RUNNER_TEMP/smu-sources" | cmp - firmware/analysis/phase9/smu-commands.json
+          python3 -m firmware.smu_commands source-abi "$RUNNER_TEMP/smu-sources" --output "$RUNNER_TEMP/smu-abi"
       - name: Verify relocatable SDK staging
         run: |
           python3 -m sdk.bundle package "$RUNNER_TEMP/vegarevive-sdk.tar.gz"
@@ -26,7 +31,7 @@ jobs:
           python3 -m validation.stock --help
           python3 -m windows.compute.stage_onnx --help
           python3 -m control.engine --help
-          if [ -f scripts/verify-phase8.sh ]; then bash scripts/verify-phase8.sh; elif [ -f scripts/verify-phase7.sh ]; then bash scripts/verify-phase7.sh; else bash scripts/verify-phase6.sh; fi
+          if [ -f scripts/verify-phase9.sh ]; then bash scripts/verify-phase9.sh; elif [ -f scripts/verify-phase8.sh ]; then bash scripts/verify-phase8.sh; elif [ -f scripts/verify-phase7.sh ]; then bash scripts/verify-phase7.sh; else bash scripts/verify-phase6.sh; fi
   windows-compute:
     runs-on: windows-latest
     timeout-minutes: 15
@@ -71,6 +76,14 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "Phase8 portable contracts failed: $pattern" }
             }
           }
+      - name: Verify Phase9 portable hardware research and Windows diagnostics
+        shell: pwsh
+        run: |
+          foreach ($pattern in @('test_phase9_smu.py','test_phase9_windows.py','test_phase9_controls.py','test_phase9_features.py','test_phase9_resources.py')) {
+            python -m unittest discover -s tests -p $pattern -v
+            if ($LASTEXITCODE -ne 0) { throw "Phase9 portable contracts failed: $pattern" }
+          }
+          & tests/windows-phase9-smoke.ps1
       - name: Verify isolated ONNX CPU reference
         shell: pwsh
         run: |

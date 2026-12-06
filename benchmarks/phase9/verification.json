@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "log": "/srv/host/apps/rea/vegarevive-phase9/baseline.log",
+    "sha256": "c13903006771f1077c341362092bf9fa3c83458ca55e891106e4a645fa84f231",
+    "test_runs": [
+      221,
+      18,
+      48,
+      31,
+      23
+    ],
+    "skipped_counts": [
+      12,
+      4,
+      2,
+      5
+    ],
+    "status": "PASS"
+  },
+  "phase9_chain": {
+    "log": "/srv/host/apps/rea/vegarevive-phase9/verification.log",
+    "sha256": "b608645fabe9574ba920f911bfe3196219a6ace1c1705d2ae5ce907b2c15f014",
+    "test_runs": [
+      270,
+      18,
+      48,
+      31,
+      23,
+      49
+    ],
+    "skipped_counts": [
+      12,
+      4,
+      2,
+      5
+    ],
+    "status": "PASS"
+  },
+  "full_source": {
+    "log": "/srv/host/apps/rea/vegarevive-phase9/full-tests-upp.log",
+    "sha256": "85b5d3d805f17d3169c0ebdacfe3f707025b1c67319118e35791b679f92b4e4f",
+    "test_runs": [
+      270
+    ],
+    "skipped_counts": [
+      12
+    ],
+    "status": "PASS"
+  },
+  "torch_cpu": {
+    "log": "/srv/host/apps/rea/vegarevive-phase9/torch-cpu-tests.log",
+    "sha256": "b94ee21bcecb3fc41103dee3132422801642695388ff7f7ff11c6decc7488bf0",
+    "test_runs": [
+      18
+    ],
+    "skipped_counts": [],
+    "status": "PASS"
+  },
+  "new_phase9": {
+    "log": "/srv/host/apps/rea/vegarevive-phase9/all-new-tests.log",
+    "sha256": "a5c15a6f87bd36d4b25863e510b4deca714875ee3a3594fc02b5e58115f1b3a9",
+    "test_runs": [
+      49
+    ],
+    "skipped_counts": [],
+    "status": "PASS"
+  },
+  "scope": "OFFLINE_SOURCE_SYNTHETIC_AND_EXPLICIT_CPU",
+  "hardware_execution": "NOT_RUN"
+}

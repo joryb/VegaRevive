@@ -16,7 +16,7 @@ from rocm.lab import LabError, gfx900_elf, hash_file
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "SDK-MANIFEST.json"
-VERSION = "0.8.0-dev"
+VERSION = "0.9.0-dev"
 MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
@@ -75,6 +75,12 @@ def stage_plan():
                                    "production_activation": "BLOCKED", "models_included": False}},
             "acquisition": {"torch": "python3 -m rocm.torch_lab fetch CACHE",
                             "native_op_build": "kernels/build-gfx900-ops.sh HIP_LAB WORK"},
+            "phase9": {"smu_inventory": "python3 -m firmware.smu_commands inventory",
+                       "display_inspection": "python3 -m validation.display ACTUAL_BDF",
+                       "offline_tuning": "python3 -m control.capabilities inspect DEVICE_SNAPSHOT.json",
+                       "resources": "python3 -m rocm.resources",
+                       "modern_hip_development": "python3 -m rocm.hip_devel --help",
+                       "qualification": "Physical MI25 execution NOT_RUN; no firmware or tuning authority"},
             "host_installation": "user workspace only", "firmware_writes": "disabled"}
 
 

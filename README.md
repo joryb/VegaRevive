@@ -1,16 +1,17 @@
 # VegaRevive
 
 VegaRevive develops a native Vega 10 compute stack and firmware research
-tools for the AMD Instinct MI25. Phase 8 fixes per-device DRM accessibility,
-adds native gfx900 compute primitives, pinned optional ComfyUI environments,
-explicit H3 operator adapters and distributed memory/inference preparation.
-Stock commissioning, thermal supervision and Windows collectors are retained.
-The SDK is `0.8.0-dev`, experimental. Two physical cards are available; their target
+tools for the AMD Instinct MI25. Phase9 adds source-bound SMU command decoding,
+AVFS layouts, ROM-to-driver consumer analysis, display dependency validation,
+Windows driver qualification and identity-bound offline tuning previews.
+Phase8 per-device DRM/KFD admission, compute tooling and Stock commissioning
+remain covered by regression tests.
+The SDK is `0.9.0-dev`, experimental. Two physical cards are available; their target
 workstation is still being assembled. MI25 execution, Windows driver
 initialization and hardware certification remain unqualified.
 
 ```sh
-bash scripts/verify-phase8.sh
+bash scripts/verify-phase9.sh
 python3 -m validation.hardware discover
 python3 -m control list
 python3 -m dashboard
@@ -21,10 +22,27 @@ artifacts report a skip. See the [Phase 3 task ledger](docs/phase3-tasks.json),
 [Phase 2 baseline coverage](docs/phase2-coverage.json),
 [native build instructions](docs/COMPUTE_COMPATIBILITY.md) and
 [attended first-boot runbook](docs/FIRST_BOOT_RUNBOOK.md).
-The [Phase 8 report](docs/PHASE8_REPORT.md), [task ledger](docs/phase8-tasks.json)
-and [independent QA handoff](docs/PHASE8_QA.md) distinguish CPU/source/build
+The [Phase9 report](docs/PHASE9_REPORT.md), [task ledger](docs/phase9-tasks.json)
+and [independent QA handoff](docs/PHASE9_QA.md) distinguish CPU/source/build
 evidence from unexecuted physical GPU qualification. Three MI25s have distributed
 48GB nominal memory; individual allocations must fit on their selected cards.
+
+Phase9 hardware interfaces are offline/read-only. Clock, voltage, power and
+firmware writes remain disabled. Driver encoding bounds are not board-safe
+limits. No firmware foundation or signed Windows package is physically qualified.
+
+```sh
+python3 -m firmware.smu_commands inventory
+python3 -m firmware.features matrix
+python3 -m control.capabilities inspect DEVICE_SNAPSHOT.json
+python3 -m rocm.resources
+```
+
+See [display analysis](docs/PHASE9_DISPLAY.md),
+[Windows candidate qualification](docs/PHASE9_WINDOWS.md),
+[control capabilities](docs/PHASE9_CONTROLS.md) and the
+[isolated modern HIP experiment](docs/PHASE9_COMPUTE.md). Prior Phase8 reports
+and the0.8 SDK receipts remain preserved as historical evidence.
 
 Optional application staging uses the existing isolated TheRock base. It neither
 replaces host drivers nor downloads models:

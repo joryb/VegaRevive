@@ -1,5 +1,19 @@
 # Changelog
 
+## Phase9 — SDK0.9.0-dev (experimental, hardware qualification NOT_RUN)
+
+- Version-bound offline SMU messages, AVFS layouts, CPU source ABI/VID oracle
+  and exact ROM field-to-driver consumer analysis.
+- Display dependency/compatibility planner, table-only candidate previews and
+  independently bound read-only DRM/EDID collection.
+- Exact Windows Models applicability, SetupAPI transaction analysis and
+  read-only PowerShell qualification intake.
+- Per-device clock/voltage/power/fan preview gating, authenticated dashboard
+  previews and four-foundation firmware feature dependency planning.
+- Configurable storage admission and isolated matching TheRock development
+  staging, preserving existing runtime environments and all physical gates.
+- Expanded portable/CI regression verification and dedicated independent QA.
+
 ## Phase 8 — SDK 0.8.0-dev
 
 - Bound every Linux compute device to its own DRM render node, character-device

@@ -217,3 +217,32 @@ The0.8.0-dev archive digest and source binding are in benchmarks/phase8/sdk.json
 The tested headless environment was byte-verified into a local compressed archive
 before its task-created unpacked files were removed to restore disk headroom.
 Only final receipts/documentation follow the packaged code commit.
+
+## Phase9 — hardware and driver engineering
+
+Reconciled local/remote Phase8 at0785822 and reverified the original0.8 SDK
+digest. New branch phase-9 preserves main and all prior evidence. Pushed917bc7d
+(SMU inventory/consumer analysis),8db7d8f(display dependencies),48ad760(offline
+tuning/feature planning),18d09f7(Windows qualification). No physical operation.
+
+Added96 SMU command declarations,32 feature bits,62 literal selected call sites,
+three AVFS transfer formats and26 exact ROM-to-driver fields per reference.
+CPU-compiled source checks cover96IDs,32masks,265VID conversions and3layouts.
+Display analysis separates9WXpaths from6Linux connector candidates; the MI25
+reference has0paths and an8-byte table.40-byte table-only candidates remain
+BLOCKED. Matching logical GPIO definitions do not establish physical routing.
+Windows tooling resolves Models-section precedence, exact device instances and
+SetupAPI transactions; native-ID PRO17.Q4 remains physically unqualified.
+
+Local source suite270tests,12optionalTorch skips; isolated CPU supplement18tests,
+zero skips. New Phase9 suite49tests,zero local skips. Full inherited verification
+and synthetic PowerShell collector smoke passed. Physical GPU execution,
+display output, Windows driver initialization and tuning remain NOT_RUN.
+
+Read-only inspection later confirmed /srv/host on a separate filesystem with
+13GB free; VegaRevive performed no mount/partition changes. Acquired/hash-locked
+the matching611MB TheRock development wheel, streamed its3GB nested archive
+into a new external development tree and preserved the prior runtime base.
+Modern HIP llama configures natively for gfx900 after explicit device-library
+paths; compilation is tracked separately in the Phase9 compute receipt.
+See docs/PHASE9_REPORT.md, docs/phase9-tasks.json and docs/PHASE9_QA.md.

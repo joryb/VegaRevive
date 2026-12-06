@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "baseline_commit": "0785822e3e6fc1c75c5f732aaea0abf8dbbb3581",
+  "overall": "PARTIAL",
+  "physical_gpu_execution": "NOT_RUN",
+  "tasks": [
+    {
+      "id": "VR-P9-01",
+      "description": "Reconcile Phase8 history, source tests, remote and SDK checksum",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Preserve previous source, reference reports and SDK digest"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "STATIC_AND_LOCAL_TESTS",
+      "source_files": [
+        "sdk/bundle.py"
+      ],
+      "test_files": [
+        "scripts/verify-phase8.sh"
+      ],
+      "evidence": [
+        "benchmarks/phase8/sdk.json"
+      ],
+      "implementation_commit": "917bc7d79f202d7dae6ffb41ba5906a8746e0db5",
+      "remaining_blockers": [
+        "No independent hardware certification"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-02",
+      "description": "Version-matched SMU inventory and offline response/index/feature decoder",
+      "dependencies": [
+        "VR-P9-01"
+      ],
+      "acceptance_criteria": [
+        "96 commands,32 feature bits and exact source provenance; no physical transport execution"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "STATIC_SOURCE",
+      "source_files": [
+        "firmware/smu_commands.py",
+        "firmware/csource.py"
+      ],
+      "test_files": [
+        "tests/test_phase9_smu.py"
+      ],
+      "evidence": [
+        "firmware/analysis/phase9/smu-commands.json",
+        "firmware/analysis/phase9/smu-source-lock.json"
+      ],
+      "implementation_commit": "917bc7d79f202d7dae6ffb41ba5906a8746e0db5",
+      "remaining_blockers": [
+        "Header coverage is not actual firmware admission; dynamic callers remain unresolved"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-03",
+      "description": "AVFS layouts and CPU-compiled source ABI/VID cross-check",
+      "dependencies": [
+        "VR-P9-02"
+      ],
+      "acceptance_criteria": [
+        "Exact160/388/128 byte layouts and unknown padding retained;265 source VID conversions agree"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "CPU_COMPILED_SOURCE_ORACLE",
+      "source_files": [
+        "firmware/smu_tables.py"
+      ],
+      "test_files": [
+        "tests/test_phase9_smu.py",
+        "firmware/analysis/phase9/check-avfs-abi.c"
+      ],
+      "evidence": [
+        "benchmarks/phase9/source-abi.json"
+      ],
+      "implementation_commit": "917bc7d79f202d7dae6ffb41ba5906a8746e0db5",
+      "remaining_blockers": [
+        "No captured SMU tables or board-safe voltage range"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-04",
+      "description": "ROM-to-driver clock, voltage and package power consumer crosswalk",
+      "dependencies": [
+        "VR-P9-02"
+      ],
+      "acceptance_criteria": [
+        "26 exact byte-backed source-consumer fields per reference"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "OFFLINE_FIRMWARE_AND_STATIC_SOURCE",
+      "source_files": [
+        "firmware/consumers.py"
+      ],
+      "test_files": [
+        "tests/test_phase9_smu.py"
+      ],
+      "evidence": [
+        "firmware/analysis/phase9/mi25-consumers.json",
+        "firmware/analysis/phase9/wx9100-consumers.json"
+      ],
+      "implementation_commit": "917bc7d79f202d7dae6ffb41ba5906a8746e0db5",
+      "remaining_blockers": [
+        "SMC DPM3.1 actual consumption, SMU boot effects and UMC bit remain UNKNOWN"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-05",
+      "description": "Connector dependency graph, table-only candidate validation and bound DRM collection",
+      "dependencies": [
+        "VR-P9-01"
+      ],
+      "acceptance_criteria": [
+        "Distinguish raw paths from Linux connector candidates; reject stale identities; no ROM generation"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "STATIC_AND_SYNTHETIC",
+      "source_files": [
+        "firmware/display_compat.py",
+        "validation/display.py"
+      ],
+      "test_files": [
+        "tests/test_phase9_display.py"
+      ],
+      "evidence": [
+        "firmware/analysis/phase9/display-comparison.json",
+        "firmware/analysis/phase9/display-candidates.json",
+        "firmware/analysis/phase9/display-verification.json"
+      ],
+      "implementation_commit": "8db7d8fbb59caa7236126c283ebf96aa6450c6e4",
+      "remaining_blockers": [
+        "Physical HPD/AUX routing, link training, image relocation and integrity unresolved"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-06",
+      "description": "Native Windows candidate applicability, SetupAPI and read-only intake",
+      "dependencies": [
+        "VR-P9-01"
+      ],
+      "acceptance_criteria": [
+        "Select applicable Models section before matching captured IDs; installation metadata never certifies compute"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "STATIC_AND_SYNTHETIC",
+      "source_files": [
+        "drivers/windows/qualification.py",
+        "drivers/windows/setupapi.py",
+        "drivers/windows/catalog.py",
+        "windows/qualify-driver.ps1"
+      ],
+      "test_files": [
+        "tests/test_phase9_windows.py",
+        "tests/windows-phase9-smoke.ps1"
+      ],
+      "evidence": [
+        "drivers/windows/qualification-candidates.json",
+        "drivers/windows/phase9-research.json"
+      ],
+      "implementation_commit": "18d09f7b25fc75b449fa8ca787bda1bc7019bf57",
+      "remaining_blockers": [
+        "Physical revision and signed-driver initialization on Windows10/11 unknown; newer packages remain uninspected"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-07",
+      "description": "Identity-bound offline clock/voltage/power/PWM previews and capability APIs",
+      "dependencies": [
+        "VR-P9-02",
+        "VR-P9-04"
+      ],
+      "acceptance_criteria": [
+        "Strict expected-original tuples, units and bounds; deny self-certified write authority"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "SYNTHETIC",
+      "source_files": [
+        "control/capabilities.py",
+        "dashboard/hardware.py"
+      ],
+      "test_files": [
+        "tests/test_phase9_controls.py"
+      ],
+      "evidence": [
+        "control/capability-sources.json"
+      ],
+      "implementation_commit": "48ad76073c1cb68adeafe0c57a1e87ef8343fed8",
+      "remaining_blockers": [
+        "Requested versus applied values and board-safe envelopes require each physical card"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-08",
+      "description": "Four-foundation firmware feature planner",
+      "dependencies": [
+        "VR-P9-02",
+        "VR-P9-05",
+        "VR-P9-06"
+      ],
+      "acceptance_criteria": [
+        "Reuse existing graph/composition with dependency closure, revision and donor checks"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "SYNTHETIC",
+      "source_files": [
+        "firmware/features.py"
+      ],
+      "test_files": [
+        "tests/test_phase9_features.py"
+      ],
+      "evidence": [
+        "docs/PHASE9_FEATURES.md"
+      ],
+      "implementation_commit": "48ad76073c1cb68adeafe0c57a1e87ef8343fed8",
+      "remaining_blockers": [
+        "No hardware-qualified foundation or minimal proven firmware patch set"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-09",
+      "description": "Configurable storage and bounded modern development metadata acquisition",
+      "dependencies": [
+        "VR-P9-01"
+      ],
+      "acceptance_criteria": [
+        "Add requirements sharing a filesystem; pinned staged package preserves runtime base"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "evidence_scope": "STATIC_AND_SYNTHETIC",
+      "source_files": [
+        "rocm/resources.py",
+        "rocm/devel_metadata.py",
+        "rocm/hip_devel.py"
+      ],
+      "test_files": [
+        "tests/test_phase9_resources.py"
+      ],
+      "evidence": [
+        "benchmarks/phase9/devel-metadata.json",
+        "benchmarks/phase9/build-resources.json"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Resource observations expire; development dependency links require retained base"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-10",
+      "description": "Modern native gfx900 HIP llama configuration and compilation",
+      "dependencies": [
+        "VR-P9-09"
+      ],
+      "acceptance_criteria": [
+        "Use matching development metadata and nativegfx900; preserve exact failing logs"
+      ],
+      "implementation_status": "PARTIAL",
+      "status": "NOT_RUN",
+      "evidence_scope": "COMPILE_ONLY",
+      "source_files": [
+        "rocm/hip_devel.py"
+      ],
+      "test_files": [
+        "tests/test_phase9_resources.py"
+      ],
+      "evidence": [
+        "docs/PHASE9_COMPUTE.md"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Build investigation ongoing; GPU execution NOT_RUN"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-11",
+      "description": "SDK0.9 integration, portable CI and independent QA",
+      "dependencies": [
+        "VR-P9-03",
+        "VR-P9-05",
+        "VR-P9-06",
+        "VR-P9-07",
+        "VR-P9-08",
+        "VR-P9-09"
+      ],
+      "acceptance_criteria": [
+        "Clean clone and relocated SDK tests preserve prior evidence and physical gates"
+      ],
+      "implementation_status": "PARTIAL",
+      "status": "NOT_RUN",
+      "evidence_scope": "OFFLINE_TESTS",
+      "source_files": [
+        "sdk/bundle.py",
+        ".github/workflows/phase6.yml"
+      ],
+      "test_files": [
+        "scripts/verify-phase9.sh",
+        "scripts/validate-phase9.py"
+      ],
+      "evidence": [
+        "docs/PHASE9_QA.md"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Final CI and SDK receipt pending; production activation remains gated"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P9-12",
+      "description": "Per-card physical Stock Linux/Windows/display/tuning qualification",
+      "dependencies": [
+        "VR-P9-05",
+        "VR-P9-06",
+        "VR-P9-07"
+      ],
+      "acceptance_criteria": [
+        "Original backups, attended cooling and numerical validation precede experiments"
+      ],
+      "implementation_status": "BLOCKED",
+      "status": "BLOCKED",
+      "evidence_scope": "PHYSICAL",
+      "source_files": [
+        "validation/stock.py",
+        "validation/commission.py"
+      ],
+      "test_files": [
+        "scripts/verify-phase6.sh"
+      ],
+      "evidence": [
+        "docs/FIRST_BOOT_RUNBOOK.md",
+        "docs/PHASE9_DISPLAY.md",
+        "docs/PHASE9_WINDOWS.md"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "No installed MI25; no flashing or live tuning authorized"
+      ],
+      "physical_validation": "NOT_RUN"
+    }
+  ]
+}

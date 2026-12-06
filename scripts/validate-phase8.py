@@ -11,7 +11,10 @@ from inference.comfy.environment import specification
 from sdk.bundle import VERSION
 ledger=json.loads((ROOT/'docs/phase8-tasks.json').read_text());rows=ledger['tasks'];ids={r['id'] for r in rows}
 assert len(ids)==len(rows) and ledger['physical_gpu_execution']=='NOT_RUN'
-assert ledger['overall']=='PARTIAL' and VERSION=='0.8.0-dev'
+# This is historical Phase8 evidence. New SDK versions retain the old receipts
+# and regressions; their own validator must assert the current exact version.
+assert ledger['overall']=='PARTIAL' and re.fullmatch(r'0\.(?:[89]|[1-9][0-9]+)\.0-dev',VERSION)
+assert json.loads((ROOT/'benchmarks/phase8/sdk.json').read_text())['version']=='0.8.0-dev'
 for r in rows:
     assert r['implementation_status'] in {'VERIFIED','IMPLEMENTED_UNVERIFIED','PARTIAL','BLOCKED','UNSUPPORTED'}
     assert r['execution_status'] in {'PASS','FAIL','BLOCKED','NOT_RUN','UNSUPPORTED'}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "phase": 9,
+  "status": "PARTIAL",
+  "hardware_execution": "NOT_RUN",
+  "firmware_writes": "NOT_RUN",
+  "runtime_tuning": "NOT_RUN",
+  "host_driver_changes": false,
+  "physical_display": "NOT_RUN",
+  "windows_initialization": "NOT_RUN",
+  "SMC_DPM3_1_consumption": "UNKNOWN",
+  "UMC_PHY_bit": "UNKNOWN",
+  "SMU_admission": "HARDWARE_VALIDATION_REQUIRED",
+  "production_foundation": null,
+  "modern_hip_build": "IN_PROGRESS",
+  "sdk": "0.9.0-dev",
+  "remaining_offline_work": [
+    "Finish modern HIP build investigation and portable SDK verification",
+    "Acquire and analyze remaining original Windows package leads",
+    "Map unresolved SMC/UMC/signature behavior when a compatible REA engine is available",
+    "Complete model sharding/async transport from previous phases (secondary Phase9 priority)"
+  ]
+}
