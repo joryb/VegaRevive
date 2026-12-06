@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "OFFLINE_STATIC_AND_SYNTHETIC_DISPLAY_VALIDATION",
+  "tests": 12,
+  "skipped": 0,
+  "commands": [
+    "python3 -m unittest discover -s tests -p test_phase9_display.py -v",
+    "python3 -m firmware.display_compat compare firmware/reference/mi25-community.local.rom ../AMD.WX9100.16384.180922.rom"
+  ],
+  "source_sha256": {
+    "firmware/display_compat.py": "38089fc925408807bf8d515d05888a277ac6ab42f260c23fe28abf750506212f",
+    "validation/display.py": "727013892133de763200daf6e4397a4fb5e03cd05c756082842d56c6aa1f403f",
+    "tests/test_phase9_display.py": "f48e7554acbc547418cd85652f3b901fbc35f68cbb55993e1019fb24bd452c47"
+  },
+  "log_sha256": "65a2cf337ddf63c147e25cdd8145118201a0e5d0b593763aa4e183293611a02c",
+  "local_rom_tests": 2,
+  "synthetic_and_edid_tests": 10,
+  "hardware_display_output": "NOT_RUN",
+  "actual_drm_collection": "NOT_RUN",
+  "new_native_decompilation": "NOT_RUN; existing REA exports reused",
+  "confirmed_static_findings": [
+    "MI25 reference: display table8bytes,zero device mask,zero paths",
+    "WX reference: display table313bytes,9 paths,6 nonzero-encoder connector candidates",
+    "All6 WX DisplayPort DDC/HPD GPIO assignments also exist identically in MI25 reference",
+    "Nine non-ASIC display-related command bodies match exactly; ASICInit differs",
+    "Single-path compact table payload40bytes requires unestablished expansion/relocation and remains nonflashable"
+  ],
+  "remaining_unknowns": [
+    "Physical Mini DisplayPort path and electrical wiring",
+    "GOP/OS initialization on physical cards",
+    "Display PHY and ASIC initialization dependencies",
+    "Protected-region/integrity coverage for table relocation",
+    "Windows driver and hardware harvest admission"
+  ]
+}

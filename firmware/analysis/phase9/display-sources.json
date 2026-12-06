@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kernel_commit": "adc218676eef25575469234709c2d87185ca223a",
+  "sources": [
+    {
+      "path": "include/atomfirmware.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+      "bytes": 175451,
+      "sha256": "95d7856f6449579faf3983760f2d9f4a171327cac431d968b6625bbe38e5e49a",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "display/include/grph_object_id.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/include/grph_object_id.h",
+      "bytes": 8157,
+      "sha256": "c2d0d97514284d5c33161d7f2fbfdfb0e483b362e6872518a66b147b7170e322",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "display/include/grph_object_ctrl_defs.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/include/grph_object_ctrl_defs.h",
+      "bytes": 12786,
+      "sha256": "d2ea005c1003ae8e78d636dd80191d9df8da48f8c210d0164e4f75b049635162",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "display/dc/bios/bios_parser2.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c",
+      "bytes": 110782,
+      "sha256": "9acf663d2296b74f3e4f444e7589f1fde376ea4a3966265c2b657d016bd20904",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "display/dc/bios/command_table2.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/command_table2.c",
+      "bytes": 32095,
+      "sha256": "e9d9f3bb2b394941bd634a59bbeaaaae1d907d14cb8a98bad9b26386ea2c353a",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "amdgpu/amdgpu_atombios.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c",
+      "bytes": 58764,
+      "sha256": "ae8a41ffd9baafeeedd213b589389eca8be6cf68fe8c33f837b7d5ec63d64113",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "display/dc/link/protocols/link_ddc.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/link/protocols/link_ddc.c",
+      "bytes": 16282,
+      "sha256": "19ab7d8769dd7190ac930e17049b8296d07fbdc3483396bd4631e89bc4a4a390",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "display/dc/link/link_factory.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/link/link_factory.c",
+      "bytes": 28772,
+      "sha256": "a3fc31292848240bc530405ca3afc818a6a3c06f76b2e1432b196bbd5c14dbab",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "display/dc/link/protocols/link_dp_training.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c",
+      "bytes": 55901,
+      "sha256": "f559f7781e70efb9409f13c71cc0366237b0c4470a7c3271461b5c2db0b737b0",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "include/displayobject.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/displayobject.h",
+      "bytes": 12043,
+      "sha256": "92ea9b0ee6ab13443af8d60ac30d5c759148244eb09c591fec942fc22aca098d",
+      "usage": "NOT_USED_FOR_VEGA_PATH_ID_VALUES; legacy alternative definitions differ from the ObjectID.h consumed by DC",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "drivers/gpu/drm/radeon/ObjectID.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/radeon/ObjectID.h",
+      "bytes": 47328,
+      "sha256": "55fcf83e7ba734261f60cc1d3190d085d390f1f4744ba6bf473b13cd69252002",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "amdgpu/amdgpu_device.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+      "bytes": 182855,
+      "sha256": "21aad0f99d79228ec510027bef536e28f935dd401d8f2d2dc3c105c88adb260a",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "amdgpu/amdgpu_drv.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c",
+      "bytes": 98999,
+      "sha256": "d7b7f43cfa4d4106baa80a8e3771b07ea56e0b10d6d63c1496077f88d342d9e4",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "amdgpu/amdgpu_display.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c",
+      "bytes": 55193,
+      "sha256": "41f024b3f76f3e302a290bef3ec361e57dbb2da91dbc89fd591e0633e22663b6",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "display/amdgpu_dm/amdgpu_dm.c",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+      "bytes": 375524,
+      "sha256": "2aa45d1a23a97724807a5a6828c8057d550131c82cea9cbd3792dcf7038f97c6",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    },
+    {
+      "path": "include/drm/drm_edid.h",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/include/drm/drm_edid.h",
+      "bytes": 15875,
+      "sha256": "be7f3d00c6e89583213f866c010ee41ef777f0cc6af32ca45758d81cefe88fb3",
+      "license_notice_observed": "permissive permission notice in inspected source header; preserve notices if source code is reused",
+      "redistribution_in_this_change": "URL and digest metadata only; upstream source files are not vendored"
+    }
+  ],
+  "rea_reuse": {
+    "file": "firmware/analysis/phase3/rea-gop-followup.json",
+    "reused_evidence_ids": [
+      "ev_2a7baed8b631e2be970f13e5f2514f2d70f2b135a0a2b5d50ae3e9df692e4108",
+      "ev_09ecfff3f0e0b04972bf078ac02860b5697072213226ffe6a98fe492613bf2c3",
+      "ev_c55bd934dc7ed5bdaf2962a395a8d692e482e021713d8531350b5487b778d801"
+    ],
+    "new_native_decompilation": "NOT_RUN; provider version mismatch12.2 versus supported12.1.x; no configuration change requested or performed"
+  }
+}

@@ -1,0 +1,1650 @@
+{
+  "base_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+  "candidate_plans": [
+    {
+      "base_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "blockers": [
+        "Physical Mini DisplayPort wiring and electrical compatibility unknown",
+        "GOP transplantation/PCI image chain/integrity/trust dependencies unresolved",
+        "Original physical-card SPI backup, board revision, recovery readiness and explicit generation authorization absent",
+        "ASIC/display PHY initialization, Linux runtime and Windows initialization require independent validation",
+        "Candidate exceeds original table allocation; no safe relocation or expansion site established"
+      ],
+      "board_binding": "UNKNOWN; community/reference ROM identity does not identify a physical MI25 board",
+      "donor_rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "expected_effect": "Provide one logical DisplayPort declaration for investigation; working display output is not established",
+      "gpio_dependencies": {
+        "donor_path_index": 0,
+        "gpio_dependencies": {
+          "ddc": {
+            "base_offset": 37086,
+            "donor_offset": 37080,
+            "id": 144,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          },
+          "hpd": {
+            "base_offset": 37038,
+            "donor_offset": 37032,
+            "id": 1,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          }
+        }
+      },
+      "hardware_validation": "NOT_RUN",
+      "image_generation": "DISABLED",
+      "mode": "single-path",
+      "production_qualified": false,
+      "proposed_fields": [
+        {
+          "application_scope": "FIELD_PREVIEW_ONLY; no validated placement or ROM mutation",
+          "confidence": "SOURCE_SUPPORTED",
+          "endianness": "little",
+          "evidence": [
+            "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+            "firmware/analysis/phase3/rea-gop-followup.json"
+          ],
+          "field": "displayobjectinfo.supported_devices",
+          "offset": 37952,
+          "original_bytes": "0000",
+          "original_value": 0,
+          "proposed_bytes": "0800",
+          "proposed_value": 8,
+          "width": 2
+        }
+      ],
+      "risks": [
+        "A logical path may target an unwired PHY or HPD/AUX pins",
+        "Table relocation can overlap protected or board-specific data",
+        "Full donor table substitution can describe nonexistent connectors"
+      ],
+      "rollback": {
+        "instruction": "No ROM is generated or changed. Discard this plan; original source bytes remain untouched.",
+        "original_table_bytes": "0800010400000000",
+        "original_table_offset": 37948,
+        "source_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "schema": "vegarevive-display-research-plan-v1",
+      "scope": "NONFLASHABLE_OFFLINE_PLAN",
+      "selected_donor_path": 0,
+      "status": "BLOCKED",
+      "table_payload": {
+        "bytes": 40,
+        "copied_record_chains": [
+          {
+            "payload_offset": 24,
+            "role": "display_record_offset",
+            "source_bytes": "0104900002040100ff",
+            "source_offset": 38194
+          },
+          {
+            "payload_offset": 33,
+            "role": "encoder_record_offset",
+            "source_bytes": "14060f000000ff",
+            "source_offset": 38248
+          }
+        ],
+        "field_transformations": [
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "table_size",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0800",
+            "original_value": 8,
+            "payload_offset": 0,
+            "proposed_bytes": "2800",
+            "proposed_value": 40,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37948,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "supported_devices",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 4,
+            "proposed_bytes": "0800",
+            "proposed_value": 8,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37952,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "path_count",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "00",
+            "original_value": 0,
+            "payload_offset": 6,
+            "proposed_bytes": "01",
+            "proposed_value": 1,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37954,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 1
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "display_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "9800",
+            "original_value": 152,
+            "payload_offset": 10,
+            "proposed_bytes": "1800",
+            "proposed_value": 24,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38052,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "ce00",
+            "original_value": 206,
+            "payload_offset": 16,
+            "proposed_bytes": "2100",
+            "proposed_value": 33,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38058,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "external_encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 18,
+            "proposed_bytes": "0000",
+            "proposed_value": 0,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38060,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          }
+        ],
+        "hex": "2800010408000100133118002121000021000000080000000104900002040100ff14060f000000ff",
+        "in_place_patch": false,
+        "kind": "ANALYSIS_TABLE_ONLY",
+        "opaque_byte_preservation": [
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 7,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37955
+          },
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 23,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38065
+          }
+        ],
+        "placement_offset": null,
+        "reserved_header_byte_preserved": true,
+        "round_trip_structure": "PASS",
+        "sha256": "3849e0a745ffbaa42c68cb431621fca89d418582bcfabb0357be56c77267ecab"
+      }
+    },
+    {
+      "base_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "blockers": [
+        "Physical Mini DisplayPort wiring and electrical compatibility unknown",
+        "GOP transplantation/PCI image chain/integrity/trust dependencies unresolved",
+        "Original physical-card SPI backup, board revision, recovery readiness and explicit generation authorization absent",
+        "ASIC/display PHY initialization, Linux runtime and Windows initialization require independent validation",
+        "Candidate exceeds original table allocation; no safe relocation or expansion site established"
+      ],
+      "board_binding": "UNKNOWN; community/reference ROM identity does not identify a physical MI25 board",
+      "donor_rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "expected_effect": "Provide one logical DisplayPort declaration for investigation; working display output is not established",
+      "gpio_dependencies": {
+        "donor_path_index": 1,
+        "gpio_dependencies": {
+          "ddc": {
+            "base_offset": 37094,
+            "donor_offset": 37088,
+            "id": 145,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          },
+          "hpd": {
+            "base_offset": 37046,
+            "donor_offset": 37040,
+            "id": 2,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          }
+        }
+      },
+      "hardware_validation": "NOT_RUN",
+      "image_generation": "DISABLED",
+      "mode": "single-path",
+      "production_qualified": false,
+      "proposed_fields": [
+        {
+          "application_scope": "FIELD_PREVIEW_ONLY; no validated placement or ROM mutation",
+          "confidence": "SOURCE_SUPPORTED",
+          "endianness": "little",
+          "evidence": [
+            "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+            "firmware/analysis/phase3/rea-gop-followup.json"
+          ],
+          "field": "displayobjectinfo.supported_devices",
+          "offset": 37952,
+          "original_bytes": "0000",
+          "original_value": 0,
+          "proposed_bytes": "8000",
+          "proposed_value": 128,
+          "width": 2
+        }
+      ],
+      "risks": [
+        "A logical path may target an unwired PHY or HPD/AUX pins",
+        "Table relocation can overlap protected or board-specific data",
+        "Full donor table substitution can describe nonexistent connectors"
+      ],
+      "rollback": {
+        "instruction": "No ROM is generated or changed. Discard this plan; original source bytes remain untouched.",
+        "original_table_bytes": "0800010400000000",
+        "original_table_offset": 37948,
+        "source_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "schema": "vegarevive-display-research-plan-v1",
+      "scope": "NONFLASHABLE_OFFLINE_PLAN",
+      "selected_donor_path": 1,
+      "status": "BLOCKED",
+      "table_payload": {
+        "bytes": 40,
+        "copied_record_chains": [
+          {
+            "payload_offset": 24,
+            "role": "display_record_offset",
+            "source_bytes": "0104910002040200ff",
+            "source_offset": 38203
+          },
+          {
+            "payload_offset": 33,
+            "role": "encoder_record_offset",
+            "source_bytes": "14060f000000ff",
+            "source_offset": 38255
+          }
+        ],
+        "field_transformations": [
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "table_size",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0800",
+            "original_value": 8,
+            "payload_offset": 0,
+            "proposed_bytes": "2800",
+            "proposed_value": 40,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37948,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "supported_devices",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 4,
+            "proposed_bytes": "8000",
+            "proposed_value": 128,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37952,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "path_count",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "00",
+            "original_value": 0,
+            "payload_offset": 6,
+            "proposed_bytes": "01",
+            "proposed_value": 1,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37954,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 1
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "display_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "a100",
+            "original_value": 161,
+            "payload_offset": 10,
+            "proposed_bytes": "1800",
+            "proposed_value": 24,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38068,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "d500",
+            "original_value": 213,
+            "payload_offset": 16,
+            "proposed_bytes": "2100",
+            "proposed_value": 33,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38074,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "external_encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 18,
+            "proposed_bytes": "0000",
+            "proposed_value": 0,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38076,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          }
+        ],
+        "hex": "2800010480000100133218002122000021000000800000000104910002040200ff14060f000000ff",
+        "in_place_patch": false,
+        "kind": "ANALYSIS_TABLE_ONLY",
+        "opaque_byte_preservation": [
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 7,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37955
+          },
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 23,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38081
+          }
+        ],
+        "placement_offset": null,
+        "reserved_header_byte_preserved": true,
+        "round_trip_structure": "PASS",
+        "sha256": "c735a3a9f2bad8eca4cccef07a06fdd1b015e1c8aeba13bc65a90c29c0fdf3de"
+      }
+    },
+    {
+      "base_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "blockers": [
+        "Physical Mini DisplayPort wiring and electrical compatibility unknown",
+        "GOP transplantation/PCI image chain/integrity/trust dependencies unresolved",
+        "Original physical-card SPI backup, board revision, recovery readiness and explicit generation authorization absent",
+        "ASIC/display PHY initialization, Linux runtime and Windows initialization require independent validation",
+        "Candidate exceeds original table allocation; no safe relocation or expansion site established"
+      ],
+      "board_binding": "UNKNOWN; community/reference ROM identity does not identify a physical MI25 board",
+      "donor_rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "expected_effect": "Provide one logical DisplayPort declaration for investigation; working display output is not established",
+      "gpio_dependencies": {
+        "donor_path_index": 2,
+        "gpio_dependencies": {
+          "ddc": {
+            "base_offset": 37118,
+            "donor_offset": 37112,
+            "id": 148,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          },
+          "hpd": {
+            "base_offset": 37070,
+            "donor_offset": 37064,
+            "id": 5,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          }
+        }
+      },
+      "hardware_validation": "NOT_RUN",
+      "image_generation": "DISABLED",
+      "mode": "single-path",
+      "production_qualified": false,
+      "proposed_fields": [
+        {
+          "application_scope": "FIELD_PREVIEW_ONLY; no validated placement or ROM mutation",
+          "confidence": "SOURCE_SUPPORTED",
+          "endianness": "little",
+          "evidence": [
+            "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+            "firmware/analysis/phase3/rea-gop-followup.json"
+          ],
+          "field": "displayobjectinfo.supported_devices",
+          "offset": 37952,
+          "original_bytes": "0000",
+          "original_value": 0,
+          "proposed_bytes": "0002",
+          "proposed_value": 512,
+          "width": 2
+        }
+      ],
+      "risks": [
+        "A logical path may target an unwired PHY or HPD/AUX pins",
+        "Table relocation can overlap protected or board-specific data",
+        "Full donor table substitution can describe nonexistent connectors"
+      ],
+      "rollback": {
+        "instruction": "No ROM is generated or changed. Discard this plan; original source bytes remain untouched.",
+        "original_table_bytes": "0800010400000000",
+        "original_table_offset": 37948,
+        "source_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "schema": "vegarevive-display-research-plan-v1",
+      "scope": "NONFLASHABLE_OFFLINE_PLAN",
+      "selected_donor_path": 2,
+      "status": "BLOCKED",
+      "table_payload": {
+        "bytes": 40,
+        "copied_record_chains": [
+          {
+            "payload_offset": 24,
+            "role": "display_record_offset",
+            "source_bytes": "0104940002040500ff",
+            "source_offset": 38212
+          },
+          {
+            "payload_offset": 33,
+            "role": "encoder_record_offset",
+            "source_bytes": "14060f000000ff",
+            "source_offset": 38262
+          }
+        ],
+        "field_transformations": [
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "table_size",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0800",
+            "original_value": 8,
+            "payload_offset": 0,
+            "proposed_bytes": "2800",
+            "proposed_value": 40,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37948,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "supported_devices",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 4,
+            "proposed_bytes": "0002",
+            "proposed_value": 512,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37952,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "path_count",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "00",
+            "original_value": 0,
+            "payload_offset": 6,
+            "proposed_bytes": "01",
+            "proposed_value": 1,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37954,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 1
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "display_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "aa00",
+            "original_value": 170,
+            "payload_offset": 10,
+            "proposed_bytes": "1800",
+            "proposed_value": 24,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38084,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "dc00",
+            "original_value": 220,
+            "payload_offset": 16,
+            "proposed_bytes": "2100",
+            "proposed_value": 33,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38090,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "external_encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 18,
+            "proposed_bytes": "0000",
+            "proposed_value": 0,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38092,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          }
+        ],
+        "hex": "2800010400020100133318001e21000021000000000200000104940002040500ff14060f000000ff",
+        "in_place_patch": false,
+        "kind": "ANALYSIS_TABLE_ONLY",
+        "opaque_byte_preservation": [
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 7,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37955
+          },
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 23,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38097
+          }
+        ],
+        "placement_offset": null,
+        "reserved_header_byte_preserved": true,
+        "round_trip_structure": "PASS",
+        "sha256": "b8370f0e1e9b218f89abe4bf47ea0a796ff45c714786c0d393dd3449cc69c5af"
+      }
+    },
+    {
+      "base_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "blockers": [
+        "Physical Mini DisplayPort wiring and electrical compatibility unknown",
+        "GOP transplantation/PCI image chain/integrity/trust dependencies unresolved",
+        "Original physical-card SPI backup, board revision, recovery readiness and explicit generation authorization absent",
+        "ASIC/display PHY initialization, Linux runtime and Windows initialization require independent validation",
+        "Candidate exceeds original table allocation; no safe relocation or expansion site established"
+      ],
+      "board_binding": "UNKNOWN; community/reference ROM identity does not identify a physical MI25 board",
+      "donor_rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "expected_effect": "Provide one logical DisplayPort declaration for investigation; working display output is not established",
+      "gpio_dependencies": {
+        "donor_path_index": 3,
+        "gpio_dependencies": {
+          "ddc": {
+            "base_offset": 37126,
+            "donor_offset": 37120,
+            "id": 149,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          },
+          "hpd": {
+            "base_offset": 37078,
+            "donor_offset": 37072,
+            "id": 6,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          }
+        }
+      },
+      "hardware_validation": "NOT_RUN",
+      "image_generation": "DISABLED",
+      "mode": "single-path",
+      "production_qualified": false,
+      "proposed_fields": [
+        {
+          "application_scope": "FIELD_PREVIEW_ONLY; no validated placement or ROM mutation",
+          "confidence": "SOURCE_SUPPORTED",
+          "endianness": "little",
+          "evidence": [
+            "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+            "firmware/analysis/phase3/rea-gop-followup.json"
+          ],
+          "field": "displayobjectinfo.supported_devices",
+          "offset": 37952,
+          "original_bytes": "0000",
+          "original_value": 0,
+          "proposed_bytes": "0004",
+          "proposed_value": 1024,
+          "width": 2
+        }
+      ],
+      "risks": [
+        "A logical path may target an unwired PHY or HPD/AUX pins",
+        "Table relocation can overlap protected or board-specific data",
+        "Full donor table substitution can describe nonexistent connectors"
+      ],
+      "rollback": {
+        "instruction": "No ROM is generated or changed. Discard this plan; original source bytes remain untouched.",
+        "original_table_bytes": "0800010400000000",
+        "original_table_offset": 37948,
+        "source_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "schema": "vegarevive-display-research-plan-v1",
+      "scope": "NONFLASHABLE_OFFLINE_PLAN",
+      "selected_donor_path": 3,
+      "status": "BLOCKED",
+      "table_payload": {
+        "bytes": 40,
+        "copied_record_chains": [
+          {
+            "payload_offset": 24,
+            "role": "display_record_offset",
+            "source_bytes": "0104950002040600ff",
+            "source_offset": 38221
+          },
+          {
+            "payload_offset": 33,
+            "role": "encoder_record_offset",
+            "source_bytes": "14060f000000ff",
+            "source_offset": 38269
+          }
+        ],
+        "field_transformations": [
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "table_size",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0800",
+            "original_value": 8,
+            "payload_offset": 0,
+            "proposed_bytes": "2800",
+            "proposed_value": 40,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37948,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "supported_devices",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 4,
+            "proposed_bytes": "0004",
+            "proposed_value": 1024,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37952,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "path_count",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "00",
+            "original_value": 0,
+            "payload_offset": 6,
+            "proposed_bytes": "01",
+            "proposed_value": 1,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37954,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 1
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "display_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "b300",
+            "original_value": 179,
+            "payload_offset": 10,
+            "proposed_bytes": "1800",
+            "proposed_value": 24,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38100,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "e300",
+            "original_value": 227,
+            "payload_offset": 16,
+            "proposed_bytes": "2100",
+            "proposed_value": 33,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38106,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "external_encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 18,
+            "proposed_bytes": "0000",
+            "proposed_value": 0,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38108,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          }
+        ],
+        "hex": "2800010400040100133418001e22000021000000000400000104950002040600ff14060f000000ff",
+        "in_place_patch": false,
+        "kind": "ANALYSIS_TABLE_ONLY",
+        "opaque_byte_preservation": [
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 7,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37955
+          },
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 23,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38113
+          }
+        ],
+        "placement_offset": null,
+        "reserved_header_byte_preserved": true,
+        "round_trip_structure": "PASS",
+        "sha256": "fa116b9a94185c3eb42c9e7de91cd24b4f77fbfee6a9890c8860d644ab7bd12e"
+      }
+    },
+    {
+      "base_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "blockers": [
+        "Physical Mini DisplayPort wiring and electrical compatibility unknown",
+        "GOP transplantation/PCI image chain/integrity/trust dependencies unresolved",
+        "Original physical-card SPI backup, board revision, recovery readiness and explicit generation authorization absent",
+        "ASIC/display PHY initialization, Linux runtime and Windows initialization require independent validation",
+        "Candidate exceeds original table allocation; no safe relocation or expansion site established"
+      ],
+      "board_binding": "UNKNOWN; community/reference ROM identity does not identify a physical MI25 board",
+      "donor_rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "expected_effect": "Provide one logical DisplayPort declaration for investigation; working display output is not established",
+      "gpio_dependencies": {
+        "donor_path_index": 4,
+        "gpio_dependencies": {
+          "ddc": {
+            "base_offset": 37102,
+            "donor_offset": 37096,
+            "id": 146,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          },
+          "hpd": {
+            "base_offset": 37054,
+            "donor_offset": 37048,
+            "id": 3,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          }
+        }
+      },
+      "hardware_validation": "NOT_RUN",
+      "image_generation": "DISABLED",
+      "mode": "single-path",
+      "production_qualified": false,
+      "proposed_fields": [
+        {
+          "application_scope": "FIELD_PREVIEW_ONLY; no validated placement or ROM mutation",
+          "confidence": "SOURCE_SUPPORTED",
+          "endianness": "little",
+          "evidence": [
+            "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+            "firmware/analysis/phase3/rea-gop-followup.json"
+          ],
+          "field": "displayobjectinfo.supported_devices",
+          "offset": 37952,
+          "original_bytes": "0000",
+          "original_value": 0,
+          "proposed_bytes": "0008",
+          "proposed_value": 2048,
+          "width": 2
+        }
+      ],
+      "risks": [
+        "A logical path may target an unwired PHY or HPD/AUX pins",
+        "Table relocation can overlap protected or board-specific data",
+        "Full donor table substitution can describe nonexistent connectors"
+      ],
+      "rollback": {
+        "instruction": "No ROM is generated or changed. Discard this plan; original source bytes remain untouched.",
+        "original_table_bytes": "0800010400000000",
+        "original_table_offset": 37948,
+        "source_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "schema": "vegarevive-display-research-plan-v1",
+      "scope": "NONFLASHABLE_OFFLINE_PLAN",
+      "selected_donor_path": 4,
+      "status": "BLOCKED",
+      "table_payload": {
+        "bytes": 40,
+        "copied_record_chains": [
+          {
+            "payload_offset": 24,
+            "role": "display_record_offset",
+            "source_bytes": "0104920002040300ff",
+            "source_offset": 38230
+          },
+          {
+            "payload_offset": 33,
+            "role": "encoder_record_offset",
+            "source_bytes": "14060f000000ff",
+            "source_offset": 38276
+          }
+        ],
+        "field_transformations": [
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "table_size",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0800",
+            "original_value": 8,
+            "payload_offset": 0,
+            "proposed_bytes": "2800",
+            "proposed_value": 40,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37948,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "supported_devices",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 4,
+            "proposed_bytes": "0008",
+            "proposed_value": 2048,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37952,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "path_count",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "00",
+            "original_value": 0,
+            "payload_offset": 6,
+            "proposed_bytes": "01",
+            "proposed_value": 1,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37954,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 1
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "display_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "bc00",
+            "original_value": 188,
+            "payload_offset": 10,
+            "proposed_bytes": "1800",
+            "proposed_value": 24,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38116,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "ea00",
+            "original_value": 234,
+            "payload_offset": 16,
+            "proposed_bytes": "2100",
+            "proposed_value": 33,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38122,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "external_encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 18,
+            "proposed_bytes": "0000",
+            "proposed_value": 0,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38124,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          }
+        ],
+        "hex": "2800010400080100133518002021000021000000000800000104920002040300ff14060f000000ff",
+        "in_place_patch": false,
+        "kind": "ANALYSIS_TABLE_ONLY",
+        "opaque_byte_preservation": [
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 7,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37955
+          },
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 23,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38129
+          }
+        ],
+        "placement_offset": null,
+        "reserved_header_byte_preserved": true,
+        "round_trip_structure": "PASS",
+        "sha256": "db45a24516656dbda4ee28f08a79bafe4285ebdb422b15beb568d65278d031be"
+      }
+    },
+    {
+      "base_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "blockers": [
+        "Physical Mini DisplayPort wiring and electrical compatibility unknown",
+        "GOP transplantation/PCI image chain/integrity/trust dependencies unresolved",
+        "Original physical-card SPI backup, board revision, recovery readiness and explicit generation authorization absent",
+        "ASIC/display PHY initialization, Linux runtime and Windows initialization require independent validation",
+        "Candidate exceeds original table allocation; no safe relocation or expansion site established"
+      ],
+      "board_binding": "UNKNOWN; community/reference ROM identity does not identify a physical MI25 board",
+      "donor_rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "expected_effect": "Provide one logical DisplayPort declaration for investigation; working display output is not established",
+      "gpio_dependencies": {
+        "donor_path_index": 5,
+        "gpio_dependencies": {
+          "ddc": {
+            "base_offset": 37110,
+            "donor_offset": 37104,
+            "id": 147,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          },
+          "hpd": {
+            "base_offset": 37062,
+            "donor_offset": 37056,
+            "id": 4,
+            "identical_declared_assignment": true,
+            "physical_compatibility": "UNKNOWN"
+          }
+        }
+      },
+      "hardware_validation": "NOT_RUN",
+      "image_generation": "DISABLED",
+      "mode": "single-path",
+      "production_qualified": false,
+      "proposed_fields": [
+        {
+          "application_scope": "FIELD_PREVIEW_ONLY; no validated placement or ROM mutation",
+          "confidence": "SOURCE_SUPPORTED",
+          "endianness": "little",
+          "evidence": [
+            "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+            "firmware/analysis/phase3/rea-gop-followup.json"
+          ],
+          "field": "displayobjectinfo.supported_devices",
+          "offset": 37952,
+          "original_bytes": "0000",
+          "original_value": 0,
+          "proposed_bytes": "4000",
+          "proposed_value": 64,
+          "width": 2
+        }
+      ],
+      "risks": [
+        "A logical path may target an unwired PHY or HPD/AUX pins",
+        "Table relocation can overlap protected or board-specific data",
+        "Full donor table substitution can describe nonexistent connectors"
+      ],
+      "rollback": {
+        "instruction": "No ROM is generated or changed. Discard this plan; original source bytes remain untouched.",
+        "original_table_bytes": "0800010400000000",
+        "original_table_offset": 37948,
+        "source_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+      },
+      "schema": "vegarevive-display-research-plan-v1",
+      "scope": "NONFLASHABLE_OFFLINE_PLAN",
+      "selected_donor_path": 5,
+      "status": "BLOCKED",
+      "table_payload": {
+        "bytes": 40,
+        "copied_record_chains": [
+          {
+            "payload_offset": 24,
+            "role": "display_record_offset",
+            "source_bytes": "0104930002040400ff",
+            "source_offset": 38239
+          },
+          {
+            "payload_offset": 33,
+            "role": "encoder_record_offset",
+            "source_bytes": "14060f000000ff",
+            "source_offset": 38283
+          }
+        ],
+        "field_transformations": [
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "table_size",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0800",
+            "original_value": 8,
+            "payload_offset": 0,
+            "proposed_bytes": "2800",
+            "proposed_value": 40,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37948,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "supported_devices",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 4,
+            "proposed_bytes": "4000",
+            "proposed_value": 64,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37952,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "path_count",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "00",
+            "original_value": 0,
+            "payload_offset": 6,
+            "proposed_bytes": "01",
+            "proposed_value": 1,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37954,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 1
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "display_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "c500",
+            "original_value": 197,
+            "payload_offset": 10,
+            "proposed_bytes": "1800",
+            "proposed_value": 24,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38132,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "f100",
+            "original_value": 241,
+            "payload_offset": 16,
+            "proposed_bytes": "2100",
+            "proposed_value": 33,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38138,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          },
+          {
+            "confidence": "SOURCE_SUPPORTED",
+            "endianness": "little",
+            "evidence": [
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+              "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/display/dc/bios/bios_parser2.c"
+            ],
+            "field": "external_encoder_record_offset",
+            "hardware_validation": "NOT_RUN",
+            "original_bytes": "0000",
+            "original_value": 0,
+            "payload_offset": 18,
+            "proposed_bytes": "0000",
+            "proposed_value": 0,
+            "reason": "compact single-path table construction and table-relative record rebasing",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38140,
+            "structure_revision": [
+              1,
+              4
+            ],
+            "target_rom_offset": null,
+            "width": 2
+          }
+        ],
+        "hex": "2800010440000100133618002022000021000000400000000104930002040400ff14060f000000ff",
+        "in_place_patch": false,
+        "kind": "ANALYSIS_TABLE_ONLY",
+        "opaque_byte_preservation": [
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 7,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "BASE_ROM",
+            "source_offset": 37955
+          },
+          {
+            "confidence": "UNKNOWN",
+            "original_bytes": "00",
+            "payload_offset": 23,
+            "proposed_bytes": "00",
+            "semantics": "UNKNOWN",
+            "source_kind": "DONOR_ROM",
+            "source_offset": 38145
+          }
+        ],
+        "placement_offset": null,
+        "reserved_header_byte_preserved": true,
+        "round_trip_structure": "PASS",
+        "sha256": "9d31fa877d45f3a9102341e0ee7657be81e8fdc824354cd64c0ba2cf9b55820c"
+      }
+    }
+  ],
+  "donor_rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+  "hardware_execution": "NOT_RUN",
+  "mask_only_plan": {
+    "base_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+    "blockers": [
+      "Physical Mini DisplayPort wiring and electrical compatibility unknown",
+      "GOP transplantation/PCI image chain/integrity/trust dependencies unresolved",
+      "Original physical-card SPI backup, board revision, recovery readiness and explicit generation authorization absent",
+      "ASIC/display PHY initialization, Linux runtime and Windows initialization require independent validation",
+      "Mask-only change leaves zero Linux connector candidates; it is insufficient"
+    ],
+    "board_binding": "UNKNOWN; community/reference ROM identity does not identify a physical MI25 board",
+    "donor_rom_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+    "expected_effect": "Provide one logical DisplayPort declaration for investigation; working display output is not established",
+    "gpio_dependencies": {
+      "donor_path_index": 0,
+      "gpio_dependencies": {
+        "ddc": {
+          "base_offset": 37086,
+          "donor_offset": 37080,
+          "id": 144,
+          "identical_declared_assignment": true,
+          "physical_compatibility": "UNKNOWN"
+        },
+        "hpd": {
+          "base_offset": 37038,
+          "donor_offset": 37032,
+          "id": 1,
+          "identical_declared_assignment": true,
+          "physical_compatibility": "UNKNOWN"
+        }
+      }
+    },
+    "hardware_validation": "NOT_RUN",
+    "image_generation": "DISABLED",
+    "mode": "mask-only",
+    "production_qualified": false,
+    "proposed_fields": [
+      {
+        "application_scope": "FIELD_PREVIEW_ONLY; no validated placement or ROM mutation",
+        "confidence": "SOURCE_SUPPORTED",
+        "endianness": "little",
+        "evidence": [
+          "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+          "firmware/analysis/phase3/rea-gop-followup.json"
+        ],
+        "field": "displayobjectinfo.supported_devices",
+        "offset": 37952,
+        "original_bytes": "0000",
+        "original_value": 0,
+        "proposed_bytes": "0800",
+        "proposed_value": 8,
+        "width": 2
+      }
+    ],
+    "reverse_field": {
+      "application_scope": "FIELD_PREVIEW_ONLY; no validated placement or ROM mutation",
+      "confidence": "SOURCE_SUPPORTED",
+      "endianness": "little",
+      "evidence": [
+        "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h",
+        "firmware/analysis/phase3/rea-gop-followup.json"
+      ],
+      "field": "displayobjectinfo.supported_devices",
+      "offset": 37952,
+      "original_bytes": "0800",
+      "original_value": 8,
+      "proposed_bytes": "0000",
+      "proposed_value": 0,
+      "width": 2
+    },
+    "risks": [
+      "A logical path may target an unwired PHY or HPD/AUX pins",
+      "Table relocation can overlap protected or board-specific data",
+      "Full donor table substitution can describe nonexistent connectors"
+    ],
+    "rollback": {
+      "instruction": "No ROM is generated or changed. Discard this plan; original source bytes remain untouched.",
+      "original_table_bytes": "0800010400000000",
+      "original_table_offset": 37948,
+      "source_rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+    },
+    "schema": "vegarevive-display-research-plan-v1",
+    "scope": "NONFLASHABLE_OFFLINE_PLAN",
+    "selected_donor_path": 0,
+    "status": "BLOCKED"
+  },
+  "notes": "Six independent logical hypotheses; no preferred physical port and no ROM image generated.",
+  "physical_connector_selection": "UNKNOWN",
+  "schema": 1,
+  "scope": "NONFLASHABLE_OFFLINE_DISPLAY_RESEARCH"
+}
