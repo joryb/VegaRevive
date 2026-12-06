@@ -33,7 +33,7 @@ VERIFICATION_INPUTS = {
     ".github/workflows/phase6.yml",
     ".github/workflows/phase9-windows-catalog.yml",
 }
-TOP = {"README.md", "diagnose.sh", "install.sh", "uninstall.sh", "CHANGELOG.md", "PROGRESS.md"}
+TOP = {"README.md", "diagnose.sh", "install.sh", "uninstall.sh", "CHANGELOG.md", "PROGRESS.md", ".gitattributes"}
 LLAMA_EXECUTABLES = {"llama-server", "llama-cli", "llama-bench", "llama-quantize", "vr-vulkan-devices"}
 LLAMA_LIBRARIES = {"libggml-base.so.1", "libggml-cpu.so.1", "libggml-vulkan.so.1", "libggml.so.1",
                    "libllama.so.1", "libllama-common.so.1", "libmtmd.so.1",
