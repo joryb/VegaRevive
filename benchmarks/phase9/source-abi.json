@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "CPU_COMPILED_PINNED_SOURCE_ORACLE",
+  "kernel_commit": "adc218676eef25575469234709c2d87185ca223a",
+  "command_ids_checked": 96,
+  "feature_masks_checked": 32,
+  "vid_conversion_cases": 265,
+  "smu_structures_checked": 3,
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "program_sha256": "4ebc611c74a6a07274b336602347ca6b9048c05ac82db5a2c269ae646772d5b1",
+  "binary_sha256": "ea18e14c3fec0695ea5922b081ddf9d9b412d2cdac22e526a83f232a4e1e23c3",
+  "hardware_execution": "NOT_RUN",
+  "physical_write_authority": false,
+  "voltage_warning": "Arithmetic wrap/sentinel cases are tested for source fidelity, not valid electrical settings"
+}

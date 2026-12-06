@@ -1,0 +1,1051 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "OFFLINE_ROM_AND_PINNED_DRIVER_CORRELATION",
+  "rom_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+  "kernel_commit": "adc218676eef25575469234709c2d87185ca223a",
+  "fields": [
+    {
+      "path": "powerplayinfo/power_tune/socket_power_limit",
+      "offset": 37860,
+      "size": 2,
+      "endianness": "little",
+      "data_type": "u16",
+      "structure_revision": [
+        8,
+        1,
+        7
+      ],
+      "original_value": 110,
+      "original_bytes": "6e00",
+      "unit": "W",
+      "candidate_interpretation": "Driver seeds default/current package power policy and conditionally sends SetPptLimit; not measured total board power",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "get_tdp_table",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c#L417-L563",
+          "file_sha256": "b833353924a4b09fd2be65d5398ae49ce97e7922caeef007c3cb82182248b147",
+          "line": 417,
+          "last_line": 563,
+          "function_text_sha256": "12485f76991d0bb5a3350cfdcc05a48f21041c3a74a464ec9173d0f192398cac"
+        },
+        {
+          "function": "vega10_initialize_power_tune_defaults",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c#L1236-L1273",
+          "file_sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+          "line": 1236,
+          "last_line": 1273,
+          "function_text_sha256": "efc4e4413edb5bc00717ed80ed9f6d3bd886eea9d25ed167713f828a3fb205e3"
+        },
+        {
+          "function": "vega10_enable_power_containment",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c#L1287-L1321",
+          "file_sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+          "line": 1287,
+          "last_line": 1321,
+          "function_text_sha256": "482a697019a3d55f9036fe07bf6bbdeef64cac6e7ea9a617fd6936401f6415d1"
+        },
+        {
+          "function": "vega10_set_power_limit",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c#L1275-L1285",
+          "file_sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+          "line": 1275,
+          "last_line": 1285,
+          "function_text_sha256": "e0b076875e2b5c14e1ca14f17ff0e476772bdef2cebb0669ef97c92c4b4cd3a2"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": null,
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/power_tune/tdc_limit",
+      "offset": 37866,
+      "size": 2,
+      "endianness": "little",
+      "data_type": "u16",
+      "structure_revision": [
+        8,
+        1,
+        7
+      ],
+      "original_value": 300,
+      "original_bytes": "2c01",
+      "unit": "A",
+      "candidate_interpretation": "Firmware field enters the driver table and the SMU PPTable request; physical electrical enforcement remains unmeasured",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "get_tdp_table",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c#L417-L563",
+          "file_sha256": "b833353924a4b09fd2be65d5398ae49ce97e7922caeef007c3cb82182248b147",
+          "line": 417,
+          "last_line": 563,
+          "function_text_sha256": "12485f76991d0bb5a3350cfdcc05a48f21041c3a74a464ec9173d0f192398cac"
+        },
+        {
+          "function": "vega10_initialize_power_tune_defaults",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c#L1236-L1273",
+          "file_sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+          "line": 1236,
+          "last_line": 1273,
+          "function_text_sha256": "efc4e4413edb5bc00717ed80ed9f6d3bd886eea9d25ed167713f828a3fb205e3"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": null,
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/power_tune/edc_limit",
+      "offset": 37868,
+      "size": 2,
+      "endianness": "little",
+      "data_type": "u16",
+      "structure_revision": [
+        8,
+        1,
+        7
+      ],
+      "original_value": 0,
+      "original_bytes": "0000",
+      "unit": "A",
+      "candidate_interpretation": "Firmware field enters the driver table and the SMU PPTable request; physical electrical enforcement remains unmeasured",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "get_tdp_table",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c#L417-L563",
+          "file_sha256": "b833353924a4b09fd2be65d5398ae49ce97e7922caeef007c3cb82182248b147",
+          "line": 417,
+          "last_line": 563,
+          "function_text_sha256": "12485f76991d0bb5a3350cfdcc05a48f21041c3a74a464ec9173d0f192398cac"
+        },
+        {
+          "function": "vega10_initialize_power_tune_defaults",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c#L1236-L1273",
+          "file_sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+          "line": 1236,
+          "last_line": 1273,
+          "function_text_sha256": "efc4e4413edb5bc00717ed80ed9f6d3bd886eea9d25ed167713f828a3fb205e3"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": null,
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/gfxclk/entry[0]/clock",
+      "offset": 37448,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 30000,
+      "original_bytes": "30750000",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_gfx_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1613-L1668",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1613,
+          "last_line": 1668,
+          "function_text_sha256": "05cc1acafffa1fae799f35441a502e224466d43937560620a6a98e702ee1adba"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 300.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/gfxclk/entry[1]/clock",
+      "offset": 37461,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 56000,
+      "original_bytes": "c0da0000",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_gfx_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1613-L1668",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1613,
+          "last_line": 1668,
+          "function_text_sha256": "05cc1acafffa1fae799f35441a502e224466d43937560620a6a98e702ee1adba"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 560.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/gfxclk/entry[2]/clock",
+      "offset": 37474,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 77500,
+      "original_bytes": "bc2e0100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_gfx_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1613-L1668",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1613,
+          "last_line": 1668,
+          "function_text_sha256": "05cc1acafffa1fae799f35441a502e224466d43937560620a6a98e702ee1adba"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 775.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/gfxclk/entry[3]/clock",
+      "offset": 37487,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 99100,
+      "original_bytes": "1c830100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_gfx_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1613-L1668",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1613,
+          "last_line": 1668,
+          "function_text_sha256": "05cc1acafffa1fae799f35441a502e224466d43937560620a6a98e702ee1adba"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 991.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/gfxclk/entry[4]/clock",
+      "offset": 37500,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 113800,
+      "original_bytes": "88bc0100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_gfx_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1613-L1668",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1613,
+          "last_line": 1668,
+          "function_text_sha256": "05cc1acafffa1fae799f35441a502e224466d43937560620a6a98e702ee1adba"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 1138.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/gfxclk/entry[5]/clock",
+      "offset": 37513,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 126900,
+      "original_bytes": "b4ef0100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_gfx_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1613-L1668",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1613,
+          "last_line": 1668,
+          "function_text_sha256": "05cc1acafffa1fae799f35441a502e224466d43937560620a6a98e702ee1adba"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 1269.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/gfxclk/entry[6]/clock",
+      "offset": 37526,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 135000,
+      "original_bytes": "580f0200",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_gfx_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1613-L1668",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1613,
+          "last_line": 1668,
+          "function_text_sha256": "05cc1acafffa1fae799f35441a502e224466d43937560620a6a98e702ee1adba"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 1350.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/gfxclk/entry[7]/clock",
+      "offset": 37539,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 150000,
+      "original_bytes": "f0490200",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c (get_gfx_clk_voltage_dependency_table)",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_gfx_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1613-L1668",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1613,
+          "last_line": 1668,
+          "function_text_sha256": "05cc1acafffa1fae799f35441a502e224466d43937560620a6a98e702ee1adba"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 1500.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/mclk/entry[0]/clock",
+      "offset": 37647,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 16700,
+      "original_bytes": "3c410000",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_memory_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1817-L1869",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1817,
+          "last_line": 1869,
+          "function_text_sha256": "438d58e1f1202a2ee1f4ac2100d246e471efc8ad46f87fc346238ccb6c4b494e"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 167.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/mclk/entry[1]/clock",
+      "offset": 37654,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 50000,
+      "original_bytes": "50c30000",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_memory_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1817-L1869",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1817,
+          "last_line": 1869,
+          "function_text_sha256": "438d58e1f1202a2ee1f4ac2100d246e471efc8ad46f87fc346238ccb6c4b494e"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 500.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/mclk/entry[2]/clock",
+      "offset": 37661,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 80000,
+      "original_bytes": "80380100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_memory_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1817-L1869",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1817,
+          "last_line": 1869,
+          "function_text_sha256": "438d58e1f1202a2ee1f4ac2100d246e471efc8ad46f87fc346238ccb6c4b494e"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 800.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/mclk/entry[3]/clock",
+      "offset": 37668,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        1
+      ],
+      "original_value": 94500,
+      "original_bytes": "24710100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_memory_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1817-L1869",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1817,
+          "last_line": 1869,
+          "function_text_sha256": "438d58e1f1202a2ee1f4ac2100d246e471efc8ad46f87fc346238ccb6c4b494e"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 945.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/socclk/entry[0]/clock",
+      "offset": 37416,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        0
+      ],
+      "original_value": 60000,
+      "original_bytes": "60ea0000",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_soc_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1680-L1719",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1680,
+          "last_line": 1719,
+          "function_text_sha256": "cda5a3c5057890c2beb2998440a98be7a135d4684940c74ec34968f1319aca0b"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 600.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/socclk/entry[1]/clock",
+      "offset": 37421,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        0
+      ],
+      "original_value": 72000,
+      "original_bytes": "40190100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_soc_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1680-L1719",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1680,
+          "last_line": 1719,
+          "function_text_sha256": "cda5a3c5057890c2beb2998440a98be7a135d4684940c74ec34968f1319aca0b"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 720.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/socclk/entry[2]/clock",
+      "offset": 37426,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        0
+      ],
+      "original_value": 84700,
+      "original_bytes": "dc4a0100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_soc_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1680-L1719",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1680,
+          "last_line": 1719,
+          "function_text_sha256": "cda5a3c5057890c2beb2998440a98be7a135d4684940c74ec34968f1319aca0b"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 847.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/socclk/entry[3]/clock",
+      "offset": 37431,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        0
+      ],
+      "original_value": 96000,
+      "original_bytes": "00770100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_soc_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1680-L1719",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1680,
+          "last_line": 1719,
+          "function_text_sha256": "cda5a3c5057890c2beb2998440a98be7a135d4684940c74ec34968f1319aca0b"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 960.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/socclk/entry[4]/clock",
+      "offset": 37436,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        0
+      ],
+      "original_value": 102800,
+      "original_bytes": "90910100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_soc_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1680-L1719",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1680,
+          "last_line": 1719,
+          "function_text_sha256": "cda5a3c5057890c2beb2998440a98be7a135d4684940c74ec34968f1319aca0b"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 1028.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "powerplayinfo/socclk/entry[5]/clock",
+      "offset": 37441,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        8,
+        1,
+        0
+      ],
+      "original_value": 110700,
+      "original_bytes": "6cb00100",
+      "unit": "10kHz",
+      "candidate_interpretation": "Clock dependency input to the driver-generated SMU state table; index requests do not carry this frequency directly",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_pptable.h",
+      "driver_consumers": [
+        {
+          "function": "vega10_populate_single_soc_level",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1680-L1719",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 1680,
+          "last_line": 1719,
+          "function_text_sha256": "cda5a3c5057890c2beb2998440a98be7a135d4684940c74ec34968f1319aca0b"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "frequency_MHz": 1107.0,
+        "physical_applied_frequency": "UNKNOWN"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "asic_profiling_info/minvddc",
+      "offset": 38818,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        4,
+        1
+      ],
+      "original_value": 800,
+      "original_bytes": "20030000",
+      "unit": "mV (driver input convention)",
+      "candidate_interpretation": "Seeds driver OverDrive voltage bounds and AVFS VID requests; VID numeric order is inverse to voltage",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h#atom_asic_profiling_info_v4_1",
+      "driver_consumers": [
+        {
+          "function": "pp_atomfwctrl_get_avfs_information",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c#L276-L461",
+          "file_sha256": "09939cc2e754375e744b231d424a15d103276c6737af39fb329ceb705b6a6788",
+          "line": 276,
+          "last_line": 461,
+          "function_text_sha256": "315e0d5f8dd5eb9321170f497ef4c7369690ea7c86d5dc17eea5b418ae0a929c"
+        },
+        {
+          "function": "vega10_odn_initial_default_setting",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L303-L355",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 303,
+          "last_line": 355,
+          "function_text_sha256": "c97ae6c00d58b1d8ab66726e8bc8aee53bbcde3af79db396e087f9551c73ffa0"
+        },
+        {
+          "function": "vega10_populate_avfs_parameters",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2169-L2358",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 2169,
+          "last_line": 2358,
+          "function_text_sha256": "2517c5e5d44ca3358a6043b10781a5c5c0f4427448191e62119762c4673f4daa"
+        },
+        {
+          "function": "convert_to_vid",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu_helper.c#L36-L39",
+          "file_sha256": "5e4c2f643090f68b44b6c6f651754113bd008fe0fd05c3c54fc1a6d7365ca908",
+          "line": 36,
+          "last_line": 39,
+          "function_text_sha256": "102ce13aa969d4f4395139b937c41ebbfb0cd3fbd65bc102d52cde60988e18cc"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "VID_driver_integer_conversion": 120,
+        "formula": "uint8((6200 - millivolts*4)/25); integer truncation",
+        "purpose": "source-defined encoding only, not an approved tuning target"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "asic_profiling_info/maxvddc",
+      "offset": 38814,
+      "size": 4,
+      "endianness": "little",
+      "data_type": "u32",
+      "structure_revision": [
+        4,
+        1
+      ],
+      "original_value": 1200,
+      "original_bytes": "b0040000",
+      "unit": "mV (driver input convention)",
+      "candidate_interpretation": "Seeds driver OverDrive voltage bounds and AVFS VID requests; VID numeric order is inverse to voltage",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h#atom_asic_profiling_info_v4_1",
+      "driver_consumers": [
+        {
+          "function": "pp_atomfwctrl_get_avfs_information",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c#L276-L461",
+          "file_sha256": "09939cc2e754375e744b231d424a15d103276c6737af39fb329ceb705b6a6788",
+          "line": 276,
+          "last_line": 461,
+          "function_text_sha256": "315e0d5f8dd5eb9321170f497ef4c7369690ea7c86d5dc17eea5b418ae0a929c"
+        },
+        {
+          "function": "vega10_odn_initial_default_setting",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L303-L355",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 303,
+          "last_line": 355,
+          "function_text_sha256": "c97ae6c00d58b1d8ab66726e8bc8aee53bbcde3af79db396e087f9551c73ffa0"
+        },
+        {
+          "function": "vega10_populate_avfs_parameters",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2169-L2358",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 2169,
+          "last_line": 2358,
+          "function_text_sha256": "2517c5e5d44ca3358a6043b10781a5c5c0f4427448191e62119762c4673f4daa"
+        },
+        {
+          "function": "convert_to_vid",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu_helper.c#L36-L39",
+          "file_sha256": "5e4c2f643090f68b44b6c6f651754113bd008fe0fd05c3c54fc1a6d7365ca908",
+          "line": 36,
+          "last_line": 39,
+          "function_text_sha256": "102ce13aa969d4f4395139b937c41ebbfb0cd3fbd65bc102d52cde60988e18cc"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "VID_driver_integer_conversion": 56,
+        "formula": "uint8((6200 - millivolts*4)/25); integer truncation",
+        "purpose": "source-defined encoding only, not an approved tuning target"
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "firmwareinfo/boot_vddc",
+      "offset": 36834,
+      "size": 2,
+      "endianness": "little",
+      "data_type": "u16",
+      "structure_revision": [
+        3,
+        1
+      ],
+      "original_value": 1000,
+      "original_bytes": "e803",
+      "unit": "mV",
+      "candidate_interpretation": "Boot rail request copied from firmware information; not a measured voltage or independent user tuning interface; nonzero value scales by4 into SetFloorSocVoltage and locks boot SoC voltage until released",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h#atom_firmware_info_v3_1",
+      "driver_consumers": [
+        {
+          "function": "pp_atomfwctrl_copy_vbios_bootup_values_3_1",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c#L553-L584",
+          "file_sha256": "09939cc2e754375e744b231d424a15d103276c6737af39fb329ceb705b6a6788",
+          "line": 553,
+          "last_line": 584,
+          "function_text_sha256": "882081bde20a1bb03f1287f43b2c8ea57dcfd6331ccb6b3eeac13a091d0126f5"
+        },
+        {
+          "function": "vega10_init_smc_table",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2563-L2732",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 2563,
+          "last_line": 2732,
+          "function_text_sha256": "632540031ce32f2e5d87570959f1915a95b9c20e7d63da86f4052ae5d0f2f917"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": {
+        "SetFloorSocVoltage_argument": 4000
+      },
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "firmwareinfo/boot_vddci",
+      "offset": 36836,
+      "size": 2,
+      "endianness": "little",
+      "data_type": "u16",
+      "structure_revision": [
+        3,
+        1
+      ],
+      "original_value": 900,
+      "original_bytes": "8403",
+      "unit": "mV",
+      "candidate_interpretation": "Boot rail request copied from firmware information; not a measured voltage or independent user tuning interface",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h#atom_firmware_info_v3_1",
+      "driver_consumers": [
+        {
+          "function": "pp_atomfwctrl_copy_vbios_bootup_values_3_1",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c#L553-L584",
+          "file_sha256": "09939cc2e754375e744b231d424a15d103276c6737af39fb329ceb705b6a6788",
+          "line": 553,
+          "last_line": 584,
+          "function_text_sha256": "882081bde20a1bb03f1287f43b2c8ea57dcfd6331ccb6b3eeac13a091d0126f5"
+        },
+        {
+          "function": "vega10_init_smc_table",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2563-L2732",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 2563,
+          "last_line": 2732,
+          "function_text_sha256": "632540031ce32f2e5d87570959f1915a95b9c20e7d63da86f4052ae5d0f2f917"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": null,
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    },
+    {
+      "path": "firmwareinfo/boot_mvddc",
+      "offset": 36838,
+      "size": 2,
+      "endianness": "little",
+      "data_type": "u16",
+      "structure_revision": [
+        3,
+        1
+      ],
+      "original_value": 1350,
+      "original_bytes": "4605",
+      "unit": "mV",
+      "candidate_interpretation": "Boot rail request copied from firmware information; not a measured voltage or independent user tuning interface",
+      "supporting_header": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/include/atomfirmware.h#atom_firmware_info_v3_1",
+      "driver_consumers": [
+        {
+          "function": "pp_atomfwctrl_copy_vbios_bootup_values_3_1",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c#L553-L584",
+          "file_sha256": "09939cc2e754375e744b231d424a15d103276c6737af39fb329ceb705b6a6788",
+          "line": 553,
+          "last_line": 584,
+          "function_text_sha256": "882081bde20a1bb03f1287f43b2c8ea57dcfd6331ccb6b3eeac13a091d0126f5"
+        },
+        {
+          "function": "vega10_init_smc_table",
+          "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2563-L2732",
+          "file_sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+          "line": 2563,
+          "last_line": 2732,
+          "function_text_sha256": "632540031ce32f2e5d87570959f1915a95b9c20e7d63da86f4052ae5d0f2f917"
+        }
+      ],
+      "confidence": "SOURCE_SUPPORTED",
+      "raw_byte_observation": "CONFIRMED",
+      "derived_driver_value": null,
+      "hardware_validation_required": true,
+      "safe_operating_limit": "UNKNOWN"
+    }
+  ],
+  "physical_execution": "NOT_RUN",
+  "mutation_authority": false,
+  "smc_dpm": {
+    "present": true,
+    "revision": [
+      3,
+      1
+    ],
+    "offset": 39796,
+    "consumer_status": "UNKNOWN",
+    "bounded_search": [
+      "vega10_hwmgr.c",
+      "vega10_powertune.c",
+      "vega10_processpptables.c",
+      "vega10_smumgr.c"
+    ],
+    "direct_symbol_occurrences": {
+      "vega10_hwmgr.c": 0,
+      "vega10_powertune.c": 0,
+      "vega10_processpptables.c": 0,
+      "vega10_smumgr.c": 0
+    },
+    "other_generation_helper": {
+      "function": "pp_atomfwctrl_get_smc_dpm_information",
+      "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c#L620-L710",
+      "file_sha256": "09939cc2e754375e744b231d424a15d103276c6737af39fb329ceb705b6a6788",
+      "line": 620,
+      "last_line": 710,
+      "function_text_sha256": "8a5de97f37b6f616364af2fce48a74f98e16ba3b5ca3a9cb7c02de3519ff8565"
+    },
+    "limitation": "The separate helper casts revision4.1 data and is not evidence that Vega10 consumes the ROM3.1 table. No full-firmware absence claim."
+  },
+  "unknowns": [
+    "SMU admission and actual applied operating points",
+    "Physical current/power/voltage limits",
+    "UMC PHY selector destination and bit15 semantics",
+    "Board wiring and display link behavior"
+  ],
+  "source_manifest_sha256": "5f6907aa2947f77fab52f4c9cc9bd9e4ce4d0f91c547773a23ffffd059eff9e3"
+}

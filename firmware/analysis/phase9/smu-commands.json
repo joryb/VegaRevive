@@ -1,0 +1,4081 @@
+{
+  "schema": 1,
+  "scope": "OFFLINE_VERSION_MATCHED_SOURCE_ANALYSIS",
+  "kernel_commit": "adc218676eef25575469234709c2d87185ca223a",
+  "versions": {
+    "SMU9_DRIVER_IF_VERSION": 14,
+    "PPTABLE_V10_SMU_VERSION": 1,
+    "SMU_UCODE_VERSION": 1837056
+  },
+  "source_manifest": {
+    "repository": "https://github.com/torvalds/linux",
+    "commit": "adc218676eef25575469234709c2d87185ca223a",
+    "files": [
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h",
+        "file": "vega10_ppsmc.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "bytes": 6851
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/smu9_driver_if.h",
+        "file": "smu9_driver_if.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9_driver_if.h",
+        "sha256": "c5c7b206334a31ea786bf2abc17c970d53a8de88420d38e916a016e4dc04cbc9",
+        "bytes": 15105
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/smumgr/smu9_smumgr.c",
+        "file": "smu9_smumgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/smu9_smumgr.c",
+        "sha256": "18b1834e8af5005747e948a0fda04c5176bfe1b5b9f2560500d2a0a6b7dacae5",
+        "bytes": 5064
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c",
+        "file": "vega10_smumgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c",
+        "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+        "bytes": 12056
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c",
+        "file": "vega10_hwmgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c",
+        "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+        "bytes": 187383
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c",
+        "file": "vega10_powertune.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c",
+        "sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+        "bytes": 98211
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c",
+        "file": "vega10_processpptables.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_processpptables.c",
+        "sha256": "b833353924a4b09fd2be65d5398ae49ce97e7922caeef007c3cb82182248b147",
+        "bytes": 49557
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/amdgpu_pm.c",
+        "file": "amdgpu_pm.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/amdgpu_pm.c",
+        "sha256": "d58d66ff6463886df4da951e7d4b349a18a4a2726775d179ce186894d660759f",
+        "bytes": 139245
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/smumgr/smumgr.c",
+        "file": "smumgr.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/smumgr.c",
+        "sha256": "80ec90cc819941fb591856155121c6dc9765e071c4e9a187374017d44952ee6d",
+        "bytes": 7050
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h",
+        "file": "smu9.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "bytes": 6776
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_inc.h",
+        "file": "vega10_inc.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_inc.h",
+        "sha256": "0d65d67d0e8e0c06b85b25e1e5e03bc99513c0d2a08b3212e534ea92c8ee94f5",
+        "bytes": 1647
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c",
+        "file": "ppatomfwctrl.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/ppatomfwctrl.c",
+        "sha256": "09939cc2e754375e744b231d424a15d103276c6737af39fb329ceb705b6a6788",
+        "bytes": 25802
+      },
+      {
+        "path": "drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c",
+        "file": "amdgpu_atomfirmware.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c",
+        "sha256": "f34cae273f419bb0ca4cad31e356ba9ef1359dbd6ce4b484549b3320f2c46772",
+        "bytes": 30861
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/hwmgr.h",
+        "file": "hwmgr.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/hwmgr.h",
+        "sha256": "cb42d3de4347301b9079a9d87c9708f05cd183eace85beea3205647b8e208082",
+        "bytes": 29858
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.h",
+        "file": "vega10_hwmgr.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.h",
+        "sha256": "19e17c90e8d48d625d2f7e19f89ed19bcaee553e40104192af5ae3c65f41cee3",
+        "bytes": 14179
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/hardwaremanager.h",
+        "file": "hardwaremanager.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/hardwaremanager.h",
+        "sha256": "1aaca660b4e119071dfc956320e04ccbf1967434755f58939797bb375a8cb3fa",
+        "bytes": 23106
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/inc/smumgr.h",
+        "file": "smumgr.h",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smumgr.h",
+        "sha256": "916fc7db724ec7d2bf7b20257e5345a83757960d264031aa0b3d9d9b772ce4bc",
+        "bytes": 3620
+      },
+      {
+        "path": "drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu_helper.c",
+        "file": "smu_helper.c",
+        "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu_helper.c",
+        "sha256": "5e4c2f643090f68b44b6c6f651754113bd008fe0fd05c3c54fc1a6d7365ca908",
+        "bytes": 21639
+      }
+    ]
+  },
+  "commands": [
+    {
+      "id": 1,
+      "id_hex": "0x1",
+      "name": "TestMessage",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L41",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 41
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 2,
+      "id_hex": "0x2",
+      "name": "GetSmuVersion",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L42",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 42
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_init_dpm_defaults",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L488",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 488
+          },
+          "last_line": 490,
+          "parameter_expression": null,
+          "response_pointer_expression": "&hwmgr->smu_version",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 3,
+      "id_hex": "0x3",
+      "name": "GetDriverIfVersion",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L43",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 43
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_verify_smc_interface",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L185",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 185
+          },
+          "last_line": 187,
+          "parameter_expression": null,
+          "response_pointer_expression": "&smc_driver_if_version",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 4,
+      "id_hex": "0x4",
+      "name": "EnableSmuFeatures",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L44",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 44
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "32-bit feature mask",
+        "parameter_unit": "bitmask",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "physical function only in vega10_enable_smc_features"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 5,
+      "id_hex": "0x5",
+      "name": "DisableSmuFeatures",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L45",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 45
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "32-bit feature mask",
+        "parameter_unit": "bitmask",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "physical function only in vega10_enable_smc_features"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 6,
+      "id_hex": "0x6",
+      "name": "GetEnabledSmuFeatures",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L46",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 46
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_get_enabled_smc_features",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L138",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 138
+          },
+          "last_line": 140,
+          "parameter_expression": null,
+          "response_pointer_expression": "&enabled_features",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "32-bit enabled feature mask; wrapper expands to uint64_t",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 7,
+      "id_hex": "0x7",
+      "name": "SetWorkloadMask",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L47",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 47
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_set_power_profile_mode",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5404",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 5404
+          },
+          "last_line": 5406,
+          "parameter_expression": "1 << power_profile_mode",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_set_power_profile_mode",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5408",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 5408
+          },
+          "last_line": 5410,
+          "parameter_expression": "(!power_profile_mode) ? 0 : 1 << (power_profile_mode - 1)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 8,
+      "id_hex": "0x8",
+      "name": "SetPptLimit",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L48",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 48
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_set_power_limit",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c#L1280",
+            "sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+            "file": "vega10_powertune.c",
+            "line": 1280
+          },
+          "last_line": 1282,
+          "parameter_expression": "n",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "driver n, selected package power limit",
+        "parameter_unit": "W (driver path)",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "registry_data.enable_pkg_pwr_tracking_feature; otherwise routine returns zero without sending"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "measurement_scope": "SMU package policy request; not external measured total board power"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 9,
+      "id_hex": "0x9",
+      "name": "SetDriverDramAddrHigh",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L49",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 49
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_copy_table_from_smc",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L50",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 50
+          },
+          "last_line": 53,
+          "parameter_expression": "upper_32_bits(priv->smu_tables.entry[table_id].mc_addr)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_copy_table_to_smc",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L95",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 95
+          },
+          "last_line": 98,
+          "parameter_expression": "upper_32_bits(priv->smu_tables.entry[table_id].mc_addr)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 10,
+      "id_hex": "0xa",
+      "name": "SetDriverDramAddrLow",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L50",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 50
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_copy_table_from_smc",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L54",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 54
+          },
+          "last_line": 57,
+          "parameter_expression": "lower_32_bits(priv->smu_tables.entry[table_id].mc_addr)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_copy_table_to_smc",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L99",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 99
+          },
+          "last_line": 102,
+          "parameter_expression": "lower_32_bits(priv->smu_tables.entry[table_id].mc_addr)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 11,
+      "id_hex": "0xb",
+      "name": "SetToolsDramAddrHigh",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L51",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 51
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_set_tools_address",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L166",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 166
+          },
+          "last_line": 169,
+          "parameter_expression": "upper_32_bits(priv->smu_tables.entry[TOOLSTABLE].mc_addr)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 12,
+      "id_hex": "0xc",
+      "name": "SetToolsDramAddrLow",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L52",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 52
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_set_tools_address",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L170",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 170
+          },
+          "last_line": 173,
+          "parameter_expression": "lower_32_bits(priv->smu_tables.entry[TOOLSTABLE].mc_addr)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 13,
+      "id_hex": "0xd",
+      "name": "TransferTableSmu2Dram",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L53",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 53
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_copy_table_from_smc",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L58",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 58
+          },
+          "last_line": 61,
+          "parameter_expression": "priv->smu_tables.entry[table_id].table_id",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "TABLE_* identifier; host DMA address configured separately",
+        "parameter_unit": "table_id",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "valid allocated table version and size",
+          "host memory coherency and address setup",
+          "Dram2Smu path skips VF updates while SMC RAM is running"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 14,
+      "id_hex": "0xe",
+      "name": "TransferTableDram2Smu",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L54",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 54
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_copy_table_to_smc",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L103",
+            "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+            "file": "vega10_smumgr.c",
+            "line": 103
+          },
+          "last_line": 106,
+          "parameter_expression": "priv->smu_tables.entry[table_id].table_id",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "TABLE_* identifier; host DMA address configured separately",
+        "parameter_unit": "table_id",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "valid allocated table version and size",
+          "host memory coherency and address setup",
+          "Dram2Smu path skips VF updates while SMC RAM is running"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 15,
+      "id_hex": "0xf",
+      "name": "UseDefaultPPTable",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L55",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 55
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 16,
+      "id_hex": "0x10",
+      "name": "UseBackupPPTable",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L56",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 56
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 17,
+      "id_hex": "0x11",
+      "name": "RunBtc",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L57",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 57
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 18,
+      "id_hex": "0x12",
+      "name": "RequestI2CBus",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L58",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 58
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 19,
+      "id_hex": "0x13",
+      "name": "ReleaseI2CBus",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L59",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 59
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 20,
+      "id_hex": "0x14",
+      "name": "ConfigureTelemetry",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L60",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 60
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_enable_dpm_tasks",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3058",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3058
+          },
+          "last_line": 3060,
+          "parameter_expression": "data->config_telemetry",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 21,
+      "id_hex": "0x15",
+      "name": "SetUlvIpMask",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L61",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 61
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 22,
+      "id_hex": "0x16",
+      "name": "SetSocVidOffset",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L62",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 62
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN; name is not a millivolt encoding specification",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "no matching consumer established in selected source files"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 23,
+      "id_hex": "0x17",
+      "name": "SetMemVidOffset",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L63",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 63
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN; name is not a millivolt encoding specification",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "no matching consumer established in selected source files"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 24,
+      "id_hex": "0x18",
+      "name": "GetSocVidOffset",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L64",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 64
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN; name is not a millivolt encoding specification",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "no matching consumer established in selected source files"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 25,
+      "id_hex": "0x19",
+      "name": "GetMemVidOffset",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L65",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 65
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN; name is not a millivolt encoding specification",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "no matching consumer established in selected source files"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 26,
+      "id_hex": "0x1a",
+      "name": "SetFloorSocVoltage",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L66",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 66
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_init_smc_table",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2686",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2686
+          },
+          "last_line": 2689,
+          "parameter_expression": "(boot_up_values.usVddc * 4)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_start_dpm",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2981",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2981
+          },
+          "last_line": 2983,
+          "parameter_expression": "0",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "boot_up_values.usVddc *4; zero used to release boot lock",
+        "parameter_unit": "quarter mV (boot path)",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "nonzero boot VDDC in initialization; separate runtime unlock path sends0"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 27,
+      "id_hex": "0x1b",
+      "name": "SoftReset",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L67",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 67
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 28,
+      "id_hex": "0x1c",
+      "name": "StartBacoMonitor",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L68",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 68
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 29,
+      "id_hex": "0x1d",
+      "name": "CancelBacoMonitor",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L69",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 69
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 30,
+      "id_hex": "0x1e",
+      "name": "EnterBaco",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L70",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 70
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 31,
+      "id_hex": "0x1f",
+      "name": "AllowLowGfxclkInterrupt",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L71",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 71
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 32,
+      "id_hex": "0x20",
+      "name": "SetLowGfxclkInterruptThreshold",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L72",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 72
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_update_sclk_threshold",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3826",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3826
+          },
+          "last_line": 3829,
+          "parameter_expression": "(uint32_t)low_sclk_interrupt_threshold",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 33,
+      "id_hex": "0x21",
+      "name": "SetSoftMinGfxclkByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L73",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 73
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_upload_dpm_bootup_level",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3650",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3650
+          },
+          "last_line": 3653,
+          "parameter_expression": "data->smc_state_table.gfx_boot_level",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Gfxclk"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 34,
+      "id_hex": "0x22",
+      "name": "SetSoftMaxGfxclkByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L74",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 74
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_upload_dpm_max_level",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3708",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3708
+          },
+          "last_line": 3711,
+          "parameter_expression": "data->smc_state_table.gfx_max_level",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Gfxclk"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 35,
+      "id_hex": "0x23",
+      "name": "GetCurrentGfxclkIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L75",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 75
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_emit_clock_levels",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4702",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4702
+          },
+          "last_line": 4702,
+          "parameter_expression": null,
+          "response_pointer_expression": "&now",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_print_clock_levels",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4847",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4847
+          },
+          "last_line": 4847,
+          "parameter_expression": null,
+          "response_pointer_expression": "&now",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 36,
+      "id_hex": "0x24",
+      "name": "SetSoftMinUclkByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L76",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 76
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_upload_dpm_bootup_level",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3671",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3671
+          },
+          "last_line": 3674,
+          "parameter_expression": "data->smc_state_table.mem_boot_level",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_notify_smc_display_config_after_ps_adjustment",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4143",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4143
+          },
+          "last_line": 4144,
+          "parameter_expression": "idx",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 4,
+        "domain": "Uclk"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 37,
+      "id_hex": "0x25",
+      "name": "SetSoftMaxUclkByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L77",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 77
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_upload_dpm_max_level",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3720",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3720
+          },
+          "last_line": 3723,
+          "parameter_expression": "data->smc_state_table.mem_max_level",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 4,
+        "domain": "Uclk"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 38,
+      "id_hex": "0x26",
+      "name": "GetCurrentUclkIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L78",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 78
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_read_sensor",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3966",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3966
+          },
+          "last_line": 3966,
+          "parameter_expression": null,
+          "response_pointer_expression": "&mclk_idx",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_emit_clock_levels",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4720",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4720
+          },
+          "last_line": 4720,
+          "parameter_expression": null,
+          "response_pointer_expression": "&now",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_print_clock_levels",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4865",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4865
+          },
+          "last_line": 4865,
+          "parameter_expression": null,
+          "response_pointer_expression": "&now",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 39,
+      "id_hex": "0x27",
+      "name": "SetSoftMinUvdByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L79",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 79
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Uvd"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 40,
+      "id_hex": "0x28",
+      "name": "SetSoftMaxUvdByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L80",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 80
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Uvd"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 41,
+      "id_hex": "0x29",
+      "name": "GetCurrentUvdIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L81",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 81
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 42,
+      "id_hex": "0x2a",
+      "name": "SetSoftMinVceByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L82",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 82
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Vce"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 43,
+      "id_hex": "0x2b",
+      "name": "SetSoftMaxVceByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L83",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 83
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Vce"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 44,
+      "id_hex": "0x2c",
+      "name": "SetHardMinVceByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L84",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 84
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Vce"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 45,
+      "id_hex": "0x2d",
+      "name": "GetCurrentVceIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L85",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 85
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 46,
+      "id_hex": "0x2e",
+      "name": "SetSoftMinSocclkByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L86",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 86
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_upload_dpm_bootup_level",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3666",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3666
+          },
+          "last_line": 3669,
+          "parameter_expression": "socclk_idx",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_upload_dpm_bootup_level",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3687",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3687
+          },
+          "last_line": 3690,
+          "parameter_expression": "data->smc_state_table.soc_boot_level",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Socclk"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 47,
+      "id_hex": "0x2f",
+      "name": "SetHardMinSocclkByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L87",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 87
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Socclk"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 48,
+      "id_hex": "0x30",
+      "name": "SetSoftMaxSocclkByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L88",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 88
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_upload_dpm_max_level",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3735",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3735
+          },
+          "last_line": 3738,
+          "parameter_expression": "data->smc_state_table.soc_max_level",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "DPM table index, not frequency",
+        "parameter_unit": "index",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [
+          "matching DPM domain is not disabled",
+          "selected state exists in the runtime table",
+          "SMU accepts request; reported host success is insufficient"
+        ],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "abi_index_capacity": 8,
+        "domain": "Socclk"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 49,
+      "id_hex": "0x31",
+      "name": "GetCurrentSocclkIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L89",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 89
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_emit_clock_levels",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4733",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4733
+          },
+          "last_line": 4733,
+          "parameter_expression": null,
+          "response_pointer_expression": "&now",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_print_clock_levels",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4878",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4878
+          },
+          "last_line": 4878,
+          "parameter_expression": null,
+          "response_pointer_expression": "&now",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 50,
+      "id_hex": "0x32",
+      "name": "SetMinLinkDpmByIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L90",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 90
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 51,
+      "id_hex": "0x33",
+      "name": "GetCurrentLinkIndex",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L91",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 91
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 52,
+      "id_hex": "0x34",
+      "name": "GetAverageGfxclkFrequency",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L92",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 92
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "frequency word; exact selected consumer conversion retained separately",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 53,
+      "id_hex": "0x35",
+      "name": "GetAverageSocclkFrequency",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L93",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 93
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "frequency word; exact selected consumer conversion retained separately",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 54,
+      "id_hex": "0x36",
+      "name": "GetAverageUclkFrequency",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L94",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 94
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "frequency word; exact selected consumer conversion retained separately",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 55,
+      "id_hex": "0x37",
+      "name": "GetAverageGfxActivity",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L95",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 95
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_read_sensor",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3977",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3977
+          },
+          "last_line": 3978,
+          "parameter_expression": "0",
+          "response_pointer_expression": "&activity_percent",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 56,
+      "id_hex": "0x38",
+      "name": "GetTemperatureEdge",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L96",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 96
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 57,
+      "id_hex": "0x39",
+      "name": "GetTemperatureHotspot",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L97",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 97
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_read_sensor",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3987",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3987
+          },
+          "last_line": 3987,
+          "parameter_expression": null,
+          "response_pointer_expression": "(uint32_t *)value",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 58,
+      "id_hex": "0x3a",
+      "name": "GetTemperatureHBM",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L98",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 98
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_read_sensor",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3993",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3993
+          },
+          "last_line": 3993,
+          "parameter_expression": null,
+          "response_pointer_expression": "(uint32_t *)value",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 59,
+      "id_hex": "0x3b",
+      "name": "GetTemperatureVrSoc",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L99",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 99
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 60,
+      "id_hex": "0x3c",
+      "name": "GetTemperatureVrMem",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L100",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 100
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 61,
+      "id_hex": "0x3d",
+      "name": "GetTemperatureLiquid",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L101",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 101
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 62,
+      "id_hex": "0x3e",
+      "name": "GetTemperaturePlx",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L102",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 102
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 63,
+      "id_hex": "0x3f",
+      "name": "OverDriveSetPercentage",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L103",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 103
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_set_overdrive_target_percentage",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c#L1347",
+            "sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+            "file": "vega10_powertune.c",
+            "line": 1347
+          },
+          "last_line": 1349,
+          "parameter_expression": "adjust_percent",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 64,
+      "id_hex": "0x40",
+      "name": "SetMinDeepSleepDcefclk",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L104",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 104
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_init_smc_table",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2694",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2694
+          },
+          "last_line": 2697,
+          "parameter_expression": "(uint32_t)(data->vbios_boot_state.dcef_clock / 100)",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_notify_smc_display_config_after_ps_adjustment",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4130",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4130
+          },
+          "last_line": 4133,
+          "parameter_expression": "min_clocks.dcefClockInSR / 100",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "boot DCEF clock divided by100",
+        "parameter_unit": "MHz (driver conversion)",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 65,
+      "id_hex": "0x41",
+      "name": "SwitchToAC",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L105",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 105
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 66,
+      "id_hex": "0x42",
+      "name": "SetUclkFastSwitch",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L106",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 106
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_notify_smc_display_change",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4031",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4031
+          },
+          "last_line": 4034,
+          "parameter_expression": "has_disp ? 1 : 0",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 67,
+      "id_hex": "0x43",
+      "name": "SetUclkDownHyst",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L107",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 107
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 68,
+      "id_hex": "0x44",
+      "name": "RemoveDCClamp",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L108",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 108
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 69,
+      "id_hex": "0x45",
+      "name": "GfxDeviceDriverReset",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L109",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 109
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 70,
+      "id_hex": "0x46",
+      "name": "GetCurrentRpm",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L110",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 110
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 71,
+      "id_hex": "0x47",
+      "name": "SetVideoFps",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L111",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 111
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 72,
+      "id_hex": "0x48",
+      "name": "SetCustomGfxDpmParameters",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L112",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 112
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_set_power_profile_mode",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5395",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 5395
+          },
+          "last_line": 5399,
+          "parameter_expression": "busy_set_point | FPS<<8 | use_rlc_busy << 16 | min_active_level<<24",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 73,
+      "id_hex": "0x49",
+      "name": "SetTjMax",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L113",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 113
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 74,
+      "id_hex": "0x4a",
+      "name": "SetFanTemperatureTarget",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L114",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 114
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 75,
+      "id_hex": "0x4b",
+      "name": "PrepareMp1ForUnload",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L115",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 115
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 76,
+      "id_hex": "0x4c",
+      "name": "RequestDisplayClockByFreq",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L116",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 116
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_display_clock_voltage_request",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4067",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4067
+          },
+          "last_line": 4070,
+          "parameter_expression": "clk_request",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "bits31:16 frequency MHz; bits15:0 DSPCLK selector",
+        "parameter_unit": "packed word",
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 77,
+      "id_hex": "0x4d",
+      "name": "GetClockFreqMHz",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L117",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 117
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_emit_clock_levels",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4746",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4746
+          },
+          "last_line": 4748,
+          "parameter_expression": "CLK_DCEFCLK",
+          "response_pointer_expression": "&now",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_print_clock_levels",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4891",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4891
+          },
+          "last_line": 4892,
+          "parameter_expression": "CLK_DCEFCLK",
+          "response_pointer_expression": "&now",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "clock selector enum; value definitions not inferred from name",
+        "parameter_unit": null,
+        "return_argument": "clock frequency expected by driver",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "return_unit": "MHz (driver expectation)"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 78,
+      "id_hex": "0x4e",
+      "name": "DramLogSetDramAddrHigh",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L118",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 118
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_notify_cac_buffer_info",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5270",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 5270
+          },
+          "last_line": 5273,
+          "parameter_expression": "mc_addr_hi",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 79,
+      "id_hex": "0x4f",
+      "name": "DramLogSetDramAddrLow",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L119",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 119
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_notify_cac_buffer_info",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5275",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 5275
+          },
+          "last_line": 5278,
+          "parameter_expression": "mc_addr_low",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 80,
+      "id_hex": "0x50",
+      "name": "DramLogSetDramSize",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L120",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 120
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_notify_cac_buffer_info",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5280",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 5280
+          },
+          "last_line": 5283,
+          "parameter_expression": "size",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 81,
+      "id_hex": "0x51",
+      "name": "SetFanMaxRpm",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L121",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 121
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 82,
+      "id_hex": "0x52",
+      "name": "SetFanMinPwm",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L122",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 122
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 85,
+      "id_hex": "0x55",
+      "name": "ConfigureGfxDidt",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L123",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 123
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_didt_set_mask",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_powertune.c#L878",
+            "sha256": "2234fb060f072b3b533071c7e4d9d2cd7e985681d20a7c992dd07a988d355257",
+            "file": "vega10_powertune.c",
+            "line": 878
+          },
+          "last_line": 879,
+          "parameter_expression": "didt_block_info",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 86,
+      "id_hex": "0x56",
+      "name": "NumOfDisplays",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L124",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 124
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_setup_asic_task",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L1007",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 1007
+          },
+          "last_line": 1010,
+          "parameter_expression": "0",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_display_configuration_changed_task",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L4982",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 4982
+          },
+          "last_line": 4984,
+          "parameter_expression": "hwmgr->display_config->num_display",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 88,
+      "id_hex": "0x58",
+      "name": "ReadSerialNumTop32",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L125",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 125
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_init_dpm_defaults",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L511",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 511
+          },
+          "last_line": 511,
+          "parameter_expression": null,
+          "response_pointer_expression": "&top32",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_populate_and_upload_avfs_fuse_override",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2500",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2500
+          },
+          "last_line": 2500,
+          "parameter_expression": null,
+          "response_pointer_expression": "&top32",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 89,
+      "id_hex": "0x59",
+      "name": "ReadSerialNumBottom32",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L126",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 126
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_init_dpm_defaults",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L515",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 515
+          },
+          "last_line": 515,
+          "parameter_expression": null,
+          "response_pointer_expression": "&bottom32",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        },
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_populate_and_upload_avfs_fuse_override",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2503",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2503
+          },
+          "last_line": 2503,
+          "parameter_expression": null,
+          "response_pointer_expression": "&bottom32",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 90,
+      "id_hex": "0x5a",
+      "name": "SetSystemVirtualDramAddrHigh",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L127",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 127
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_notify_cac_buffer_info",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5262",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 5262
+          },
+          "last_line": 5265,
+          "parameter_expression": "virtual_addr_hi",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 91,
+      "id_hex": "0x5b",
+      "name": "SetSystemVirtualDramAddrLow",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L128",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 128
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc_with_parameter",
+          "function": "vega10_notify_cac_buffer_info",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5266",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 5266
+          },
+          "last_line": 5269,
+          "parameter_expression": "virtual_addr_low",
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 92,
+      "id_hex": "0x5c",
+      "name": "RunAcgBtc",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L129",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 129
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_acg_enable",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2375",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2375
+          },
+          "last_line": 2375,
+          "parameter_expression": null,
+          "response_pointer_expression": "&agc_btc_response",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 93,
+      "id_hex": "0x5d",
+      "name": "RunAcgInClosedLoop",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L130",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 130
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_acg_enable",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2381",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2381
+          },
+          "last_line": 2381,
+          "parameter_expression": null,
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 94,
+      "id_hex": "0x5e",
+      "name": "RunAcgInOpenLoop",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L131",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 131
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_acg_enable",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2383",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2383
+          },
+          "last_line": 2383,
+          "parameter_expression": null,
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 95,
+      "id_hex": "0x5f",
+      "name": "InitializeAcg",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L132",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 132
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_acg_enable",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L2371",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 2371
+          },
+          "last_line": 2371,
+          "parameter_expression": null,
+          "response_pointer_expression": "NULL",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 97,
+      "id_hex": "0x61",
+      "name": "GetCurrPkgPwr",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L133",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 133
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_get_gpu_power",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3937",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3937
+          },
+          "last_line": 3937,
+          "parameter_expression": null,
+          "response_pointer_expression": "&value",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "driver expects integer watts and shifts left8 for legacy fixed-point sensor ABI",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true,
+        "return_unit": "W (driver expectation)"
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 99,
+      "id_hex": "0x63",
+      "name": "GetAverageGfxclkActualFrequency",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L134",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 134
+      },
+      "consumers": [
+        {
+          "api": "smum_send_msg_to_smc",
+          "function": "vega10_read_sensor",
+          "source": {
+            "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L3959",
+            "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+            "file": "vega10_hwmgr.c",
+            "line": 3959
+          },
+          "last_line": 3959,
+          "parameter_expression": null,
+          "response_pointer_expression": "&sclk_mhz",
+          "control_flow": "lexical call site only; condition feasibility not automatically proven"
+        }
+      ],
+      "consumption": "LEXICAL_DRIVER_CONSUMER",
+      "semantics": {
+        "kind": "QUERY",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "frequency word; exact selected consumer conversion retained separately",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 103,
+      "id_hex": "0x67",
+      "name": "SetPccThrottleLevel",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L135",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 135
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    },
+    {
+      "id": 104,
+      "id_hex": "0x68",
+      "name": "UpdatePkgPwrPidAlpha",
+      "confidence": "SOURCE_SUPPORTED",
+      "declaration": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/vega10_ppsmc.h#L136",
+        "sha256": "629d205da11592199b108961cb09d288e3fe1473e9957874e717ebaa1ff2df10",
+        "file": "vega10_ppsmc.h",
+        "line": 136
+      },
+      "consumers": [],
+      "consumption": "HEADER_ONLY_IN_SELECTED_SOURCE_SET",
+      "semantics": {
+        "kind": "MUTATING_OR_STATEFUL",
+        "parameter": "UNKNOWN",
+        "parameter_unit": null,
+        "return_argument": "UNKNOWN",
+        "driver_conditions": [],
+        "hardware_admission": "UNKNOWN",
+        "physical_execution": "DISABLED",
+        "mailbox_writes_required": true
+      },
+      "actual_firmware_support": "HARDWARE_VALIDATION_REQUIRED"
+    }
+  ],
+  "responses": [
+    {
+      "name": "OK",
+      "value": 1,
+      "line": 32
+    },
+    {
+      "name": "Failed",
+      "value": 255,
+      "line": 33
+    },
+    {
+      "name": "UnknownCmd",
+      "value": 254,
+      "line": 34
+    },
+    {
+      "name": "CmdRejectedPrereq",
+      "value": 253,
+      "line": 35
+    },
+    {
+      "name": "CmdRejectedBusy",
+      "value": 252,
+      "line": 36
+    }
+  ],
+  "feature_bits": [
+    {
+      "name": "DPM_PREFETCHER",
+      "bit": 0,
+      "mask": 1,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L32",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 32
+      }
+    },
+    {
+      "name": "DPM_GFXCLK",
+      "bit": 1,
+      "mask": 2,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L33",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 33
+      }
+    },
+    {
+      "name": "DPM_UCLK",
+      "bit": 2,
+      "mask": 4,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L34",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 34
+      }
+    },
+    {
+      "name": "DPM_SOCCLK",
+      "bit": 3,
+      "mask": 8,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L35",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 35
+      }
+    },
+    {
+      "name": "DPM_UVD",
+      "bit": 4,
+      "mask": 16,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L36",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 36
+      }
+    },
+    {
+      "name": "DPM_VCE",
+      "bit": 5,
+      "mask": 32,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L37",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 37
+      }
+    },
+    {
+      "name": "ULV",
+      "bit": 6,
+      "mask": 64,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L38",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 38
+      }
+    },
+    {
+      "name": "DPM_MP0CLK",
+      "bit": 7,
+      "mask": 128,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L39",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 39
+      }
+    },
+    {
+      "name": "DPM_LINK",
+      "bit": 8,
+      "mask": 256,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L40",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 40
+      }
+    },
+    {
+      "name": "DPM_DCEFCLK",
+      "bit": 9,
+      "mask": 512,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L41",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 41
+      }
+    },
+    {
+      "name": "AVFS",
+      "bit": 10,
+      "mask": 1024,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L42",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 42
+      }
+    },
+    {
+      "name": "DS_GFXCLK",
+      "bit": 11,
+      "mask": 2048,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L43",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 43
+      }
+    },
+    {
+      "name": "DS_SOCCLK",
+      "bit": 12,
+      "mask": 4096,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L44",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 44
+      }
+    },
+    {
+      "name": "DS_LCLK",
+      "bit": 13,
+      "mask": 8192,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L45",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 45
+      }
+    },
+    {
+      "name": "PPT",
+      "bit": 14,
+      "mask": 16384,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L46",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 46
+      }
+    },
+    {
+      "name": "TDC",
+      "bit": 15,
+      "mask": 32768,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L47",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 47
+      }
+    },
+    {
+      "name": "THERMAL",
+      "bit": 16,
+      "mask": 65536,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L48",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 48
+      }
+    },
+    {
+      "name": "GFX_PER_CU_CG",
+      "bit": 17,
+      "mask": 131072,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L49",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 49
+      }
+    },
+    {
+      "name": "RM",
+      "bit": 18,
+      "mask": 262144,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L50",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 50
+      }
+    },
+    {
+      "name": "DS_DCEFCLK",
+      "bit": 19,
+      "mask": 524288,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L51",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 51
+      }
+    },
+    {
+      "name": "ACDC",
+      "bit": 20,
+      "mask": 1048576,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L52",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 52
+      }
+    },
+    {
+      "name": "VR0HOT",
+      "bit": 21,
+      "mask": 2097152,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L53",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 53
+      }
+    },
+    {
+      "name": "VR1HOT",
+      "bit": 22,
+      "mask": 4194304,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L54",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 54
+      }
+    },
+    {
+      "name": "FW_CTF",
+      "bit": 23,
+      "mask": 8388608,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L55",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 55
+      }
+    },
+    {
+      "name": "LED_DISPLAY",
+      "bit": 24,
+      "mask": 16777216,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L56",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 56
+      }
+    },
+    {
+      "name": "FAN_CONTROL",
+      "bit": 25,
+      "mask": 33554432,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L57",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 57
+      }
+    },
+    {
+      "name": "FAST_PPT",
+      "bit": 26,
+      "mask": 67108864,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L58",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 58
+      }
+    },
+    {
+      "name": "GFX_EDC",
+      "bit": 27,
+      "mask": 134217728,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L59",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 59
+      }
+    },
+    {
+      "name": "ACG",
+      "bit": 28,
+      "mask": 268435456,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L60",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 60
+      }
+    },
+    {
+      "name": "PCC_LIMIT_CONTROL",
+      "bit": 29,
+      "mask": 536870912,
+      "confidence": "SOURCE_SUPPORTED",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L61",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 61
+      }
+    },
+    {
+      "name": "SPARE_30",
+      "bit": 30,
+      "mask": 1073741824,
+      "confidence": "UNKNOWN",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L62",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 62
+      }
+    },
+    {
+      "name": "SPARE_31",
+      "bit": 31,
+      "mask": 2147483648,
+      "confidence": "UNKNOWN",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/inc/smu9.h#L63",
+        "sha256": "979c1d6af0c472ba23da350ff7961e7a1515620bf131513c74c483daa86ce124",
+        "file": "smu9.h",
+        "line": 63
+      }
+    }
+  ],
+  "feature_mask_namespace": "SMU9 firmware feature bits, distinct from the Linux amdgpu.ppfeaturemask policy namespace",
+  "table_ids": [
+    {
+      "name": "PPTABLE",
+      "value": 0,
+      "line": 431
+    },
+    {
+      "name": "WATERMARKS",
+      "value": 1,
+      "line": 432
+    },
+    {
+      "name": "AVFS",
+      "value": 2,
+      "line": 433
+    },
+    {
+      "name": "AVFS_PSM_DEBUG",
+      "value": 3,
+      "line": 434
+    },
+    {
+      "name": "AVFS_FUSE_OVERRIDE",
+      "value": 4,
+      "line": 435
+    },
+    {
+      "name": "PMSTATUSLOG",
+      "value": 5,
+      "line": 436
+    }
+  ],
+  "dynamic_or_unresolved_calls": [
+    {
+      "api": "smum_send_msg_to_smc_with_parameter",
+      "function": "phm_apply_dal_min_voltage_request",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu_helper.c#L571",
+        "sha256": "5e4c2f643090f68b44b6c6f651754113bd008fe0fd05c3c54fc1a6d7365ca908",
+        "file": "smu_helper.c",
+        "line": 571
+      },
+      "last_line": 574,
+      "parameter_expression": "req_volt",
+      "response_pointer_expression": "NULL",
+      "control_flow": "lexical call site only; condition feasibility not automatically proven",
+      "message_expression": "PPSMC_MSG_VddC_Request"
+    },
+    {
+      "api": "smum_send_msg_to_smc",
+      "function": "vega10_set_mp1_state",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/vega10_hwmgr.c#L5674",
+        "sha256": "41b47c922839332c93275e9294596e3be325a7674beeb95984a2c22a574c9ccb",
+        "file": "vega10_hwmgr.c",
+        "line": 5674
+      },
+      "last_line": 5674,
+      "parameter_expression": null,
+      "response_pointer_expression": "NULL",
+      "control_flow": "lexical call site only; condition feasibility not automatically proven",
+      "message_expression": "msg"
+    },
+    {
+      "api": "smum_send_msg_to_smc_with_parameter",
+      "function": "vega10_enable_smc_features",
+      "source": {
+        "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/amd/pm/powerplay/smumgr/vega10_smumgr.c#L125",
+        "sha256": "270b9c4c44eeeff16a4832408b94785675e7c3266fe6883cfba2399c00776882",
+        "file": "vega10_smumgr.c",
+        "line": 125
+      },
+      "last_line": 126,
+      "parameter_expression": "feature_mask",
+      "response_pointer_expression": "NULL",
+      "control_flow": "lexical call site only; condition feasibility not automatically proven",
+      "message_expression": "msg"
+    }
+  ],
+  "live_execution": "DISABLED",
+  "hardware_execution": "NOT_RUN",
+  "transport": {
+    "normal": {
+      "message": "MP1_C2PMSG_66",
+      "parameter_and_readback": "MP1_C2PMSG_82",
+      "response": "MP1_C2PMSG_90"
+    },
+    "pp_one_vf": {
+      "message": "MP1_C2PMSG_101",
+      "parameter_and_readback": "MP1_C2PMSG_102",
+      "response": "MP1_C2PMSG_103"
+    },
+    "request_sequence": [
+      "wait for previous nonzero response",
+      "clear response",
+      "write parameter if supplied",
+      "write message",
+      "wait for response",
+      "read returned argument when requested"
+    ],
+    "host_return_semantics": "smu9 send routines log response!=1 and return0; smumgr serializes with msg_lock and may still copy the argument",
+    "query_is_not_a_read_only_hardware_operation": true
+  },
+  "limitations": [
+    "Lexical source extraction is not C preprocessing or complete control-flow proof",
+    "Header-declared command does not establish on-card firmware admission",
+    "Board-safe operating ranges and requested-versus-applied behavior require physical evidence",
+    "Source search is bounded by source_manifest; no caller here does not prove a command unsupported"
+  ]
+}
