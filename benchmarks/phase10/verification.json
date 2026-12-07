@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "LOCAL_SOURCE_OFFLINE_VERIFICATION",
+  "command": "VEGAREVIVE_UPP_SOURCE=/tmp/vegarevive-phase3-upp VEGAREVIVE_P9_SOURCES=/srv/host/apps/rea/vegarevive-phase9/smu-sources PATH=/srv/host/apps/rea/vegarevive-phase5.l34WZM/powershell:$PATH bash scripts/verify-phase10.sh",
+  "complete_suite": {
+    "tests": 325,
+    "skipped": 12,
+    "passed": 313,
+    "status": "PASS"
+  },
+  "phase10_subset": {
+    "tests": 44,
+    "skipped": 0,
+    "passed": 44,
+    "status": "PASS"
+  },
+  "prior_phase_subsets": "Phase5A/B\u20139 and source/report/ABI validations also passed; do not sum repeated subset counts",
+  "skip_reasons": [
+    "isolated PyTorch environment required",
+    "isolated Torch candidate absent",
+    "isolated Torch candidate required for actual operator execution",
+    "isolated Torch candidate required for actual quantization reference execution"
+  ],
+  "log_sha256": "35a8c63619fb3f123590c64933c8ce16a89ddab74fba47776cd3c787267118fb",
+  "log": "/srv/host/apps/rea/vegarevive-phase10/verification.log",
+  "source_sha256": {
+    "firmware/coverage.py": "83c58d98e8ddd37951e0b2ed5ec9273c63bcbb154a832e56a897e16e4cc66cca",
+    "firmware/rea_env.py": "9c68a91df78407a70ca92e7f233052e9e464fafd4e883d548739f925f417b9bc",
+    "firmware/rea_mcp.mjs": "e8a1a3c9cb00304fa8e393f988edcd38a56a856c358d353727783e0653a6053e",
+    "inference/hip_deployment.py": "6ae30007a95a3bfffcf38b3411e003dd2548b11b8ba819caeae97237b9ef57e6",
+    "control/electrical.py": "636a5281b783a7f94e77e56daaa2edd15296c7546f90a78a49205487bc2addb7",
+    "validation/platform.py": "1219dcd5f1b557203bb5de9eefdc240216e23e0a90de755acf59c0e1115f86be",
+    "control/engine.py": "658680f29a382a32f50c844c9be0f1ab1c1067b8ad0f6643d372161b96f8ecb8",
+    "compute/placement.py": "8170e0178244886ab6c2c40f68a9dccd91b5be77d5d10deefd13a785224db5af",
+    "validation/stock.py": "b429b79a8c0bcec23c3836674a09a2ba3ec7fb59b01031e9330415034b7b2088",
+    "validation/commission.py": "de0441f6b872239b002e9baccf4186326032e6b49ef4cc1ef8dcf89491754b23",
+    "validation/topology.py": "e4cb704d3d4f47ba8c65308781333884a513209c283f746d6c655fbc84c18191",
+    "sdk/bundle.py": "e6f7249ec1c4bcd5fce18ed0e88beca7a12b68e102930d832e547fdfff11b77d",
+    "scripts/verify-phase10.sh": "65757cd9350ba9102e6365be1afcdbbd2858e8b307314749706088aaf8658bd4",
+    "scripts/validate-phase10.py": "55cefe310a13ea51158a7520db772b0099a9a5d1967a4c1b4c5c1cd5a342dde8",
+    "tests/test_phase10_firmware.py": "8cdd52285195959c3c0496563ebebec94a2b962e415cf7cc7d747e9250e6a537",
+    "tests/test_phase10_hip.py": "d1b1549a3da1810a6b4f0531ac881b3466f215b6d8915c33e9f375b628c269d6",
+    "tests/test_phase10_platform.py": "b6277a5547ce7c44b589af6cf2aaec2ea3ed622fb60ee0cdb6fc0bbde915ee3f",
+    "tests/test_phase10_rea.py": "6a2ec085f9b01e620f57236dc76b22356be29a6e0e458ff65c52d4087525ec13"
+  },
+  "physical_execution": "NOT_RUN",
+  "firmware_writes": "NOT_RUN",
+  "runtime_tuning": "NOT_RUN"
+}

@@ -1,5 +1,21 @@
 # Changelog
 
+## Phase10 — SDK0.10.0-dev (experimental; physical validation NOT_RUN)
+
+- Restored actual native decompilation via isolated REA6.7.0/Ghidra12.1.4 CLI
+  and MCP, with pinned acquisition, typed output validation and owned cleanup.
+- Added hash-bound conditional UMC consumer traces and read-only checksum/PSP
+  intersections; unknown caller state, PHY bit meaning and authentication remain.
+- Repaired copied HIP artifacts' development/empty RUNPATH entries; verified
+  private loader closure, relocation and fresh-extraction CLI/server startup.
+- Audited883 explicit runtime images and preserved originals/notices; no-GPU
+  startup is separate from unexecuted MI25 inference and numerical correctness.
+- Added complete installed-fleet electrical admission for three-card hosts,
+  canonical thermal-policy binding, eight benchmark plans and stale-live-binding
+  commissioning repair. Added regression tests and Phase10 CI/SDK integration.
+- Preserved native-ID Windows package/signature research and physical gates;
+  no driver installation, firmware write or live tuning was performed.
+
 ## Phase9 — SDK0.9.0-dev (experimental, hardware qualification NOT_RUN)
 
 - Version-bound offline SMU messages, AVFS layouts, CPU source ABI/VID oracle

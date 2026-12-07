@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "phase": 10,
+  "scope": "SOURCE_HISTORY_AND_SANITIZED_METADATA_RECONCILIATION",
+  "baseline_commit": "2e4a2c7187865c76cbecaae0708b0b15e6e00b3d",
+  "repository": {
+    "url": "https://github.com/joryb/VegaRevive",
+    "observation_date": "2026-12-06",
+    "default_branch": "main",
+    "remote_HEAD": "main",
+    "main_commit": "935c0f7802fa64fae3831164e547fb719a65e561",
+    "phase9_commit": "2e4a2c7187865c76cbecaae0708b0b15e6e00b3d",
+    "phase10_initial_commit": "2e4a2c7187865c76cbecaae0708b0b15e6e00b3d",
+    "phase10_remote_at_observation": "ABSENT",
+    "main_is_ancestor_of_phase9": true,
+    "commits_main_to_phase9": 55,
+    "default_branch_changed": false,
+    "main_merged": false,
+    "history_rewritten": false,
+    "verification": "gh repo view --json defaultBranchRef,url; git ls-remote --symref origin HEAD refs/heads/main refs/heads/phase-9 refs/heads/phase-10; git merge-base --is-ancestor main phase-9; git rev-list --count main..phase-9"
+  },
+  "phase9_prior_evidence": {
+    "scope": "HISTORICAL_NOT_NEW_EXECUTION",
+    "overall": "PARTIAL",
+    "hardware_execution": "NOT_RUN",
+    "full_source": {
+      "tests": 281,
+      "skips": 12
+    },
+    "isolated_torch_cpu": {
+      "tests": 18,
+      "skips": 0
+    },
+    "phase9_subset": {
+      "tests": 60,
+      "skips": 0
+    },
+    "independent_Blot_findings": "NOT_PROVIDED",
+    "receipt_sha256": {
+      "benchmarks/phase9/verification.json": "e0aca97f9203e1a719a68e72f83e9145e265a64a19a399ed0129b72f8eacbd30",
+      "benchmarks/phase9/STATUS.json": "e1255a4e8148cd8c04b9c733295e2e1a3f2b80832ff374795712e193509bfed6",
+      "benchmarks/phase9/ci.json": "c05b97f7f9f8fb4a9c89042eee1022df7e3cfb540c6822b17801884c4a837dbb",
+      "benchmarks/phase9/sdk.json": "00e109533dbf1b8279430b4fc96349c5c6902b3ac3dfa4f3ab38bbc8a64cbb91",
+      "docs/phase9-tasks.json": "20d0b2eb409e8076c2cbf646dab71f8fdfb03ae6fef79147951640f001ff625c",
+      "docs/PHASE9_QA.md": "387b3c4fa6418546051b79ed56b7aca73352b13c5e7ae4bf28dd2085882993b0"
+    }
+  },
+  "baseline_source_audit": {
+    "observed_utc": "2026-12-06T20:03:28.885091+00:00",
+    "scope": "WORKTREE_AND_INDEX_COUNTS_ONLY",
+    "buckets": {
+      "tracked": {
+        "files": 1013,
+        "bytes": 15557018,
+        "categories": {
+          "text_source_or_evidence": 1013
+        }
+      },
+      "untracked": {
+        "files": 0,
+        "bytes": 0,
+        "categories": {}
+      },
+      "ignored": {
+        "files": 162,
+        "bytes": 2902803,
+        "categories": {
+          "generated_python_cache": 161,
+          "restricted_local_firmware": 1
+        }
+      }
+    },
+    "secret_scan": {
+      "scope": "bounded literal high-confidence token and private-key patterns in tracked and untracked regular text files; no exhaustive proof of absence",
+      "categories": {
+        "private_key": 0,
+        "github_token": 0,
+        "aws_access_id": 0,
+        "openai_token": 0,
+        "url_credentials": 1
+      },
+      "status": "NO_UNRESOLVED_LITERAL_MATCHES",
+      "review": {
+        "url_credentials": {
+          "files": 1,
+          "resolution": "SYNTHETIC_INVALID_ENDPOINT_REJECTION_FIXTURE",
+          "exposed_credentials": false
+        }
+      }
+    },
+    "restricted_values_exported": false,
+    "restricted_files_opened": false,
+    "files_deleted": false,
+    "hardware_identifier_handling": {
+      "scope": "metadata audit; historical tracked fixtures/public PCI architecture metadata retained; no new physical intake acquired",
+      "unique_unit_identity_values_exported": false,
+      "restricted_original_paths_exported": false
+    }
+  },
+  "new_windows_validation": {
+    "scope": "OFFLINE_SYNTHETIC_PYTHON_QUALIFICATION_TESTS",
+    "command": "python3 -m unittest tests.test_phase9_windows tests.test_phase6_drivers tests.test_phase6_windows -v",
+    "tests": 19,
+    "skips": 0,
+    "status": "PASS",
+    "log_sha256": "fdb174beb9b411f2ca32bed4c3cba90cde8145597c9d1aeb9a24787e19f1322f",
+    "powershell_smoke": "PASS_CACHED_PWSH_ON_LINUX_SYNTHETIC_PROVIDERS",
+    "physical_windows_driver_start": "NOT_RUN",
+    "powershell_log_sha256": "e357eeb4d28ea2ea975ae74cf64240457574a69732c58f6f289b75e6b2bc7bb9"
+  },
+  "physical_hardware_tests": "NOT_RUN",
+  "host_driver_changes": false,
+  "restricted_artifacts_committed": false,
+  "new_source_edits_in_this_workstream": true,
+  "production_activation": "BLOCKED",
+  "new_phase10_baseline_chain": {
+    "status": "PASS",
+    "scope": "SOURCE_CPU_SYNTHETIC",
+    "command": "bash scripts/verify-phase9.sh",
+    "test_runs": [
+      281,
+      18,
+      48,
+      31,
+      23,
+      60
+    ],
+    "skipped_counts": [
+      12,
+      4,
+      2,
+      5
+    ],
+    "log_sha256": "898360025f6c9761b3b16432f8f2bde24ce479ece928edd54048270f4db363e5",
+    "physical_hardware_execution": "NOT_RUN",
+    "root_workstream_log": true
+  },
+  "independent_rea_review": {
+    "scope": "BOUNDED_ARCHIVE_PATH_RESOURCE_AND_PROCESS_REVIEW",
+    "repair": "Owned POSIX process-group termination; bounded typed JSON validation and saved MCP results; exact launcher release; robust failure journal and transport cleanup",
+    "tests": 11,
+    "skips": 0,
+    "status": "PASS",
+    "real_Ghidra_execution_in_this_review": "NOT_RUN",
+    "staged_environment_modified": false,
+    "log_sha256": "b52c6d727e4c0d4d47c0158adb2ada854672f6538d6b4c25f9a24a12cc08c45f",
+    "confirmed_defects": [
+      "CLI timeout could leave Java descendants alive",
+      "Exit-zero output was not checked for requested typed provider/subject/procedure result",
+      "Version suffix matching accepted a different CLI release",
+      "MCP failure before evidence creation could prevent writing failure journal",
+      "MCP cleanup needed transport-close fallback after client-close error"
+    ],
+    "existing_root_evidence_readonly_validation": {
+      "doctor": "PASS",
+      "gop_entry_decompilation": "PASS",
+      "new_execution": false
+    }
+  },
+  "history_path_metadata_audit": {
+    "scope": "REACHABLE_ALL_REF_OBJECT_PATH_METADATA_ONLY",
+    "named_object_entries": 1682,
+    "binary_extension_candidates": 0,
+    "sensitive_filename_candidates": 0,
+    "object_content_scanned": false
+  },
+  "independent_hip_rea_regressions": {
+    "status": "PASS",
+    "tests": 25,
+    "skips": 0,
+    "scope": "OFFLINE_SYNTHETIC_SOURCE_REGRESSIONS",
+    "log_sha256": "d4c2001d3fa7bf627f29e0638f748d336d577b9fd3ed6a137735de07e0de0ef9",
+    "physical_gpu_execution": "NOT_RUN"
+  },
+  "independent_firmware_coverage_review": {
+    "status": "PASS",
+    "tests": 4,
+    "skips": 0,
+    "scope": "OFFLINE_SYNTHETIC_AND_EXISTING_RESTRICTED_REFERENCES",
+    "log_sha256": "8fad402985efdb3ad6b92601cddcc9efccafa34788589775e15dfce6f6feeb7e",
+    "repair": "Symbolic MMIO bus writes explicitly conditional on inherited reg_block0; actual caller context and physical bit meaning remain UNKNOWN",
+    "physical_execution": "NOT_RUN"
+  },
+  "new_hip_startup_review": {
+    "status": "PASS",
+    "scope": "READONLY_REVIEW_OF_NEW_WORKSTREAM_RECEIPT",
+    "receipt": "benchmarks/phase10/hip-startup.json",
+    "external_receipt_sha256": "a2b4920c2e4b0d2c0230f98cc07937fa27d69171deecacf52a17c3e50290ab5c",
+    "dependency_edges": {
+      "llama-cli": 42,
+      "llama-server": 41,
+      "llama-bench": 40
+    },
+    "cli_server_native_and_launcher_version": "PASS",
+    "bench_startup": "NOT_RUN",
+    "gpu_correctness": "NOT_RUN",
+    "host_driver_changes": false,
+    "committed_small_receipt_sha256": "a2b4920c2e4b0d2c0230f98cc07937fa27d69171deecacf52a17c3e50290ab5c",
+    "fresh_application_extraction": {
+      "status": "PASS",
+      "runtime_reused": true,
+      "receipt": "benchmarks/phase10/hip-fresh-startup.json",
+      "sha256": "c7ba02ad23d7fddb3ff739bac43828b1cf457261221c19fd4c2040361186d0e1",
+      "pristine_Noble_VM": "NOT_RUN"
+    }
+  },
+  "review_completion_source_audit": {
+    "observed_utc": "2026-12-06T20:22:43.176933+00:00",
+    "scope": "WORKTREE_AND_INDEX_COUNTS_ONLY",
+    "buckets": {
+      "tracked": {
+        "files": 1020,
+        "bytes": 15608140,
+        "categories": {
+          "text_source_or_evidence": 1020
+        }
+      },
+      "untracked": {
+        "files": 32,
+        "bytes": 895536,
+        "categories": {
+          "text_source_or_evidence": 32
+        }
+      },
+      "ignored": {
+        "files": 171,
+        "bytes": 3120247,
+        "categories": {
+          "generated_python_cache": 170,
+          "restricted_local_firmware": 1
+        }
+      }
+    },
+    "secret_scan": {
+      "scope": "bounded literal high-confidence token and private-key patterns in tracked and untracked regular text files; no exhaustive proof of absence",
+      "categories": {
+        "private_key": 0,
+        "github_token": 0,
+        "aws_access_id": 0,
+        "openai_token": 0,
+        "url_credentials": 1
+      },
+      "status": "NO_UNRESOLVED_LITERAL_MATCHES",
+      "review": {
+        "url_credentials": {
+          "files": 1,
+          "resolution": "SYNTHETIC_INVALID_ENDPOINT_REJECTION_FIXTURE",
+          "exposed_credentials": false
+        }
+      }
+    },
+    "restricted_values_exported": false,
+    "restricted_files_opened": false,
+    "files_deleted": false,
+    "hardware_identifier_handling": {
+      "scope": "metadata audit; historical tracked fixtures/public PCI architecture metadata retained; no new physical intake acquired",
+      "unique_unit_identity_values_exported": false,
+      "restricted_original_paths_exported": false
+    }
+  }
+}

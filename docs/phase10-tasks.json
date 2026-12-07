@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "phase": 10,
+  "sdk": "0.10.0-dev",
+  "baseline_commit": "2e4a2c7187865c76cbecaae0708b0b15e6e00b3d",
+  "overall": "PARTIAL",
+  "physical_execution": "NOT_RUN",
+  "tasks": [
+    {
+      "id": "VR-P10-01",
+      "description": "Reconcile private GitHub and actual local baseline",
+      "dependencies": [],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "acceptance_criteria": [
+        "Preserve main and history; classify restricted local inputs; verify Phase9 chain"
+      ],
+      "source_files": [
+        "docs/PHASE10_RECONCILIATION.md"
+      ],
+      "test_files": [],
+      "evidence": [
+        "benchmarks/phase10/reconciliation.json"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Physical MI25 validation NOT_RUN; no hardware authority granted"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-02",
+      "description": "Restore actual CLI and MCP native firmware decompilation",
+      "dependencies": [
+        "VR-P10-01"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "acceptance_criteria": [
+        "Typed12.1.4 provider/subject-bound nonempty output, immutable input, owned cleanup, full assembly retained"
+      ],
+      "source_files": [
+        "firmware/rea_env.py",
+        "firmware/rea_mcp.mjs"
+      ],
+      "test_files": [
+        "tests/test_phase10_rea.py"
+      ],
+      "evidence": [
+        "firmware/analysis/phase10/rea-verification.json"
+      ],
+      "implementation_commit": "5d08f912f6ee624281bfa78c3b8793cf46902cef",
+      "remaining_blockers": [
+        "Legacy connected MCP process still needs explicit reconnect; isolated MCP operational"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-03",
+      "description": "Trace conditional UMC writes and map integrity intersections",
+      "dependencies": [
+        "VR-P10-02"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "acceptance_criteria": [
+        "Exact command hash and revision gate; known bus encoding only; unknown authentication/PHY semantics preserved"
+      ],
+      "source_files": [
+        "firmware/coverage.py",
+        "scripts/replay-phase10-firmware.py"
+      ],
+      "test_files": [
+        "tests/test_phase10_firmware.py"
+      ],
+      "evidence": [
+        "firmware/analysis/phase10/mi25-umc-trace.json",
+        "firmware/analysis/phase10/wx9100-umc-trace.json",
+        "firmware/analysis/phase10/mi25-integrity.json"
+      ],
+      "implementation_commit": "5d08f912f6ee624281bfa78c3b8793cf46902cef",
+      "remaining_blockers": [
+        "Physical MI25 validation NOT_RUN; no hardware authority granted"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-04",
+      "description": "Establish SMC_DPM3.1 firmware consumer and physical PHY semantics",
+      "dependencies": [
+        "VR-P10-03"
+      ],
+      "implementation_status": "PARTIAL",
+      "status": "BLOCKED",
+      "acceptance_criteria": [
+        "Function-level firmware evidence for actual ROM3.1 consumption and selector bit meaning"
+      ],
+      "source_files": [
+        "firmware/consumers.py",
+        "firmware/smu9.py",
+        "docs/PHASE10_FIRMWARE.md"
+      ],
+      "test_files": [
+        "tests/test_phase9_smu.py"
+      ],
+      "evidence": [
+        "firmware/analysis/phase9/mi25-consumers.json"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "SMU9 executable architecture/load-map and actual ROM3.1 consumer unresolved; inherited caller state not established; further offline reverse engineering remains"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-05",
+      "description": "Complete private native HIP relocation and startup",
+      "dependencies": [
+        "VR-P10-01"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "acceptance_criteria": [
+        "No hardcoded development loader paths; fresh extraction and relocated nonroot CLI/server startup; exact private loader closure"
+      ],
+      "source_files": [
+        "inference/hip_deployment.py"
+      ],
+      "test_files": [
+        "tests/test_phase10_hip.py"
+      ],
+      "evidence": [
+        "benchmarks/phase10/hip-startup.json",
+        "benchmarks/phase10/hip-fresh-startup.json",
+        "benchmarks/phase10/hip-preservation.json",
+        "benchmarks/phase10/hip-noble-abi.json"
+      ],
+      "implementation_commit": "8fac09570c85bd6609ca8624031c5f3f098d18c0",
+      "remaining_blockers": [
+        "Clean independent Ubuntu24.04 VM NOT_RUN; stock Noble ROCm5 ABI cannot satisfy this ROCm7+ candidate; bench startup and all GPU workloads NOT_RUN"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-06",
+      "description": "Audit complete explicit runtime image inventory and AI compatibility",
+      "dependencies": [
+        "VR-P10-05"
+      ],
+      "implementation_status": "PARTIAL",
+      "status": "PASS",
+      "acceptance_criteria": [
+        "Distinguish883 runtime images/856gfx900 and own143gfx900 objects from dispatch/correctness"
+      ],
+      "source_files": [
+        "inference/hip_deployment.py",
+        "docs/PHASE10_COMPUTE_COMPATIBILITY.md"
+      ],
+      "test_files": [
+        "tests/test_phase10_hip.py"
+      ],
+      "evidence": [
+        "benchmarks/phase10/hip-runtime-objects.json"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "GPU kernels, dynamic JIT and model/operator coverage not established"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-07",
+      "description": "Prepare independently qualified three-card deployment and electrical admission",
+      "dependencies": [
+        "VR-P10-01"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "acceptance_criteria": [
+        "Whole installed fleet including excluded cards reserved; live Stock identity/thermal binding; eight bounded benchmark manifests; distributed memory retained"
+      ],
+      "source_files": [
+        "control/electrical.py",
+        "validation/platform.py",
+        "compute/placement.py",
+        "control/engine.py",
+        "validation/commission.py",
+        "validation/stock.py",
+        "validation/topology.py"
+      ],
+      "test_files": [
+        "tests/test_phase10_platform.py"
+      ],
+      "evidence": [
+        "benchmarks/phase10/platform-protocol.json",
+        "benchmarks/phase10/platform-placement.json"
+      ],
+      "implementation_commit": "1153faba1d8047275c9cca50f1e5d04066b92a03",
+      "remaining_blockers": [
+        "Physical MI25 validation NOT_RUN; no hardware authority granted"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-08",
+      "description": "Preserve native-ID Windows qualification and fresh CI checks",
+      "dependencies": [
+        "VR-P10-01"
+      ],
+      "implementation_status": "PARTIAL",
+      "status": "PASS",
+      "acceptance_criteria": [
+        "Source and evidence references exist; tested scope remains explicit"
+      ],
+      "source_files": [
+        "drivers/windows/qualification.py",
+        "docs/PHASE10_WINDOWS.md",
+        ".github/workflows/phase6.yml",
+        ".github/workflows/phase9-windows-catalog.yml"
+      ],
+      "test_files": [
+        "tests/test_phase9_windows.py",
+        "tests/test_phase6_windows.py"
+      ],
+      "evidence": [
+        "benchmarks/phase10/reconciliation.json"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Exact physical PCI revision, current OS signature policy, driver start, WDDM, display and compute NOT_RUN; newer native-ID candidate unresolved"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-09",
+      "description": "Independent bounded implementation review and regression repair",
+      "dependencies": [
+        "VR-P10-02",
+        "VR-P10-03",
+        "VR-P10-05",
+        "VR-P10-07"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "PASS",
+      "acceptance_criteria": [
+        "Source and evidence references exist; tested scope remains explicit"
+      ],
+      "source_files": [
+        "docs/PHASE10_QA.md"
+      ],
+      "test_files": [
+        "tests/test_phase10_rea.py",
+        "tests/test_phase10_hip.py",
+        "tests/test_phase10_platform.py"
+      ],
+      "evidence": [
+        "benchmarks/phase10/reconciliation.json"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "External Blot handoff pending; review is not physical certification"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-10",
+      "description": "Package SDK0.10.0-dev and verify clean extraction",
+      "dependencies": [
+        "VR-P10-09"
+      ],
+      "implementation_status": "IMPLEMENTED",
+      "status": "NOT_RUN",
+      "acceptance_criteria": [
+        "Source-commit binding, deterministic archives, clean-clone tests and extracted SDK replay"
+      ],
+      "source_files": [
+        "sdk/bundle.py",
+        "scripts/verify-phase10.sh",
+        "scripts/validate-phase10.py"
+      ],
+      "test_files": [
+        "tests/test_phase6_sdk.py",
+        "tests/test_phase4.py",
+        "tests/test_phase5.py"
+      ],
+      "evidence": [
+        "benchmarks/phase10/STATUS.json"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Final package receipt pending integration commit"
+      ],
+      "physical_validation": "NOT_RUN"
+    },
+    {
+      "id": "VR-P10-11",
+      "description": "Commission physical Stock boards, display, Windows and native compute",
+      "dependencies": [
+        "VR-P10-07",
+        "VR-P10-08"
+      ],
+      "implementation_status": "BLOCKED",
+      "status": "NOT_RUN",
+      "acceptance_criteria": [
+        "Source and evidence references exist; tested scope remains explicit"
+      ],
+      "source_files": [
+        "validation/stock.py",
+        "validation/commission.py",
+        "docs/PHASE10_PLATFORM.md",
+        "validation/display.py"
+      ],
+      "test_files": [
+        "tests/test_phase10_platform.py"
+      ],
+      "evidence": [
+        "benchmarks/phase10/STATUS.json"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "No target MI25 installed; per-board independent ROM reads, recovery, cooling/power, identity and numerical evidence required"
+      ],
+      "physical_validation": "NOT_RUN"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ from rocm.lab import LabError, gfx900_elf, hash_file
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "SDK-MANIFEST.json"
-VERSION = "0.9.0-dev"
+VERSION = "0.10.0-dev"
 MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
@@ -54,7 +54,7 @@ def included(path):
     if parts[0] == "firmware" and parts[1] == "analysis":
         return PurePosixPath(path).suffix in {".json", ".md", ".txt", ".c", ".tsv"}
     return PurePosixPath(path).suffix in (".md", ".py", ".cpp", ".hpp", ".c", ".sh", ".comp", ".cl",
-                                          ".txt", ".json", ".sha256", ".ps1")
+                                          ".txt", ".json", ".sha256", ".ps1", ".mjs")
 
 
 def stage_plan():
@@ -83,6 +83,12 @@ def stage_plan():
                        "modern_hip_development": "python3 -m rocm.hip_devel --help",
                        "compiled_hip_artifact": "python3 -m inference.hip_package --help (separate optional archive; matching runtime required)",
                        "qualification": "Physical MI25 execution NOT_RUN; no firmware or tuning authority"},
+            "phase10": {"isolated_native_analysis":"python3 -m firmware.rea_env --help",
+                        "hip_deployment":"python3 -m inference.hip_deployment --help (separate acquired matching runtime)",
+                        "firmware_coverage":"python3 -m firmware.coverage --help",
+                        "three_card_readiness":"python3 -m validation.platform --help",
+                        "commissioning":"python3 -m validation.commission procedure",
+                        "physical_execution":"NOT_RUN"},
             "host_installation": "user workspace only", "firmware_writes": "disabled"}
 
 

@@ -2,9 +2,9 @@ name: Phase9 original MI25 REV00 catalog verification
 on:
   workflow_dispatch:
   push:
-    branches: [phase-9]
+    branches: [phase-9, phase-10]
   pull_request:
-    branches: [phase-9]
+    branches: [phase-9, phase-10]
 permissions:
   contents: read
 jobs:

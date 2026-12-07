@@ -10,7 +10,8 @@ from sdk.bundle import VERSION
 from firmware.smu_commands import load
 from firmware.smu_tables import layouts
 
-assert VERSION=='0.9.0-dev'
+assert re.fullmatch(r'0\.(?:9|[1-9][0-9]+)\.0-dev',VERSION)
+assert json.loads((ROOT/'benchmarks/phase9/sdk.json').read_text())['version']=='0.9.0-dev'
 ledger=json.loads((ROOT/'docs/phase9-tasks.json').read_text());tasks=ledger['tasks'];ids={r['id'] for r in tasks}
 assert ledger['baseline_commit']=='0785822e3e6fc1c75c5f732aaea0abf8dbbb3581'
 assert ledger['overall']=='PARTIAL' and ledger['physical_gpu_execution']=='NOT_RUN' and len(ids)==len(tasks)

@@ -1,7 +1,8 @@
 # Three-MI25 platform readiness
 
 The target is three independently qualified original-firmware MI25 cards with
-16GiB nominal VRAM each and observed PCIe widths x16/x16/x8. The nominal 48GiB
+16GiB nominal VRAM each and an example x16/x16/x8 target. Actual widths have not
+been measured. The nominal 48GiB
 is distributed across three allocation domains. It cannot satisfy one 20GiB
 allocation. Neither PCIe P2P nor a model-sharding backend follows from the
 capacity sum. Physical installation, first boot, numerical execution, safe
@@ -163,7 +164,7 @@ their existing ordered prerequisites and require suitable attended arrangements.
 
 With all three cards installed, check root/NUMA relations, actual negotiated link
 widths, BAR resources, KFD and each card's own render access. A global KFD check
-does not qualify the other render nodes. x16/x16/x8 is an observed target, not an
+does not qualify the other render nodes. x16/x16/x8 is an example target, not an
 assumption imposed on discovery. A negotiated x4 reports a target mismatch.
 
 ```sh

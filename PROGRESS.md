@@ -267,3 +267,34 @@ Final SDK receipts and final-tree CI remain separately bound to their commits.
 The remaining PRO23.Q3.1 lead was acquired from AMD and models-only analyzed: package66d66234d20a6ac211d2652faa8999a93ad505cf45320818a674b392d493f5bd;525active display rows and no examined native6860 revision matches. It is retained as negative metadata evidence, with signatures NOT_RUN. Nine retained package inventories are now ranked. The SDK and separate native HIP archive both reproduced byte for byte; final source-bound receipts follow packaging.
 
 Final packaged source789ef73a7801f9ef9838f92e00bfa46e69e146e8 passed Linux/Windows CI run47654156077 and catalog run47654156117. SDK0.9.0-dev SHA-256479f6a011f1fc0c63b4d75bfa55f4fb0383e62fdf31edc85afabfc911fdfc99e (23,638,493bytes;1024manifest members) reproduced byte for byte. Relocated verification passed281tests with36explicit fixture/environment skips; Phase9subset60with3local-ROM skips. No firmware, driver, tuning, GPU startup or physical benchmark was executed. Final commits after the archived source update receipts only. Independent Blot review and physical qualification remain outstanding.
+
+
+## Phase10 — native analysis, private HIP deployment and three-card readiness
+
+Started from2e4a2c7187865c76cbecaae0708b0b15e6e00b3d on phase-10. The fresh
+Phase9 chain passed281 tests with12 optional isolated-Torch skips. GitHub's
+default main remains the Phase2 baseline; later engineering is preserved on
+development branches and Phase10 increments are pushed without changing main.
+
+Actual REA6.7.0 CLI and MCP sessions with isolated Ghidra12.1.4 decompiled the
+known supplied WX GOP fixture. Complete evidence remains external; selected
+assembly, function relationships and hash-bound results are tracked. Existing
+Ghidra12.2 and client configuration were not changed. New conditional UMC and
+integrity-intersection reports preserve unknown caller state, bit15 semantics,
+SMC3.1 consumption and authentication. No firmware or register operation ran.
+
+Native HIP copies now use bounded ORIGIN search strings and private matching
+runtime launchers. Nonroot CLI/server versions and loader closures pass after
+relocation and fresh extraction with explicit runtime reuse. Full-image
+inventory distinguishes143 application gfx900 objects from883 mixed runtime
+images (856gfx900). NoGPU bench startup, kernels or model inference executed.
+Original3324runtimefiles,13applicationfiles and Phase9archive remain unchanged.
+
+Three-card whole-fleet DC admission, exact monitoring-policy binding, stale
+commissioning repair and eight benchmark configurations extend existing tools.
+Forty-four new tests cover meaningful changes. SDK0.10.0-dev, final test/CI and
+package receipts are indexed in benchmarks/phase10. docs/PHASE10_REPORT.md and
+docs/phase10-tasks.json retain unresolved research and hardware requirements.
+Physical display, Windows initialization, clock/voltage/power behavior and all
+MI25 numerical/stability/performance evidence remain NOT_RUN. No global driver
+installation, tuning, firmware flash or physical stress test was performed.

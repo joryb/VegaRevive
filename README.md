@@ -1,17 +1,18 @@
 # VegaRevive
 
 VegaRevive develops a native Vega 10 compute stack and firmware research
-tools for the AMD Instinct MI25. Phase9 adds source-bound SMU command decoding,
-AVFS layouts, ROM-to-driver consumer analysis, display dependency validation,
-Windows driver qualification and identity-bound offline tuning previews.
+tools for the AMD Instinct MI25. Phase10 restores isolated REA/Ghidra native
+decompilation, completes private HIP artifact relocation and no-GPU startup,
+traces conditional UMC writes and integrity intersections, and enforces
+three-card electrical/thermal commissioning dependencies.
 Phase8 per-device DRM/KFD admission, compute tooling and Stock commissioning
 remain covered by regression tests.
-The SDK is `0.9.0-dev`, experimental. Two physical cards are available; their target
+The SDK is `0.10.0-dev`, experimental. Two physical cards are available; their target
 workstation is still being assembled. MI25 execution, Windows driver
 initialization and hardware certification remain unqualified.
 
 ```sh
-bash scripts/verify-phase9.sh
+bash scripts/verify-phase10.sh
 python3 -m validation.hardware discover
 python3 -m control list
 python3 -m dashboard
@@ -22,6 +23,27 @@ artifacts report a skip. See the [Phase 3 task ledger](docs/phase3-tasks.json),
 [Phase 2 baseline coverage](docs/phase2-coverage.json),
 [native build instructions](docs/COMPUTE_COMPATIBILITY.md) and
 [attended first-boot runbook](docs/FIRST_BOOT_RUNBOOK.md).
+The latest source is on [phase-10](https://github.com/joryb/VegaRevive/tree/phase-10).
+GitHub's default `main` remains the preserved Phase2 baseline; it was not merged
+or rewritten. See the [Phase10 report](docs/PHASE10_REPORT.md),
+[task ledger](docs/phase10-tasks.json), [QA handoff](docs/PHASE10_QA.md),
+[isolated native analysis](docs/PHASE10_REA.md),
+[HIP deployment](docs/PHASE10_HIP.md) and
+[three-card commissioning guide](docs/PHASE10_PLATFORM.md).
+
+```sh
+python3 -m firmware.rea_env --help
+python3 -m firmware.coverage --help
+python3 -m inference.hip_deployment --help
+python3 -m validation.platform --help
+python3 -m validation.commission procedure
+```
+
+HIP CLI/server version startup is verified with the separately staged matching
+runtime. Actual MI25 kernels, inference, display and Windows driver start remain
+NOT_RUN. Ghidra12.1.4 works in an isolated CLI/MCP process; the old connection
+using12.2 is preserved. No firmware foundation is physically qualified.
+
 The [Phase9 report](docs/PHASE9_REPORT.md), [task ledger](docs/phase9-tasks.json)
 and [independent QA handoff](docs/PHASE9_QA.md) distinguish CPU/source/build
 evidence from unexecuted physical GPU qualification. Three MI25s have distributed
