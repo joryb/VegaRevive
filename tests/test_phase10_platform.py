@@ -156,7 +156,9 @@ class ExistingQueueIntegration(unittest.TestCase):
             def fingerprint(self):return self.state['binding']['fingerprint']
         with tempfile.TemporaryDirectory() as base:
             base=Path(base);policy_path=base/'electrical.json';policy_path.write_text(json.dumps(policy))
-            with patch('control.engine.inventory',return_value={'devices':cards}), patch('control.engine.os.geteuid',return_value=1000), \
+            # Keep the real caller UID: patching the shared os module changes
+            # stock.private_directory too and falsely rejects CI-owned files.
+            with patch('control.engine.inventory',return_value={'devices':cards}), \
                  patch('control.engine.stock.load',side_effect=lambda p:states[int(p.name)]), \
                  patch('control.engine.stock.selected_device',side_effect=Selected), patch('control.engine.SysfsSampler'):
                 q=Queue(base/'queue',boards=[base/str(i) for i in range(3)],electrical_policy=policy_path)

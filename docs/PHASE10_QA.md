@@ -79,3 +79,15 @@ not fabricated replacements for these tests or for hardware qualification.
 See [reconciliation](PHASE10_RECONCILIATION.md), [native workload matrix](PHASE10_COMPUTE_COMPATIBILITY.md)
 and [Windows scope](PHASE10_WINDOWS.md) before interpreting a passing result.
 All four firmware foundations remain unqualified; none is selected by this QA.
+
+
+## Hosted CI follow-up
+
+The first Phase10 Linux run47811366553 rejected a synthetic queue directory
+because its test patched the shared os.geteuid to1000 while the actual hosted
+runner owns files under a different UID. The private-directory ownership check
+correctly failed. Removed that numeric test identity patch; inventory and card
+acquisition remain synthetic while actual caller-owned private-directory checks
+execute. The physical ownership/admission implementation was not weakened.
+The targeted15-test platform rerun passed locally. Final hosted rerun status and
+source commit are recorded separately in benchmarks/phase10 CI receipts.

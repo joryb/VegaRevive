@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "status": "FAIL",
+  "scope": "INITIAL_HOSTED_LINUX_CI",
+  "source_commit": "f464f987364cefb8b1959b5e7270dc45b8019911",
+  "run_id": 47811366553,
+  "job_id": 146602304261,
+  "url": "https://github.com/joryb/VegaRevive/actions/runs/47811366553",
+  "cause": "Synthetic platform test patched shared os.geteuid to1000; hosted runner owner differs, correctly triggering private-directory gate",
+  "repair": "Remove numeric UID override from synthetic queue test; retain real private-directory ownership and all hardware admission checks",
+  "physical_execution": "NOT_RUN"
+}
