@@ -10,14 +10,16 @@
   "firmware_research": "PARTIAL; actual MCP and CLI decompilation PASS, SMC3.1 consumption/PHY/integrity authentication unresolved",
   "native_runtime": "Loader/version startup PASS with exact separately acquired matching runtime; GPU dispatch NOT_RUN",
   "qualification": "NOT_RUN",
-  "sdk_packaging": "NOT_RUN; pending committed integration",
-  "ci": "NOT_RUN; pending updated workflow push",
+  "sdk_packaging": "PASS; source d02bf11, independently byte-reproduced, integrity verified and extracted suite passed",
+  "ci": "PASS; Linux/Windows and original catalog runs bound to d02bf11",
   "evidence": {
     "native_analysis": "firmware/analysis/phase10/rea-verification.json",
     "hip_startup": "benchmarks/phase10/hip-startup.json",
     "hip_fresh": "benchmarks/phase10/hip-fresh-startup.json",
     "inventory": "benchmarks/phase10/hip-runtime-objects.json",
     "reconciliation": "benchmarks/phase10/reconciliation.json",
-    "verification": "benchmarks/phase10/verification.json"
+    "verification": "benchmarks/phase10/verification.json",
+    "sdk": "benchmarks/phase10/sdk.json",
+    "ci": "benchmarks/phase10/ci.json"
   }
 }

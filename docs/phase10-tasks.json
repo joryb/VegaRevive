@@ -22,7 +22,7 @@
       "evidence": [
         "benchmarks/phase10/reconciliation.json"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "f464f987364cefb8b1959b5e7270dc45b8019911",
       "remaining_blockers": [
         "Physical MI25 validation NOT_RUN; no hardware authority granted"
       ],
@@ -223,7 +223,8 @@
         "tests/test_phase6_windows.py"
       ],
       "evidence": [
-        "benchmarks/phase10/reconciliation.json"
+        "benchmarks/phase10/reconciliation.json",
+        "benchmarks/phase10/ci.json"
       ],
       "implementation_commit": null,
       "remaining_blockers": [
@@ -254,9 +255,10 @@
         "tests/test_phase10_platform.py"
       ],
       "evidence": [
-        "benchmarks/phase10/reconciliation.json"
+        "benchmarks/phase10/reconciliation.json",
+        "benchmarks/phase10/ci.json"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "f464f987364cefb8b1959b5e7270dc45b8019911",
       "remaining_blockers": [
         "External Blot handoff pending; review is not physical certification"
       ],
@@ -269,7 +271,7 @@
         "VR-P10-09"
       ],
       "implementation_status": "IMPLEMENTED",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "acceptance_criteria": [
         "Source-commit binding, deterministic archives, clean-clone tests and extracted SDK replay"
       ],
@@ -284,11 +286,13 @@
         "tests/test_phase5.py"
       ],
       "evidence": [
-        "benchmarks/phase10/STATUS.json"
+        "benchmarks/phase10/STATUS.json",
+        "benchmarks/phase10/sdk.json",
+        "benchmarks/phase10/ci.json"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "f464f987364cefb8b1959b5e7270dc45b8019911",
       "remaining_blockers": [
-        "Final package receipt pending integration commit"
+        "Physical certification and independent pristine Ubuntu VM NOT_RUN; production activation remains blocked"
       ],
       "physical_validation": "NOT_RUN"
     },

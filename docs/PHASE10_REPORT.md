@@ -136,3 +136,38 @@ Mini DisplayPort observations. Continue offline SMU architecture/consumer and
 signature-boundary research. Separately authorize reversible runtime trials only
 after baseline and reviewed board-specific operating envelopes. No flashing or
 production activation is implied by this SDK.
+
+
+## Delivery receipts
+
+Verified source/SDK commit: d02bf116912dbd3a6553b1e128831e7a9c67eafe.
+The final local suite ran325 tests:313 passed,12 optional Torch skips; the
+Phase10 subset passed44/44. The extracted redistributable SDK ran325 tests:
+288 passed,37 explicit optional-Torch/local-ROM skips; its Phase10 subset
+passed43 with1 unavailable-local-ROM skip. Prior subset replay and cached
+PowerShell synthetic checks also passed. See benchmarks/phase10/verification.json
+and sdk.json; repeated phase-subset counts are not additional distinct tests.
+
+SDK: `/srv/host/apps/rea/vegarevive-phase10/VegaRevive-SDK-0.10.0-dev-d02bf11.tar.gz`,
+23,778,669bytes,1072manifest members; SHA-256
+`75d7345928ede54651f68930a986e9882c291c996e33a2f3440deb081543a708`.
+Independent packaging reproduced every byte; archive integrity and extraction
+verification passed. Its source snapshot predates these delivery receipt updates.
+
+HIP application: `/srv/host/apps/rea/vegarevive-phase10/hip/llama-hip-gfx900-relocated-7d58ebd.tar.gz`,
+76,784,379bytes; SHA-256
+`721afa523f818b307ecbea8200f8db28fc546f1497031e34efb055f9b5890e28`.
+The private matching runtime is a separate acquired dependency. External
+`/srv/host/apps/rea/vegarevive-phase10/SHA256SUMS` covers both deliverables.
+
+[Linux and Windows compute CI](https://github.com/joryb/VegaRevive/actions/runs/47811633875)
+and [original catalog verification](https://github.com/joryb/VegaRevive/actions/runs/47811633916)
+PASS at the exact verified source commit. Windows results include native collector
+builds, software-adapter/CPU fixtures and catalog checks, not physical MI25 start.
+The initial Linux test-UID failure is retained in ci-initial.json with its repair;
+no ownership gate was weakened. Final delivery commits change receipts only.
+
+Engineering commits:1153fab (fleet admission),5d08f91 (REA/firmware),8fac095
+(HIP deployment),f464f98 (SDK/CI integration),d02bf11 (hosted UID fixture repair).
+All are on private phase-10; main remains935c0f7. The remaining SMU consumer,
+PHY semantics, authentication and physical hardware tasks remain unresolved.

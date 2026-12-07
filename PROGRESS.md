@@ -298,3 +298,15 @@ docs/phase10-tasks.json retain unresolved research and hardware requirements.
 Physical display, Windows initialization, clock/voltage/power behavior and all
 MI25 numerical/stability/performance evidence remain NOT_RUN. No global driver
 installation, tuning, firmware flash or physical stress test was performed.
+
+
+Phase10 delivery: source d02bf116912dbd3a6553b1e128831e7a9c67eafe passed fresh
+Linux/Windows CI47811633875 and original catalog CI47811633916. The hosted
+UID fixture defect was repaired without weakening private-state admission.
+Local325tests:313PASS/12optionalTorchskips; extractedSDK325tests:288PASS/37
+optionalTorch/localROMskips; Phase10subset44PASS locally,43PASS/1ROMskip
+when packaged. SDK0.10.0-dev SHA75d7345928ede54651f68930a986e9882c291c996e33a2f3440deb081543a708
+(23,778,669bytes,1072members) independently reproduced byte for byte. External
+SDK and separate relocated HIP artifact paths/digests are in benchmarks/phase10
+receipts. Later delivery commits update receipts only. Physical MI25 execution,
+Windows start, display, tuning and firmware modifications remain NOT_RUN.

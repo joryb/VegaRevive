@@ -22,8 +22,8 @@
     "isolated Torch candidate required for actual operator execution",
     "isolated Torch candidate required for actual quantization reference execution"
   ],
-  "log_sha256": "35a8c63619fb3f123590c64933c8ce16a89ddab74fba47776cd3c787267118fb",
-  "log": "/srv/host/apps/rea/vegarevive-phase10/verification.log",
+  "log_sha256": "e5d5d6b3c128b2d0bc264fbbf1ec062d86c0691647ded9a2e6ed85b6a11fe58a",
+  "log": "/srv/host/apps/rea/vegarevive-phase10/verification-final.log",
   "source_sha256": {
     "firmware/coverage.py": "83c58d98e8ddd37951e0b2ed5ec9273c63bcbb154a832e56a897e16e4cc66cca",
     "firmware/rea_env.py": "9c68a91df78407a70ca92e7f233052e9e464fafd4e883d548739f925f417b9bc",
@@ -41,10 +41,11 @@
     "scripts/validate-phase10.py": "55cefe310a13ea51158a7520db772b0099a9a5d1967a4c1b4c5c1cd5a342dde8",
     "tests/test_phase10_firmware.py": "8cdd52285195959c3c0496563ebebec94a2b962e415cf7cc7d747e9250e6a537",
     "tests/test_phase10_hip.py": "d1b1549a3da1810a6b4f0531ac881b3466f215b6d8915c33e9f375b628c269d6",
-    "tests/test_phase10_platform.py": "b6277a5547ce7c44b589af6cf2aaec2ea3ed622fb60ee0cdb6fc0bbde915ee3f",
+    "tests/test_phase10_platform.py": "77a9fd3d098697b46baca2f65e296da8d4cff610d05582d682fda7db267216bf",
     "tests/test_phase10_rea.py": "6a2ec085f9b01e620f57236dc76b22356be29a6e0e458ff65c52d4087525ec13"
   },
   "physical_execution": "NOT_RUN",
   "firmware_writes": "NOT_RUN",
-  "runtime_tuning": "NOT_RUN"
+  "runtime_tuning": "NOT_RUN",
+  "source_commit": "d02bf116912dbd3a6553b1e128831e7a9c67eafe"
 }

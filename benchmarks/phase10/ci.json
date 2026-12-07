@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "HOSTED_LINUX_AND_WINDOWS_SOFTWARE_CI",
+  "source_commit": "d02bf116912dbd3a6553b1e128831e7a9c67eafe",
+  "compute_run": {
+    "id": 47811633875,
+    "url": "https://github.com/joryb/VegaRevive/actions/runs/47811633875",
+    "linux-offline": {
+      "status": "PASS",
+      "job_id": 146603254794,
+      "checks": [
+        "Clean source verification",
+        "Pinned SMU source ABI oracle compilation",
+        "SDK source packaging, extraction and verification"
+      ]
+    },
+    "windows-compute": {
+      "status": "PASS",
+      "job_id": 146603255254,
+      "checks": [
+        "Historical original INF/catalog verification",
+        "Native DXGI/D3D12/DirectML collector build",
+        "Explicit software references and ONNX CPU fixture",
+        "Portable firmware/runtime regression tests"
+      ]
+    }
+  },
+  "catalog_run": {
+    "id": 47811633916,
+    "url": "https://github.com/joryb/VegaRevive/actions/runs/47811633916",
+    "job_id": 146603249460,
+    "status": "PASS",
+    "checks": [
+      "Original package SHA verification",
+      "Both original REV00 candidate INF/catalog memberships and kernel-policy verification"
+    ]
+  },
+  "initial_failed_linux_job": "benchmarks/phase10/ci-initial.json",
+  "physical_mi25_execution": "NOT_RUN",
+  "driver_installation": "NOT_RUN",
+  "firmware_writes": "NOT_RUN",
+  "limitations": [
+    "Hosted Windows software adapters and CPU fixtures do not qualify physical AMD hardware.",
+    "Source commit is exact verified SDK source; subsequent receipt commits do not modify engineering implementation."
+  ]
+}

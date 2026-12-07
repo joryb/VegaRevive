@@ -1,0 +1,61 @@
+{
+  "archive": "/srv/host/apps/rea/vegarevive-phase10/VegaRevive-SDK-0.10.0-dev-d02bf11.tar.gz",
+  "sha256": "75d7345928ede54651f68930a986e9882c291c996e33a2f3440deb081543a708",
+  "bytes": 23778669,
+  "commit": "d02bf116912dbd3a6553b1e128831e7a9c67eafe",
+  "members": 1072,
+  "schema": 1,
+  "version": "0.10.0-dev",
+  "status": "PASS",
+  "scope": "EXPERIMENTAL_SDK_PACKAGE_REPRODUCTION_EXTRACTION_AND_OFFLINE_TESTS",
+  "byte_reproducibility": "PASS; independently packaged complete archives match byte for byte",
+  "stage_directory": "/srv/host/apps/rea/vegarevive-phase10/sdk-release",
+  "source_verification": {
+    "tests": 325,
+    "passed": 313,
+    "skipped": 12,
+    "phase10_tests": 44,
+    "phase10_skipped": 0,
+    "log_sha256": "e5d5d6b3c128b2d0bc264fbbf1ec062d86c0691647ded9a2e6ed85b6a11fe58a"
+  },
+  "stage_verification": {
+    "tests": 325,
+    "passed": 288,
+    "skipped": 37,
+    "phase10_tests": 44,
+    "phase10_passed": 43,
+    "phase10_skipped": 1,
+    "phase9_tests": 60,
+    "phase9_skipped": 3,
+    "log_sha256": "ec3ae3c732edd26cce03ea370e23dcfb1d6143f5a367a6a365050fbd80b6d901",
+    "skip_reasons": [
+      "isolated PyTorch environment required",
+      "isolated Torch candidate absent",
+      "isolated Torch candidate required for actual operator execution",
+      "isolated Torch candidate required for actual quantization reference execution",
+      "local ROM inputs excluded from clean clone; source-bound JSON remains available",
+      "local Vega ROM references required",
+      "local WX9100 EFI extraction required",
+      "local WX9100 ROM required",
+      "local WX9100 and MI25 ROM fixtures required",
+      "local reference ROMs absent; synthetic display tests still run",
+      "local restricted ROM references unavailable; clean CI uses synthetic cases"
+    ]
+  },
+  "contents": [
+    "Source, tests, pinned acquisition manifests and licensing/recovery documentation",
+    "Verified native gfx900 operator and VRAM collector builds reused without rebuild",
+    "Pinned llama.cpp Vulkan/CPU artifacts with permitted notices",
+    "Isolated REA environment tooling, selected analysis exports and complete hash inventory",
+    "HIP deployment/source and startup receipts; separately staged AMD runtime required"
+  ],
+  "excluded": [
+    "Proprietary ROMs, board backups and AMD driver packages",
+    "AMD/TheRock runtime binaries",
+    "Ghidra distribution and full JDK",
+    "Model weights and credentials"
+  ],
+  "source_vs_receipts": "Archive binds d02bf11 source; later delivery commits update reports/receipts only",
+  "physical_execution": "NOT_RUN",
+  "production_activation": "BLOCKED"
+}
