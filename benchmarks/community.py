@@ -35,7 +35,7 @@ def load(path,*,with_digest=False):
     """Portable, bounded regular JSON input; reject duplicate keys and NaNs."""
     path=Path(path)
     if path.is_symlink():raise ValueError('regular nonsymlink JSON input required')
-    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NONBLOCK',0)|getattr(os,'O_NOFOLLOW',0))
+    fd=os.open(path,os.O_RDONLY|getattr(os,'O_BINARY',0)|getattr(os,'O_NONBLOCK',0)|getattr(os,'O_NOFOLLOW',0))
     with os.fdopen(fd,'rb') as stream:
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):raise ValueError('regular JSON input required')
         raw=stream.read(MAX_JSON+1)

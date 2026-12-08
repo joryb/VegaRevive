@@ -141,3 +141,11 @@ opens in binary mode explicitly on Windows. Added regressions reject empty/speci
 inputs, preserve CRLF/0x1a bytes and import the comparator with Linux account and
 admission modules deliberately unavailable. Live admission code is unchanged.
 The failed hosted run remains evidence; subsequent CI is recorded separately.
+
+The next Windows run passed all offline firmware tests but exposed two Unix-only
+benchmark fixtures: slash-rooted paths and unconditional os.mkfifo. Plans still
+require native absolute paths; fixtures now construct native absolute paths.
+The POSIX FIFO regression is an independently skipped Windows test rather than
+skipping the shared JSON/symlink checks. Benchmark JSON now also opens explicitly
+in binary mode and its digest must preserve exact CRLF bytes on Windows. The
+failed run48166129957 and local corrected regression log are retained.

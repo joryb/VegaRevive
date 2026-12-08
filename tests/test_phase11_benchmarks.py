@@ -2,6 +2,7 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -44,7 +45,8 @@ class BenchmarkProtocol(unittest.TestCase):
     def test_four_separate_commands_bound_explicit_configuration_without_execution(self):
         p=declaration(True);p['devices'].append({**p['devices'][0],'bdf':'0000:04:00.0','runtime_index':1,'runtime_name':'ROCm1'})
         p['configuration']['tensor_split']=[2,1]
-        result=bench.plan(p,'/fixture/llama-bench','/fixture/fixture.gguf')
+        base=Path(tempfile.gettempdir()).resolve()/'fixture'
+        result=bench.plan(p,base/'llama-bench',base/'fixture.gguf')
         self.assertEqual(result['execution'],'NOT_RUN');self.assertFalse(result['hardware_write_authority'])
         self.assertEqual([r['workload'] for r in result['commands']],list(bench.WORKLOADS))
         for row,(prompt,generation) in zip(result['commands'],bench.WORKLOADS.values()):
@@ -52,7 +54,7 @@ class BenchmarkProtocol(unittest.TestCase):
             self.assertEqual(argv[argv.index('-dev')+1],'ROCm0/ROCm1');self.assertEqual(argv[argv.index('-ts')+1],'2/1')
             self.assertNotIn('--no-warmup',argv);self.assertEqual(argv[argv.index('-d')+1],'0')
         p['build']['flash_attention_syntax']='0-1'
-        argv=bench.plan(p,'/x','/fixture.gguf')['commands'][0]['argv']
+        argv=bench.plan(p,base/'x',base/'fixture.gguf')['commands'][0]['argv']
         self.assertEqual(argv[argv.index('-fa')+1],'0')
 
     def test_reject_missing_exact_identity_cpu_fallback_duplicate_devices_and_license(self):
@@ -87,8 +89,7 @@ class BenchmarkProtocol(unittest.TestCase):
             r=raw(p);mutate(r)
             with self.assertRaises(ValueError):bench.normalize(r,p)
 
-    def test_bounded_portable_json_rejects_duplicates_nonfinite_symlink_and_fifo(self):
-        import os
+    def test_bounded_portable_json_rejects_duplicates_nonfinite_and_symlink(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'input'
             for data in ['{"x":1,"x":2}','{"x":NaN}','{"ignored":1e9999}']:
@@ -96,9 +97,15 @@ class BenchmarkProtocol(unittest.TestCase):
                 with self.assertRaises(ValueError):bench.load(path)
             path.write_text('{}');link=Path(tmp)/'link';link.symlink_to(path)
             with self.assertRaises(ValueError):bench.load(link)
+            self.assertEqual(bench.load(path,with_digest=True),({},sha256(b'{}').hexdigest()))
+            raw=b'{\r\n"x":1\r\n}';path.write_bytes(raw)
+            self.assertEqual(bench.load(path,with_digest=True),({'x':1},sha256(raw).hexdigest()))
+
+    @unittest.skipUnless(hasattr(os,'mkfifo'),'POSIX FIFO fixture unavailable on Windows; regular/symlink/JSON checks run independently')
+    def test_posix_fifo_input_is_rejected_without_blocking(self):
+        with tempfile.TemporaryDirectory() as tmp:
             fifo=Path(tmp)/'fifo';os.mkfifo(fifo)
             with self.assertRaises(ValueError):bench.load(fifo)
-            self.assertEqual(bench.load(path,with_digest=True),({},sha256(b'{}').hexdigest()))
 
 
 class PowerAndComparisons(unittest.TestCase):
