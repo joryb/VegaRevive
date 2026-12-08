@@ -209,7 +209,8 @@ def integrate(samples,start,end,max_gap):
 def energy(trace,declared,window,tokens):
     """Consume existing SysfsSampler records; never relabel ASIC power as board power."""
     declared=provenance(declared)
-    unavailable={'status':'UNAVAILABLE','energy_J':None,'energy_per_token_J':None,'scope':declared['power']['scope']}
+    unavailable={'status':'UNAVAILABLE','energy_J':None,'energy_per_token_J':None,'scope':declared['power']['scope'],
+                 'reason':'missing trace or exact timed repetition window'}
     if trace is None or window is None:return unavailable
     if sha256(canonical(trace)).hexdigest()!=declared['power']['trace_sha256']:raise ValueError('power trace digest differs')
     if trace['scope']!=declared['power']['scope']:raise ValueError('power trace scope differs')
@@ -230,16 +231,16 @@ def energy(trace,declared,window,tokens):
             totals.append(integrate(series,start,end,gap))
         joules=sum(totals) if totals and all(v is not None for v in totals) else None
     else:return unavailable
-    if joules is None:return unavailable
+    if joules is None:return {**unavailable,'reason':'power samples do not continuously bracket the measured interval'}
     return {'status':'SAMPLED_ESTIMATE','energy_J':joules,'energy_per_token_J':joules/tokens,'scope':trace['scope'],
-            'window_seconds':end-start,'hardware_sensor_timestamp':'UNAVAILABLE','method':'trapezoidal; bracketed same-clock window; no long-gap interpolation',
+            'window_seconds':end-start,'start_monotonic':start,'end_monotonic':end,'completed_tokens':tokens,'hardware_sensor_timestamp':'UNAVAILABLE','method':'trapezoidal; bracketed same-clock window; no long-gap interpolation',
             'limitation':'GPU package sensors are not total-board/host/wall power; external window includes its own overhead.'}
 
 
 def normalize(raw,declared,*,trace=None,windows=None):
     declared=provenance(declared)
     if not isinstance(raw,list) or not raw or len(raw)>256:raise ValueError('bounded llama-bench JSON row array required')
-    rows=[];seen=set()
+    rows=[];seen=set();used_windows=[]
     for index,row in enumerate(raw):
         pair=(row['n_prompt'],row['n_gen'])
         if any(type(n) is not int for n in pair) or pair not in WORKLOADS.values():raise ValueError('separate exact PP/TG workload required')
@@ -275,9 +276,23 @@ def normalize(raw,declared,*,trace=None,windows=None):
         backend_registry=text(row.get('backends'),'raw backend registry')
         expected_backend={'hip':'ROCm','vulkan':'Vulkan'}.get(declared['backend'])
         if expected_backend and expected_backend not in backend_registry.split(','):raise ValueError('raw backend registry lacks requested backend')
-        aligned=None if windows is None else windows[label]
+        aligned=None if windows is None else windows.get(label)
         if aligned is not None and (not isinstance(aligned,list) or len(aligned)!=len(samples)):raise ValueError('explicit per-repeat energy windows required')
-        energies=[energy(trace,declared,None if aligned is None else aligned[n],tokens) for n in range(len(samples))]
+        if aligned is not None:
+            for n,window in enumerate(aligned):
+                if not isinstance(window,(list,tuple)) or len(window)!=2:raise ValueError('start/end timestamps required for every repetition')
+                start,end=(number(value,'repetition timestamp') for value in window)
+                # samples_ns times the completed upstream workload, not the outer
+                # process/model-load window. Allow only timestamp rounding error.
+                if end<=start or abs((end-start)-durations[n])>max(.001,durations[n]*.0001):
+                    raise ValueError('power window duration differs from timed benchmark repetition')
+                if any(start<other_end and end>other_start for other_start,other_end in used_windows):
+                    raise ValueError('power window reused or overlaps another benchmark repetition')
+                used_windows.append((start,end))
+        completed=row.get('completed_tokens', [tokens]*len(samples))
+        if not isinstance(completed,list) or len(completed)!=len(samples) or any(type(n) is not int or n!=tokens for n in completed):
+            raise ValueError('incomplete benchmark token counts cannot be normalized as completed workloads')
+        energies=[energy(trace,declared,None if aligned is None else aligned[n],completed[n]) for n in range(len(samples))]
         rows.append({'workload':label,'throughput_kind':'PROMPT_PROCESSING_TOKENS_PER_SECOND' if pair[0] else 'SINGLE_SEQUENCE_GENERATION_TOKENS_PER_SECOND',
                      'tokens_per_repeat':tokens,'sample_seconds':durations,'sample_tokens_per_second':rates,
                      'mean_tokens_per_second':mean(rates),'median_tokens_per_second':median(rates),'sample_stddev_tokens_per_second':stdev(rates),
@@ -316,6 +331,14 @@ def controls(record):
 def compare(a,b,factor):
     allowed={'runtime','compiler','llama_revision','flash_attention','offload','power_policy','firmware'}
     if factor not in allowed:raise ValueError('one explicit controlled factor required')
+    # One continuous trace may cover several sequential runs, but the same
+    # interval cannot account for energy spent on two distinct experiments.
+    pa,pb=a['provenance']['power'],b['provenance']['power']
+    if pa.get('trace_sha256') and pa.get('trace_sha256')==pb.get('trace_sha256'):
+        intervals=lambda record:[(e['start_monotonic'],e['end_monotonic']) for row in record['measurements']
+                                 for e in row['energy'] if e.get('energy_J') is not None]
+        if any(x0<y1 and x1>y0 for x0,x1 in intervals(a) for y0,y1 in intervals(b)):
+            raise ValueError('power trace interval reused across benchmark runs')
     left,right=controls(a),controls(b)
     changes=[k for k in left if left[k]!=right[k]]
     permitted={'offload':{'offload','observed_offload'},'firmware':{'devices'},
