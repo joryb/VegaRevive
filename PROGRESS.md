@@ -4,6 +4,11 @@ SDK0.11.0-dev is experimental. Phase11 is PARTIAL overall: community source,
 compile/CPU primitive checks, firmware comparison, selected runtime architecture
 and passive dependency checks are implemented; physical correctness/performance,
 full-container startup and complete third-party source/license clearance remain.
+Final local verification passed413 tests with13 explicit skips; all101 Phase11
+tests passed. Clean SDK replay and hosted Linux/Windows/catalog checks passed for
+implementation commit cfd265d. Receipts under benchmarks/phase11 bind the exact
+archive, logs and tested source.
+
 See [the Phase11 report](docs/PHASE11_REPORT.md) and
 [task ledger](docs/phase11-tasks.json) for current evidence. Main intentionally
 preserves Phase2; development continues on phase-11 without merging main.

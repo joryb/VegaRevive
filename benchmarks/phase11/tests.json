@@ -3,59 +3,59 @@
   "status": "PASS",
   "scope": "FULL_LOCAL_VERIFICATION_CHAIN",
   "command": "bash scripts/verify-phase11.sh",
-  "log": "/srv/host/apps/rea/vegarevive-phase11/verify-phase11-final.log",
-  "log_sha256": "e03353cd2af27145dcbf6356f02f865abe1351dca7b3f5b6e7c36f307b1fbcaa",
+  "log": "/srv/host/apps/rea/vegarevive-phase11/verify-phase11-release.log",
+  "log_sha256": "813534a4b354a627fc0df18248b03244bae0879e75558a71e4277e32198bba1a",
   "unittest_discovery": {
-    "discovered": 423,
-    "passed": 410,
+    "discovered": 426,
+    "passed": 413,
     "skipped": 13,
     "failed": 0
   },
   "phase11_targeted": {
-    "discovered": 98,
-    "passed": 98,
+    "discovered": 101,
+    "passed": 101,
     "skipped": 0,
     "failed": 0
   },
   "chain_summaries": [
     {
-      "tests": 423,
-      "seconds": 20.366,
+      "tests": 426,
+      "seconds": 19.489,
       "result": "OK (skipped=13)"
     },
     {
       "tests": 18,
-      "seconds": 0.724,
+      "seconds": 0.772,
       "result": "OK"
     },
     {
       "tests": 48,
-      "seconds": 3.687,
+      "seconds": 5.196,
       "result": "OK (skipped=4)"
     },
     {
       "tests": 31,
-      "seconds": 1.056,
+      "seconds": 0.989,
       "result": "OK (skipped=2)"
     },
     {
       "tests": 23,
-      "seconds": 1.146,
+      "seconds": 1.554,
       "result": "OK (skipped=5)"
     },
     {
       "tests": 60,
-      "seconds": 1.061,
+      "seconds": 1.651,
       "result": "OK"
     },
     {
       "tests": 44,
-      "seconds": 3.359,
+      "seconds": 3.199,
       "result": "OK"
     },
     {
-      "tests": 98,
-      "seconds": 2.694,
+      "tests": 101,
+      "seconds": 2.837,
       "result": "OK"
     }
   ],
@@ -73,5 +73,38 @@
     "upp": "not configured"
   },
   "gpu_execution": "NOT_RUN",
-  "note": "Later phase scripts intentionally replay subsets; do not sum suite counts as unique tests."
+  "note": "Later phase scripts intentionally replay subsets; do not sum suite counts as unique tests.",
+  "source_commit": "cfd265d9df0e55f79cafa6bf61c67e3cf5a20f22",
+  "previous_verification": {
+    "log": "/srv/host/apps/rea/vegarevive-phase11/verify-phase11-final.log",
+    "log_sha256": "e03353cd2af27145dcbf6356f02f865abe1351dca7b3f5b6e7c36f307b1fbcaa",
+    "unittest_discovery": {
+      "discovered": 423,
+      "passed": 410,
+      "skipped": 13,
+      "failed": 0
+    },
+    "phase11_targeted": {
+      "discovered": 98,
+      "passed": 98,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "confirmed_defects_repaired": [
+    "Offline firmware comparator imported Linux-only account/admission module on Windows",
+    "Windows offline binary reader needed explicit binary-mode opening",
+    "Benchmark exact JSON digest must not normalize CRLF on Windows",
+    "Benchmark test fixtures must use native absolute paths and separate POSIX FIFO coverage"
+  ],
+  "retained_failed_ci_run": "https://github.com/joryb/VegaRevive/actions/runs/48165553079",
+  "local_regression_failure_and_correction": {
+    "log": "/srv/host/apps/rea/vegarevive-phase11/windows-portability-regression.log",
+    "failure": "New test inserted before existing assertion left that assertion in wrong fixture scope; restored to original test in 24f29c1",
+    "repaired_log": "/srv/host/apps/rea/vegarevive-phase11/windows-portability-regression-final.log"
+  },
+  "retained_failed_ci_runs": [
+    "https://github.com/joryb/VegaRevive/actions/runs/48165553079",
+    "https://github.com/joryb/VegaRevive/actions/runs/48166129957"
+  ]
 }

@@ -15,12 +15,16 @@
   ],
   "community_performance": "EXTERNAL_REPORTED_NOT_CERTIFIED",
   "runtime_initialization": "NOT_RUN",
-  "sdk_packaging": "NOT_RUN",
-  "ci": "NOT_RUN",
+  "sdk_packaging": "PASS",
+  "ci": "PASS",
   "evidence": [
     "benchmarks/phase11/deployment.json",
     "benchmarks/phase11/runtime-audit.json",
     "benchmarks/phase11/tensile-objects.json",
-    "firmware/analysis/phase11/comparison-receipt.json"
-  ]
+    "firmware/analysis/phase11/comparison-receipt.json",
+    "benchmarks/phase11/sdk.json",
+    "benchmarks/phase11/tests.json",
+    "benchmarks/phase11/ci.json"
+  ],
+  "tested_implementation_commit": "cfd265d9df0e55f79cafa6bf61c67e3cf5a20f22"
 }

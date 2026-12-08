@@ -226,7 +226,7 @@
       "acceptance_criteria": [
         "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "cfd265d9df0e55f79cafa6bf61c67e3cf5a20f22",
       "remaining_blockers": [
         "Exact E5-2680v4/E5-2690v4, board topology, per-card backups/cooling, PSU connector/DC-budget review and Stock baseline require actual target"
       ],
@@ -235,7 +235,7 @@
     {
       "id": "VR-P11-09",
       "description": "Integrate SDK and reuse original verified Vulkan artifacts",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "implementation_status": "IMPLEMENTED",
       "dependencies": [
         "VR-P11-05",
@@ -251,21 +251,22 @@
         "tests/test_phase6_sdk.py"
       ],
       "evidence": [
-        "benchmarks/phase11/STATUS.json"
+        "benchmarks/phase11/STATUS.json",
+        "benchmarks/phase11/sdk.json"
       ],
       "acceptance_criteria": [
         "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "cfd265d9df0e55f79cafa6bf61c67e3cf5a20f22",
       "remaining_blockers": [
-        "Final committed packaging and clean extraction replay pending"
+        "SDK remains experimental; physical correctness/performance and full community runtime licensing/qualification remain NOT_RUN or unresolved"
       ],
       "hardware_execution": "NOT_RUN"
     },
     {
       "id": "VR-P11-10",
       "description": "Independent bounded QA and Linux/Windows CI",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "implementation_status": "IMPLEMENTED",
       "dependencies": [
         "VR-P11-09"
@@ -282,14 +283,15 @@
       ],
       "evidence": [
         "benchmarks/phase11/STATUS.json",
-        "benchmarks/phase11/tests.json"
+        "benchmarks/phase11/tests.json",
+        "benchmarks/phase11/ci.json"
       ],
       "acceptance_criteria": [
         "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
       ],
-      "implementation_commit": null,
+      "implementation_commit": "cfd265d9df0e55f79cafa6bf61c67e3cf5a20f22",
       "remaining_blockers": [
-        "Final source and hosted CI receipts pending; independent external Blot/hardware review still required"
+        "External Blot review and physical hardware certification remain required; hosted references are not physical MI25 results"
       ],
       "hardware_execution": "NOT_RUN"
     },

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "source_commit": "cfd265d9df0e55f79cafa6bf61c67e3cf5a20f22",
+  "runs": [
+    {
+      "run_id": 48166724153,
+      "url": "https://github.com/joryb/VegaRevive/actions/runs/48166724153",
+      "jobs": [
+        {
+          "name": "linux-offline",
+          "id": 147833488139,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-08T21:34:29Z",
+          "completed_at": "2026-12-08T21:35:52Z"
+        },
+        {
+          "name": "windows-compute",
+          "id": 147833488752,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-08T21:34:29Z",
+          "completed_at": "2026-12-08T21:36:17Z"
+        }
+      ]
+    },
+    {
+      "run_id": 48166724152,
+      "url": "https://github.com/joryb/VegaRevive/actions/runs/48166724152",
+      "jobs": [
+        {
+          "name": "original-package-catalog",
+          "id": 147833487441,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-08T21:34:29Z",
+          "completed_at": "2026-12-08T21:35:07Z"
+        }
+      ]
+    }
+  ],
+  "hardware_execution": "NOT_RUN",
+  "scope": "Hosted Linux offline/SDK replay, Windows collectors and explicit software references, portable firmware/benchmark contracts, original driver catalog verification; no physical AMD execution."
+}

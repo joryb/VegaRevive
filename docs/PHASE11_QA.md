@@ -149,3 +149,29 @@ The POSIX FIFO regression is an independently skipped Windows test rather than
 skipping the shared JSON/symlink checks. Benchmark JSON now also opens explicitly
 in binary mode and its digest must preserve exact CRLF bytes on Windows. The
 failed run48166129957 and local corrected regression log are retained.
+
+## Final reproduction handoff
+
+```sh
+bash scripts/verify-phase11.sh
+python3 -m sdk.bundle verify /PATH/VegaRevive-SDK-0.11.0-dev-cfd265d.tar.gz
+python3 -m sdk.bundle stage /PATH/VegaRevive-SDK-0.11.0-dev-cfd265d.tar.gz /NEW/SDK
+cd /NEW/SDK
+bash scripts/verify-phase11.sh
+```
+
+The final SDK SHA-256 is
+`8412d9f9ae1fb1eb152f2ad33dcdebf1e0d9e26a0e7b1a6523466336ebc881b3`.
+Check sdk.json for exact source commit and original/replay artifact locations.
+Local final discovery426:413 PASS,13 skips; Phase11 subset101 PASS. Extracted SDK
+426:387 PASS,39 skips; Phase11 subset99 PASS,2 restricted-ROM skips. These are
+unittest discovery counts; phase scripts also replay subsets. Hosted Linux and
+Windows jobs plus the separate original catalog check passed for cfd265d; exact
+run IDs are retained in ci.json. The Windows-only POSIX FIFO fixture is explicitly
+skipped; shared JSON/symlink and CRLF digest checks execute there.
+
+Independent reviewers should reproduce library/kernel inventories from pinned
+layers rather than trusting names or manifest assertions, check raw decompilation
+addresses/evidence hashes, and verify that no imported/CPU/loader result authorizes
+hardware controls or certifies community benchmark figures. Full fork/license
+clearance, rootless runtime startup and physical MI25 execution remain unresolved.

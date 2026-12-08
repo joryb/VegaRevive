@@ -114,8 +114,23 @@ review each PSU/connector/thermal envelope, and retain one stock reference.
 Full Triton/vLLM fork qualification, full-container startup, PyTorch GPU operators,
 ComfyUI/video execution and production profiles remain unqualified.
 
-The full local verification chain discovered423 unique tests:410 passed and13
+The final local verification chain discovered426 unique tests:413 passed and13
 skipped (isolated Torch and optional pinned UPP unavailable). Its Phase11 subset
-passed98/98. Later phase scripts repeat subsets and are not additional unique
-tests. The exact log digest, reasons and command are in benchmarks/phase11/tests.json.
-Source-only CI and clean extracted SDK replay are recorded in their own receipts.
+passed101/101. Fresh extracted SDK verification discovered426 tests:387 passed
+and39 skipped because restricted local ROMs, optional source checkouts and Torch
+are absent; its Phase11 subset passed99 with2 restricted-ROM skips. Later phase
+scripts repeat subsets and must not be added as unique tests. Exact log hashes
+and reasons are in benchmarks/phase11/tests.json and sdk.json.
+
+Hosted Linux offline/SDK replay, Windows collector/software-reference tests and
+original MI25 catalog verification passed for cfd265d9df0e55f79cafa6bf61c67e3cf5a20f22.
+See benchmarks/phase11/ci.json for run/job identities. The earlier Windows failures
+and their fixes are retained in the QA report; no failed run is relabeled PASS.
+
+The final artifact is external, not committed:
+`/srv/host/apps/rea/vegarevive-phase11/VegaRevive-SDK-0.11.0-dev-cfd265d.tar.gz`.
+It contains1,125 manifest members, is23,915,652 bytes and reproduces byte for byte.
+SHA-256: `8412d9f9ae1fb1eb152f2ad33dcdebf1e0d9e26a0e7b1a6523466336ebc881b3`.
+It binds implementation commit cfd265d; subsequent receipt-only commits document
+its delivery without claiming that the archive contains its own future receipt.
+No community runtime layers, original ROMs, model weights or credentials ship.

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "version": "0.11.0-dev",
+  "archive": "/srv/host/apps/rea/vegarevive-phase11/VegaRevive-SDK-0.11.0-dev-cfd265d.tar.gz",
+  "sha256": "8412d9f9ae1fb1eb152f2ad33dcdebf1e0d9e26a0e7b1a6523466336ebc881b3",
+  "bytes": 23915652,
+  "commit": "cfd265d9df0e55f79cafa6bf61c67e3cf5a20f22",
+  "members": 1125,
+  "byte_exact_replay": {
+    "status": "PASS",
+    "path": "/srv/host/apps/rea/vegarevive-phase11/VegaRevive-SDK-0.11.0-dev-cfd265d-replay.tar.gz",
+    "sha256": "8412d9f9ae1fb1eb152f2ad33dcdebf1e0d9e26a0e7b1a6523466336ebc881b3"
+  },
+  "stage": "/srv/host/apps/rea/vegarevive-phase11/sdk-stage-cfd265d",
+  "fresh_extraction_verification": {
+    "status": "PASS",
+    "log": "/srv/host/apps/rea/vegarevive-phase11/sdk-release-clean-verify.log",
+    "log_sha256": "82d4190c32cec8182e2ee9168ca8643bfefa0c6521830832f53354ba5a407af7",
+    "unittest_discovery": {
+      "discovered": 426,
+      "passed": 387,
+      "skipped": 39,
+      "failed": 0
+    },
+    "phase11_targeted": {
+      "discovered": 101,
+      "passed": 99,
+      "skipped": 2,
+      "failed": 0
+    },
+    "skip_reasons": [
+      "isolated PyTorch environment required",
+      "isolated Torch candidate absent",
+      "isolated Torch candidate required for actual operator execution",
+      "isolated Torch candidate required for actual quantization reference execution",
+      "local ROM inputs excluded from clean clone; source-bound JSON remains available",
+      "local Vega ROM references required",
+      "local WX9100 EFI extraction required",
+      "local WX9100 ROM required",
+      "local WX9100 and MI25 ROM fixtures required",
+      "local reference ROMs absent; synthetic display tests still run",
+      "local restricted ROM references unavailable; clean CI uses synthetic cases",
+      "restricted local three-ROM references unavailable"
+    ],
+    "chain_summaries": [
+      {
+        "tests": 426,
+        "seconds": 17.734,
+        "result": "OK (skipped=39)"
+      },
+      {
+        "tests": 18,
+        "seconds": 1.13,
+        "result": "OK"
+      },
+      {
+        "tests": 48,
+        "seconds": 4.177,
+        "result": "OK (skipped=4)"
+      },
+      {
+        "tests": 31,
+        "seconds": 1.236,
+        "result": "OK (skipped=2)"
+      },
+      {
+        "tests": 23,
+        "seconds": 1.694,
+        "result": "OK (skipped=5)"
+      },
+      {
+        "tests": 60,
+        "seconds": 1.868,
+        "result": "OK (skipped=3)"
+      },
+      {
+        "tests": 44,
+        "seconds": 3.929,
+        "result": "OK (skipped=1)"
+      },
+      {
+        "tests": 101,
+        "seconds": 2.336,
+        "result": "OK (skipped=2)"
+      }
+    ]
+  },
+  "llama_reuse": {
+    "sdk_sha256": "75d7345928ede54651f68930a986e9882c291c996e33a2f3440deb081543a708",
+    "sdk_source_commit": "d02bf116912dbd3a6553b1e128831e7a9c67eafe",
+    "scope": "EXACT_PREVIOUSLY_VERIFIED_ARTIFACT_REUSE",
+    "recompiled": false
+  },
+  "llama_cpp_commit": "7d58ebd90fb169f49ef5c55c953ef8c8e1413096",
+  "source_vs_delivery_note": "SDK binds implementation commit cfd265d; later source-only receipt/documentation commits do not change its artifact contents.",
+  "contents": {
+    "members": 1125,
+    "compiled_native_operators": "bin/gfx900-ops",
+    "compiled_vram_tester": "bin/gfx900-vram",
+    "llama_cpp": "Vulkan binaries and original notices, exact permitted prior-SDK reuse",
+    "native_primitive_header_included": true,
+    "community_runtime_layers_included": false,
+    "firmware_binaries_included": false,
+    "model_weights_included": false
+  },
+  "licensing": "VegaRevive source and permitted prior llama/Vulkan artifacts with original notices only. Community code/runtime redistribution not cleared; no community binary payload bundled.",
+  "hardware_execution": "NOT_RUN",
+  "production_qualified": false
+}
