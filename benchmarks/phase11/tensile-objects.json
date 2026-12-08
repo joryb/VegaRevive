@@ -1,0 +1,2553 @@
+{
+  "schema": 1,
+  "profiles": {
+    "6.4.4": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "EVERY_SELECTED_ROCBLAS_KERNEL_FILE_WITH_CCOB_DECOMPRESSION",
+      "objects": [
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/Kernels.so-000-gfx900.hsaco",
+          "source_sha256": "c0e8f28f3b7830fb67b58bcaf85af0d6ca65e46ba8178a593aadb01db57b5e66",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "13e5158b3f2c91be4626497d643fcc38baf356ff3f748ecdd9713bb3e3adbcbd",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "6ce9ad746752fe7cf677b4a9f8c70646d57bfb3886764cc71dd736f1068a84b9",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "f7388580a836fae3b8fab9fafd99ab32f340b4d09fe0ace683c3202bc56e3250",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "f65cdb6ac32d1eae6e7750e754b490e1d69e89734d90f1537bf82ce61d110991",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ac44a122225a1c349adc722efd94cf4b84619021f04560c80e879a2c4bfee8dc",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "d68bf331dacaad2d4a37bf89e4c2ddea9853d8905aa3a43a00c6ad57ce48cabd",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "63c0adf9ebd395ddf2d2ab931958bf442b21317e71e7aa5597f665da20eb11f9",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "5a354f6e2138f96a413dd5029dd1ea5e58f4f9c0c9ec1458b32aa5ae0e93bfa0",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "0e7bfda125f58e4de21ef3ec1f31ac13f636afba567fa397b5e489bfb4f7d5b1",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "626c541ca2780ca7e1e6582b0ed626cdbaeaba6e3515f372e87c34072a7507a7",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "4848ea3c0e72a441bfd281ac0e99977219e09cf83cec21554e63b950534fd18d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "61fba44e2cb19b1e514b3e41e2a084595fc65cecf65fefeb702964ea8d2b2be6",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "55a8bdb9d6cdc220bb16dbba3bf65b8bd4444a0a61ff0d13e2f2bda762bd9379",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "13c1a6e1a314a82f079a6de97ac54e55fd233ef506b711a9642bb4d3c88e98ee",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "ba82f00075ba56584257e233476c889bfa2cfbd22590882ef32e7324f6e7adcf",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "e62d5d3d56eabfbb3f6b79f3c3c3030d4a2ad3e4a5a6cfeeb0f1e7c8b3879555",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "07f61d3b03aaa5ca8c347f679d1a5a819970cb25c4a70d43ac680fdf8001e5ab",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_AlikC_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "c2d6b0dd1c3dba3fb091c2deede070523d1371f7d930b4dfedb9926dd6b97a34",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_AlikC_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "539c81314dfe0e01e9799f1f049dbfb32c0314abbe634a14904c71a1b383535d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_AlikC_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ad14e37bac03eccfdfac256a0330c98b3d1fa8f086c5355e1f743138f4ae8e98",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "8f77b0f9787ee84d2dd20fe1395bc1ba926e4f81b1f2f9018e9760b14688514e",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "6a2a33116027594320a4a74e86ea50088d41f5e35fff685d180bce48b376bf31",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "07262c8aaea112e8365f57af840e8f67bbd58ce1c3273afa9d3aa6d0399bf6d9",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "4bd3a2680eeb5a417058c5f39727dcb8cd8bf02b5b92e8316fd8d53701b87d84",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "5105e35d432b03f57189bfacd389886d61317a193979854aeaad0c5f62518dde",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "858e9c04f787c3c151a7a97cfd828783e5165a7ff42f96ffececf298fddd3e20",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "c9349b9b628ed5cb5becea08e293a0f6d6aa762251b5d85181f8b792a59164b9",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "3435cf467671b744c5345f87296e891ea857d4d626ed9e78e5aab1b64728166f",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "5ea7d18c702dc2b5d74a886643079558606bcd5bcdcf2a431a8af483df16fa0b",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "a2392d8e807c415396bf9b581e2f9a81e9ddfabf8f4ae82c0141e0bbba5d0fee",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "66e5b752ae8d9a74198c7f50c99fd843442a58071f4f5b4e172b756625683263",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "2191c659293fa5ed4749ff8bdd0134cfd4ec46881699e46df95d25aa84ad941c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "4dfdf4126b7f9bc15c6972f703f0f9ab9cfa925bb12025a58c9249a61b2ccb35",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "e33e746dfc3b9e7c34645a8be5658389498b86d00ee432c773590e9555325b8e",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "8edf2239825fe07df075edb0213849c773c3f6a3db993f25cff3764945a53fdb",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "bf9770131fa1f1b18486b18dcc2964daddd64eeb9ae7435cf393261c47d29bcf",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "a3a9c12fb0985f7fd96a59280f71794ec1547de579c746bce2f366e3d401529b",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "413b4bfe33a194c6a76a9a8c82c3c7cb17ad7761a7eb29fad1284095f59808b9",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "5bd3372cd3d3b1491666999baba0c1d17c1838d21b25622b235694859ef19287",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ce51dff61e8b6729c8db11082e453230287888872be264b8b1a4d1f5b209edd2",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "d774d1057bca227c0dce63aee34a4154e5e92ad7ebae34405cc3d3bb3c657d9b",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "4f3c5bf1288b7679a9b23feb3e9c105b192473f34bfc2c9a6650f45ba192d3cb",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "37e80fd6bc568b0dfa95f40f1ed610699f7a7c968f226d040456dd81726ac6b8",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "8b3d5d4330ee8407fb81289cfbe8f6b827adf6aa7e522f2cbb82e35b6099c6bf",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "0cf5caa15f69530cdbf204374b4f90737cc0737d10cc5a63faaa2617fa1bd374",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "278d8546b2ccea1aa65a36584f3fdc51017ce802afa5dc961715b8a1b2a01f1d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "91c01ca139f226cf7deab78318889012994a2fea2d5d141806d308d985ed1d4e",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "e828172b80bb0a9a2b2fc65e2e9be2f77ef2c56c45e00444e5bd80c973cb630d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "b4a7ad9061b80ba548dbd886ea6b074118fe60efa2501227a49a048de8723ed5",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "50cedeb46fe77efa6d840d89a87d84a81e73a693677a58ffd306e5fecf138797",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "f39d91844b988dd3e03f7c7ecce4f037dfc18a0ab9ae7628a966867ffc502252",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "d355e296474df0bc657a917f8decf201430b6d516d20c1ded7ddd44295f3f29e",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "fefcd66860fae796a79511ab968fc58be9bf494bd2f9da63e09f30626dba2dfd",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "cae02843d76c255c9e292d06e9a18d2114d2f762a59a4939a28f7d56c9852335",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "cd838c1e2297c1b4dc7aae79a07a9f52abb5a5311e59872a069822d4796f863b",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "761bea2d7a23d591a403d97672fcc515ae9edb82f86ca6370d21c8055e9a469c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "78756195ec919f5855d7927d011f9602277ebcb4befc39772e29123380644666",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "dcca689711920af7e5f19fe4a7721daf7b89c7c4c64b17307aeba155cf00e41d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "389ff8d6eebb97e23d45b23c28d2863f030a7abd107aabadaada586c4b023d02",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "ede180ea3707b909695d74a33b3562065a1d1de47a66e0f54fe3ee356e510a83",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "f060dde0416268680b0d2e432d4f479774934b63b95d5299546f457e1be68799",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "a5a21553c6a37f5a440b651a9813cb22f6a0de2b0901b6d1e83305d8d35df5e4",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "97b96be9b3b94c14ad8981de4417bd35f92cd8740dfea4731639892ba380c370",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "c8dd55be2da86df0ef976ca8d78ad07c4011f11660082e8e49640c86c7d0a910",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "09d0d658ae60f69878692a32aa7328c4fe3fc52e04293695c3254cc46052b04d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "6ef1198891a0f468ca6da5debc2ffed2c449e11a1aa323822a992e078683c49f",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "c08441dbb41246ca48c6aa2aa8abf9a0d967f4d3d1122cd157e8787c3ea92e51",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "b0a49e205048d0a2b4940d10ede524df6c2b0f85ca72811a22663526b0b6bb23",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "a269356556e0d628e226b3e89d8c63b565d2a065f0f2b433a4c083acb8fb55c1",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "4de365069d01e47d9415824d28dbf8dd7b773ab01e9de4305dcc3db87331f607",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "9a142b16818c0f9d667c2b0ff5ca84f6ee2f574e20b5d63be762e6b9e269a43c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ecc0b5844ee57e1593f057091cea98bb2cc8a5c403d21e9cd0e35c1e13487c39",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "10ba17134b7a2c7f55f2306c0bdeead8cefe2a00a8fd8740717f7d0ee6d19e3d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "d7e20ce55180548b0203fff6928a90c86b274ae2587d217fed4dac01602380fa",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "cade4c1815aea3dd698c6262eb11649ccd253f9f009d91be167b9dc13a82e92c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "1322a89b8de2180e532f5380637628909b2bec5ae472d5c7166e9af1bb96e49a",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "adc20cf3181d67a68d8b09d67ebdfbfaaf3b9a23b458ab70eeb68302d1d44442",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "8459a370c3f9dfcc8ea1d7b390915fa679b8f6f02e8ef34094c95cff74825dae",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "a3ff9d17f17349fd1c5f27e3759d08b1337421d2794c0b030c526c98dd95c24c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "a10de9b141df83523ceb86cce61b6e30e77a6dddf21d377b949b69be8ed97d68",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "096acca5a01aac5203902cf313a3c67b87ad0ee0c9a695bfbd5a3a931450b331",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "b0617882c6d95c358ab51e3fa0ee24122f6f2318beaabca658aea12d62161317",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "079c291bbd4905c42a0bc7d67664f7d69f9d17fabc2e0f16f4fe84c52db2ef84",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "26b5c294f131bed528fded061affd406b7de6e042705fcc5955743f3940252d9",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "43570ce17a16b1a5b2130d6183b199ea3fb7e787e3a4cfdc3b0bfa210ec1a439",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "0ffc493ea4e1a94cc649f55a8b4794186170e6eb85bc91f923fb333194be3ce9",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "d0e3e1c2b1d3497d1e1262af7abc7b41c65bdc4be960018287e8c4ad63a06f1f",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "a92857063dd0c6ac52eb92e5249e4adaf49763d8f1cda1f8174bb7a10f9f4757",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "8e31cb595d3fc44e7002892599f1c6e557870ec505d41ee7e73e4a985161a0ad",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "0571f8b7d491f6c4f8bf5cc43ad9894178a997d0deb6eafcf8378a0c9260a1ee",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_AlikC_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "48306c1201d780ecbd3ed0de01ac5e9af47ac9edad2944cb69e43d5b2abb332f",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_AlikC_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "8362438ab08b2e19a0f1420711ce99b5b92f641bef161e76cb215eae54c155d5",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_AlikC_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "4727dd67b233819b032db31ed3b18ac8bc6df4f64b64ac6855762940a6398de5",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "cb1f1c87b7882c3dfd822f168d5d84be3c460c442438940a52907e75a26d3bdd",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "25ff505d3ef8390f9a284f106bbe85029fafc766c510e4a199e423e7a5046025",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "acace0a1905398fe90468ad4f868bf6d93bfb9cf530fd78e0e6e20cad7750094",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "831e55e179a57d324b089fb1dc1e380039832c776b2d52c64e11ce2ee67bca05",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-6.4.4/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "35246e595f77d3115497d5e9b4097e0db9bdb7366b823520a99ae3de3b9afb4d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 2,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        }
+      ],
+      "failed": [],
+      "input_formats": {
+        "ELF": 99
+      },
+      "selected_kernel_files_examined": 99,
+      "runtime_manifest_sha256": "cfc213b0696cce3c9ed1a190e21d9d9c24011f635b70816b27c470a7b4a8befd",
+      "gpu_execution": "NOT_RUN",
+      "runtime_initialization": "NOT_RUN"
+    },
+    "7.2.1": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "EVERY_SELECTED_ROCBLAS_KERNEL_FILE_WITH_CCOB_DECOMPRESSION",
+      "objects": [
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/Kernels.so-000-gfx900.hsaco",
+          "source_sha256": "5241b47d94668abe9e8bdf286dca284bdf951670abf90711331fa4ccc7ef95cf",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "c77e7fe0bba16fd033f7aee0ceee336034626b00c937db09fc24df0263635a33",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "5e58f093874ecaff3e1347825455286766e5799303e014e54210f3debc1b0b84",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "5190ab8303e111d927e1e20acdb2c69e214a39866ad23dcd919a1d0e84d3a6d3",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_4xi8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "d814fe34d5676042693a9899d6c7fd88a78bfb1e0b7398c657481a082265fa4f",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_BB_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "7c9d06b16a0fa51e23857d1aff6222ea715bcae05ac4d86ea33f4fe1be028fbe",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_BB_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "efabdc962fe767f6c28816f27fc84c7c0360a7bc4415a5eec09aadb2b558f809",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_BB_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "d21265c23d2670bae272929759f39dbc58291e8ae62c0d92a9865b9b40ba0e6e",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_BB_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ef624a5c184bb160c5d5d3468c142dcbfb44ac85450c50653eaf8a8a642e0195",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_BS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "5edee2a7ffcbff4c858869ce270cdedc5c6d30fa119ac62139abbee14e653f18",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_BS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "3585c8cd01ea78d4ac9257027f4b3fee9fcd5c58719cd858990fa327cae09ebe",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_BS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ed352dbec463b9408f14e5761279c2ee2dab85210b6fd8da5f6cbafcb80e6771",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_BS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "d3d9cbac07c0de37842b497d99a09e2765c955430e78bccf5d2a340133055198",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "14607ff5aeb2b5942959be88081cb966cd29780c15f09ddecff3c22042ca7e73",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "2c200bc8cea2c5218357434609bf41182878442b93bb9ebadae766c53496541c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "a6776fdec2d3706e02abded2b30c4be8a6f66c29e60947d8b6263cc7eb2fcba5",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 793760,
+            "decoded_sha256": "28c077325489ee6a8034c2d9ad1f533b8026a8aa28d32979342dca4acf36e6ae",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "40a2d8d74aaa176bc606790dc877a4beb32b7ac4adab86424643dd15c5e9bc39",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "5f13d90f7c90666b226d91df66cf7ea0d7a96b31796f57718cceb809da75217d",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 691944,
+            "decoded_sha256": "f3d94ca5fc77a13288164f460462a9b5a3eb62ce7487f7de3bf409003b09d5e7",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_AlikC_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "36200c246595c0db033e798459f49c9a4d1e6c8a31d975ca8a788c1fa3d62e57",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_AlikC_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "d1a35b1bd8d7651d7fe87cf4c1051171ccc119014297d8ba46b1807d67648c24",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_AlikC_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "00ae20f18833c0af5731b209c796005bd3e6a4dfa9992eaac7399ff7e5128ffa",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "3c1dc51ced335533dbef1e8b3684c55a510c3170c183e311633ae6956bae7622",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ea24fcf7ed3c999fe61435b76e17717a70a1ed0c770103d6f997f9897e929e1b",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "6ec20111126c2b63e7b89217405d3a2aee124abbf758faf91fa71039a3625e51",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 785672,
+            "decoded_sha256": "d7bf4a970c227bef3a5fedd59e08c86e830481c218da58930e3a0d6fcd457649",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "4df7ecf23edfd1fa5d0d1b7c1e28c5c883cc989736c4ffd1260c7eb32a51f1f1",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_CC_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "116dbfd5f887c196e4b3cac6e1fb1a12127d8700f65a550fb2467727682abdda",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 668176,
+            "decoded_sha256": "74d7c799ab66afc1af39e8ce8fd163f6eda8eb7f1c491ed89c52e345fb2bf13c",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "283c6cd4bc15f7c3fc4663b765846f13d179c77191c3a0ded7acee476528bbda",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "262b2802763c9bcce1403ca0af29c758863149fe3129aa76e5a4fd63972047af",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 788888,
+            "decoded_sha256": "9b239f84239af77f41ddc0ebd49d218dd3de5b9968c4dd1a5a180cd6eb18610e",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "12a01c10834b1aab4cf37804be35cc7fb354ea0cd726cef44bfbda4383058357",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "73997ad6a5ac3f24f17aa7af9a2607d2da8552895de98a698831982be24daa0f",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "b5f58446c8db0eef9682ff1de71e08ddd507a9093de7fab17b11bb8d23edebb0",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 555968,
+            "decoded_sha256": "da986e80fdbbebcd7b4d905e6e72cdcab997f99a6ca0de5238b66ddcb585cfbb",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "dc083543b78e454fd80dadee62c1caf6d371993c931201e7f3888b0eedfb13e1",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "03dfe93f018e6c2345dd14086d4e554b0f0cc0517d3e1078618073735946b893",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "aa1e4987ca10a8c1eb991641b40d3f32e5f531303b51d5951d95ae74eaa20298",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 585112,
+            "decoded_sha256": "5ae9333af44626d042f7dc704359ae704b8ec5bcd7bbb37563dc76569b723f6d",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "d6e5560c5ff2978d259dfba7562f4e73d85af61bee61b17241262965f6ce2bcc",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "dcb2cb97e768068c1cb54a619b5b2849d5795d8d739f19fb6d5c40f686b2dc8f",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "832eb7d38f8b6c8edb37e493becea6e3abad53ba7c2285104a7dccfcff5ca537",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 584376,
+            "decoded_sha256": "fd2a7f37a2866d87f4a6bcfad12aefb3db732cce893ad7ca5debc6ca50bc8829",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_DD_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "59f1655b33ef9a86ea6a10ef417f1fdb6b536ea839c8b1602048d9a7cff743f8",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "9e9932318f5d49ce0dc4f66566eee53fdd6e9ce139086cccda16b7bd6b485de4",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "da62b046fa65fc7b4cce3aa990e483a961639014c9ee5aacc133cced65545a26",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1652584,
+            "decoded_sha256": "46215ddba9066a177bf4ff5f6b5655712e53e29e069194f1f0b47fdb314f2c5a",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "1ecfb68eb66d8dbd88cb50fcbf8c85e3979ef141a0781512e01fa1ae9ec9239c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "5426101e44471f6ef20b46c198057e9029ed240374d905a39356d116a0e8af1d",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 2102440,
+            "decoded_sha256": "1533035429b51f705976b0a82ead03e7cafec9c15b56f0bb8d8e6a0617d01ef2",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "0062208f6dc9acbda14231961753419e8007b69d6cc81dc0c1457e280d800e12",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "bfbffeb2bf72a04e4a4a7915170144e0c614d0ab63e670e55c18c3621a0fb019",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1477280,
+            "decoded_sha256": "838d04755d4174c2bd5daaf02deb3df7ff41b354a66283249430b147cfc5ab7e",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "acaf61b02b042dad72bcaf22c852278b8d273e63f3f413dc36c7dffe2727262c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "3aad3bf809e420d8a5856521cc9e7fe3d9b6cb05b2cc7490e442f2c2f6f18132",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1344360,
+            "decoded_sha256": "514b9945929a36a2e0e8ecfcceb8916e8186c346ae75c9144a3a38ac59444719",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "f52d36e0da6d1979b18da5edd2b32f9d349382fbdda5e3fd288513505c74489b",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "4596aa5086cee29c497806f677eedaa71a07d942050273658d6252f24fbaa1b8",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 2185432,
+            "decoded_sha256": "248dca982e1802c2914bc81afa4246d1474dca28b9200166bb8fb83ae45d3eec",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "e1194dee2a2585ba398b8b0c35a12ffc8ea1f5a9f36e4938d5b700141c444686",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "b00fc86e187182f1db18c6ace6ee8925d211aa77f6d9af3466536c7ea135cc7c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "375d395ae8c472c3078042a6c3635163210fbd1c050a6549924e81cfca029559",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 2176040,
+            "decoded_sha256": "8156c117b9f3f38952a84d8c1656848c285385f0de1ae163637ce44e7da6668a",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "fa522337fe0620356d7ccc8e87ee944d363f4c8d313c9298fe71efb8f94b0fbd",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "4bb3b154e8258bee7fbd0e25655f42145ba8eeb3ad8f63a56f4607a84dc45e42",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "a9359b31dc422d8ad4638631805f6afe5e39ad1a06e4acc09ef275ad89a01600",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1848816,
+            "decoded_sha256": "9b6ff6477c43a4afb4faf160a61b784fa9c55c78d79ba180420633db3745bbb9",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "d6a1ff13065529875a46e5edd1daf619235a8f58993b11fee05c6c97afe0532a",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "2034aeca66aecd044265bb2268d7da09ddc6ef551bb1a920960ea47dd4b3e215",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "16ee1213d0e5e6dda43255387166fb5be683273f1bb40008b03ae1a85909af60",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1667584,
+            "decoded_sha256": "32d7ed5c04288f91b269c47cc68c92d224c04bbff98b56aa71515911c8370855",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HH_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "766e3f767c45f57d67ca5f38f5fa2e451241630e41aec5f5deb303e57d66b388",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "aa38033e31786f5f43bd5f6afdef28795f9188052d6761d55811669825bd65e9",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "97ff6d13ff3221f6c19cd3bc165c457410d1065ac7d7e018a5e6ac635ade951d",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1348632,
+            "decoded_sha256": "39c9fd568027b80a867266eb6aeaca64a293ea7cbb052c0e278ff7720b5993b8",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "c4cec62800ce4d670a026acd04e6a4ed3267f5a1e07a02d0a565c6f990708ad1",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "5de803c61d8ba8c1b7a4e12017dd17e69e456c67c38a1b490d2334c07a297215",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "f11b53e8e61ece83ebc9b994f2cb967a3bc10704f45ecbdd8a9df58529ba307b",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1406144,
+            "decoded_sha256": "340d1738b062b7318331e444dc0aee687c78cb35eedbcb62ff70a3a831771baf",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "8c05a11f53c0f5498af09d6537b75d4ade39064eeb33e7396a6256ee40e18835",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "3bc5309b9936249d81dab34d4bc03657e86f8ddb6aba53d081cb9d115cb46167",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "1ae176f1b250e255c388e4572d97df3dc8a60107044451d56c88baaee8989386",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1487056,
+            "decoded_sha256": "e4e9c42dc4cd0d7e50360c487e40566f56c9125bbf8e5d4fdb3b269cc3b8d022",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "5a13229834bcf57aff4efbd2982ee1574ebcf9a2a1144576cf43808b299a84bb",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "478ccdf695228c0a1df30e3c17fc4f6990b8e82081c27cb580fe27bcb351a6d0",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "31efc01df671eedff79b0cf362f64196eff76ae535c5775a95622b8ef1243c32",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1072408,
+            "decoded_sha256": "88753d810b238f0d119b7a586eddd0974f8bb1d7debf2167da8938563c1abb0f",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_HS_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "0953fd5221fe525033ea4e7e0df906eb7168f228befc04d1424f9ad4bc7ca322",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_I8I_HPA_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "09835ecfed6e7ccd4c75ea2c7c65dafe7aee8cba9de04bd4f1f556a4153dcd6b",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_I8I_HPA_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "bc73f1faef3ef6f5b27e209731da13a399d6cbe61427cc7ebb7c8862bd648a77",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_I8I_HPA_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ad4c840838e4c8fed5f4906626d5f521662db946a82af866b3ec05e425384579",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_I8I_HPA_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "6ad3dca1c25f9a560051d4ccaad2ead763d53990b6aabb4d6a33dbbaecd05911",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "6f616d7ff18d3d1f059782178a0e4b5c1821f48b06c7181e40dfca7e43ec9f32",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "b35242d92140dba0bf781089da58ecf9c606c55033149b747ef8705e10e494e1",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 4336872,
+            "decoded_sha256": "6734a6e0beb125b5b4ff1afdaf735e821ff9d4daa156cfbd6cfdbb52857baf0d",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "21634a44cc8f0dd40b8326059014e8bc47f7b913531714b4147547ed1f70ee62",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "8a0c2e8fb8361fea31245ef44c09652168bad9bef9f98df8c7f7b013162404b2",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "0d7aced555898b33f39fd1510b245e883c51267bfcba27bc5b0cf3e499353adf",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 10910336,
+            "decoded_sha256": "3847ca2b554875d8c12151169b6b60cd1ac428f1bd69186b39c1e1cf3cdf2b9b",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "d3512326097c1e3b40e417eb21d5667afe09bb63f86a2145983d55371866e67a",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "ef8a8c3124591ae401655e4fcb5c5806424d7cd0dd3bf905ca67418a15a516de",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "3241e7e330417cc205d71957468350973144fae7907d5c6061d32a87a9a146ab",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 1686784,
+            "decoded_sha256": "6979d5c584e3975137f9f404f2cdd5d701650a7438e0d1c71b2b19c2266b9448",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "fd186ac11e51f5ac6b469281b3679035846430c9c623cd924e56c8e3b45e47c6",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "4b559a5d2303c3c4a6db35fdea19c7c1cf8c1aa3e85ab48a4fed15c95ec72f44",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "7ad96f81ad9ab372ca22307c901de70277132122ae83e0da3d8f931a96d748db",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 11792392,
+            "decoded_sha256": "017a215aaa03f0ca2f965fce9df5402bba34f4485db8fb0ddb5776966b3372e0",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_SS_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.hsaco",
+          "source_sha256": "c95dcf71d52b3f3dc10d1611fcc62c428eb8681bb4ca6cf9b58984dac8378689",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "6f63e2da7a10a7f4cac32a40b37c20839b9204a96e38d569243cca20e496e35c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "0f36534e0d8798e94867b7363563a97c4d36e916245c3a70367eae539c492400",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "df05dfa6efbbf007592149cf7452a52fae5246b5c9940cb2c2bdac762fbcba8a",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 258400,
+            "decoded_sha256": "a43c320e008bc3675f4dd7a87ae5e5935face9da624c99ce0f4316b1df27de65",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "0c1cc9468216d97a326921018cd13b9f275d1b77f4d778420430efff20fd997d",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Ailk_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "93348021eba380b0b8af5373ef812c102acf462b91b829bf987f45963cd8233d",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 314304,
+            "decoded_sha256": "f28c3289fb75f47a6986dbc5671926876407e3af2e5272af3de4b138a65b72e0",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_AlikC_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "3b7abab15951fb80c4552437d58746a5e0f58e8fd32e94fbb34e3a5cdf1b04f3",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_AlikC_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "33a85c781ccf39539fdc3c7990a1a2b02396e9f27c32b7d7c92e449d98c6162e",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_AlikC_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "083adf6eec54301d3220e76e77edd5bfc992f3b3b28e18f434e34a95e840887b",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_BjlkC_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "6c15e997f6a0c0d880c398fdce162431e58aafec031d06ada9fc001a837d81ac",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bjlk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "f3f3c756e687453be0da145d55a4966c6ce7806bf9b54e65f652fb1cced9a2f6",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bjlk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "c37ec8dbbd34fe4dd00b88376859c4771559b9de0366358e468d25245db20877",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 314304,
+            "decoded_sha256": "8b9e6c42d46d37966974292f844e0f6454a1afb94e19187ae0c3b2f9d8245115",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bljk_Cijk_Dijk_fallback_gfx900.hsaco",
+          "source_sha256": "893902a5e7226fee992c9c76d4ab50ad236e90a098704d87502b5b83ce5f6c1c",
+          "format": "ELF",
+          "elf": {
+            "osabi": 64,
+            "abi_version": 4,
+            "machine": 224,
+            "type": 3,
+            "flags": "0x12c"
+          }
+        },
+        {
+          "path": "opt/rocm-7.2.1/lib/rocblas/library/TensileLibrary_Type_ZZ_Contraction_l_Alik_Bljk_Cijk_Dijk_gfx900.co",
+          "source_sha256": "94d99fafcea5bd6598cfe17e533b0a1c253a82c51221cc86e84d2773785e98cd",
+          "format": "CCOB_V3_ZSTD",
+          "elf": {
+            "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+            "decoded_offset": 4096,
+            "decoded_bytes": 258672,
+            "decoded_sha256": "d8430755b5d61c23a7a30a31f519cd7c58af6667aaa263df3200546fb6801703",
+            "arch": "gfx900",
+            "elf_flags": "0x12c",
+            "abi_version": 2,
+            "osabi": 64,
+            "elf_type": 3,
+            "native_gfx900_hsa": true
+          }
+        }
+      ],
+      "failed": [],
+      "input_formats": {
+        "ELF": 71,
+        "CCOB_V3_ZSTD": 28
+      },
+      "selected_kernel_files_examined": 99,
+      "runtime_manifest_sha256": "f867123962418f68288386c4876d397990ae7db3f644221ac96d4ae335088ad9",
+      "gpu_execution": "NOT_RUN",
+      "runtime_initialization": "NOT_RUN"
+    }
+  },
+  "physical_execution": "NOT_RUN"
+}

@@ -376,7 +376,7 @@ def clean_environment(destination, *, no_devices=False):
     return result
 
 
-def loader_dependencies(text):
+def loader_dependencies(text, required=None):
     """Parse every resolved loader edge, including deployment paths with spaces."""
     rows = []
     for line in text.splitlines():
@@ -386,7 +386,7 @@ def loader_dependencies(text):
         if not found:
             raise LabError('unrecognized or unresolved loader dependency line')
         rows.append(found.groups())
-    required = {'libggml-hip.so.1', 'libhipblas.so.3', 'librocblas.so.5', 'libamdhip64.so.7'}
+    if required is None:required = {'libggml-hip.so.1', 'libhipblas.so.3', 'librocblas.so.5', 'libamdhip64.so.7'}
     if not required.issubset({name for name, _ in rows}):
         raise LabError('loader receipt lacks required HIP application/runtime edges')
     return rows

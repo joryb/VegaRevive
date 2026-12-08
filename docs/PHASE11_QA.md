@@ -72,3 +72,61 @@ including `tests.test_phase11_runtime_layers` passed **43 tests**. Final-tree
 integration and independent review remain separate
 checks. No GPU execution or native hardware qualification was performed by this
 review.
+
+## Independent passive-loader review
+
+`rocm/community_loader.py` now binds application and library artifact directories
+to their retained `layer.tar.gz` files at exact locked llama-image layer indices
+9 and 10. It verifies the compressed blobs' SHA-256 and size, scans their bounded
+streams, and hashes each original ELF payload. `ARTIFACTS.json` cannot authorize
+a modified file. Every copied ELF carries its original member path, layer
+identity and payload binding. Identical basename duplicates across these two
+published layers are retained as multiple source bindings and copied once;
+different original bytes fail. Existing SONAME aliases are accepted only when
+the relocated ELF bytes match. Original files are rehashed after probing.
+
+The runtime receipt must be a bounded regular nonsymlink file, have the exact
+ordered ROCm base layers, and match the selected llama image's prefix. Runtime
+paths are canonical and relative. A runtime alias must resolve to a verified
+manifest regular file. Every private provider selected by the loader must match
+the recorded runtime or relocated application inventory and digest; an extra
+unrecorded private library cannot silently pass. AMD/ROCm and llama/ggml providers
+must remain private. Other admitted host ABI libraries resolve under `/usr/lib`.
+The retained staging manifest is a local operator receipt, not independent
+cryptographic authentication of a runtime measurement.
+
+Only root-owned, non-writable system readelf and ld.so are used, with explicit
+environments and no inherited LD_PRELOAD/LD_AUDIT flags. System inspector stdout
+and stderr are each limited to 1 MiB while reading, with timeouts and process-group
+cleanup. The application probes are exclusively `ld.so --list`; neither version,
+help nor backend initialization is invoked. Loader tracing still parses and maps
+third-party ELF metadata. It is not a general malicious-ELF sandbox, a claim about
+every possible IFUNC resolver, or validation of relocations, constructors, JIT,
+GPU dispatch, correctness or application startup.
+
+Preflight binding failures create no output workspace. Failures after creating a
+new workspace preserve `FAILED.json` and available bounded loader diagnostics,
+without writing `PROBE.json`. Existing output workspaces are never reused.
+
+The additional loader suite passed **15 tests**. Tar byte binding and hashing are
+real; ELF parser/loader responses in policy regressions are fixtures. Separate
+local process harnesses verify output-limit and timeout behavior. Actual published
+runtime loader receipts are produced by the runtime validation work separately.
+The latest combined command over loader, runtime review, runtime, benchmark and
+runtime-layer suites passed **65 tests** (15 + 10 + 8 + 10 + 22), with
+`ResourceWarning` treated as errors. The existing phase 10 HIP suite separately
+passed **14 tests**, retaining its original four default required loader edges.
+
+## SDK artifact reuse review
+
+The SDK may reuse permitted Vulkan artifacts only from the exact size/SHA-bound
+previous Phase10 archive. Source/model commit binding, every selected member's
+mode/size/hash, flat path allowlists and original license notices are checked.
+Symlinks, FIFOs, unknown/nested payloads, missing notices and changed archives are
+rejected. The original archive is never rewritten. Ten dedicated regressions
+cover these boundaries; this records reuse, not a new compilation. Final full
+suite and release replay results are recorded separately in benchmarks/phase11.
+
+The kernel-carrier inventory checks manifest-bound contents and distinguishes
+plain ELF from bounded CCOB decompression; every decoded object must target
+native gfx900. Neither a filename nor a compressed magic value suffices.

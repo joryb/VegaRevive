@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "ACTUAL_IMMUTABLE_LAYER_ACQUISITION_PARTIAL_RUNTIME_AND_PASSIVE_ELF_CLOSURE",
+  "profiles": {
+    "6.4.4": {
+      "stage_status": "PASS",
+      "stage_scope": "SELECTED_IMMUTABLE_IMAGE_RUNTIME_LIBRARIES",
+      "selected_bytes": 1096986527,
+      "regular_files": 193,
+      "links": 22,
+      "unresolved_links": 0,
+      "image_completeness": "PARTIAL_IMAGE",
+      "image": "docker.io/kyuz0/rocm-toolbox-gfx900@sha256:188eae4720152fddcce9a26843dd38f5440e34f45c5e94e37fd1ce68265b5fc2",
+      "ordered_layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:953cdd4133718b72c5d0a78e754c1405c02510fdb5237265f7955863f1757f83",
+          "size": 29723450
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:3a9c278012718686338c004cd52334922244330874400a93347f8ac5efecd506",
+          "size": 239
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4c8a4cb43e3b4a409ae86a2e37d921be741cbeebf56e2a2840e0f2b525d1a0b7",
+          "size": 5472758936
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:624e685c2697a2c71a6482d8aa02b2b16a633c97882aaaa03af275c5b4a99c24",
+          "size": 680
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:14625ab8537da5ca260bc8661ef33520c12599792425d15309e3a6c38ede8649",
+          "size": 74418043
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:6973e17efca45e5f5a62ae41debd617a9d9fb22e5bc4994853ff064a538c7694",
+          "size": 33992368
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:8a49387779c4855befca51aebf01329c9fd64367f68ebe21c867fc09b41abf0b",
+          "size": 399
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:3106f137ef89aecdcf5cc9d065bed86bdb42ccdb79db7d6cad1259d820e84fd8",
+          "size": 2616005
+        }
+      ],
+      "stage_receipt": "/srv/host/apps/rea/vegarevive-phase11/runtime-6.4.4-final-stage.json",
+      "stage_receipt_sha256": "cfc213b0696cce3c9ed1a190e21d9d9c24011f635b70816b27c470a7b4a8befd",
+      "passive_loader_status": "PASS",
+      "probe_receipt": "/srv/host/apps/rea/vegarevive-phase11/loader-6.4.4-final/PROBE.json",
+      "probe_receipt_sha256": "2fedf7be4843f1d8fa6eaf13c3bcf3cbb11d387f91af4d420fa70d82bb9d7841",
+      "base_layer_prefix_verified": true,
+      "loader_dependencies": {
+        "libggml-hip.so": 19,
+        "llama-cli": 11,
+        "llama-server": 11,
+        "llama-bench": 10
+      },
+      "runtime_initialization": "NOT_RUN",
+      "gpu_execution": "NOT_RUN",
+      "application_execution": "NOT_RUN"
+    },
+    "7.2.1": {
+      "stage_status": "PASS",
+      "stage_scope": "SELECTED_IMMUTABLE_IMAGE_RUNTIME_LIBRARIES",
+      "selected_bytes": 1213905304,
+      "regular_files": 194,
+      "links": 24,
+      "unresolved_links": 0,
+      "image_completeness": "PARTIAL_IMAGE",
+      "image": "docker.io/kyuz0/rocm-toolbox-gfx900@sha256:a37cc39ed981ff9dccbb76d3af07a1d52ce29ed492fa429d953e4f0bf94b9543",
+      "ordered_layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:817807f3c64e0b90b66edc7d90297f121cad2a7c2a3ee05a731557762f91e6c7",
+          "size": 29731993
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4527218fc5023106d8fcb6fb2a17ef3c64813df3246b9efaeff5ec147b799843",
+          "size": 241
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:d926879fa7c4ad1eb8aa9ac1ba7ad78112923d75344ca3a587b953f3f9ccf853",
+          "size": 7367046597
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:7e3b2c089a466927f51eb8d15825a776ed09f791fb9a07529a7f540bbedbf7fd",
+          "size": 679
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:9008a94b2a73711d929408784cd9c819a7ee28cd7c621a4d2b0bb8318e8fe439",
+          "size": 74139892
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a583feb28f099fe16abdda62e0e2341fbe1b6fe41308bfe218f04686aec0facd",
+          "size": 27744874
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:16fcaaffdde9abe1c9f685d5b1f7941861764321628953ca1180926de37e4f0c",
+          "size": 414
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:c015ee77f3bd6a70d386ae38f58bb2fb5599801d24fe29d84fef0b197da02a3d",
+          "size": 1552202
+        }
+      ],
+      "stage_receipt": "/srv/host/apps/rea/vegarevive-phase11/runtime-7.2.1-final-stage.json",
+      "stage_receipt_sha256": "f867123962418f68288386c4876d397990ae7db3f644221ac96d4ae335088ad9",
+      "passive_loader_status": "PASS",
+      "probe_receipt": "/srv/host/apps/rea/vegarevive-phase11/loader-7.2.1-final/PROBE.json",
+      "probe_receipt_sha256": "f14a6a547272f8d3f06c1e4cdf13e615e49a43c3e546c522cb407e78f631f7d5",
+      "base_layer_prefix_verified": true,
+      "loader_dependencies": {
+        "libggml-hip.so": 21,
+        "llama-cli": 11,
+        "llama-server": 11,
+        "llama-bench": 10
+      },
+      "runtime_initialization": "NOT_RUN",
+      "gpu_execution": "NOT_RUN",
+      "application_execution": "NOT_RUN"
+    }
+  },
+  "cache": "/tmp/vegarevive-phase11-runtime",
+  "host_security_changed": false,
+  "host_driver_changes": false,
+  "rootless_container_execution": "BLOCKED: Podman unavailable; unshare/bwrap user mapping denied; no Docker daemon used",
+  "performance": "NOT_RUN",
+  "numerical_gpu_correctness": "NOT_RUN",
+  "initial_attempts": [
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase11/runtime-7.2.1/FAILED.json",
+      "cause": "Initial conservative handling of valid image whiteouts rejected staging"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase11/runtime-7.2.1-verified/FAILED.json",
+      "cause": "Broad selection exceeded4GiB; generated failed copies discarded with hashes; original layers retained"
+    },
+    {
+      "path": "/tmp/vegarevive-phase11-llama-runtime-6.4.4/FAILED.json",
+      "cause": "Unneeded base RCCL enlarged selection above2GiB; generated failed copies discarded with hashes"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase11/loader-7.2.1/FAILED.json",
+      "cause": "Missing transitive librocroller.so.1; selected provider added and fresh stage/probe passed"
+    },
+    {
+      "path": "/srv/host/apps/rea/vegarevive-phase11/loader-6.4.4/FAILED.json",
+      "cause": "Identical application artifacts present in two layers; byte-bound duplicate handling added"
+    }
+  ],
+  "limitations": [
+    "These are selected private library views, not full OCI root filesystems or redistributable runtime bundles.",
+    "No backend version/help was executed because the pinned community applications load backends before parsing.",
+    "Host system ABI dependencies remain explicit; no constructor/JIT/dispatch/physical numerical or performance claim.",
+    "Temporary external caches require operator retention or reacquisition; all acquisitions are digest pinned."
+  ]
+}

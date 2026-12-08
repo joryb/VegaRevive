@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "profiles": {
+    "6.4.4": {
+      "scope": "SHIPPED_ELF_COMMENT_LABELS",
+      "command": [
+        "readelf",
+        "-p",
+        ".comment",
+        "/srv/host/apps/rea/vegarevive-phase11/llama-6.4.4-libraries/all-llama-artifacts/libggml-hip.so"
+      ],
+      "labels": "\nString dump of section '.comment':\n  [     0]  AMD clang version 19.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-6.4.4 25224 d366fa84f3fdcbd4b10847ebd5db572ae12a34fb)\n  [    89]  Linker: AMD LLD 19.0.0 (/longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/llvm-project/llvm d366fa84f3fdcbd4b10847ebd5db572ae12a34fb)\n\n",
+      "compiler_source_correspondence": "UNKNOWN",
+      "gpu_execution": "NOT_RUN"
+    },
+    "7.2.1": {
+      "scope": "SHIPPED_ELF_COMMENT_LABELS",
+      "command": [
+        "readelf",
+        "-p",
+        ".comment",
+        "/srv/host/apps/rea/vegarevive-phase11/llama-7.2.1-libraries/all-llama-artifacts/libggml-hip.so"
+      ],
+      "labels": "\nString dump of section '.comment':\n  [     0]  AMD clang version 22.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.2.1 26084 f58b06dce1f9c15707c5f808fd002e18c2accf7e)\n  [    8a]  Linker: AMD LLD 22.0.0 (/longer_pathname_so_that_rpms_can_support_packaging_the_debug_info_for_all_os_profiles/src/llvm-project/llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\n\n",
+      "compiler_source_correspondence": "UNKNOWN",
+      "gpu_execution": "NOT_RUN"
+    }
+  }
+}
