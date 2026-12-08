@@ -130,3 +130,14 @@ suite and release replay results are recorded separately in benchmarks/phase11.
 The kernel-carrier inventory checks manifest-bound contents and distinguishes
 plain ELF from bounded CCOB decompression; every decoded object must target
 native gfx900. Neither a filename nor a compressed magic value suffices.
+
+## Hosted Windows regression
+
+The first Phase11 Windows job failed on the offline comparator's import of the
+Linux-only `pwd` module through control.admission. The comparator now reuses the
+existing bounded offline reader from firmware.smu_commands, preserving regular
+file, symlink, size, identity and changed-during-read checks. The shared reader
+opens in binary mode explicitly on Windows. Added regressions reject empty/special
+inputs, preserve CRLF/0x1a bytes and import the comparator with Linux account and
+admission modules deliberately unavailable. Live admission code is unchanged.
+The failed hosted run remains evidence; subsequent CI is recorded separately.

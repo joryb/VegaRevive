@@ -25,7 +25,7 @@ def bounded_read(path,limit):
     path=Path(path)
     initial=path.lstat()
     if not stat.S_ISREG(initial.st_mode) or initial.st_size>limit:raise ValueError('bounded regular offline input required')
-    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
+    fd=os.open(path,os.O_RDONLY|getattr(os,'O_BINARY',0)|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
     with os.fdopen(fd,'rb') as stream:
         before=os.fstat(stream.fileno())
         if (not stat.S_ISREG(before.st_mode) or before.st_size>limit or

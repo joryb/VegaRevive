@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 
 from control.electrical import preview
-from control.admission import regular_file, bounded_bytes
 from control.sysfs import ControlError
+from .smu_commands import bounded_read
 from .coverage import integrity, umc_trace
 from .display_routes import inspect as display_routes
 from .gop_validate import inspect_pe
@@ -201,7 +201,9 @@ def compare_three(roms,*,decompress_efi=False):
 
 
 def read_input(path):
-    with regular_file(path) as handle:return bounded_bytes(handle,MAX_ROM_BYTES)
+    raw=bounded_read(path,MAX_ROM_BYTES)
+    if not raw:raise ValueError('nonempty ROM input required')
+    return raw
 
 
 def write_reports(output,reports):

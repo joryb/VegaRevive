@@ -109,7 +109,30 @@ class ActualParserIntegration(unittest.TestCase):
             link=base/'linked';link.symlink_to(base,target_is_directory=True)
             with self.assertRaises(ValueError):write_reports(link/'escape',reports)
             source_link=base/'source-link';source_link.symlink_to(source)
-            with self.assertRaises(OSError):read_input(source_link)
+            with self.assertRaises((OSError,ValueError)):read_input(source_link)
+
+    def test_offline_input_preserves_binary_newlines_and_rejects_empty_or_special(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base=Path(temp);source=base/'binary.rom';raw=b'\x55\xaa\r\n\x1a\x00\xff'
+            source.write_bytes(raw);self.assertEqual(read_input(source),raw)
+            source.write_bytes(b'')
+            with self.assertRaises(ValueError):read_input(source)
+            with self.assertRaises(ValueError):read_input(base)
+            if hasattr(os,'mkfifo'):
+                fifo=base/'fifo';os.mkfifo(fifo)
+                with self.assertRaises(ValueError):read_input(fifo)
+
+    def test_offline_comparison_import_does_not_require_linux_account_database(self):
+        code="""import builtins
+original=builtins.__import__
+def guarded(name,*args,**kwargs):
+    if name in ('pwd','control.admission'):raise ImportError('Linux account/admission module intentionally unavailable')
+    return original(name,*args,**kwargs)
+builtins.__import__=guarded
+from firmware.variants import power_profiles
+assert len(power_profiles()['profiles'])==7
+"""
+        subprocess.run([sys.executable,'-c',code],check=True,capture_output=True,text=True,timeout=15)
         with self.assertRaises(ValueError):write_reports(ROOT/'must-not-be-created',reports)
 
     def test_compare_cli_uses_all_three_paths_and_never_executes_firmware(self):
