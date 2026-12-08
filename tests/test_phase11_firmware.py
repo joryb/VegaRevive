@@ -110,6 +110,7 @@ class ActualParserIntegration(unittest.TestCase):
             with self.assertRaises(ValueError):write_reports(link/'escape',reports)
             source_link=base/'source-link';source_link.symlink_to(source)
             with self.assertRaises((OSError,ValueError)):read_input(source_link)
+        with self.assertRaises(ValueError):write_reports(ROOT/'must-not-be-created',reports)
 
     def test_offline_input_preserves_binary_newlines_and_rejects_empty_or_special(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -133,7 +134,6 @@ from firmware.variants import power_profiles
 assert len(power_profiles()['profiles'])==7
 """
         subprocess.run([sys.executable,'-c',code],check=True,capture_output=True,text=True,timeout=15)
-        with self.assertRaises(ValueError):write_reports(ROOT/'must-not-be-created',reports)
 
     def test_compare_cli_uses_all_three_paths_and_never_executes_firmware(self):
         inputs=self.synthetic()
