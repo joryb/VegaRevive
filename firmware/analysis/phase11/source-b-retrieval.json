@@ -1,0 +1,14 @@
+{
+  "url": "https://www.techpowerup.com/forums/threads/amd-radeon-instinct-mi25-llm-performance-with-gpt-oss-20-via-vulkan-api-updated.347108/",
+  "retrieved_status": 200,
+  "bytes": 132465,
+  "sha256": "b0b6e4b933af186db623ed88af2f173400dba6673e87d0dca50015f1d8420538",
+  "title": [
+    "AMD Radeon Instinct MI25: LLM performance with GPT-OSS:20 via Vulkan API (UPDATED) | TechPowerUp Forums"
+  ],
+  "complete_within_limit": true,
+  "kind": "HTTP200 bot-check document with title and metadata; not the forum post body",
+  "content_status": "BLOCKED_BY_AUTOMATED_BOT_CHECK",
+  "benchmark_body_retrieved": false,
+  "quoted_numbers_independently_verified": false
+}

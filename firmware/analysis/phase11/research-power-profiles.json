@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "per_card_watts": 100,
+      "three_card_gpu_budget_watts": 300,
+      "status": "UNAPPROVED_RESEARCH_TARGET",
+      "monitoring_threshold": null,
+      "applied_power_limit": null,
+      "measured_board_or_host_watts": null,
+      "safe_operating_envelope": "UNKNOWN",
+      "runtime_write_authority": false
+    },
+    {
+      "per_card_watts": 150,
+      "three_card_gpu_budget_watts": 450,
+      "status": "UNAPPROVED_RESEARCH_TARGET",
+      "monitoring_threshold": null,
+      "applied_power_limit": null,
+      "measured_board_or_host_watts": null,
+      "safe_operating_envelope": "UNKNOWN",
+      "runtime_write_authority": false
+    },
+    {
+      "per_card_watts": 170,
+      "three_card_gpu_budget_watts": 510,
+      "status": "UNAPPROVED_RESEARCH_TARGET",
+      "monitoring_threshold": null,
+      "applied_power_limit": null,
+      "measured_board_or_host_watts": null,
+      "safe_operating_envelope": "UNKNOWN",
+      "runtime_write_authority": false
+    },
+    {
+      "per_card_watts": 200,
+      "three_card_gpu_budget_watts": 600,
+      "status": "UNAPPROVED_RESEARCH_TARGET",
+      "monitoring_threshold": null,
+      "applied_power_limit": null,
+      "measured_board_or_host_watts": null,
+      "safe_operating_envelope": "UNKNOWN",
+      "runtime_write_authority": false
+    },
+    {
+      "per_card_watts": 230,
+      "three_card_gpu_budget_watts": 690,
+      "status": "UNAPPROVED_RESEARCH_TARGET",
+      "monitoring_threshold": null,
+      "applied_power_limit": null,
+      "measured_board_or_host_watts": null,
+      "safe_operating_envelope": "UNKNOWN",
+      "runtime_write_authority": false
+    },
+    {
+      "per_card_watts": 250,
+      "three_card_gpu_budget_watts": 750,
+      "status": "UNAPPROVED_RESEARCH_TARGET",
+      "monitoring_threshold": null,
+      "applied_power_limit": null,
+      "measured_board_or_host_watts": null,
+      "safe_operating_envelope": "UNKNOWN",
+      "runtime_write_authority": false
+    },
+    {
+      "per_card_watts": 300,
+      "three_card_gpu_budget_watts": 900,
+      "status": "UNAPPROVED_RESEARCH_TARGET",
+      "monitoring_threshold": null,
+      "applied_power_limit": null,
+      "measured_board_or_host_watts": null,
+      "safe_operating_envelope": "UNKNOWN",
+      "runtime_write_authority": false
+    }
+  ],
+  "phase10_profile_contract_changed": false,
+  "scope": "research metadata and optional existing electrical-preview arithmetic"
+}

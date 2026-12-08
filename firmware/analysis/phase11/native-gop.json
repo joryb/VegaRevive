@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "scope": "RETAINED_ACTUAL_REA_OFFLINE_PROCEDURES",
+  "rea_version": "6.7.0",
+  "ghidra_version": "12.1.4",
+  "target": {
+    "path": "/srv/host/apps/rea/vegarevive-phase11/firmware/wx-padded-gop.efi",
+    "bytes": 77536,
+    "sha256": "c1f6b85c3ff8f6ed79d6d00359bbcd484f2c51220153f8c88160d7cea182d58a",
+    "entry_rva": 5332
+  },
+  "binding": {
+    "rva": 2888,
+    "file_offset": 2888,
+    "supported_rva": 5556,
+    "start_rva": 6072,
+    "stop_rva": 7436
+  },
+  "mapper_records": [
+    {
+      "file_offset": 2552,
+      "rva": 2552,
+      "bytes_checked": 6,
+      "family_bytes": [
+        16,
+        1
+      ],
+      "lower_inclusive": 26720,
+      "upper_inclusive": 26751,
+      "terminator": false
+    },
+    {
+      "file_offset": 2558,
+      "rva": 2558,
+      "bytes_checked": 6,
+      "family_bytes": [
+        17,
+        1
+      ],
+      "lower_inclusive": 5584,
+      "upper_inclusive": 5615,
+      "terminator": false
+    },
+    {
+      "file_offset": 2564,
+      "rva": 2564,
+      "bytes_checked": 6,
+      "family_bytes": [
+        0,
+        0
+      ],
+      "lower_inclusive": 0,
+      "upper_inclusive": 0,
+      "terminator": true
+    }
+  ],
+  "procedures": [
+    {
+      "directory": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-entry",
+      "procedure": "0x14d4",
+      "evidence_id": "ev_55e49d37d93d9bb883640744c32ad6e7e7c439de6a04565d651fad3b87f66e0c",
+      "files": {
+        "evidence.json": {
+          "sha256": "538659630ca4779ea2d329982ed1cf3f4cca8905447d52b71d2fc5b75a5d0b3b",
+          "evidence_id": "ev_55e49d37d93d9bb883640744c32ad6e7e7c439de6a04565d651fad3b87f66e0c"
+        },
+        "analyze_function.json": {
+          "sha256": "244187af509c857cf1439ef8ea578e10fe2e30b9b28edbd51c207880ce7f73c4",
+          "evidence_id": "ev_d7e0100e79fc1a26f354519872d6e2302cabd4fdc9d5e3019d053e346d63a605"
+        },
+        "procedure_pseudo_code.json": {
+          "sha256": "082d79019f249989cedc9657447c416e396240f3a235fa5d0f6aa2fdfb29c17d",
+          "evidence_id": "ev_55e49d37d93d9bb883640744c32ad6e7e7c439de6a04565d651fad3b87f66e0c"
+        },
+        "procedure_assembly.json": {
+          "sha256": "e5f5b52bfae0baaa42936343547e26fe52936c23ed3ca2f19a096b1bf01088d9",
+          "evidence_id": "ev_df226b2562da36b859789084d8bae958d9e4ede4da2e1551ee2d3de8d3d59f9f"
+        },
+        "procedure_callees.json": {
+          "sha256": "e8f7b71b9e7c3facaa5832504dd9772902cf81a709679359179b5b164d32a56f",
+          "evidence_id": "ev_816fed4f73ed8884379b0e4d3cdeef7dd395c220ee9ed4adbff73477448c2bd6"
+        },
+        "close_binary.json": {
+          "sha256": "fb3beac94c0871148d4cdb98bf38d13aafaa4e281a422cb0995a943c16648a51",
+          "evidence_id": null
+        },
+        "RUN.json": {
+          "sha256": "786cbc473c545bd6c8e323a6710962c626bd8f9304d8cddca5680c33cae6826c",
+          "evidence_id": null
+        }
+      },
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ]
+    },
+    {
+      "directory": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-supported",
+      "procedure": "0x15b4",
+      "evidence_id": "ev_79dccffdc30e7c875af4f3ecd0255827c536181f44388c7a083962f0ac6afdda",
+      "files": {
+        "evidence.json": {
+          "sha256": "9a092e6823c645114ee0981ef8be9e597b55b0bf5e6b618b0cf78a9d8ba03fa5",
+          "evidence_id": "ev_79dccffdc30e7c875af4f3ecd0255827c536181f44388c7a083962f0ac6afdda"
+        },
+        "analyze_function.json": {
+          "sha256": "9db2b3d466d0796cb6bf8be9c3caf44e3aeef41b2de7148649bb786569d809a7",
+          "evidence_id": "ev_a50deaf1a7b0678dd72105340facbd4713fb2f9bec135c83cf1b8c11566505d4"
+        },
+        "procedure_pseudo_code.json": {
+          "sha256": "3e868095cdd1df31ba9ab65518407d25b13a74500bfc50b4e2afc3bbe19289c2",
+          "evidence_id": "ev_79dccffdc30e7c875af4f3ecd0255827c536181f44388c7a083962f0ac6afdda"
+        },
+        "procedure_assembly.json": {
+          "sha256": "cdf40c0d3635dfdb991d303047b9a4b66da98792ae39ce827d84b58c40eca5e2",
+          "evidence_id": "ev_85f71346a6ceb7b1e2c3e40eb0b82bcb97a7956fd17d0979aa9ce9acb0d81dbe"
+        },
+        "procedure_callees.json": {
+          "sha256": "f83484fa6f7be52dc395788416e775c68158c661bea250ad26bc0546af924931",
+          "evidence_id": "ev_6d42e83ee1a3f14e49cd500b2c339ec3d63bbac8dfb5143953ec5e4fe976bdc6"
+        },
+        "close_binary.json": {
+          "sha256": "fb3beac94c0871148d4cdb98bf38d13aafaa4e281a422cb0995a943c16648a51",
+          "evidence_id": null
+        },
+        "RUN.json": {
+          "sha256": "12cc449d3b43a20425f700ad487e743ceec9f5371fbace5a8c87408f491d0270",
+          "evidence_id": null
+        }
+      },
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ]
+    },
+    {
+      "directory": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-family",
+      "procedure": "0x6eb0",
+      "evidence_id": "ev_326ac029300e71abe80a9c23f0854d1e0bd0b5bb4ba24ce8985b1763ce92cd23",
+      "files": {
+        "evidence.json": {
+          "sha256": "04014ecdcb2f222d82d7946267ca89d4d2ae4b8ccbc806d912e4a27cd2c9da16",
+          "evidence_id": "ev_326ac029300e71abe80a9c23f0854d1e0bd0b5bb4ba24ce8985b1763ce92cd23"
+        },
+        "analyze_function.json": {
+          "sha256": "775be0f68da76cc00bd4e4c1721bc329146d557e6400217ed05159fa076c9391",
+          "evidence_id": "ev_1dd4b8d0809f85388ce1e72a74168a9cbc76e4943c0062907bd9aa4aca9c444c"
+        },
+        "procedure_pseudo_code.json": {
+          "sha256": "95446224341ec9bde8203dc7ed406cb981357f0be8608313670f2f87b6336416",
+          "evidence_id": "ev_326ac029300e71abe80a9c23f0854d1e0bd0b5bb4ba24ce8985b1763ce92cd23"
+        },
+        "procedure_assembly.json": {
+          "sha256": "4e8aae2539f09e4f123cd97e038f440117699df14821c42626a23c3725516600",
+          "evidence_id": "ev_449a7e36fe92ce0ab26922736b146c65270a912ca09b68eed33ba810b8058c04"
+        },
+        "procedure_callees.json": {
+          "sha256": "e596535b53c9a1914f7ee500aa68996c6e61861c3ec3be7a88fc198990f3925a",
+          "evidence_id": "ev_7d6f391b370267a5842810ed0dab33de447d6d132269e188b435be305f50b5c6"
+        },
+        "close_binary.json": {
+          "sha256": "fb3beac94c0871148d4cdb98bf38d13aafaa4e281a422cb0995a943c16648a51",
+          "evidence_id": null
+        },
+        "RUN.json": {
+          "sha256": "daa90a77ebe885b857b351504520994a283c27cb51958df4326b893fe1c7db83",
+          "evidence_id": null
+        }
+      },
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ]
+    },
+    {
+      "directory": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-device-map",
+      "procedure": "0x81fc",
+      "evidence_id": "ev_d5579b15542eedcd70d1fce55058cee2be2620ca73815959d1575f00329fc38e",
+      "files": {
+        "evidence.json": {
+          "sha256": "0b6ffaaa64a6655405e85cfcca61ca573144d91e6c1d46c7c750295c7cdfdfde",
+          "evidence_id": "ev_d5579b15542eedcd70d1fce55058cee2be2620ca73815959d1575f00329fc38e"
+        },
+        "analyze_function.json": {
+          "sha256": "c9c78ec9238ee41e3aa2d47074a9c753404b0e38cea6407f3ae027d1eab33875",
+          "evidence_id": "ev_58ae8ed37a9dae4d6891f61c7783920cc83c63d71de607c1147329218188887f"
+        },
+        "procedure_pseudo_code.json": {
+          "sha256": "991bd5d7a65c4cc4933820cd13bc6a086cc109de3c2e478daf29de3d45ec9dfc",
+          "evidence_id": "ev_d5579b15542eedcd70d1fce55058cee2be2620ca73815959d1575f00329fc38e"
+        },
+        "procedure_assembly.json": {
+          "sha256": "2ab4bb61e71b1739cf86324f194ef9ac9901e93a1071f6f74d7024e3ad048992",
+          "evidence_id": "ev_abd3564ff8ba820ce95944aba8dc526a35ee3cd28d26c2ba3099a246e8730b07"
+        },
+        "procedure_callees.json": {
+          "sha256": "c4c6bf7a1e478da45d4789c0a8faa5f72aa3f357ca0d7302cd1626c523283d61",
+          "evidence_id": "ev_211385c6624f81651bb0bdc0b053b76fa85bcbd37888fd7b5574598687e8dd81"
+        },
+        "close_binary.json": {
+          "sha256": "fb3beac94c0871148d4cdb98bf38d13aafaa4e281a422cb0995a943c16648a51",
+          "evidence_id": null
+        },
+        "RUN.json": {
+          "sha256": "a29c7a8cf1b1cb7a2decc0ba663ab283122391b893b081df5f6b708e60e6cf29",
+          "evidence_id": null
+        }
+      },
+      "limitations": [
+        "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+        "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+        "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+        "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.",
+        "External functions and functions without an analyzable body return null; other decompiler failures remain explicit."
+      ]
+    }
+  ],
+  "observations": [
+    "Examined new Supported ordinary-ROM branch lacks earlier revision >=4 plus zero-mask exclusion.",
+    "Assembly preserves alternate pointer branch at 0x1731-0x1759; decompiler partly prunes it.",
+    "Both 0x6860 and 0x6861 lie within first inclusive range and have matching family bytes."
+  ],
+  "unresolved": [
+    "Other GOP procedures may impose display requirements.",
+    "Start/Stop, physical display routing and board initialization were not executed.",
+    "PE certificate trust is NOT_VERIFIED; static candidates are not hardware admission."
+  ],
+  "firmware_execution": "NOT_RUN",
+  "hardware_write_authority": false,
+  "retained_evidence": [
+    {
+      "path": "firmware/analysis/phase11/gop-entry-pseudocode.json",
+      "sha256": "538659630ca4779ea2d329982ed1cf3f4cca8905447d52b71d2fc5b75a5d0b3b",
+      "evidence_id": "ev_55e49d37d93d9bb883640744c32ad6e7e7c439de6a04565d651fad3b87f66e0c",
+      "external_source": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-entry/evidence.json",
+      "external_source_sha256": "538659630ca4779ea2d329982ed1cf3f4cca8905447d52b71d2fc5b75a5d0b3b"
+    },
+    {
+      "path": "firmware/analysis/phase11/gop-entry-assembly.json",
+      "sha256": "86383a1fc48f1d3a0c3e10ccafa2a043aa8e13f790199dcbd379f5fcfd8c554a",
+      "evidence_id": "ev_df226b2562da36b859789084d8bae958d9e4ede4da2e1551ee2d3de8d3d59f9f",
+      "external_source": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-entry/procedure_assembly.json",
+      "external_source_sha256": "e5f5b52bfae0baaa42936343547e26fe52936c23ed3ca2f19a096b1bf01088d9"
+    },
+    {
+      "path": "firmware/analysis/phase11/gop-supported-pseudocode.json",
+      "sha256": "9a092e6823c645114ee0981ef8be9e597b55b0bf5e6b618b0cf78a9d8ba03fa5",
+      "evidence_id": "ev_79dccffdc30e7c875af4f3ecd0255827c536181f44388c7a083962f0ac6afdda",
+      "external_source": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-supported/evidence.json",
+      "external_source_sha256": "9a092e6823c645114ee0981ef8be9e597b55b0bf5e6b618b0cf78a9d8ba03fa5"
+    },
+    {
+      "path": "firmware/analysis/phase11/gop-supported-assembly.json",
+      "sha256": "c1edb5e55d6b0206ca567fb9672e4a9076770633b1e62194cc7d7a51a6816e66",
+      "evidence_id": "ev_85f71346a6ceb7b1e2c3e40eb0b82bcb97a7956fd17d0979aa9ce9acb0d81dbe",
+      "external_source": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-supported/procedure_assembly.json",
+      "external_source_sha256": "cdf40c0d3635dfdb991d303047b9a4b66da98792ae39ce827d84b58c40eca5e2"
+    },
+    {
+      "path": "firmware/analysis/phase11/gop-family-pseudocode.json",
+      "sha256": "04014ecdcb2f222d82d7946267ca89d4d2ae4b8ccbc806d912e4a27cd2c9da16",
+      "evidence_id": "ev_326ac029300e71abe80a9c23f0854d1e0bd0b5bb4ba24ce8985b1763ce92cd23",
+      "external_source": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-family/evidence.json",
+      "external_source_sha256": "04014ecdcb2f222d82d7946267ca89d4d2ae4b8ccbc806d912e4a27cd2c9da16"
+    },
+    {
+      "path": "firmware/analysis/phase11/gop-family-assembly.json",
+      "sha256": "94d29858ae3405c0d933658435dd2412fdb9180811bad8760e27a41403697b1c",
+      "evidence_id": "ev_449a7e36fe92ce0ab26922736b146c65270a912ca09b68eed33ba810b8058c04",
+      "external_source": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-family/procedure_assembly.json",
+      "external_source_sha256": "4e8aae2539f09e4f123cd97e038f440117699df14821c42626a23c3725516600"
+    },
+    {
+      "path": "firmware/analysis/phase11/gop-device-map-pseudocode.json",
+      "sha256": "0b6ffaaa64a6655405e85cfcca61ca573144d91e6c1d46c7c750295c7cdfdfde",
+      "evidence_id": "ev_d5579b15542eedcd70d1fce55058cee2be2620ca73815959d1575f00329fc38e",
+      "external_source": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-device-map/evidence.json",
+      "external_source_sha256": "0b6ffaaa64a6655405e85cfcca61ca573144d91e6c1d46c7c750295c7cdfdfde"
+    },
+    {
+      "path": "firmware/analysis/phase11/gop-device-map-assembly.json",
+      "sha256": "656618ba1ad13ee949d4e2a81b4c7e836459303653e0387cf51345ca4a4aa6d8",
+      "evidence_id": "ev_abd3564ff8ba820ce95944aba8dc526a35ee3cd28d26c2ba3099a246e8730b07",
+      "external_source": "/srv/host/apps/rea/vegarevive-phase11/firmware/rea-new-gop-device-map/procedure_assembly.json",
+      "external_source_sha256": "2ab4bb61e71b1739cf86324f194ef9ac9901e93a1071f6f74d7024e3ad048992"
+    }
+  ]
+}

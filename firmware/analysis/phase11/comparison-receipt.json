@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "verified_utc": "2026-12-08T14:08:32.535806+00:00",
+  "scope": "OFFLINE_THREE_ROM_BYTE_AND_DECODED_FIELD_COMPARISON",
+  "external_report_directory": "/srv/host/apps/rea/vegarevive-phase11/firmware/three-rom-reports-verified",
+  "inputs": {
+    "wx": {
+      "path": "/srv/host/apps/rea/VegaRevive/../AMD.WX9100.16384.180922.rom",
+      "bytes": 262144,
+      "sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a"
+    },
+    "wx_padded": {
+      "path": "/srv/host/apps/rea/VegaRevive/../AMD.WX9100-padded.rom",
+      "bytes": 1048576,
+      "sha256": "f349ff60f39c98c62a6f89842bb9ca29231174b1a840f1af16811e89da831779"
+    },
+    "mi25": {
+      "path": "/srv/host/apps/rea/VegaRevive/firmware/reference/mi25-community.local.rom",
+      "bytes": 1048576,
+      "sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26"
+    }
+  },
+  "inputs_unchanged": true,
+  "reports": {
+    "inputs.json": {
+      "bytes": 726,
+      "sha256": "af5148dde7b72376ac34279210a60340096ef2a772a4a31755c8b47f685e60c1"
+    },
+    "mi25-integrity.json": {
+      "bytes": 89978,
+      "sha256": "181da156c26610a813ebd1b1ee3de9f87b41ff223c7a2ee9f30c8e015f5b0240"
+    },
+    "mi25-parsed.json": {
+      "bytes": 1068983,
+      "sha256": "5dae1cec5851ee4c5c04e8ee9b724d64e46b88e892bb5d87ae36c9cd9597188b"
+    },
+    "mi25-umc-trace.json": {
+      "bytes": 36477,
+      "sha256": "78fc53ef77fe7e8473a4389520a1ff412349131e9a2ec82eb7967197af8c92d3"
+    },
+    "summary.json": {
+      "bytes": 245623,
+      "sha256": "d8d46d34cb5a9d8c4959b482f67d776715decaee055864b2e186e808836bd8fc"
+    },
+    "wx-extension.json": {
+      "bytes": 1949974,
+      "sha256": "1ba97e84d5794d5a0d08be6d1ef58747d69e010b538f303ec34888defb3f9972"
+    },
+    "wx-integrity.json": {
+      "bytes": 85878,
+      "sha256": "0134bd4d66ada3a7b0c2dba04a1d57886b55aa1a9962a0e4ee2702be237c00ac"
+    },
+    "wx-parsed.json": {
+      "bytes": 1248178,
+      "sha256": "15e9d9a87db41c71b8d0a26ff92508c7cefd5110bf0110fe51cb60be3b4b89bb"
+    },
+    "wx-umc-trace.json": {
+      "bytes": 36481,
+      "sha256": "2ac100ed691692e1a4a1f1b4408348ccf2ff610e795325b4215e9bc25803293f"
+    },
+    "wx-vs-mi25-comparison.json": {
+      "bytes": 1738685,
+      "sha256": "88927d813b54aedebb5cb7f1a7bf878168fa85037b0b2572b9ca38917424b0a0"
+    },
+    "wx-vs-mi25-semantic.json": {
+      "bytes": 284994,
+      "sha256": "9c3cabd72b1d3edb18e914e35d0fea0d74e48a638fac743f7ea903aee6c9f75d"
+    },
+    "wx-vs-wx_padded-comparison.json": {
+      "bytes": 3777085,
+      "sha256": "2cea0478850f0a9b2e04ab126bbb142249eb20f16ec998b99d07167402d1bd45"
+    },
+    "wx-vs-wx_padded-semantic.json": {
+      "bytes": 54510,
+      "sha256": "9233e9c33563153cd6006efa167abd41efee19669debe7ac773a08b8c9cd0e72"
+    },
+    "wx_padded-integrity.json": {
+      "bytes": 85879,
+      "sha256": "d1c7b255fc225e4ecb0886e0aca416562916af98833ffdc5dec1d98b77d7aeab"
+    },
+    "wx_padded-parsed.json": {
+      "bytes": 1253250,
+      "sha256": "d81283b26067d5d81ba35c6bc91b0e979f706193955e60ad143235d3f201a4cc"
+    },
+    "wx_padded-umc-trace.json": {
+      "bytes": 36477,
+      "sha256": "6f246fabb5b9d1f9942fdc90551a3613415c6736f83b49c978287f4a80a91961"
+    },
+    "wx_padded-vs-mi25-comparison.json": {
+      "bytes": 6890670,
+      "sha256": "3323c1e05f5695d072570dcdaa32e37ec58ffa48278ac42f38c54d30385fe412"
+    },
+    "wx_padded-vs-mi25-semantic.json": {
+      "bytes": 291102,
+      "sha256": "78d7273134137c46ca8c2b8dcb7765db2a906c8edbf3186f2d8716afa5d1d054"
+    }
+  },
+  "source_files": {
+    "firmware/variants.py": "b49bd3a661e9a09877c917c247a77a90b5f52ffdb8473451001f26fd1a450334",
+    "tests/test_phase11_firmware.py": "c5f28ab065d177ba5176c76a14e87f85ba23adf1df2b86894310ec7a29d0202b",
+    "docs/PHASE11_FIRMWARE.md": "9fdd004f92408485ff22115e9a024f7b8a78d0250fd13a802a996b1d8c71c5f8"
+  },
+  "pairs": {
+    "wx-vs-wx_padded": {
+      "left_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "right_sha256": "f349ff60f39c98c62a6f89842bb9ca29231174b1a840f1af16811e89da831779",
+      "byte_counts": {
+        "identical": 113036,
+        "modified": 149108,
+        "left_only": 0,
+        "right_only": 786432
+      },
+      "section_status_counts": {
+        "modified": 22,
+        "identical_relocated": 69,
+        "identical": 7,
+        "right_only": 1
+      },
+      "semantic_changed_or_one_sided_fields": 72
+    },
+    "wx-vs-mi25": {
+      "left_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+      "right_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "byte_counts": {
+        "identical": 105863,
+        "modified": 156281,
+        "left_only": 0,
+        "right_only": 786432
+      },
+      "section_status_counts": {
+        "modified": 20,
+        "identical_relocated": 70,
+        "right_only": 16,
+        "left_only": 1,
+        "identical": 7
+      },
+      "semantic_changed_or_one_sided_fields": 470
+    },
+    "wx_padded-vs-mi25": {
+      "left_sha256": "f349ff60f39c98c62a6f89842bb9ca29231174b1a840f1af16811e89da831779",
+      "right_sha256": "9d00a3517f5dc998684237dca314df52bee1d0f1d04d082b2bf928351c2b8f26",
+      "byte_counts": {
+        "identical": 541077,
+        "modified": 507499,
+        "left_only": 0,
+        "right_only": 0
+      },
+      "section_status_counts": {
+        "modified": 26,
+        "identical_relocated": 66,
+        "right_only": 15,
+        "left_only": 1,
+        "identical": 6
+      },
+      "semantic_changed_or_one_sided_fields": 475
+    }
+  },
+  "wx_extension": {
+    "classification": "MODIFIED_PREFIX_WITH_UNIFORM_TRAILER",
+    "base_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+    "candidate_sha256": "f349ff60f39c98c62a6f89842bb9ca29231174b1a840f1af16811e89da831779",
+    "common_bytes_compared": 262144,
+    "common_identical_bytes": 113036,
+    "common_modified_bytes": 149108,
+    "candidate_prefix_sha256": "e65fb4d156d845240cc17936e7ca13baf8350ff7058d32d7b83e9bcd86d6c09b",
+    "base_prefix_sha256": "2008f3ee301577348e030fe1d746b22a8a40cba35cc0439580aa64ea9de5837a",
+    "entire_base_is_identical_prefix": false,
+    "padding_only_equivalence_proven": false,
+    "candidate_extension": {
+      "offset": 262144,
+      "size": 786432,
+      "checked_bytes": 786432,
+      "sha256": "599c1bb5ffd4b87229a81958f33f1060821cd01cd7aa7ccafa0d862f4522f3f6",
+      "histogram": {
+        "0x00": 786432
+      },
+      "uniform_byte": 0,
+      "zero_or_ff_uniform": true,
+      "method": "exhaustive full-range byte count; no sampling"
+    },
+    "mutation_authorized": false
+  },
+  "dependency": {
+    "schema": 1,
+    "package": "uefi-firmware",
+    "version": "1.17",
+    "wheel": "uefi_firmware-1.17-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "bytes": 376554,
+    "sha256": "1ea1e73b84abdd521ce0b6076e7c30684225fb3dc5e0ebf3fd8a655a1f32b4fc",
+    "pypi_sha256": "1ea1e73b84abdd521ce0b6076e7c30684225fb3dc5e0ebf3fd8a655a1f32b4fc",
+    "url": "https://files.pythonhosted.org/packages/39/2c/c5afbb48f7f6881741c0a1e0587bdcd6f7413a56acaec02af81fd5a97d5a/uefi_firmware-1.17-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "dependency_location": "/srv/host/apps/rea/vegarevive-phase11/firmware/efi-dependency/site",
+    "global_environment_changed": false
+  },
+  "test_runs": [
+    {
+      "name": "phase11-tests",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_phase11_firmware.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "/srv/host/apps/rea/vegarevive-phase11/firmware/phase11-tests.log"
+    },
+    {
+      "name": "firmware-regressions",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "test_phase3_firmware",
+        "test_phase10_firmware",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "/srv/host/apps/rea/vegarevive-phase11/firmware/firmware-regressions.log"
+    }
+  ],
+  "test_logs": {
+    "phase11-tests.log": {
+      "sha256": "b5327613ff4485f0facdd67d520857ff909b00ffcb77956e239a6684bc05fbcb",
+      "path": "/srv/host/apps/rea/vegarevive-phase11/firmware/phase11-tests.log"
+    },
+    "firmware-regressions.log": {
+      "sha256": "1ec34643182674dca29306d9730c0c1f50264f12d52b175ba61f7a8102ec7a6c",
+      "path": "/srv/host/apps/rea/vegarevive-phase11/firmware/firmware-regressions.log"
+    }
+  },
+  "firmware_execution": "NOT_RUN",
+  "hardware_write_authority": false,
+  "flashable": false,
+  "limitations": [
+    "References are not authenticated originals for any physical board.",
+    "Complete byte comparison does not establish complete semantic decoding.",
+    "Checksums are not cryptographic authentication; PSP/CRC trust coverage remains UNKNOWN.",
+    "A uniform trailer is a byte-content observation, not proof that it can be written or discarded.",
+    "Display routing, driver start, applied power/clocks and performance are NOT_RUN.",
+    "Firmware-only performance attribution requires matching workload, offload, power, clocks and software."
+  ],
+  "comparison_command": [
+    "python3",
+    "-m",
+    "firmware.variants",
+    "compare",
+    "--wx",
+    "/srv/host/apps/rea/AMD.WX9100.16384.180922.rom",
+    "--wx-padded",
+    "/srv/host/apps/rea/AMD.WX9100-padded.rom",
+    "--mi25",
+    "/srv/host/apps/rea/VegaRevive/firmware/reference/mi25-community.local.rom",
+    "--decompress-efi",
+    "--output",
+    "/srv/host/apps/rea/vegarevive-phase11/firmware/three-rom-reports-verified"
+  ],
+  "comparison_environment": {
+    "PYTHONPATH": "/srv/host/apps/rea/vegarevive-phase11/firmware/efi-dependency/site"
+  }
+}

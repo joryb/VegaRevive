@@ -1,0 +1,87 @@
+{
+  "evidence_id": "ev_85f71346a6ceb7b1e2c3e40eb0b82bcb97a7956fd17d0979aa9ce9acb0d81dbe",
+  "subject": {
+    "name": "wx-padded-gop.efi",
+    "digest": {
+      "sha256": "c1f6b85c3ff8f6ed79d6d00359bbcd484f2c51220153f8c88160d7cea182d58a"
+    },
+    "local_path": "/srv/host/apps/rea/vegarevive-phase11/firmware/wx-padded-gop.efi",
+    "format": "pe",
+    "architecture": "x86_64"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "pe",
+      "executable_role": "shared-library",
+      "managed": false,
+      "native_aot_metadata": {
+        "contract_revision": "rtr-9.1-x64-pe-read-only-v5",
+        "source_bytes": 134217728,
+        "work_units": 67108864,
+        "working_memory_bytes": 67108864,
+        "report_bytes": 4194304
+      },
+      "architecture": "x86_64",
+      "available_architectures": [
+        "x86_64"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "pdb_observations": "program-info-v5",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "call_relationship_coverage": "function-body-call-coverage-v5",
+      "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+      "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "auto-from-header",
+      "compiler_spec_id": "auto-default",
+      "analyzer_preset": "ghidra-default"
+    },
+    "digest": "23500ca49a1d1c30ade9499cc7ce87c5376277a0bb16225ff60f763f2dcfb2e2"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "procedure_assembly",
+  "parameters": {
+    "procedure": "0x15b4"
+  },
+  "raw_result": {
+    "value": "0x15b4: MOV qword ptr [RSP + 0x8], RBX\n0x15b9: MOV qword ptr [RSP + 0x10], RSI\n0x15be: MOV qword ptr [RSP + 0x18], R8\n0x15c3: PUSH RDI\n0x15c4: SUB RSP, 0x80\n0x15cb: MOV RAX, qword ptr [0x0000e220]\n0x15d2: MOV RDI, RDX\n0x15d5: MOV RSI, RCX\n0x15d8: TEST RAX, RAX\n0x15db: JZ 0x000015f1\n0x15dd: CMP RDX, RAX\n0x15e0: JZ 0x000015f1\n0x15e2: MOV RAX, -0x7ffffffffffffffd\n0x15ec: JMP 0x000017a1\n0x15f1: CMP qword ptr [0x0000e228], 0x0\n0x15f9: JZ 0x00001656\n0x15fb: MOV R9, qword ptr [0x0000e218]\n0x1602: CMP qword ptr [R9 + 0x8], RDX\n0x1606: JNZ 0x00001647\n0x1608: LEA RCX, [RSP + 0xa0]\n0x1610: CALL 0x00003184\n0x1615: MOV RCX, -0x7ffffffffffffffe\n0x161f: CMP RAX, RCX\n0x1622: JZ 0x00001647\n0x1624: MOV RDX, qword ptr [RSP + 0xa0]\n0x162c: LEA R8, [RSP + 0xa8]\n0x1634: MOV RCX, R9\n0x1637: CALL 0x00002ff8\n0x163c: TEST AL, AL\n0x163e: JZ 0x00001647\n0x1640: XOR EBX, EBX\n0x1642: JMP 0x0000179e\n0x1647: MOV RBX, -0x7ffffffffffffffd\n0x1651: JMP 0x0000179e\n0x1656: MOV R9, qword ptr [RCX + 0x28]\n0x165a: MOV RAX, qword ptr [0x0000e2f8]\n0x1661: MOV EBX, 0x10\n0x1666: MOV dword ptr [RSP + 0x28], EBX\n0x166a: MOV qword ptr [RSP + 0x20], RDX\n0x166f: LEA R8, [RSP + 0x30]\n0x1674: LEA RDX, [0xc48]\n0x167b: MOV RCX, RDI\n0x167e: CALL qword ptr [RAX + 0x118]\n0x1684: TEST RAX, RAX\n0x1687: JS 0x000017a1\n0x168d: LEA RAX, [RSP + 0x40]\n0x1692: LEA EDX, [RBX + -0xe]\n0x1695: MOV R9, RBX\n0x1698: MOV qword ptr [RSP + 0x20], RAX\n0x169d: MOV RAX, qword ptr [RSP + 0x30]\n0x16a2: XOR R8D, R8D\n0x16a5: MOV RCX, RAX\n0x16a8: CALL qword ptr [RAX + 0x30]\n0x16ab: MOV RBX, RAX\n0x16ae: TEST RAX, RAX\n0x16b1: JS 0x0000176b\n0x16b7: MOV RDX, qword ptr [RSP + 0x30]\n0x16bc: MOV RBX, -0x7ffffffffffffffd\n0x16c6: CMP qword ptr [RDX + 0x98], 0x0\n0x16ce: JZ 0x00001731\n0x16d0: MOV RDX, qword ptr [RDX + 0x98]\n0x16d7: MOV R9D, dword ptr [0x00000b8a]\n0x16de: CMP dword ptr [RDX + 0x4], 0xef1\n0x16e5: JZ 0x00001731\n0x16e7: MOVZX R8D, word ptr [RDX + 0x18]\n0x16ec: MOV EAX, 0xaa55\n0x16f1: CMP word ptr [RDX], AX\n0x16f4: JNZ 0x00001731\n0x16f6: CMP dword ptr [R8 + RDX*0x1], 0x52494350\n0x16fe: JNZ 0x00001731\n0x1700: MOVZX EAX, word ptr [RDX + 0x48]\n0x1704: MOVZX ECX, word ptr [RAX + RDX*0x1 + 0xe]\n0x1709: CMP R9D, dword ptr [RCX + RDX*0x1]\n0x170d: JZ 0x0000175b\n0x170f: CMP R9D, 0xdeadbeef\n0x1716: JNZ 0x00001731\n0x1718: MOVZX R8D, word ptr [R8 + RDX*0x1 + 0x6]\n0x171e: MOVZX ECX, word ptr [RSP + 0x42]\n0x1723: MOVZX EDX, word ptr [RSP + 0x40]\n0x1728: CALL 0x00006eb0\n0x172d: TEST AL, AL\n0x172f: JNZ 0x0000175b\n0x1731: MOV R8, qword ptr [0x0000e210]\n0x1738: TEST R8, R8\n0x173b: JZ 0x0000176b\n0x173d: MOVZX EAX, word ptr [R8 + 0x18]\n0x1742: MOVZX EDX, word ptr [RSP + 0x40]\n0x1747: MOVZX ECX, word ptr [RSP + 0x42]\n0x174c: MOVZX R8D, word ptr [RAX + R8*0x1 + 0x6]\n0x1752: CALL 0x00006eb0\n0x1757: TEST AL, AL\n0x1759: JZ 0x0000176b\n0x175b: LEA RCX, [RSP + 0xa0]\n0x1763: CALL 0x00003184\n0x1768: MOV RBX, RAX\n0x176b: MOV RAX, qword ptr [0x0000e2f8]\n0x1772: MOV R8, qword ptr [RSI + 0x28]\n0x1776: LEA RDX, [0xc48]\n0x177d: MOV R9, RDI\n0x1780: MOV RCX, RDI\n0x1783: CALL qword ptr [RAX + 0x120]\n0x1789: MOV R11, qword ptr [0x0000e220]\n0x1790: TEST RBX, RBX\n0x1793: CMOVZ R11, RDI\n0x1797: MOV qword ptr [0x0000e220], R11\n0x179e: MOV RAX, RBX\n0x17a1: LEA R11, [RSP + 0x80]\n0x17a9: MOV RBX, qword ptr [R11 + 0x10]\n0x17ad: MOV RSI, qword ptr [R11 + 0x18]\n0x17b1: MOV RSP, R11\n0x17b4: POP RDI\n0x17b5: RET",
+    "limitations": []
+  },
+  "normalized_result": "0x15b4: MOV qword ptr [RSP + 0x8], RBX\n0x15b9: MOV qword ptr [RSP + 0x10], RSI\n0x15be: MOV qword ptr [RSP + 0x18], R8\n0x15c3: PUSH RDI\n0x15c4: SUB RSP, 0x80\n0x15cb: MOV RAX, qword ptr [0x0000e220]\n0x15d2: MOV RDI, RDX\n0x15d5: MOV RSI, RCX\n0x15d8: TEST RAX, RAX\n0x15db: JZ 0x000015f1\n0x15dd: CMP RDX, RAX\n0x15e0: JZ 0x000015f1\n0x15e2: MOV RAX, -0x7ffffffffffffffd\n0x15ec: JMP 0x000017a1\n0x15f1: CMP qword ptr [0x0000e228], 0x0\n0x15f9: JZ 0x00001656\n0x15fb: MOV R9, qword ptr [0x0000e218]\n0x1602: CMP qword ptr [R9 + 0x8], RDX\n0x1606: JNZ 0x00001647\n0x1608: LEA RCX, [RSP + 0xa0]\n0x1610: CALL 0x00003184\n0x1615: MOV RCX, -0x7ffffffffffffffe\n0x161f: CMP RAX, RCX\n0x1622: JZ 0x00001647\n0x1624: MOV RDX, qword ptr [RSP + 0xa0]\n0x162c: LEA R8, [RSP + 0xa8]\n0x1634: MOV RCX, R9\n0x1637: CALL 0x00002ff8\n0x163c: TEST AL, AL\n0x163e: JZ 0x00001647\n0x1640: XOR EBX, EBX\n0x1642: JMP 0x0000179e\n0x1647: MOV RBX, -0x7ffffffffffffffd\n0x1651: JMP 0x0000179e\n0x1656: MOV R9, qword ptr [RCX + 0x28]\n0x165a: MOV RAX, qword ptr [0x0000e2f8]\n0x1661: MOV EBX, 0x10\n0x1666: MOV dword ptr [RSP + 0x28], EBX\n0x166a: MOV qword ptr [RSP + 0x20], RDX\n0x166f: LEA R8, [RSP + 0x30]\n0x1674: LEA RDX, [0xc48]\n0x167b: MOV RCX, RDI\n0x167e: CALL qword ptr [RAX + 0x118]\n0x1684: TEST RAX, RAX\n0x1687: JS 0x000017a1\n0x168d: LEA RAX, [RSP + 0x40]\n0x1692: LEA EDX, [RBX + -0xe]\n0x1695: MOV R9, RBX\n0x1698: MOV qword ptr [RSP + 0x20], RAX\n0x169d: MOV RAX, qword ptr [RSP + 0x30]\n0x16a2: XOR R8D, R8D\n0x16a5: MOV RCX, RAX\n0x16a8: CALL qword ptr [RAX + 0x30]\n0x16ab: MOV RBX, RAX\n0x16ae: TEST RAX, RAX\n0x16b1: JS 0x0000176b\n0x16b7: MOV RDX, qword ptr [RSP + 0x30]\n0x16bc: MOV RBX, -0x7ffffffffffffffd\n0x16c6: CMP qword ptr [RDX + 0x98], 0x0\n0x16ce: JZ 0x00001731\n0x16d0: MOV RDX, qword ptr [RDX + 0x98]\n0x16d7: MOV R9D, dword ptr [0x00000b8a]\n0x16de: CMP dword ptr [RDX + 0x4], 0xef1\n0x16e5: JZ 0x00001731\n0x16e7: MOVZX R8D, word ptr [RDX + 0x18]\n0x16ec: MOV EAX, 0xaa55\n0x16f1: CMP word ptr [RDX], AX\n0x16f4: JNZ 0x00001731\n0x16f6: CMP dword ptr [R8 + RDX*0x1], 0x52494350\n0x16fe: JNZ 0x00001731\n0x1700: MOVZX EAX, word ptr [RDX + 0x48]\n0x1704: MOVZX ECX, word ptr [RAX + RDX*0x1 + 0xe]\n0x1709: CMP R9D, dword ptr [RCX + RDX*0x1]\n0x170d: JZ 0x0000175b\n0x170f: CMP R9D, 0xdeadbeef\n0x1716: JNZ 0x00001731\n0x1718: MOVZX R8D, word ptr [R8 + RDX*0x1 + 0x6]\n0x171e: MOVZX ECX, word ptr [RSP + 0x42]\n0x1723: MOVZX EDX, word ptr [RSP + 0x40]\n0x1728: CALL 0x00006eb0\n0x172d: TEST AL, AL\n0x172f: JNZ 0x0000175b\n0x1731: MOV R8, qword ptr [0x0000e210]\n0x1738: TEST R8, R8\n0x173b: JZ 0x0000176b\n0x173d: MOVZX EAX, word ptr [R8 + 0x18]\n0x1742: MOVZX EDX, word ptr [RSP + 0x40]\n0x1747: MOVZX ECX, word ptr [RSP + 0x42]\n0x174c: MOVZX R8D, word ptr [RAX + R8*0x1 + 0x6]\n0x1752: CALL 0x00006eb0\n0x1757: TEST AL, AL\n0x1759: JZ 0x0000176b\n0x175b: LEA RCX, [RSP + 0xa0]\n0x1763: CALL 0x00003184\n0x1768: MOV RBX, RAX\n0x176b: MOV RAX, qword ptr [0x0000e2f8]\n0x1772: MOV R8, qword ptr [RSI + 0x28]\n0x1776: LEA RDX, [0xc48]\n0x177d: MOV R9, RDI\n0x1780: MOV RCX, RDI\n0x1783: CALL qword ptr [RAX + 0x120]\n0x1789: MOV R11, qword ptr [0x0000e220]\n0x1790: TEST RBX, RBX\n0x1793: CMOVZ R11, RDI\n0x1797: MOV qword ptr [0x0000e220], R11\n0x179e: MOV RAX, RBX\n0x17a1: LEA R11, [RSP + 0x80]\n0x17a9: MOV RBX, qword ptr [R11 + 0x10]\n0x17ad: MOV RSI, qword ptr [R11 + 0x18]\n0x17b1: MOV RSP, R11\n0x17b4: POP RDI\n0x17b5: RET",
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "Assembly is Ghidra Listing text and does not claim textual equivalence with Hopper output."
+  ],
+  "relationship_coverage": null,
+  "locations": [],
+  "evidence_links": []
+}

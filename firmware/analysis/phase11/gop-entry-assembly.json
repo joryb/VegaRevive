@@ -1,0 +1,87 @@
+{
+  "evidence_id": "ev_df226b2562da36b859789084d8bae958d9e4ede4da2e1551ee2d3de8d3d59f9f",
+  "subject": {
+    "name": "wx-padded-gop.efi",
+    "digest": {
+      "sha256": "c1f6b85c3ff8f6ed79d6d00359bbcd484f2c51220153f8c88160d7cea182d58a"
+    },
+    "local_path": "/srv/host/apps/rea/vegarevive-phase11/firmware/wx-padded-gop.efi",
+    "format": "pe",
+    "architecture": "x86_64"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "pe",
+      "executable_role": "shared-library",
+      "managed": false,
+      "native_aot_metadata": {
+        "contract_revision": "rtr-9.1-x64-pe-read-only-v5",
+        "source_bytes": 134217728,
+        "work_units": 67108864,
+        "working_memory_bytes": 67108864,
+        "report_bytes": 4194304
+      },
+      "architecture": "x86_64",
+      "available_architectures": [
+        "x86_64"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "pdb_observations": "program-info-v5",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "call_relationship_coverage": "function-body-call-coverage-v5",
+      "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+      "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "auto-from-header",
+      "compiler_spec_id": "auto-default",
+      "analyzer_preset": "ghidra-default"
+    },
+    "digest": "23500ca49a1d1c30ade9499cc7ce87c5376277a0bb16225ff60f763f2dcfb2e2"
+  },
+  "predicate_type": "rea.analysis",
+  "operation": "procedure_assembly",
+  "parameters": {
+    "procedure": "0x14d4"
+  },
+  "raw_result": {
+    "value": "0x14d4: PUSH RBX\n0x14d6: SUB RSP, 0x30\n0x14da: MOV R9, qword ptr [RDX + 0x60]\n0x14de: MOV RAX, qword ptr [RDX + 0x58]\n0x14e2: MOV qword ptr [0x0000e2f0], RDX\n0x14e9: LEA R8, [RSP + 0x40]\n0x14ee: LEA RDX, [0xca8]\n0x14f5: MOV qword ptr [0x0000e2f8], R9\n0x14fc: MOV qword ptr [0x0000e300], RAX\n0x1503: MOV RBX, RCX\n0x1506: MOV qword ptr [0x0000e2e8], RCX\n0x150d: CALL qword ptr [R9 + 0x98]\n0x1514: MOV RAX, qword ptr [RSP + 0x40]\n0x1519: AND qword ptr [RSP + 0x28], 0x0\n0x151f: LEA R11, [0x1420]\n0x1526: LEA R9, [0xc88]\n0x152d: LEA R8, [0xb48]\n0x1534: MOV qword ptr [RAX + 0x58], R11\n0x1538: LEA RAX, [0xa50]\n0x153f: LEA RDX, [0xc78]\n0x1546: MOV qword ptr [RSP + 0x20], RAX\n0x154b: MOV RAX, qword ptr [0x0000e2f8]\n0x1552: LEA RCX, [0xb70]\n0x1559: MOV qword ptr [RSP + 0x48], RBX\n0x155e: MOV qword ptr [0x00000b68], RBX\n0x1565: MOV qword ptr [0x00000b70], RBX\n0x156c: CALL qword ptr [RAX + 0x148]\n0x1572: AND qword ptr [RSP + 0x28], 0x0\n0x1578: LEA RAX, [0xa68]\n0x157f: MOV qword ptr [RSP + 0x20], RAX\n0x1584: MOV RAX, qword ptr [0x0000e2f8]\n0x158b: LEA R9, [0xc98]\n0x1592: LEA R8, [0xb78]\n0x1599: LEA RDX, [0xbf8]\n0x15a0: LEA RCX, [RSP + 0x48]\n0x15a5: CALL qword ptr [RAX + 0x148]\n0x15ab: ADD RSP, 0x30\n0x15af: POP RBX\n0x15b0: RET",
+    "limitations": []
+  },
+  "normalized_result": "0x14d4: PUSH RBX\n0x14d6: SUB RSP, 0x30\n0x14da: MOV R9, qword ptr [RDX + 0x60]\n0x14de: MOV RAX, qword ptr [RDX + 0x58]\n0x14e2: MOV qword ptr [0x0000e2f0], RDX\n0x14e9: LEA R8, [RSP + 0x40]\n0x14ee: LEA RDX, [0xca8]\n0x14f5: MOV qword ptr [0x0000e2f8], R9\n0x14fc: MOV qword ptr [0x0000e300], RAX\n0x1503: MOV RBX, RCX\n0x1506: MOV qword ptr [0x0000e2e8], RCX\n0x150d: CALL qword ptr [R9 + 0x98]\n0x1514: MOV RAX, qword ptr [RSP + 0x40]\n0x1519: AND qword ptr [RSP + 0x28], 0x0\n0x151f: LEA R11, [0x1420]\n0x1526: LEA R9, [0xc88]\n0x152d: LEA R8, [0xb48]\n0x1534: MOV qword ptr [RAX + 0x58], R11\n0x1538: LEA RAX, [0xa50]\n0x153f: LEA RDX, [0xc78]\n0x1546: MOV qword ptr [RSP + 0x20], RAX\n0x154b: MOV RAX, qword ptr [0x0000e2f8]\n0x1552: LEA RCX, [0xb70]\n0x1559: MOV qword ptr [RSP + 0x48], RBX\n0x155e: MOV qword ptr [0x00000b68], RBX\n0x1565: MOV qword ptr [0x00000b70], RBX\n0x156c: CALL qword ptr [RAX + 0x148]\n0x1572: AND qword ptr [RSP + 0x28], 0x0\n0x1578: LEA RAX, [0xa68]\n0x157f: MOV qword ptr [RSP + 0x20], RAX\n0x1584: MOV RAX, qword ptr [0x0000e2f8]\n0x158b: LEA R9, [0xc98]\n0x1592: LEA R8, [0xb78]\n0x1599: LEA RDX, [0xbf8]\n0x15a0: LEA RCX, [RSP + 0x48]\n0x15a5: CALL qword ptr [RAX + 0x148]\n0x15ab: ADD RSP, 0x30\n0x15af: POP RBX\n0x15b0: RET",
+  "confidence": "observed",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.",
+    "The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.",
+    "Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.",
+    "Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.",
+    "Assembly is Ghidra Listing text and does not claim textual equivalence with Hopper output."
+  ],
+  "relationship_coverage": null,
+  "locations": [],
+  "evidence_links": []
+}
