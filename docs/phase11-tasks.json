@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "phase": 11,
+  "starting_commit": "c616d1c6aa5246b8f794d0a66cb0c833bfb6bb04",
+  "development_branch": "phase-11",
+  "overall": "PARTIAL",
+  "hardware_execution": "NOT_RUN",
+  "tasks": [
+    {
+      "id": "VR-P11-01",
+      "description": "Reconcile all phase branches and immutable baseline",
+      "status": "PASS",
+      "implementation_status": "IMPLEMENTED",
+      "dependencies": [],
+      "source_files": [
+        "docs/PHASE11_REPORT.md"
+      ],
+      "test_files": [],
+      "evidence": [
+        "benchmarks/phase11/reconciliation.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": "e5cb913e1547a24d64b74e7ae63bdbc2e52340f4",
+      "remaining_blockers": [
+        "Physical MI25 qualification and numerical/performance execution NOT_RUN"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-02",
+      "description": "Audit source mechanisms, immutable inputs and license boundaries",
+      "status": "PASS",
+      "implementation_status": "PARTIAL",
+      "dependencies": [
+        "VR-P11-01"
+      ],
+      "source_files": [
+        "rocm/community_audit.py",
+        "docs/PHASE11_RUNTIME_AUDIT.md"
+      ],
+      "test_files": [
+        "tests/test_phase11_audit.py"
+      ],
+      "evidence": [
+        "benchmarks/phase11/runtime-audit.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": "eb0d2879e775eee468dd1fb1e956bcc75b0e9be0",
+      "remaining_blockers": [
+        "Historical mutable fork resolution, full fork deltas and full image license clearance not established"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-03",
+      "description": "Pin OCI profiles and safe isolated acquisition",
+      "status": "PASS",
+      "implementation_status": "IMPLEMENTED",
+      "dependencies": [
+        "VR-P11-02"
+      ],
+      "source_files": [
+        "rocm/oci.py",
+        "rocm/community.py",
+        "rocm/community-images.json"
+      ],
+      "test_files": [
+        "tests/test_phase11_runtime.py",
+        "tests/test_phase11_runtime_review.py"
+      ],
+      "evidence": [
+        "rocm/community-images.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": "e5cb913e1547a24d64b74e7ae63bdbc2e52340f4",
+      "remaining_blockers": [
+        "Podman absent and rootless user namespaces denied; full container execution blocked independently of disk"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-04",
+      "description": "Materialize matching runtime libraries and verify passive ELF closure",
+      "status": "PASS",
+      "implementation_status": "IMPLEMENTED",
+      "dependencies": [
+        "VR-P11-03"
+      ],
+      "source_files": [
+        "rocm/community_runtime.py",
+        "rocm/community_loader.py"
+      ],
+      "test_files": [
+        "tests/test_phase11_loader.py",
+        "tests/test_phase11_runtime_layers.py",
+        "tests/test_phase11_runtime_selection.py",
+        "tests/test_phase11_kernel_carriers.py"
+      ],
+      "evidence": [
+        "benchmarks/phase11/deployment.json",
+        "benchmarks/phase11/tensile-objects.json",
+        "benchmarks/phase11/compiler-metadata.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": "90c1b10d7cf40dd629977bc26e4bc415cb79cb6a",
+      "remaining_blockers": [
+        "Selected library views only; application initialization, JIT, GPU dispatch and constructors NOT_RUN"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-05",
+      "description": "Compile independent native gfx900 MXFP4 candidate and numerical CPU oracle",
+      "status": "PASS",
+      "implementation_status": "IMPLEMENTED",
+      "dependencies": [
+        "VR-P11-02"
+      ],
+      "source_files": [
+        "kernels/mxfp4_unpack.h",
+        "kernels/mxfp4_unpack.cl",
+        "kernels/mxfp4_unpack_verify.cpp",
+        "rocm/community_audit.py"
+      ],
+      "test_files": [
+        "tests/test_phase11_audit.py"
+      ],
+      "evidence": [
+        "benchmarks/phase11/runtime-audit.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": "eb0d2879e775eee468dd1fb1e956bcc75b0e9be0",
+      "remaining_blockers": [
+        "Primitive not integrated into llama dispatcher; GPU correctness and timing required before performance claim"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-06",
+      "description": "Compare three original ROM inputs and reconstruct changed GOP behavior",
+      "status": "PASS",
+      "implementation_status": "IMPLEMENTED",
+      "dependencies": [
+        "VR-P11-01"
+      ],
+      "source_files": [
+        "firmware/variants.py",
+        "docs/PHASE11_FIRMWARE.md"
+      ],
+      "test_files": [
+        "tests/test_phase11_firmware.py"
+      ],
+      "evidence": [
+        "firmware/analysis/phase11/comparison-receipt.json",
+        "firmware/analysis/phase11/native-gop.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": "539b35224b4097544c005935339cfc6259d5a01b",
+      "remaining_blockers": [
+        "Board-specific wiring, electrical compatibility, authentication and physical display NOT_RUN; no flash image admitted"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-07",
+      "description": "Implement controlled benchmark protocol and evidence importer",
+      "status": "PASS",
+      "implementation_status": "IMPLEMENTED",
+      "dependencies": [
+        "VR-P11-04",
+        "VR-P11-06"
+      ],
+      "source_files": [
+        "benchmarks/community.py",
+        "docs/PHASE11_BENCHMARKS.md"
+      ],
+      "test_files": [
+        "tests/test_phase11_benchmarks.py"
+      ],
+      "evidence": [
+        "benchmarks/phase11/benchmark-protocol.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": "e5cb913e1547a24d64b74e7ae63bdbc2e52340f4",
+      "remaining_blockers": [
+        "Actual model hashes/licenses, offload/participation and power traces required; TTFT and concurrent throughput remain separate NOT_RUN workloads"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-08",
+      "description": "Prepare ASUS X99-A two/three-card commissioning",
+      "status": "PARTIAL",
+      "implementation_status": "PARTIAL",
+      "dependencies": [
+        "VR-P11-04",
+        "VR-P11-06"
+      ],
+      "source_files": [
+        "docs/FIRST_BOOT_RUNBOOK.md",
+        "docs/PHASE11_DEPLOYMENT.md",
+        "validation/stock.py",
+        "validation/platform.py"
+      ],
+      "test_files": [
+        "tests/test_phase10_platform.py",
+        "tests/test_phase8_access.py"
+      ],
+      "evidence": [
+        "benchmarks/phase11/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Exact E5-2680v4/E5-2690v4, board topology, per-card backups/cooling, PSU connector/DC-budget review and Stock baseline require actual target"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-09",
+      "description": "Integrate SDK and reuse original verified Vulkan artifacts",
+      "status": "NOT_RUN",
+      "implementation_status": "IMPLEMENTED",
+      "dependencies": [
+        "VR-P11-05",
+        "VR-P11-07"
+      ],
+      "source_files": [
+        "sdk/bundle.py",
+        "scripts/verify-phase11.sh",
+        "scripts/validate-phase11.py"
+      ],
+      "test_files": [
+        "tests/test_phase11_sdk.py",
+        "tests/test_phase6_sdk.py"
+      ],
+      "evidence": [
+        "benchmarks/phase11/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Final committed packaging and clean extraction replay pending"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-10",
+      "description": "Independent bounded QA and Linux/Windows CI",
+      "status": "NOT_RUN",
+      "implementation_status": "IMPLEMENTED",
+      "dependencies": [
+        "VR-P11-09"
+      ],
+      "source_files": [
+        "docs/PHASE11_QA.md",
+        ".github/workflows/phase6.yml",
+        ".github/workflows/phase9-windows-catalog.yml"
+      ],
+      "test_files": [
+        "tests/test_phase11_runtime_review.py",
+        "tests/test_phase11_loader.py",
+        "tests/test_phase11_sdk.py"
+      ],
+      "evidence": [
+        "benchmarks/phase11/STATUS.json",
+        "benchmarks/phase11/tests.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "Final source and hosted CI receipts pending; independent external Blot/hardware review still required"
+      ],
+      "hardware_execution": "NOT_RUN"
+    },
+    {
+      "id": "VR-P11-11",
+      "description": "Qualify physical runtime performance and firmware comparisons",
+      "status": "NOT_RUN",
+      "implementation_status": "BLOCKED",
+      "dependencies": [
+        "VR-P11-08"
+      ],
+      "source_files": [
+        "validation/commission.py",
+        "benchmarks/community.py",
+        "docs/PHASE11_REPORT.md"
+      ],
+      "test_files": [
+        "tests/test_phase11_benchmarks.py"
+      ],
+      "evidence": [
+        "benchmarks/phase11/STATUS.json"
+      ],
+      "acceptance_criteria": [
+        "Reproducible source/receipt bindings and tested execution scope; no promotion to physical certification"
+      ],
+      "implementation_commit": null,
+      "remaining_blockers": [
+        "No installed/admitted MI25; no physical models or authorized tuning/flashing; community performance remains external reported evidence"
+      ],
+      "hardware_execution": "NOT_RUN"
+    }
+  ]
+}

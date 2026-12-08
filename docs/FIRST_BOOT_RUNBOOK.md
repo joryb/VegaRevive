@@ -201,3 +201,29 @@ Modern HIP binaries are now available as an optional local artifact; they
 require the matching isolated runtime. Use the existing named numerical
 collectors under the reviewed monitoring policy before any model execution.
 No Phase9 command authorizes clocks, voltage, permanent power or firmware writes.
+
+## Phase11 target and community runtimes
+
+The current target is an ASUS X99-A with two MI25s initially and three planned.
+Collect the actual CPU (E5-2680v4 or E5-2690v4), negotiated links and NUMA topology;
+do not assume x16/x16/x8 wiring from slot appearance. Begin with one stock card.
+The EVGA1300W and750W supplies require independent connector, DC load and
+power sequencing review; their nameplate ratings are not an approved combined
+GPU budget. Initial32GB host memory constrains model offloading separately from
+per-card16GB VRAM.
+
+```sh
+python3 -m validation.commission procedure
+python3 -m validation.stock discover
+python3 -m compute.runtime discover
+python3 -m validation.display ACTUAL_PCI_BDF
+python3 -m rocm.community list
+python3 -m benchmarks.community --help
+```
+
+Discovery is not workload admission. Complete original backups, cooling/power,
+per-device access and numerical correctness gates before attended inference.
+See PHASE11_DEPLOYMENT.md for immutable layer staging and passive loader checks.
+The published container CLI must not be used as a supposedly passive version
+probe: its source initializes backends before parsing the version option.
+No firmware or runtime tuning writes are authorized by these commands.

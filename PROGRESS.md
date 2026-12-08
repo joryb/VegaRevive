@@ -1,3 +1,16 @@
+# Current development status — Phase11
+
+SDK0.11.0-dev is experimental. Phase11 is PARTIAL overall: community source,
+compile/CPU primitive checks, firmware comparison, selected runtime architecture
+and passive dependency checks are implemented; physical correctness/performance,
+full-container startup and complete third-party source/license clearance remain.
+See [the Phase11 report](docs/PHASE11_REPORT.md) and
+[task ledger](docs/phase11-tasks.json) for current evidence. Main intentionally
+preserves Phase2; development continues on phase-11 without merging main.
+
+The entries below preserve historical findings and limitations as recorded at
+each phase. They are not a current statement that later tooling is absent.
+
 # VegaRevive progress
 
 | Phase | Status | Evidence or gate |

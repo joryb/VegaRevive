@@ -8,7 +8,8 @@ sys.path.insert(0,str(ROOT))
 from sdk.bundle import VERSION,included
 
 def read(name):return json.loads((ROOT/name).read_text())
-assert VERSION=='0.10.0-dev'
+assert re.fullmatch(r'0\.[0-9]+\.0-dev',VERSION) and int(VERSION.split('.')[1])>=10
+assert read('benchmarks/phase10/sdk.json')['version']=='0.10.0-dev'
 ledger=read('docs/phase10-tasks.json');tasks=ledger['tasks'];ids={t['id'] for t in tasks}
 assert ledger['overall']=='PARTIAL' and ledger['baseline_commit']=='2e4a2c7187865c76cbecaae0708b0b15e6e00b3d'
 assert ledger['physical_execution']=='NOT_RUN' and len(ids)==len(tasks)

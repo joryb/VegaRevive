@@ -1,18 +1,19 @@
 # VegaRevive
 
-VegaRevive develops a native Vega 10 compute stack and firmware research
-tools for the AMD Instinct MI25. Phase10 restores isolated REA/Ghidra native
-decompilation, completes private HIP artifact relocation and no-GPU startup,
-traces conditional UMC writes and integrity intersections, and enforces
-three-card electrical/thermal commissioning dependencies.
-Phase8 per-device DRM/KFD admission, compute tooling and Stock commissioning
-remain covered by regression tests.
-The SDK is `0.10.0-dev`, experimental. Two physical cards are available; their target
-workstation is still being assembled. MI25 execution, Windows driver
-initialization and hardware certification remain unqualified.
+VegaRevive develops native Vega 10 compute tooling and firmware research for the
+AMD Instinct MI25. Phase11 audits pinned community implementations, acquires
+immutable runtime layers, verifies selected ROCm6.4.4/7.2.1 library dependencies,
+and adds controlled inference benchmark plans. It also compares the supplied
+padded WX variant and compiles an independent native gfx900 MXFP4 primitive.
+
+The SDK is `0.11.0-dev`, experimental. Application initialization and physical
+MI25 execution with the community runtimes remain NOT_RUN. Static architecture
+coverage and passive loader checks do not certify GPU compatibility or performance.
+Prior per-device DRM/KFD admission, Stock commissioning and recovery gates remain.
+Two physical cards are available; the target workstation is being assembled.
 
 ```sh
-bash scripts/verify-phase10.sh
+bash scripts/verify-phase11.sh
 python3 -m validation.hardware discover
 python3 -m control list
 python3 -m dashboard
@@ -23,7 +24,13 @@ artifacts report a skip. See the [Phase 3 task ledger](docs/phase3-tasks.json),
 [Phase 2 baseline coverage](docs/phase2-coverage.json),
 [native build instructions](docs/COMPUTE_COMPATIBILITY.md) and
 [attended first-boot runbook](docs/FIRST_BOOT_RUNBOOK.md).
-The latest source is on [phase-10](https://github.com/joryb/VegaRevive/tree/phase-10).
+The latest source is on [phase-11](https://github.com/joryb/VegaRevive/tree/phase-11).
+See the [Phase11 engineering report](docs/PHASE11_REPORT.md),
+[task ledger](docs/phase11-tasks.json), [runtime audit](docs/PHASE11_RUNTIME_AUDIT.md),
+[deployment commands](docs/PHASE11_DEPLOYMENT.md),
+[firmware findings](docs/PHASE11_FIRMWARE.md),
+[controlled benchmark protocol](docs/PHASE11_BENCHMARKS.md) and
+[QA reproduction instructions](docs/PHASE11_QA.md).
 GitHub's default `main` remains the preserved Phase2 baseline; it was not merged
 or rewritten. See the [Phase10 report](docs/PHASE10_REPORT.md),
 [task ledger](docs/phase10-tasks.json), [QA handoff](docs/PHASE10_QA.md),

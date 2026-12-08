@@ -8,15 +8,17 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import shutil
+import stat
 import subprocess
 import tarfile
 import tempfile
 
-from rocm.lab import LabError, gfx900_elf, hash_file
+from rocm.lab import LabError, gfx900_elf, hash_file, ensure_outside_repo
+from rocm.oci import safe_members
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "SDK-MANIFEST.json"
-VERSION = "0.10.0-dev"
+VERSION = "0.11.0-dev"
 MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
@@ -39,6 +41,7 @@ LLAMA_LIBRARIES = {"libggml-base.so.1", "libggml-cpu.so.1", "libggml-vulkan.so.1
                    "libllama.so.1", "libllama-common.so.1", "libmtmd.so.1",
                    "libllama-cli-impl.so", "libllama-server-impl.so", "libllama-bench-impl.so",
                    "libllama-quantize-impl.so"}
+LLAMA_REQUIRED_NOTICES = {'bin/llama/LICENSE','bin/llama/licenses/LICENSE-jsonhpp'}
 
 
 def included(path):
@@ -53,7 +56,7 @@ def included(path):
         return False
     if parts[0] == "firmware" and parts[1] == "analysis":
         return PurePosixPath(path).suffix in {".json", ".md", ".txt", ".c", ".tsv"}
-    return PurePosixPath(path).suffix in (".md", ".py", ".cpp", ".hpp", ".c", ".sh", ".comp", ".cl",
+    return PurePosixPath(path).suffix in (".md", ".py", ".cpp", ".hpp", ".h", ".c", ".sh", ".comp", ".cl",
                                           ".txt", ".json", ".sha256", ".ps1", ".mjs")
 
 
@@ -89,6 +92,13 @@ def stage_plan():
                         "three_card_readiness":"python3 -m validation.platform --help",
                         "commissioning":"python3 -m validation.commission procedure",
                         "physical_execution":"NOT_RUN"},
+            "phase11": {"community_profiles":"python3 -m rocm.community list",
+                        "immutable_image_inspection":"python3 -m rocm.oci --help",
+                        "selected_runtime_libraries":"python3 -m rocm.community_runtime --help",
+                        "mxfp4_compile_and_cpu_reference":"python3 -m rocm.community_audit --help",
+                        "firmware_variants":"python3 -m firmware.variants --help",
+                        "controlled_benchmarks":"python3 -m benchmarks.community --help",
+                        "runtime_binaries_included":False,"physical_execution":"NOT_RUN"},
             "host_installation": "user workspace only", "firmware_writes": "disabled"}
 
 
@@ -128,7 +138,59 @@ def llama_files(build):
     return commit, files
 
 
-def package(output, native=None, llama=None, vram=None):
+def previous_sdk_digest(path,expected):
+    """Reject special files before hashing the exact retained archive."""
+    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NONBLOCK',0)|getattr(os,'O_NOFOLLOW',0))
+    with os.fdopen(fd,'rb') as stream:
+        metadata=os.fstat(stream.fileno())
+        if not stat.S_ISREG(metadata.st_mode) or metadata.st_size!=expected['bytes']:
+            raise LabError('reuse requires a regular exact-size prior Phase10 SDK archive')
+        return hashlib.file_digest(stream,'sha256').hexdigest()
+
+
+def permitted_llama_member(name):
+    path=PurePosixPath(name)
+    return (safe_name(name) and (name in {'bin/llama/'+n for n in LLAMA_EXECUTABLES|LLAMA_LIBRARIES}
+            or name=='bin/llama/LICENSE' or len(path.parts)==4 and path.parts[:3]==('bin','llama','licenses')))
+
+
+def package(output, native=None, llama=None, vram=None, llama_sdk=None):
+    if llama_sdk is None:return _package(output,native,llama,vram)
+    if llama is not None:raise LabError('choose a build or an existing verified SDK, not both')
+    output=ensure_outside_repo(Path(output));llama_sdk=Path(llama_sdk)
+    if output.exists() or output.is_symlink():raise LabError('package reuse requires a new output archive')
+    expected=json.loads((ROOT/'benchmarks/phase10/sdk.json').read_text())
+    if llama_sdk.is_symlink() or previous_sdk_digest(llama_sdk,expected)!=expected['sha256']:
+        raise LabError('reuse requires the exact prior verified Phase10 SDK archive')
+    previous=verify(llama_sdk)
+    commit=json.loads((ROOT/'inference/model-lock.json').read_text())['llama_commit']
+    if previous['commit']!=expected['commit'] or previous.get('llama_cpp_commit')!=commit:
+        raise LabError('prior llama artifact source binding differs')
+    selected={r['path']:r for r in previous['artifacts'] if r['path'].startswith('bin/llama/')}
+    if any(not permitted_llama_member(name) for name in selected):raise LabError('prior SDK has an unpermitted llama member')
+    if not ({'bin/llama/'+n for n in LLAMA_EXECUTABLES|LLAMA_LIBRARIES}|LLAMA_REQUIRED_NOTICES).issubset(selected):
+        raise LabError('prior SDK lacks required llama artifacts and notices')
+    if shutil.disk_usage(output.parent).free<sum(row['bytes'] for row in selected.values())+MAX_TOTAL+1024**3:
+        raise LabError('insufficient prior artifact reuse and archive reserve')
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        files={};temp=Path(temp)
+        with safe_members(llama_sdk,max_expanded=MAX_TOTAL+8*1024**2,max_member=MAX_MEMBER) as members:
+            for archive,item in members:
+                if item.name not in selected:continue
+                row=selected[item.name]
+                if item.name in files or not item.isfile() or (item.size,item.mode)!=(row['bytes'],row['mode']):raise LabError('prior SDK changed after verification')
+                target=temp/item.name;target.parent.mkdir(parents=True,exist_ok=True)
+                with archive.extractfile(item) as source,target.open('xb') as result:shutil.copyfileobj(source,result)
+                if hash_file(target)!=row['sha256']:raise LabError('reused llama payload differs from verified source')
+                files[item.name]=target
+        if set(files)!=set(selected) or not files['bin/llama/LICENSE'].read_text().startswith('MIT License\n'):
+            raise LabError('complete prior permitted artifact set required')
+        if previous_sdk_digest(llama_sdk,expected)!=expected['sha256']:raise LabError('prior SDK changed during artifact reuse')
+        return _package(output,native,None,vram,(commit,files),{'sdk_sha256':expected['sha256'],'sdk_source_commit':previous['commit'],
+            'scope':'EXACT_PREVIOUSLY_VERIFIED_ARTIFACT_REUSE','recompiled':False})
+
+
+def _package(output, native=None, llama=None, vram=None, llama_override=None, reuse_provenance=None):
     commit, sources = source_files()
     if native is not None:
         values = list(native.glob("*-gfx900.out"))
@@ -157,6 +219,8 @@ def package(output, native=None, llama=None, vram=None):
     if llama is not None:
         llama_commit, files = llama_files(llama)
         sources.update(files)
+    elif llama_override is not None:
+        llama_commit,files=llama_override;sources.update(files)
     if shutil.disk_usage(output.parent).free < MAX_TOTAL + 1024**3:
         raise LabError("insufficient archive destination reserve")
     entries = []
@@ -175,7 +239,8 @@ def package(output, native=None, llama=None, vram=None):
                                     "sha256": hashlib.sha256(data).hexdigest()})
                     add(archive, name, data, mode)
                 manifest = {**stage_plan(), "schema": 1, "commit": commit, "artifacts": entries,
-                            "native_operator_elf": architecture, "native_vram_elf": vram_architecture, "llama_cpp_commit": llama_commit}
+                            "native_operator_elf": architecture, "native_vram_elf": vram_architecture, "llama_cpp_commit": llama_commit,
+                            "llama_reuse_provenance":reuse_provenance}
                 add(archive, MANIFEST, (json.dumps(manifest, indent=2) + "\n").encode(), 0o644)
         verify(candidate)
         os.link(candidate, output)
@@ -303,6 +368,7 @@ def main():
             action.add_argument("--native-ops", type=Path)
             action.add_argument("--llama-build", type=Path)
             action.add_argument("--vram-build", type=Path)
+            action.add_argument("--llama-sdk", type=Path, help="reuse permitted llama artifacts from the exact verified Phase10 SDK")
         elif name in ("stage", "uninstall"):
             action.add_argument("directory", type=Path)
             if name == "uninstall":
@@ -312,7 +378,7 @@ def main():
         if args.action == "plan":
             output = stage_plan()
         elif args.action == "package":
-            output = package(args.archive, args.native_ops, args.llama_build, args.vram_build)
+            output = package(args.archive, args.native_ops, args.llama_build, args.vram_build, args.llama_sdk)
         elif args.action == "verify":
             manifest = verify(args.archive)
             output = {"status": "PASS", "sha256": hash_file(args.archive), "commit": manifest["commit"],

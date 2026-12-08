@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "FULL_LOCAL_VERIFICATION_CHAIN",
+  "command": "bash scripts/verify-phase11.sh",
+  "log": "/srv/host/apps/rea/vegarevive-phase11/verify-phase11-final.log",
+  "log_sha256": "e03353cd2af27145dcbf6356f02f865abe1351dca7b3f5b6e7c36f307b1fbcaa",
+  "unittest_discovery": {
+    "discovered": 423,
+    "passed": 410,
+    "skipped": 13,
+    "failed": 0
+  },
+  "phase11_targeted": {
+    "discovered": 98,
+    "passed": 98,
+    "skipped": 0,
+    "failed": 0
+  },
+  "chain_summaries": [
+    {
+      "tests": 423,
+      "seconds": 20.366,
+      "result": "OK (skipped=13)"
+    },
+    {
+      "tests": 18,
+      "seconds": 0.724,
+      "result": "OK"
+    },
+    {
+      "tests": 48,
+      "seconds": 3.687,
+      "result": "OK (skipped=4)"
+    },
+    {
+      "tests": 31,
+      "seconds": 1.056,
+      "result": "OK (skipped=2)"
+    },
+    {
+      "tests": 23,
+      "seconds": 1.146,
+      "result": "OK (skipped=5)"
+    },
+    {
+      "tests": 60,
+      "seconds": 1.061,
+      "result": "OK"
+    },
+    {
+      "tests": 44,
+      "seconds": 3.359,
+      "result": "OK"
+    },
+    {
+      "tests": 98,
+      "seconds": 2.694,
+      "result": "OK"
+    }
+  ],
+  "skip_reasons": [
+    "VEGAREVIVE_UPP_SOURCE must point at pinned UPP source checkout",
+    "isolated PyTorch environment required",
+    "isolated Torch candidate absent",
+    "isolated Torch candidate required for actual operator execution",
+    "isolated Torch candidate required for actual quantization reference execution"
+  ],
+  "environment": {
+    "efi_firmware": "isolated verified optional uefi-firmware dependency",
+    "powershell": "cached local PowerShell",
+    "torch": "not configured",
+    "upp": "not configured"
+  },
+  "gpu_execution": "NOT_RUN",
+  "note": "Later phase scripts intentionally replay subsets; do not sum suite counts as unique tests."
+}

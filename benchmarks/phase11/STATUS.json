@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "phase": 11,
+  "scope": "COMMUNITY_RUNTIME_AND_FIRMWARE_ENGINEERING",
+  "hardware_execution": "NOT_RUN",
+  "gpu_benchmarks": "NOT_RUN",
+  "firmware_writes": "NOT_RUN",
+  "runtime_tuning": "NOT_RUN",
+  "host_driver_changes": false,
+  "actual_completed": [
+    "Pinned source/image audit",
+    "Native gfx900 compilation and exhaustive CPU primitive equivalence",
+    "Actual three-ROM comparison and native GOP decompilation",
+    "Matching runtime layer materialization and passive ELF dependencies"
+  ],
+  "community_performance": "EXTERNAL_REPORTED_NOT_CERTIFIED",
+  "runtime_initialization": "NOT_RUN",
+  "sdk_packaging": "NOT_RUN",
+  "ci": "NOT_RUN",
+  "evidence": [
+    "benchmarks/phase11/deployment.json",
+    "benchmarks/phase11/runtime-audit.json",
+    "benchmarks/phase11/tensile-objects.json",
+    "firmware/analysis/phase11/comparison-receipt.json"
+  ]
+}

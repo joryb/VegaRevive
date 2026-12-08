@@ -1,5 +1,20 @@
 # Changelog
 
+## Phase11 — SDK0.11.0-dev (experimental; physical execution NOT_RUN)
+
+- Pinned seven community OCI image manifests and audited actual source changes,
+  licensing gaps, source correspondence and benchmark confounds.
+- Added bounded immutable layer acquisition, selected ROCm runtime overlays,
+  native kernel-carrier inventory and hash-bound passive ELF dependency checks.
+- Added independent gfx900 MXFP4 unpack compilation and exhaustive CPU oracle;
+  no physical performance gain is claimed.
+- Compared three ROMs and decompiled the changed GOP admission path. The padded
+  image is a distinct board variant; physical compatibility remains unknown.
+- Added separate PP/TG evidence import/comparison, seven research power targets,
+  exact prior-SDK Vulkan artifact reuse and source-only release integration.
+- Preserved originals, native architecture identity, electrical protections,
+  runtime admission and all hardware qualification gates.
+
 ## Phase10 — SDK0.10.0-dev (experimental; physical validation NOT_RUN)
 
 - Restored actual native decompilation via isolated REA6.7.0/Ghidra12.1.4 CLI

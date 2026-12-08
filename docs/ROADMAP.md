@@ -1,3 +1,23 @@
+# Phase11 follow-up
+
+The selected ROCm6.4.4/7.2.1 library closures and native rocBLAS kernel inventories
+are verified offline. Full-container/runtime startup, physical MI25 dispatch,
+PyTorch/ComfyUI execution and performance comparisons remain unqualified.
+
+1. Commission each original-firmware card independently on the ASUS X99-A; record
+   the actual CPU, PCIe routing, cooling, connectors, backups and device access.
+2. Execute native HIP/Vulkan/BLAS correctness and tiny inference with exact model,
+   firmware, compiler, offload and per-device participation evidence.
+3. Resolve rootless-container availability on an appropriate isolated host and
+   full fork/source/build/license correspondence before broader redistribution.
+4. Measure controlled MXFP4/attention/offload/runtime differences and power traces;
+   integrate the candidate primitive only after GPU correctness and timing.
+5. Qualify two/three-card transfers, host staging, RCCL and model placement.
+6. Preserve unknown PHY bit15, display routing, SMU admission and authentication
+   constraints until independent evidence establishes their semantics.
+
+The previous Phase10 roadmap is preserved below.
+
 # Roadmap
 
 Phase10 implemented isolated native decompilation, portable HIP loader/version

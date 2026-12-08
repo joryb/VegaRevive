@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "starting_commit": "c616d1c6aa5246b8f794d0a66cb0c833bfb6bb04",
+  "development_branch": "phase-11",
+  "branches": [
+    "refs/heads/main 935c0f7802fa64fae3831164e547fb719a65e561",
+    "refs/heads/phase-10 c616d1c6aa5246b8f794d0a66cb0c833bfb6bb04",
+    "refs/heads/phase-11 c616d1c6aa5246b8f794d0a66cb0c833bfb6bb04",
+    "refs/heads/phase-3 250338310439b7a4ed1877cfb0ae324190b93fe9",
+    "refs/heads/phase-4 3c24dda33349afa41c1820fc7e87a812ed1d40fc",
+    "refs/heads/phase-5 5fcbb89efebe6d8a0135da4f6076c148c17dc154",
+    "refs/heads/phase-6 3632b392f2950fb003d2077e238ee26504ac443c",
+    "refs/heads/phase-7 07a68c6f38bcad77af11d8d4fb46c78b119a54be",
+    "refs/heads/phase-8 0785822e3e6fc1c75c5f732aaea0abf8dbbb3581",
+    "refs/heads/phase-9 2e4a2c7187865c76cbecaae0708b0b15e6e00b3d",
+    "refs/remotes/origin/main 935c0f7802fa64fae3831164e547fb719a65e561",
+    "refs/remotes/origin/phase-10 c616d1c6aa5246b8f794d0a66cb0c833bfb6bb04",
+    "refs/remotes/origin/phase-3 250338310439b7a4ed1877cfb0ae324190b93fe9",
+    "refs/remotes/origin/phase-4 3c24dda33349afa41c1820fc7e87a812ed1d40fc",
+    "refs/remotes/origin/phase-5 5fcbb89efebe6d8a0135da4f6076c148c17dc154",
+    "refs/remotes/origin/phase-6 3632b392f2950fb003d2077e238ee26504ac443c",
+    "refs/remotes/origin/phase-7 07a68c6f38bcad77af11d8d4fb46c78b119a54be",
+    "refs/remotes/origin/phase-8 0785822e3e6fc1c75c5f732aaea0abf8dbbb3581",
+    "refs/remotes/origin/phase-9 2e4a2c7187865c76cbecaae0708b0b15e6e00b3d"
+  ],
+  "main_unchanged": "935c0f7802fa64fae3831164e547fb719a65e561",
+  "community_heads_tags": [
+    "0d2927aeaa88b015471d2cb3c6879c17ee30d774\trefs/heads/master"
+  ],
+  "rootless_probes": {
+    "unshare_user_namespace": "BLOCKED: uid_map Operation not permitted",
+    "bwrap": "BLOCKED: setting up uid map Permission denied",
+    "podman": "NOT_INSTALLED",
+    "docker_daemon": "NOT_USED; not an admitted fallback"
+  },
+  "baseline_initial": "FAIL_ENVIRONMENT: /tmp free1.4GiB below existing export reserve1.5GiB; rerun immutable source with configured external TMPDIR; safety gate unchanged",
+  "scope": "READ_ONLY_RECONCILIATION_AND_HOST_PREREQUISITES",
+  "physical_execution": "NOT_RUN",
+  "baseline_replay": {
+    "status": "PASS",
+    "scope": "IMMUTABLE_STARTING_COMMIT_EXTRACTED_SOURCE",
+    "tests": 325,
+    "skipped": 37,
+    "log_sha256": "ef54f81dcb441ee8a04f80f13b7f07c38b44889c8b1ab4f4642d8cc4ef159f48",
+    "external_source": "/srv/host/apps/rea/vegarevive-phase11/baseline-source",
+    "command": "TMPDIR=/srv/host/apps/rea/vegarevive-phase11/tmp PATH=/srv/host/apps/rea/vegarevive-phase5.l34WZM/powershell:$PATH bash scripts/verify-phase10.sh",
+    "skip_scope": "Optional Torch and excluded local ROM fixtures in extracted source; not hardware tests"
+  }
+}
