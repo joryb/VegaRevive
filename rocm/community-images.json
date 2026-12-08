@@ -1,0 +1,844 @@
+{
+  "schema": 1,
+  "source_repository": "https://github.com/kyuz0/mi25-gfx900-ai-toolboxes",
+  "source_commit": "0d2927aeaa88b015471d2cb3c6879c17ee30d774",
+  "images": {
+    "llama-6.4.4": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "REMOTE_OCI_METADATA_ONLY",
+      "repository": "docker.io/kyuz0/llamacpp-toolbox-gfx900",
+      "requested_reference": "rocm-6.4.4",
+      "index_digest": "sha256:37d7ee79db65ce6c73b70da9edc5a9b94cf561cb497e9e6738ec836ee2b40cc1",
+      "manifest_digest": "sha256:a398de8a20443b6d74a0c1ec7b77597c367c25ad796f8165361cd83e937c09af",
+      "immutable_image": "docker.io/kyuz0/llamacpp-toolbox-gfx900@sha256:a398de8a20443b6d74a0c1ec7b77597c367c25ad796f8165361cd83e937c09af",
+      "config": {
+        "mediaType": "application/vnd.oci.image.config.v1+json",
+        "digest": "sha256:5756db2b2bc1f3131b179007e5462bfc99847fda7723be7b7b2c88c5ae4c3f39",
+        "size": 8844
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:953cdd4133718b72c5d0a78e754c1405c02510fdb5237265f7955863f1757f83",
+          "size": 29723450
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:3a9c278012718686338c004cd52334922244330874400a93347f8ac5efecd506",
+          "size": 239
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4c8a4cb43e3b4a409ae86a2e37d921be741cbeebf56e2a2840e0f2b525d1a0b7",
+          "size": 5472758936
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:624e685c2697a2c71a6482d8aa02b2b16a633c97882aaaa03af275c5b4a99c24",
+          "size": 680
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:14625ab8537da5ca260bc8661ef33520c12599792425d15309e3a6c38ede8649",
+          "size": 74418043
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:6973e17efca45e5f5a62ae41debd617a9d9fb22e5bc4994853ff064a538c7694",
+          "size": 33992368
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:8a49387779c4855befca51aebf01329c9fd64367f68ebe21c867fc09b41abf0b",
+          "size": 399
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:3106f137ef89aecdcf5cc9d065bed86bdb42ccdb79db7d6cad1259d820e84fd8",
+          "size": 2616005
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:26c10b9b387eaf8955874c016fd09e345e54c98ac2f1881d5022931b05dd0b0d",
+          "size": 275487
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:210ab4bca8f99fdc1d923d22e3af2ff9885db425f67bef9b87d16c6561b7f790",
+          "size": 82225225
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:7e745ed4318ed937ebbf4575dd94e5eeb4d96bc44fbae66aa36cc85cb5b531f8",
+          "size": 22054619
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:177fd443a1d9c9172bf2ee14015150aa455a9e20165dc02a8edf75f6a037c55c",
+          "size": 8545
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "size": 32
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:453784cf2e681019d46aa7292ea86afe29878b36774661679dca8fdc5ac3b397",
+          "size": 643648139
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:c83d45321858fd49be1ea4aee8c12b06a3203ab92373340d7c11ffd534e27c4c",
+          "size": 361
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:46bc4d11d2f81aabb7e321d4ea8338be571e4c3856ba1c9d7a271cd088e98a31",
+          "size": 1869
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:3ba4b0e0dd084be9a946e7edbb06aa6d2a37a04c91ec76f426882d92f1035537",
+          "size": 1863
+        }
+      ],
+      "compressed_layer_bytes": 6361726260,
+      "layer_count": 17,
+      "image_configuration": {
+        "os": "linux",
+        "architecture": "amd64",
+        "user": null,
+        "working_directory": "/usr/local/bin",
+        "entrypoint": null,
+        "cmd": [
+          "/bin/bash"
+        ],
+        "environment_keys": [
+          "PATH"
+        ],
+        "exposed_ports": [],
+        "label_keys": [
+          "com.github.containers.toolbox",
+          "io.buildah.version",
+          "maintainer",
+          "org.opencontainers.image.ref.name",
+          "org.opencontainers.image.version",
+          "summary",
+          "usage"
+        ]
+      },
+      "layers_downloaded": false,
+      "image_code_executed": false,
+      "native_architecture_verified": false,
+      "hardware_execution": "NOT_RUN",
+      "limitation": "Manifest/config integrity establishes image identity, not layer contents, source correspondence, licenses or usable gfx900 kernels."
+    },
+    "llama-7.2.1": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "REMOTE_OCI_METADATA_ONLY",
+      "repository": "docker.io/kyuz0/llamacpp-toolbox-gfx900",
+      "requested_reference": "rocm-7.2.1",
+      "index_digest": "sha256:c209bc88e5bfb3399d2476bd616ad608db258859c2892afbd8970e542739d623",
+      "manifest_digest": "sha256:4d62b08da9195ba75c8f1020c4a5ecfad19d1ad7958d5dab95f5e9d26984a70b",
+      "immutable_image": "docker.io/kyuz0/llamacpp-toolbox-gfx900@sha256:4d62b08da9195ba75c8f1020c4a5ecfad19d1ad7958d5dab95f5e9d26984a70b",
+      "config": {
+        "mediaType": "application/vnd.oci.image.config.v1+json",
+        "digest": "sha256:44b6795db6727f768252a17f723a1aa6627a43b18b030c0cf1ab02caaf471bb8",
+        "size": 8849
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:817807f3c64e0b90b66edc7d90297f121cad2a7c2a3ee05a731557762f91e6c7",
+          "size": 29731993
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4527218fc5023106d8fcb6fb2a17ef3c64813df3246b9efaeff5ec147b799843",
+          "size": 241
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:d926879fa7c4ad1eb8aa9ac1ba7ad78112923d75344ca3a587b953f3f9ccf853",
+          "size": 7367046597
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:7e3b2c089a466927f51eb8d15825a776ed09f791fb9a07529a7f540bbedbf7fd",
+          "size": 679
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:9008a94b2a73711d929408784cd9c819a7ee28cd7c621a4d2b0bb8318e8fe439",
+          "size": 74139892
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a583feb28f099fe16abdda62e0e2341fbe1b6fe41308bfe218f04686aec0facd",
+          "size": 27744874
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:16fcaaffdde9abe1c9f685d5b1f7941861764321628953ca1180926de37e4f0c",
+          "size": 414
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:c015ee77f3bd6a70d386ae38f58bb2fb5599801d24fe29d84fef0b197da02a3d",
+          "size": 1552202
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:8cb6ddd8dc73fe8d56bc1aa82a844f462fff643b4b658b81fddb5f43b4d97df8",
+          "size": 1881
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:b327c50f92c398f4e85e24824c456b29f66f276a88d7af9e80b0911776b7e73a",
+          "size": 83046935
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:f08c30c91d36887ba0fdf862e8a61d81d5e3f2b923f3b60618f8a0cb6dca873e",
+          "size": 22868261
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:26d54aba828a8f539a3edd5d1f1390d83f9c66f3481a55133426e05212c49ce9",
+          "size": 8671
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+          "size": 32
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:17d695db5d883edbaa4bff3bd99419e821edce0f13cfb4a9947ea97ed38ebd39",
+          "size": 643643347
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:c57ba4d5e9ccd61ae94cfb1b2870b845cf78dc769c6fb4fdbe92acffa2cab51b",
+          "size": 361
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:d2254dc58355cd7bb111f77cdf8bb4c3f3af3501c68899876ae64a80691d0ab2",
+          "size": 1870
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:bad8c50820f91b81e31f2cd127288429e9876905046c2fb9f9425d866fdf7cbe",
+          "size": 1865
+        }
+      ],
+      "compressed_layer_bytes": 8249790115,
+      "layer_count": 17,
+      "image_configuration": {
+        "os": "linux",
+        "architecture": "amd64",
+        "user": null,
+        "working_directory": "/usr/local/bin",
+        "entrypoint": null,
+        "cmd": [
+          "/bin/bash"
+        ],
+        "environment_keys": [
+          "PATH"
+        ],
+        "exposed_ports": [],
+        "label_keys": [
+          "com.github.containers.toolbox",
+          "io.buildah.version",
+          "maintainer",
+          "org.opencontainers.image.ref.name",
+          "org.opencontainers.image.version",
+          "summary",
+          "usage"
+        ]
+      },
+      "layers_downloaded": false,
+      "image_code_executed": false,
+      "native_architecture_verified": false,
+      "hardware_execution": "NOT_RUN",
+      "limitation": "Manifest/config integrity establishes image identity, not layer contents, source correspondence, licenses or usable gfx900 kernels."
+    },
+    "rocm-6.4.4": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "REMOTE_OCI_METADATA_ONLY",
+      "repository": "docker.io/kyuz0/rocm-toolbox-gfx900",
+      "requested_reference": "6.4.4",
+      "index_digest": "sha256:188eae4720152fddcce9a26843dd38f5440e34f45c5e94e37fd1ce68265b5fc2",
+      "manifest_digest": "sha256:188eae4720152fddcce9a26843dd38f5440e34f45c5e94e37fd1ce68265b5fc2",
+      "immutable_image": "docker.io/kyuz0/rocm-toolbox-gfx900@sha256:188eae4720152fddcce9a26843dd38f5440e34f45c5e94e37fd1ce68265b5fc2",
+      "config": {
+        "mediaType": "application/vnd.oci.image.config.v1+json",
+        "digest": "sha256:e5c7b334e7fc072d01f39f59f2532e18c1512ba8e8b7f4ae6809ba4a71d403fa",
+        "size": 6163
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:953cdd4133718b72c5d0a78e754c1405c02510fdb5237265f7955863f1757f83",
+          "size": 29723450
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:3a9c278012718686338c004cd52334922244330874400a93347f8ac5efecd506",
+          "size": 239
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4c8a4cb43e3b4a409ae86a2e37d921be741cbeebf56e2a2840e0f2b525d1a0b7",
+          "size": 5472758936
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:624e685c2697a2c71a6482d8aa02b2b16a633c97882aaaa03af275c5b4a99c24",
+          "size": 680
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:14625ab8537da5ca260bc8661ef33520c12599792425d15309e3a6c38ede8649",
+          "size": 74418043
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:6973e17efca45e5f5a62ae41debd617a9d9fb22e5bc4994853ff064a538c7694",
+          "size": 33992368
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:8a49387779c4855befca51aebf01329c9fd64367f68ebe21c867fc09b41abf0b",
+          "size": 399
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:3106f137ef89aecdcf5cc9d065bed86bdb42ccdb79db7d6cad1259d820e84fd8",
+          "size": 2616005
+        }
+      ],
+      "compressed_layer_bytes": 5613510120,
+      "layer_count": 8,
+      "image_configuration": {
+        "os": "linux",
+        "architecture": "amd64",
+        "user": null,
+        "working_directory": null,
+        "entrypoint": null,
+        "cmd": [
+          "/bin/bash"
+        ],
+        "environment_keys": [
+          "PATH"
+        ],
+        "exposed_ports": [],
+        "label_keys": [
+          "com.github.containers.toolbox",
+          "io.buildah.version",
+          "maintainer",
+          "org.opencontainers.image.ref.name",
+          "org.opencontainers.image.version",
+          "summary",
+          "usage"
+        ]
+      },
+      "layers_downloaded": false,
+      "image_code_executed": false,
+      "native_architecture_verified": false,
+      "hardware_execution": "NOT_RUN",
+      "limitation": "Manifest/config integrity establishes image identity, not layer contents, source correspondence, licenses or usable gfx900 kernels."
+    },
+    "rocm-7.2.1": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "REMOTE_OCI_METADATA_ONLY",
+      "repository": "docker.io/kyuz0/rocm-toolbox-gfx900",
+      "requested_reference": "7.2.1",
+      "index_digest": "sha256:a37cc39ed981ff9dccbb76d3af07a1d52ce29ed492fa429d953e4f0bf94b9543",
+      "manifest_digest": "sha256:a37cc39ed981ff9dccbb76d3af07a1d52ce29ed492fa429d953e4f0bf94b9543",
+      "immutable_image": "docker.io/kyuz0/rocm-toolbox-gfx900@sha256:a37cc39ed981ff9dccbb76d3af07a1d52ce29ed492fa429d953e4f0bf94b9543",
+      "config": {
+        "mediaType": "application/vnd.oci.image.config.v1+json",
+        "digest": "sha256:45b2c35f4befb0a15cc63bfbcb20990d6c47679b1bd3a86e1a4ac4adb6dd041b",
+        "size": 6168
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:817807f3c64e0b90b66edc7d90297f121cad2a7c2a3ee05a731557762f91e6c7",
+          "size": 29731993
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4527218fc5023106d8fcb6fb2a17ef3c64813df3246b9efaeff5ec147b799843",
+          "size": 241
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:d926879fa7c4ad1eb8aa9ac1ba7ad78112923d75344ca3a587b953f3f9ccf853",
+          "size": 7367046597
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:7e3b2c089a466927f51eb8d15825a776ed09f791fb9a07529a7f540bbedbf7fd",
+          "size": 679
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:9008a94b2a73711d929408784cd9c819a7ee28cd7c621a4d2b0bb8318e8fe439",
+          "size": 74139892
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a583feb28f099fe16abdda62e0e2341fbe1b6fe41308bfe218f04686aec0facd",
+          "size": 27744874
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:16fcaaffdde9abe1c9f685d5b1f7941861764321628953ca1180926de37e4f0c",
+          "size": 414
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:c015ee77f3bd6a70d386ae38f58bb2fb5599801d24fe29d84fef0b197da02a3d",
+          "size": 1552202
+        }
+      ],
+      "compressed_layer_bytes": 7500216892,
+      "layer_count": 8,
+      "image_configuration": {
+        "os": "linux",
+        "architecture": "amd64",
+        "user": null,
+        "working_directory": null,
+        "entrypoint": null,
+        "cmd": [
+          "/bin/bash"
+        ],
+        "environment_keys": [
+          "PATH"
+        ],
+        "exposed_ports": [],
+        "label_keys": [
+          "com.github.containers.toolbox",
+          "io.buildah.version",
+          "maintainer",
+          "org.opencontainers.image.ref.name",
+          "org.opencontainers.image.version",
+          "summary",
+          "usage"
+        ]
+      },
+      "layers_downloaded": false,
+      "image_code_executed": false,
+      "native_architecture_verified": false,
+      "hardware_execution": "NOT_RUN",
+      "limitation": "Manifest/config integrity establishes image identity, not layer contents, source correspondence, licenses or usable gfx900 kernels."
+    },
+    "torch-7.2.1": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "REMOTE_OCI_METADATA_ONLY",
+      "repository": "docker.io/kyuz0/pytorch-toolbox-gfx900",
+      "requested_reference": "v2.11.0-rocm-7.2.1",
+      "index_digest": "sha256:1b876d57f282c7d0e06eb769fca979efafb42b5b6406275e8bae5c095a8b42a8",
+      "manifest_digest": "sha256:1b876d57f282c7d0e06eb769fca979efafb42b5b6406275e8bae5c095a8b42a8",
+      "immutable_image": "docker.io/kyuz0/pytorch-toolbox-gfx900@sha256:1b876d57f282c7d0e06eb769fca979efafb42b5b6406275e8bae5c095a8b42a8",
+      "config": {
+        "mediaType": "application/vnd.oci.image.config.v1+json",
+        "digest": "sha256:8a7514362de40598791020c5dfd52482b41a544296f441fb821a56bf2e13be50",
+        "size": 9409
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:817807f3c64e0b90b66edc7d90297f121cad2a7c2a3ee05a731557762f91e6c7",
+          "size": 29731993
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4527218fc5023106d8fcb6fb2a17ef3c64813df3246b9efaeff5ec147b799843",
+          "size": 241
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:d926879fa7c4ad1eb8aa9ac1ba7ad78112923d75344ca3a587b953f3f9ccf853",
+          "size": 7367046597
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:7e3b2c089a466927f51eb8d15825a776ed09f791fb9a07529a7f540bbedbf7fd",
+          "size": 679
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:9008a94b2a73711d929408784cd9c819a7ee28cd7c621a4d2b0bb8318e8fe439",
+          "size": 74139892
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a583feb28f099fe16abdda62e0e2341fbe1b6fe41308bfe218f04686aec0facd",
+          "size": 27744874
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:16fcaaffdde9abe1c9f685d5b1f7941861764321628953ca1180926de37e4f0c",
+          "size": 414
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:c015ee77f3bd6a70d386ae38f58bb2fb5599801d24fe29d84fef0b197da02a3d",
+          "size": 1552202
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:015a97ce633ba9e8eae8e21e1b148588847b0c03e304d9ae047e85a14873ec91",
+          "size": 120788500
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a7fd66522bc25b2fbabc5dbce1f162a129c00682d48ca58d2eb8cd346e18ebd1",
+          "size": 353373046
+        }
+      ],
+      "compressed_layer_bytes": 7974378438,
+      "layer_count": 10,
+      "image_configuration": {
+        "os": "linux",
+        "architecture": "amd64",
+        "user": null,
+        "working_directory": null,
+        "entrypoint": null,
+        "cmd": [
+          "/bin/bash"
+        ],
+        "environment_keys": [
+          "LD_LIBRARY_PATH",
+          "PATH",
+          "PYTHON_VERSION",
+          "PYTORCH_ROCM_ARCH",
+          "ROCM_ARCH",
+          "ROCM_PATH",
+          "USE_FLASH_ATTENTION",
+          "USE_MEM_EFF_ATTENTION",
+          "USE_ROCM"
+        ],
+        "exposed_ports": [],
+        "label_keys": [
+          "com.github.containers.toolbox",
+          "io.buildah.version",
+          "maintainer",
+          "org.opencontainers.image.ref.name",
+          "org.opencontainers.image.version",
+          "summary",
+          "usage"
+        ]
+      },
+      "layers_downloaded": false,
+      "image_code_executed": false,
+      "native_architecture_verified": false,
+      "hardware_execution": "NOT_RUN",
+      "limitation": "Manifest/config integrity establishes image identity, not layer contents, source correspondence, licenses or usable gfx900 kernels."
+    },
+    "vllm-7.2.1": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "REMOTE_OCI_METADATA_ONLY",
+      "repository": "docker.io/kyuz0/vllm-toolbox-gfx900",
+      "requested_reference": "0.19.1-rocm-7.2.1-aiinfos",
+      "index_digest": "sha256:552d4aff2b7dc11494b6bdaf67a0454f60b4f44630e593c6d47a4a32285835a4",
+      "manifest_digest": "sha256:552d4aff2b7dc11494b6bdaf67a0454f60b4f44630e593c6d47a4a32285835a4",
+      "immutable_image": "docker.io/kyuz0/vllm-toolbox-gfx900@sha256:552d4aff2b7dc11494b6bdaf67a0454f60b4f44630e593c6d47a4a32285835a4",
+      "config": {
+        "mediaType": "application/vnd.oci.image.config.v1+json",
+        "digest": "sha256:bacd59e1080905453fbcced7433cdeaf4bcf80b4215b0b1cb4ad0e0ffb494e3c",
+        "size": 12647
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:817807f3c64e0b90b66edc7d90297f121cad2a7c2a3ee05a731557762f91e6c7",
+          "size": 29731993
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4527218fc5023106d8fcb6fb2a17ef3c64813df3246b9efaeff5ec147b799843",
+          "size": 241
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:d926879fa7c4ad1eb8aa9ac1ba7ad78112923d75344ca3a587b953f3f9ccf853",
+          "size": 7367046597
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:7e3b2c089a466927f51eb8d15825a776ed09f791fb9a07529a7f540bbedbf7fd",
+          "size": 679
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:9008a94b2a73711d929408784cd9c819a7ee28cd7c621a4d2b0bb8318e8fe439",
+          "size": 74139892
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a583feb28f099fe16abdda62e0e2341fbe1b6fe41308bfe218f04686aec0facd",
+          "size": 27744874
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:16fcaaffdde9abe1c9f685d5b1f7941861764321628953ca1180926de37e4f0c",
+          "size": 414
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:c015ee77f3bd6a70d386ae38f58bb2fb5599801d24fe29d84fef0b197da02a3d",
+          "size": 1552202
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:015a97ce633ba9e8eae8e21e1b148588847b0c03e304d9ae047e85a14873ec91",
+          "size": 120788500
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a7fd66522bc25b2fbabc5dbce1f162a129c00682d48ca58d2eb8cd346e18ebd1",
+          "size": 353373046
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:1424cef2b0499fcd72fbe3e52cb482ffb28b1df148594e3c7cb5b9b5bcff2585",
+          "size": 5504746
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:dcb010c11974299604d769e2f32fe737177d3972eedf5bd8d2a59edbad2cd147",
+          "size": 947490057
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:f7d4285aec1e164d8a9a1919e5d907ca2332427078dca77ecb602ad458815e49",
+          "size": 6452
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:9c46f5338547f1301867539df26c0abf7a99788a1b6cba99e76e00b7f34a5a54",
+          "size": 18308474
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:cd38d2e791ae2796f753ad8d78bfdff26118696c7562ddcd94e3727e5f29943f",
+          "size": 7933
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:281499861d721a42941cd1a020be209e4a0d324b368e181397290f25d3df9186",
+          "size": 3921
+        }
+      ],
+      "compressed_layer_bytes": 8945700021,
+      "layer_count": 16,
+      "image_configuration": {
+        "os": "linux",
+        "architecture": "amd64",
+        "user": null,
+        "working_directory": "/app/vllm",
+        "entrypoint": null,
+        "cmd": [
+          "/bin/bash"
+        ],
+        "environment_keys": [
+          "FLASH_ATTENTION_TRITON_AMD_AUTOTUNE",
+          "FLASH_ATTENTION_TRITON_AMD_ENABLE",
+          "LD_LIBRARY_PATH",
+          "PATH",
+          "PYTHON_VERSION",
+          "PYTORCH_ROCM_ARCH",
+          "ROCM_ARCH",
+          "ROCM_PATH",
+          "USE_FLASH_ATTENTION",
+          "USE_MEM_EFF_ATTENTION",
+          "USE_ROCM",
+          "VLLM_TARGET_DEVICE"
+        ],
+        "exposed_ports": [],
+        "label_keys": [
+          "com.github.containers.toolbox",
+          "io.buildah.version",
+          "maintainer",
+          "org.opencontainers.image.ref.name",
+          "org.opencontainers.image.version",
+          "summary",
+          "usage"
+        ]
+      },
+      "layers_downloaded": false,
+      "image_code_executed": false,
+      "native_architecture_verified": false,
+      "hardware_execution": "NOT_RUN",
+      "limitation": "Manifest/config integrity establishes image identity, not layer contents, source correspondence, licenses or usable gfx900 kernels."
+    },
+    "comfy-latest-observation": {
+      "schema": 1,
+      "status": "PASS",
+      "scope": "REMOTE_OCI_METADATA_ONLY",
+      "repository": "docker.io/kyuz0/comfy-toolbox-gfx900",
+      "requested_reference": "latest",
+      "index_digest": "sha256:964944cd5e89ab14622c75de77c7c45e9de453c427341857cd90695b9c9ed204",
+      "manifest_digest": "sha256:964944cd5e89ab14622c75de77c7c45e9de453c427341857cd90695b9c9ed204",
+      "immutable_image": "docker.io/kyuz0/comfy-toolbox-gfx900@sha256:964944cd5e89ab14622c75de77c7c45e9de453c427341857cd90695b9c9ed204",
+      "config": {
+        "mediaType": "application/vnd.oci.image.config.v1+json",
+        "digest": "sha256:4e6e0a79417919dbd3b29c8acd93698238ab06e1100f2bb20f3abf8390247645",
+        "size": 13206
+      },
+      "layers": [
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:817807f3c64e0b90b66edc7d90297f121cad2a7c2a3ee05a731557762f91e6c7",
+          "size": 29731993
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4527218fc5023106d8fcb6fb2a17ef3c64813df3246b9efaeff5ec147b799843",
+          "size": 241
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:d926879fa7c4ad1eb8aa9ac1ba7ad78112923d75344ca3a587b953f3f9ccf853",
+          "size": 7367046597
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:7e3b2c089a466927f51eb8d15825a776ed09f791fb9a07529a7f540bbedbf7fd",
+          "size": 679
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:9008a94b2a73711d929408784cd9c819a7ee28cd7c621a4d2b0bb8318e8fe439",
+          "size": 74139892
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a583feb28f099fe16abdda62e0e2341fbe1b6fe41308bfe218f04686aec0facd",
+          "size": 27744874
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:16fcaaffdde9abe1c9f685d5b1f7941861764321628953ca1180926de37e4f0c",
+          "size": 414
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:c015ee77f3bd6a70d386ae38f58bb2fb5599801d24fe29d84fef0b197da02a3d",
+          "size": 1552202
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:015a97ce633ba9e8eae8e21e1b148588847b0c03e304d9ae047e85a14873ec91",
+          "size": 120788500
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a7fd66522bc25b2fbabc5dbce1f162a129c00682d48ca58d2eb8cd346e18ebd1",
+          "size": 353373046
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:3912759313a0269bdb87668f2a63e399d4f9d4a16bb8106a6f247f317e23d5ba",
+          "size": 105138206
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:8ede5994f42cc65e21c34d0cd1cb1f423b746729bf4506a559e8710fe202e58b",
+          "size": 94894924
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:a23f7dddc2165949d7c958625d763f46d09bc102d98c220d5bd24eb2abaad1d4",
+          "size": 570277827
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:2f75e282aaf6a43f2257a712a379dbcae93e0a843703c11a7c68cdafdc82c686",
+          "size": 168531283
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:1b1f90f3e6b673bde6c687d8c5d235f0d3a868a1d54f6c73640461404f75e577",
+          "size": 4987
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:007a020e9a3504b9874ce6ff9782d121fec4db3f09f5404e897709c3f5c2ef6b",
+          "size": 186
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:56df8f630de16c5bbe618d4430aab6c15d28925c5bfc4c8505d4785d89c0433a",
+          "size": 6866
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:4e0766c943908c19d8683a5c3dd886c0e7a60f4ac0e01898870f877152ba4480",
+          "size": 5157
+        },
+        {
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "digest": "sha256:61b70395b9ef96da9e8707876fbfb77ece9738e829fc78ac0ad30e4424609d9b",
+          "size": 263082480
+        }
+      ],
+      "compressed_layer_bytes": 9176320354,
+      "layer_count": 19,
+      "image_configuration": {
+        "os": "linux",
+        "architecture": "amd64",
+        "user": null,
+        "working_directory": "/opt",
+        "entrypoint": null,
+        "cmd": [
+          "/bin/bash"
+        ],
+        "environment_keys": [
+          "HSA_OVERRIDE_GFX_VERSION",
+          "LD_LIBRARY_PATH",
+          "PATH",
+          "PIP_BREAK_SYSTEM_PACKAGES",
+          "PYTHON_VERSION",
+          "PYTORCH_CUDA_ALLOC_CONF",
+          "PYTORCH_ROCM_ARCH",
+          "ROCM_ARCH",
+          "ROCM_PATH",
+          "USE_FLASH_ATTENTION",
+          "USE_MEM_EFF_ATTENTION",
+          "USE_ROCM"
+        ],
+        "exposed_ports": [],
+        "label_keys": [
+          "com.github.containers.toolbox",
+          "io.buildah.version",
+          "maintainer",
+          "org.opencontainers.image.ref.name",
+          "org.opencontainers.image.version",
+          "summary",
+          "usage"
+        ]
+      },
+      "layers_downloaded": false,
+      "image_code_executed": false,
+      "native_architecture_verified": false,
+      "hardware_execution": "NOT_RUN",
+      "limitation": "Manifest/config integrity establishes image identity, not layer contents, source correspondence, licenses or usable gfx900 kernels."
+    }
+  },
+  "hardware_execution": "NOT_RUN",
+  "production_qualified": false,
+  "license_status": "Individual upstream components require separate review; community root license absent; images not redistributed"
+}

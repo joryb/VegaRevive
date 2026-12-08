@@ -22,7 +22,7 @@ class AcquisitionIntegrity(unittest.TestCase):
                     {'name': 'missing-compare', 'status': 'FAILED', 'error': 'HTTP 404'}]
             (root/'acquisitions.json').write_text(json.dumps(rows))
             result = audit.acquisitions(root)
-            self.assertEqual([r['status'] for r in result], ['PASS', 'FAILED', 'NOT_AVAILABLE', 'NOT_AVAILABLE'])
+            self.assertEqual([r['status'] for r in result], ['PASS', 'FAILED', 'NOT_AVAILABLE', 'NOT_AVAILABLE', 'NOT_AVAILABLE'])
             (root/'sample-license').write_bytes(data + b'changed')
             with self.assertRaises(LabError): audit.acquisitions(root)
 
@@ -37,6 +37,14 @@ class AcquisitionIntegrity(unittest.TestCase):
             with self.assertRaisesRegex(LabError, 'immutable commit'): audit.source_audit('.', '.')
         with patch.object(audit, 'run', side_effect=[audit.COMMUNITY_COMMIT, ' M rocm/rocm.Dockerfile']):
             with self.assertRaisesRegex(LabError, 'tracked community'): audit.source_audit('.', '.')
+
+    def test_origin_claims_require_acquired_matching_commit_responses(self):
+        self.assertEqual(audit.fork_origins('.', [])['status'], 'NOT_AVAILABLE')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = [{'name': name, 'status': 'PASS'} for name in ('triton-branch', 'vllm-commit', 'fa-commit')]
+            (root/'triton-branch').write_text(json.dumps({'sha': 'f'*40}))
+            with self.assertRaisesRegex(LabError, 'source snapshot'): audit.fork_origins(root, rows)
 
 
 class CompilerEvidence(unittest.TestCase):

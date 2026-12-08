@@ -1,0 +1,640 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "OFFLINE_SOURCE_BINARY_AND_INDEPENDENT_INTEGER_PROTOTYPE_AUDIT",
+  "source_audit": {
+    "schema": 1,
+    "status": "PASS",
+    "scope": "PINNED_SOURCE_AND_RETAINED_ACQUISITIONS",
+    "repository": "https://github.com/kyuz0/mi25-gfx900-ai-toolboxes",
+    "commit": "0d2927aeaa88b015471d2cb3c6879c17ee30d774",
+    "llama_commit": "c08d28d08871715fd68accffaeeb76ddcaede658",
+    "files": [
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/.gitmodules",
+        "bytes": 236,
+        "sha256": "b66e853a8b373d4a8b0866d4bf2c6d71b310683eddf402d02b2199dcf717f9cd",
+        "relative_path": ".gitmodules"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/rocm/rocm.Dockerfile",
+        "bytes": 4844,
+        "sha256": "6aa7790388213d18c462a0ec2898f4bfe3dc10c8ef798e1507b9d066b81c611b",
+        "relative_path": "rocm/rocm.Dockerfile"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/rocm/toolbox.rocm.Dockerfile",
+        "bytes": 685,
+        "sha256": "bbe18607905ed0b659b019b244810578f825332145315ccac21212a3baf3c7eb",
+        "relative_path": "rocm/toolbox.rocm.Dockerfile"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/rocm-tensile/rocm-tensile.Dockerfile",
+        "bytes": 542,
+        "sha256": "5cd660b7a2eaf9d23063b6a74f14934dd9d86517188f0860f3181b609d5496b6",
+        "relative_path": "rocm-tensile/rocm-tensile.Dockerfile"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/pytorch/torch.Dockerfile",
+        "bytes": 4347,
+        "sha256": "85b44b5c611626e8674e6bc419c7c4e65fa5d7c59eae15b5b086b103983257b6",
+        "relative_path": "pytorch/torch.Dockerfile"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/llama.cpp/toolbox.llama.Dockerfile",
+        "bytes": 2202,
+        "sha256": "474345897b81207ae07aa5eb54bb32c0e378eb9b7d391b50c941dff2606ac89c",
+        "relative_path": "llama.cpp/toolbox.llama.Dockerfile"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/vllm/toolbox.vllm.Dockerfile",
+        "bytes": 5127,
+        "sha256": "835ba97ff9eef470b2b9bcd08862aba4505688253f7c74fd247129d009d0fc0c",
+        "relative_path": "vllm/toolbox.vllm.Dockerfile"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/vllm/preset.0.19.1-rocm-7.2.1-aiinfos.sh",
+        "bytes": 778,
+        "sha256": "4fd838ac2d664574bc26d9ffe5406fe162d073b92dc25c62e471162326bf332d",
+        "relative_path": "vllm/preset.0.19.1-rocm-7.2.1-aiinfos.sh"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/vllm/build-context/patch/ai-infos_triton-gfx906/v3.6.0+gfx906.patch",
+        "bytes": 2117,
+        "sha256": "f819efe95a329a79b7ff4223e149b38cb344b13c5602c23a822e352da53aeae9",
+        "relative_path": "vllm/build-context/patch/ai-infos_triton-gfx906/v3.6.0+gfx906.patch"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/community/vllm/build-context/patch/ai-infos_vllm-gfx906-mobydick/2abb7c4b.patch",
+        "bytes": 919,
+        "sha256": "7fc32d55d16efaff900a93fb7666a56cf8d332933b0e679920104ea2e70022bc",
+        "relative_path": "vllm/build-context/patch/ai-infos_vllm-gfx906-mobydick/2abb7c4b.patch"
+      }
+    ],
+    "acquisitions": [
+      {
+        "name": "llama-commit",
+        "url": "https://api.github.com/repos/ggml-org/llama.cpp/commits/c08d28d08871715fd68accffaeeb76ddcaede658",
+        "bytes": 7647,
+        "sha256": "cb1eb683639ed08d186aa38b73e6b0435ba33a7e88e06ad0d1383f670e544503",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "vllm-commit",
+        "url": "https://api.github.com/repos/ai-infos/vllm-gfx906-mobydick/commits/2abb7c4b",
+        "bytes": 6650,
+        "sha256": "0858c778f2c38faf57d4edcc81d2d6b4d59ebeac98135591a8b1cf1fe2442611",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "fork-triton",
+        "url": "https://api.github.com/repos/ai-infos/triton-gfx906",
+        "bytes": 15857,
+        "sha256": "73f42c1f52cf90c807823dc353fa0f697271e0b07daa42abbab4f6b43bb1e7d5",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "fork-vllm",
+        "url": "https://api.github.com/repos/ai-infos/vllm-gfx906-mobydick",
+        "bytes": 16633,
+        "sha256": "2f2928b7073e3a0a80b3d9291d1b595e83d67308ec4da89ea33b80825ec2a822",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "fork-fa",
+        "url": "https://api.github.com/repos/ai-infos/flash-attention-gfx906",
+        "bytes": 16846,
+        "sha256": "4e7fa00998cccf7ee8e2ef3b4a73c7b7ba9497e8c34700998dac15099225d299",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "llama-vecdot",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/ggml/src/ggml-cuda/vecdotq.cuh",
+        "bytes": 45018,
+        "sha256": "03ca9650100ffd699474cb93c2491394181033a149d7aeed045ab073e88475c0",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "llama-common",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/ggml/src/ggml-cuda/common.cuh",
+        "bytes": 53589,
+        "sha256": "52bc4a2a1c610c9e7337c887a27e4edace7739f21c94e547d9943d1d3662148e",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "llama-hip",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/ggml/src/ggml-cuda/vendors/hip.h",
+        "bytes": 11762,
+        "sha256": "e78011133046811644c095c29ac542ce9b0f3b8090ca414a42fa5f2c2bdf864f",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "llama-license",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/LICENSE",
+        "bytes": 1078,
+        "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "llama-dequantize",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/ggml/src/ggml-cuda/dequantize.cuh",
+        "bytes": 2067,
+        "sha256": "9c25a44d9cd15362088e4a678d13ba33bdafadd529a59ad10c461dfdd5b3ed04",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "llama-ggml-common",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/ggml/src/ggml-common.h",
+        "bytes": 134501,
+        "sha256": "8f159b3b0157cbcd53532c34bd100aee33a8df0851d98ee3bc682dca0469b892",
+        "status": "PASS",
+        "manifest": "acquisitions.json"
+      },
+      {
+        "name": "triton-compare",
+        "url": "https://api.github.com/repos/ai-infos/triton-gfx906/compare/v3.6.0...v3.6.0+gfx906",
+        "status": "FAILED",
+        "error": "HTTP Error 404: Not Found",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "vllm-compare",
+        "url": "https://api.github.com/repos/ai-infos/vllm-gfx906-mobydick/compare/v0.19.0...2abb7c4b0c71e4fdcd93e98dbe3d0240d20cd5a8",
+        "status": "FAILED",
+        "error": "HTTP Error 404: Not Found",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "fa-compare",
+        "url": "https://api.github.com/repos/ai-infos/flash-attention-gfx906/compare/v2.8.3...0ac8e77b2a6cf773ecf17bc486e1a11fe1e066e0",
+        "status": "FAILED",
+        "error": "HTTP Error 404: Not Found",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "triton-license",
+        "url": "https://raw.githubusercontent.com/ai-infos/triton-gfx906/b1d2626447842cfb65ab4d0e890d820e695ccb0d/LICENSE",
+        "status": "FAILED",
+        "error": "HTTP Error 404: Not Found",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "vllm-license",
+        "url": "https://raw.githubusercontent.com/ai-infos/vllm-gfx906-mobydick/2abb7c4b0c71e4fdcd93e98dbe3d0240d20cd5a8/LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "status": "PASS",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "fa-license",
+        "url": "https://raw.githubusercontent.com/ai-infos/flash-attention-gfx906/0ac8e77b2a6cf773ecf17bc486e1a11fe1e066e0/LICENSE",
+        "bytes": 1558,
+        "sha256": "8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73",
+        "status": "PASS",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "torch-license",
+        "url": "https://raw.githubusercontent.com/pytorch/pytorch/70d99e998b4955e0049d13a98d77ae1b14db1f45/LICENSE",
+        "bytes": 3464,
+        "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+        "status": "PASS",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "rocblas-license",
+        "url": "https://raw.githubusercontent.com/ROCm/rocBLAS/ab4b53af0bfadd39081b199c9bccc01f21b181b0/LICENSE.md",
+        "bytes": 9200,
+        "sha256": "b57f384b03b348ca6dc3694dafa3ed7e69003a910fcd9e402eca514f4d86af83",
+        "status": "PASS",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "tensile-license",
+        "url": "https://raw.githubusercontent.com/ROCm/Tensile/1e7797f5b290e828c9ab5c7ce5d4ea3f050b37e3/LICENSE.md",
+        "bytes": 1080,
+        "sha256": "b185aaa652b0bf066c37a0d6314ce4bf4521e4a3c9bf46edd2f6a777ac522223",
+        "status": "PASS",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "rccl-license",
+        "url": "https://raw.githubusercontent.com/ROCm/rccl/96a25b5fd6f73fba58c7d83eb57cf19a50230aa4/LICENSE.txt",
+        "bytes": 2089,
+        "sha256": "df3a5e9aee2c34d6d41408bffa743f750cf8025c3374b91a19c8bfdcbc9fbdeb",
+        "status": "PASS",
+        "manifest": "fork-acquisitions.json"
+      },
+      {
+        "name": "llama-cli-main",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/tools/cli/cli.cpp",
+        "status": "PASS",
+        "bytes": 24475,
+        "sha256": "a154a84e22df40eedb56d244e0ffa53ca8879cc899109350381b2cd3760f258d",
+        "manifest": "startup-acquisitions.json"
+      },
+      {
+        "name": "llama-server-main",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/tools/server/server.cpp",
+        "status": "PASS",
+        "bytes": 15049,
+        "sha256": "db3833beb8d56983ccaaeaca75a99db6d23bdbfdd390d1061711c42ae6643df5",
+        "manifest": "startup-acquisitions.json"
+      },
+      {
+        "name": "llama-arg",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/common/arg.cpp",
+        "status": "PASS",
+        "bytes": 177190,
+        "sha256": "9fef4c0ad379420b44d45671950311164be7d506e1e85148547ed9040485316a",
+        "manifest": "startup-acquisitions.json"
+      },
+      {
+        "name": "llama-common-cpp",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/common/common.cpp",
+        "status": "PASS",
+        "bytes": 65331,
+        "sha256": "6f3e897f2fb84ac2d9e7f317061d71f79f8ddb6ceb99329cb3e8a72d846d2198",
+        "manifest": "startup-acquisitions.json"
+      },
+      {
+        "name": "llama-bench",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/c08d28d08871715fd68accffaeeb76ddcaede658/tools/llama-bench/llama-bench.cpp",
+        "status": "PASS",
+        "bytes": 92912,
+        "sha256": "7ee8b064338437ed9044c1069a46f60d15d5816d1eb282fb60ad9f815ed5e624",
+        "manifest": "startup-acquisitions.json"
+      },
+      {
+        "name": "triton-branch",
+        "url": "https://api.github.com/repos/ai-infos/triton-gfx906/commits/v3.6.0%2Bgfx906",
+        "status": "PASS",
+        "bytes": 7010,
+        "sha256": "45f21a0e8d4b0de51e123fcb446271944aa20d3ca3a33fae68906c4bb822d346",
+        "manifest": "origin-acquisitions.json"
+      },
+      {
+        "name": "fa-commit",
+        "url": "https://api.github.com/repos/ai-infos/flash-attention-gfx906/commits/0ac8e77",
+        "status": "PASS",
+        "bytes": 4722,
+        "sha256": "a49bd22b6d0e44be2917a8eb4659a20d85329ba0af0441a53487fd3aa123f9ac",
+        "manifest": "origin-acquisitions.json"
+      },
+      {
+        "name": "triton-license-resolved",
+        "url": "https://raw.githubusercontent.com/ai-infos/triton-gfx906/82957a511217fdfefea434c05ee2c21aa78622ac/LICENSE",
+        "status": "PASS",
+        "bytes": 1132,
+        "sha256": "92640fb97222fd0a698ff28ce0c3782c172623f8d6c609b557636a80f28fb946",
+        "manifest": "origin-acquisitions.json"
+      },
+      {
+        "name": "triton-base-compare",
+        "url": "https://api.github.com/repos/ai-infos/triton-gfx906/compare/b9e30e974a40501d560602303522195a801b0c5d...82957a511217fdfefea434c05ee2c21aa78622ac",
+        "status": "PASS",
+        "bytes": 14307,
+        "sha256": "531acd9e642342635033f3b4d6e06b6c75d6ca1eec8eb2b9ee7bee82d561ad8f",
+        "manifest": "origin-acquisitions.json"
+      }
+    ],
+    "root_license_files": [],
+    "observed_fork_origins": {
+      "status": "PASS",
+      "triton": {
+        "branch": "v3.6.0+gfx906",
+        "observed_commit": "82957a511217fdfefea434c05ee2c21aa78622ac",
+        "parent": "b9e30e974a40501d560602303522195a801b0c5d",
+        "mechanism": "VEGA20 gfx906 target classification and lowering policy",
+        "original_image_build_resolution": "UNKNOWN"
+      },
+      "vllm": {
+        "requested_commit": "2abb7c4b0c71e4fdcd93e98dbe3d0240d20cd5a8",
+        "tip_commit_mechanism": "Gemma3 FP16 clamps and removal from unsupported-FP16 model list",
+        "full_fork_delta": "NOT_ESTABLISHED"
+      },
+      "flash_attention": {
+        "requested_commit": "0ac8e77b2a6cf773ecf17bc486e1a11fe1e066e0",
+        "tip_commit_mechanism": "Fallback prefill BLOCK_N 64 to 16, waves_per_eu 2 to 1; BLOCK_M stays 64",
+        "full_fork_delta": "NOT_ESTABLISHED"
+      }
+    },
+    "license_clearance": "NOT_ESTABLISHED",
+    "community_code_copied": false,
+    "hardware_execution": "NOT_RUN",
+    "production_qualified": false,
+    "mechanisms": [
+      {
+        "component": "rocBLAS/Tensile",
+        "kind": "NATIVE_TARGET_REBUILD",
+        "evidence": "rocm/rocm.Dockerfile",
+        "detail": "Matching ROCm tags; rmake --architecture gfx900 and local Tensile."
+      },
+      {
+        "component": "RCCL",
+        "kind": "NATIVE_TARGET_REBUILD",
+        "evidence": "rocm/rocm.Dockerfile",
+        "detail": "Matching ROCm tag; install --amdgpu_targets gfx900."
+      },
+      {
+        "component": "PyTorch",
+        "kind": "NATIVE_TARGET_REBUILD",
+        "evidence": "pytorch/torch.Dockerfile",
+        "detail": "PYTORCH_ROCM_ARCH=gfx900; HIPify then wheel; bundled FA/memory-efficient attention disabled."
+      },
+      {
+        "component": "llama.cpp",
+        "kind": "NATIVE_TARGET_REBUILD",
+        "evidence": "llama.cpp/toolbox.llama.Dockerfile",
+        "detail": "Pinned upstream submodule; GGML_HIP and AMDGPU_TARGETS=gfx900; dynamic CPU variants."
+      },
+      {
+        "component": "Triton local patch",
+        "kind": "TARGET_CLASSIFICATION_AND_LOWERING_POLICY",
+        "evidence": "vllm/build-context/patch/ai-infos_triton-gfx906/v3.6.0+gfx906.patch",
+        "detail": "Adds VEGA10 for gfx900/gfx902, wave64 and direct-LDS policy; does not create matrix-core instructions."
+      },
+      {
+        "component": "vLLM local patch",
+        "kind": "DEPENDENCY_CHECK_RELAXATION",
+        "evidence": "vllm/build-context/patch/ai-infos_vllm-gfx906-mobydick/2abb7c4b.patch",
+        "detail": "Relaxes torch==2.10.0 to >=2.10.0 and removes amdsmi upper bound; not a native kernel implementation."
+      },
+      {
+        "component": "vLLM Dockerfile edits",
+        "kind": "TARGET_ADMISSION_AND_LDS_TILING",
+        "evidence": "vllm/toolbox.vllm.Dockerfile",
+        "detail": "Broadens gfx906 CMake strings to gfx900;gfx906; sets prefix_prefill BLOCK_M=64. Full fork delta and actual LDS use remain unverified."
+      }
+    ],
+    "limitations": [
+      "Root license search is bounded to root files. Nested licenses do not establish terms for the whole community repository.",
+      "Successful license acquisition identifies a file at its recorded revision, not license clearance for all transitive dependencies.",
+      "Recipe source pin does not prove the published image was built from that source; image-to-source correspondence remains unknown.",
+      "Earlier fork comparison URLs that returned 404 are preserved; the resolved Triton parent-to-tip comparison is narrower than a full upstream/fork audit.",
+      "No GPU throughput or correctness measurement is implied by native architecture targets."
+    ]
+  },
+  "library_comparison": {
+    "schema": 1,
+    "status": "PASS",
+    "scope": "ACTUAL_OFFLINE_LIBRARY_COMPARISON",
+    "directories": [
+      "/srv/host/apps/rea/vegarevive-phase11/llama-6.4.4-libraries",
+      "/srv/host/apps/rea/vegarevive-phase11/llama-7.2.1-libraries"
+    ],
+    "matched_library_names": 19,
+    "identical_libraries": [],
+    "different_libraries": [
+      "libggml-base.so.0.9.11",
+      "libggml-cpu-alderlake.so",
+      "libggml-cpu-cannonlake.so",
+      "libggml-cpu-cascadelake.so",
+      "libggml-cpu-cooperlake.so",
+      "libggml-cpu-haswell.so",
+      "libggml-cpu-icelake.so",
+      "libggml-cpu-ivybridge.so",
+      "libggml-cpu-piledriver.so",
+      "libggml-cpu-sandybridge.so",
+      "libggml-cpu-sapphirerapids.so",
+      "libggml-cpu-skylakex.so",
+      "libggml-cpu-sse42.so",
+      "libggml-cpu-x64.so",
+      "libggml-cpu-zen4.so",
+      "libggml-hip.so",
+      "libggml.so.0.9.11",
+      "libllama.so.0.0.0",
+      "libmtmd.so.0.0.0"
+    ],
+    "unmatched_libraries": [],
+    "linked_libraries": [
+      {
+        "file_sha256": "687e9dba9cc7e448fd1a7974d6e1d13f052d464445a24841395ea2e74ca18013",
+        "file_bytes": 65278928,
+        "bundle_count": 125,
+        "architectures": {
+          "gfx900": 125
+        },
+        "all_native_gfx900": true
+      },
+      {
+        "file_sha256": "7f94ce02de8990b04d578a161b6d85f13b729b751b40237a44fbc93bb54d4d00",
+        "file_bytes": 70677328,
+        "bundle_count": 125,
+        "architectures": {
+          "gfx900": 125
+        },
+        "all_native_gfx900": true
+      }
+    ],
+    "identical_code_object_digests_order_independent": 0,
+    "hardware_execution": "NOT_RUN",
+    "source_correspondence": "NOT_ESTABLISHED",
+    "limitations": [
+      "A different digest does not establish different numerical behavior.",
+      "Object digest overlap uses multisets, not index correspondence.",
+      "This inventory does not align every kernel function across compiler versions."
+    ]
+  },
+  "matched_mxfp4_function": {
+    "schema": 1,
+    "scope": "EXACT_SAME_MANGLED_FUNCTION_SYMBOL_IN_ACTUAL_IMAGE_OBJECTS",
+    "records": [
+      {
+        "version": "6.4.4",
+        "object_sha256": "68075d497e173dead485e225df1d0e5cbd9f81d8185b18d8bc769c1a0dfa59f0",
+        "symbol": "_ZL13mul_mat_vec_qIL9ggml_type39ELi1ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+        "commands": [
+          [
+            "/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib/llvm/bin/llvm-objdump",
+            "-d",
+            "--mcpu=gfx900",
+            "--disassemble-symbols=_ZL13mul_mat_vec_qIL9ggml_type39ELi1ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+            "/srv/host/apps/rea/vegarevive-phase11/runtime-audit/community-6.4.4-objects/object-030.hsaco"
+          ]
+        ],
+        "isa_sha256": "78668aedb152c684464d8734de83a39a5c174c5847a03ae9d22f6464015d601e",
+        "instruction_count": 248,
+        "v_perm_b32": 12,
+        "v_mul_i32_i24": 16,
+        "scratch_instructions": 0,
+        "matrix_instructions": 0
+      },
+      {
+        "version": "7.2.1",
+        "object_sha256": "66edd9ebd1c08e7fca5a94c24cd56b7755487908c2a52a1f2a33037fa8f37fee",
+        "symbol": "_ZL13mul_mat_vec_qIL9ggml_type39ELi1ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+        "commands": [
+          [
+            "/srv/host/apps/rea/vegarevive-phase9/modern-hip/devel/_rocm_sdk_devel/lib/llvm/bin/llvm-objdump",
+            "-d",
+            "--mcpu=gfx900",
+            "--disassemble-symbols=_ZL13mul_mat_vec_qIL9ggml_type39ELi1ELb0ELb0EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj15HIP_vector_typeIjLj3EEjjjS8_jjjS8_jjjj",
+            "/srv/host/apps/rea/vegarevive-phase11/runtime-audit/community-7.2.1-objects/object-030.hsaco"
+          ]
+        ],
+        "isa_sha256": "7d0ae7cd741e0009c32f6f52a4960d47180ac6525226f74c010312bcf774f87d",
+        "instruction_count": 249,
+        "v_perm_b32": 12,
+        "v_mul_i32_i24": 16,
+        "scratch_instructions": 0,
+        "matrix_instructions": 0
+      }
+    ],
+    "hardware_execution": "NOT_RUN",
+    "limits": [
+      "Selected MXFP4 function only, not alignment of every function in both images.",
+      "Matching symbol and similar instruction counts do not prove identical numerical behavior or timing."
+    ]
+  },
+  "independent_kernel": {
+    "schema": 1,
+    "status": "PASS",
+    "scope": "INDEPENDENT_INTEGER_UNPACK_COMPILE_AND_CPU_EQUIVALENCE",
+    "compiler": {
+      "path": "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib/llvm/bin/clang",
+      "bytes": 26360,
+      "sha256": "d9cf832a06dbebdd74a2a9baad7499db8c72c166a188f0eaff5dd9f0a2d1f2fd",
+      "version": "AMD clang version 23.0.0git (https://github.com/ROCm/llvm-project.git 0bace1908348b840e6aa1b4b6e12151dae208158)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib/llvm/bin\nConfiguration file: /srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib/llvm/bin/clang.cfg"
+    },
+    "host_compiler": {
+      "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+      "bytes": 1027128,
+      "sha256": "1353e9bdd29a7295c7226bf6c63abccce056d8cac31f112e5cdbecc3f28c2769",
+      "version": "x86_64-linux-gnu-g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "commands": [
+      [
+        "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib/llvm/bin/clang",
+        "--target=amdgcn-amd-amdhsa",
+        "-mcpu=gfx900",
+        "-nogpulib",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-O2",
+        "/srv/host/apps/rea/VegaRevive/kernels/mxfp4_unpack.cl",
+        "-S",
+        "-o",
+        "/srv/host/apps/rea/vegarevive-phase11/runtime-audit/kernel-final/mxfp4.s"
+      ],
+      [
+        "/srv/host/apps/rea/vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages/_rocm_sdk_core/lib/llvm/bin/clang",
+        "--target=amdgcn-amd-amdhsa",
+        "-mcpu=gfx900",
+        "-nogpulib",
+        "-x",
+        "cl",
+        "-cl-std=CL1.2",
+        "-O2",
+        "/srv/host/apps/rea/VegaRevive/kernels/mxfp4_unpack.cl",
+        "-c",
+        "-o",
+        "/srv/host/apps/rea/vegarevive-phase11/runtime-audit/kernel-final/mxfp4.o"
+      ],
+      [
+        "/usr/bin/x86_64-linux-gnu-g++-13",
+        "-std=c++17",
+        "-O2",
+        "/srv/host/apps/rea/VegaRevive/kernels/mxfp4_unpack_verify.cpp",
+        "-o",
+        "/srv/host/apps/rea/vegarevive-phase11/runtime-audit/kernel-final/verify"
+      ]
+    ],
+    "source_files": [
+      {
+        "path": "/srv/host/apps/rea/VegaRevive/kernels/mxfp4_unpack.h",
+        "bytes": 1890,
+        "sha256": "c0e424b535b0ca89d4ae4eb66eed07a504f55491ee5bb276c739e5ce83bba292"
+      },
+      {
+        "path": "/srv/host/apps/rea/VegaRevive/kernels/mxfp4_unpack.cl",
+        "bytes": 533,
+        "sha256": "e9775ff614e994e2eb19297d2d2bd54f489fea924762a37cd24ff9b899389478"
+      },
+      {
+        "path": "/srv/host/apps/rea/VegaRevive/kernels/mxfp4_unpack_verify.cpp",
+        "bytes": 2650,
+        "sha256": "206a52cb4bbc4e2242577f6c7fb5b620973002fe68277ba38b75cc5ff1fcecbd"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/runtime-audit/kernel-final/mxfp4.s",
+        "bytes": 14824,
+        "sha256": "d9537b2063a8ae361b5953d286b014d394c225e28470dbbf8accbd7aadb0b595"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/runtime-audit/kernel-final/mxfp4.o",
+        "bytes": 4232,
+        "sha256": "0517aeefbc4f72bf2f67869aee95b93d0fb83c97c216ed514c5d403a5c36f57f"
+      },
+      {
+        "path": "/srv/host/apps/rea/vegarevive-phase11/runtime-audit/kernel-final/verify",
+        "bytes": 16104,
+        "sha256": "a379ed6b53e80e377a8aeaa5acf94ab4fb102c838ccda3e5d1c9c1e4b69e9fa7"
+      }
+    ],
+    "metrics": {
+      "table": {
+        "code_bytes": 184,
+        "vgprs": 8,
+        "scratch_bytes_per_workitem": 0,
+        "v_perm_b32": 6,
+        "forbidden_matrix_instructions": 0
+      },
+      "signed_magnitude": {
+        "code_bytes": 160,
+        "vgprs": 8,
+        "scratch_bytes_per_workitem": 0,
+        "v_perm_b32": 2,
+        "forbidden_matrix_instructions": 0
+      }
+    },
+    "cpu_equivalence": {
+      "status": "PASS",
+      "exhaustive_four_nibble_patterns": 65536,
+      "packed_checks": 327680,
+      "signed_int8_products": 4096,
+      "hardware_execution": "NOT_RUN",
+      "scope": "INTEGER_UNPACK_ONLY"
+    },
+    "object_identity": {
+      "arch": "gfx900",
+      "elf_flags": "0x12c",
+      "abi_version": 4,
+      "osabi": 64,
+      "elf_type": 1,
+      "native_gfx900_hsa": false
+    },
+    "hardware_execution": "NOT_RUN",
+    "gpu_speedup": null,
+    "integrated_llama_kernel": false,
+    "limitations": [
+      "ISA sizes and instruction counts are static compiler results, not timing.",
+      "CPU oracle exhausts all four-lane nibble patterns; it emulates only used perm selectors 0..7.",
+      "This primitive does not cover E8M0 scaling, dot-product accumulation, alignment, dispatch, or complete model inference.",
+      "The experiment compiler is a separate pinned modern AMD clang, not either container compiler."
+    ]
+  },
+  "component_tests": {
+    "command": "python3 -m unittest tests.test_phase11_audit -v",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "hardware_execution": "NOT_RUN",
+  "production_qualified": false,
+  "gpu_speedup": null
+}

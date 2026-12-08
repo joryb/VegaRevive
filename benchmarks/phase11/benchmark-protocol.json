@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "scope": "OFFLINE_BENCHMARK_PROTOCOL",
+  "community_source_commit": "0d2927aeaa88b015471d2cb3c6879c17ee30d774",
+  "workloads": [
+    {
+      "label": "PP512",
+      "prompt_tokens": 512,
+      "generated_tokens": 0,
+      "throughput_kind": "PROMPT_PROCESSING_TOKENS_PER_SECOND"
+    },
+    {
+      "label": "PP2048",
+      "prompt_tokens": 2048,
+      "generated_tokens": 0,
+      "throughput_kind": "PROMPT_PROCESSING_TOKENS_PER_SECOND"
+    },
+    {
+      "label": "TG128",
+      "prompt_tokens": 0,
+      "generated_tokens": 128,
+      "throughput_kind": "SINGLE_SEQUENCE_GENERATION_TOKENS_PER_SECOND"
+    },
+    {
+      "label": "TG512",
+      "prompt_tokens": 0,
+      "generated_tokens": 512,
+      "throughput_kind": "SINGLE_SEQUENCE_GENERATION_TOKENS_PER_SECOND"
+    }
+  ],
+  "repetitions": {
+    "default": 5,
+    "minimum": 3,
+    "maximum": 50,
+    "warmup": "upstream default enabled",
+    "independent_trials": false
+  },
+  "required_provenance": [
+    "model repository/revision/quantization/all shard hashes and sizes/license metadata review",
+    "llama revision/executable/compiler/flags/help/receipt hashes",
+    "runtime version/manifest/image digest",
+    "host board/CPU/RAM/kernel/driver/topology",
+    "configuration threads/batch/ubatch/FA/KV/split/requested layers",
+    "gfx900 BDF/runtime mapping/fingerprint/firmware/receipt",
+    "offload log/observed layers/per-device traces",
+    "power policy/scope/trace"
+  ],
+  "power_scopes": [
+    "UNAVAILABLE",
+    "GPU_PACKAGE_SENSOR_ESTIMATE",
+    "WALL_SYSTEM_METER"
+  ],
+  "measurement_status": "NOT_RUN",
+  "throughput_tokens_per_second": null,
+  "energy_joules": null,
+  "participating_gpu_count": null,
+  "numerical_correctness": "NOT_RUN",
+  "hardware_certification": "NOT_RUN",
+  "hardware_write_authority": false,
+  "production_qualified": false,
+  "limitations": [
+    "Imported declarations are not independent measurement authentication.",
+    "Selected device count and allocation do not establish GPU participation.",
+    "PP/TG/aggregate serving throughput and energy scopes cannot be interchanged.",
+    "Matched declarations do not establish causal speedup."
+  ],
+  "raw_adapter_source": {
+    "llama_commit_prefix": "c08d28d",
+    "source_sha256": "7ee8b064338437ed9044c1069a46f60d15d5816d1eb282fb60ad9f815ed5e624"
+  },
+  "TTFT_status": "NOT_RUN; separate admitted server stream collector required",
+  "concurrent_aggregate_throughput_status": "NOT_RUN; separate serving workload required"
+}

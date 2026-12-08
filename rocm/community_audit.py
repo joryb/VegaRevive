@@ -45,18 +45,53 @@ def acquisitions(directory):
     """Verify successful retained acquisitions; preserve failed URL boundaries."""
     directory = Path(directory)
     records = []
-    for name in ('acquisitions.json', 'fork-acquisitions.json', 'startup-acquisitions.json'):
+    for name in ('acquisitions.json', 'fork-acquisitions.json', 'startup-acquisitions.json', 'origin-acquisitions.json'):
         manifest = directory / name
         if not manifest.exists():
             records.append({'manifest': name, 'status': 'NOT_AVAILABLE'})
             continue
-        for row in json.loads(manifest.read_text()):
+        if manifest.is_symlink() or manifest.stat().st_size > 1024*1024:
+            raise LabError('bounded regular acquisition manifest required')
+        rows = json.loads(manifest.read_text())
+        if not isinstance(rows, list) or len(rows) > 128:
+            raise LabError('bounded acquisition record list required')
+        for row in rows:
+            if not isinstance(row, dict) or row.get('status') not in ('PASS', 'FAILED'):
+                raise LabError('invalid acquisition record')
             if not re.fullmatch(r'[a-z0-9-]+', row.get('name', '')):
                 raise LabError('invalid acquisition evidence name')
             if row.get('status') == 'PASS':
+                if type(row.get('bytes')) != int or not 1 <= row['bytes'] <= 2*1024*1024:
+                    raise LabError('bounded retained source acquisition required')
                 verify_file(directory / row['name'], row)
             records.append(dict(row, manifest=name))
     return records
+
+
+def fork_origins(sources, records):
+    required = {'triton-branch': '82957a511217fdfefea434c05ee2c21aa78622ac',
+                'vllm-commit': '2abb7c4b0c71e4fdcd93e98dbe3d0240d20cd5a8',
+                'fa-commit': '0ac8e77b2a6cf773ecf17bc486e1a11fe1e066e0'}
+    available = {row.get('name') for row in records if row.get('status') == 'PASS'}
+    if not required.keys() <= available:
+        return {'status': 'NOT_AVAILABLE', 'missing_acquisitions': sorted(required.keys() - available)}
+    for name, commit in required.items():
+        document = json.loads((Path(sources)/name).read_text())
+        if document.get('sha') != commit:
+            raise LabError('retained fork origin differs from audited source snapshot')
+    return {
+        'status': 'PASS',
+        'triton': {'branch': 'v3.6.0+gfx906', 'observed_commit': required['triton-branch'],
+                   'parent': 'b9e30e974a40501d560602303522195a801b0c5d',
+                   'mechanism': 'VEGA20 gfx906 target classification and lowering policy',
+                   'original_image_build_resolution': 'UNKNOWN'},
+        'vllm': {'requested_commit': required['vllm-commit'],
+                 'tip_commit_mechanism': 'Gemma3 FP16 clamps and removal from unsupported-FP16 model list',
+                 'full_fork_delta': 'NOT_ESTABLISHED'},
+        'flash_attention': {'requested_commit': required['fa-commit'],
+                            'tip_commit_mechanism': 'Fallback prefill BLOCK_N 64 to 16, waves_per_eu 2 to 1; BLOCK_M stays 64',
+                            'full_fork_delta': 'NOT_ESTABLISHED'},
+    }
 
 
 def source_audit(community, sources):
@@ -79,6 +114,7 @@ def source_audit(community, sources):
         'repository': 'https://github.com/kyuz0/mi25-gfx900-ai-toolboxes',
         'commit': commit, 'llama_commit': LLAMA_COMMIT, 'files': files, 'acquisitions': records,
         'root_license_files': license_names,
+        'observed_fork_origins': fork_origins(sources, records),
         'license_clearance': 'NOT_ESTABLISHED', 'community_code_copied': False,
         'hardware_execution': 'NOT_RUN', 'production_qualified': False,
         'mechanisms': [
@@ -101,7 +137,7 @@ def source_audit(community, sources):
             'Root license search is bounded to root files. Nested licenses do not establish terms for the whole community repository.',
             'Successful license acquisition identifies a file at its recorded revision, not license clearance for all transitive dependencies.',
             'Recipe source pin does not prove the published image was built from that source; image-to-source correspondence remains unknown.',
-            'Fork comparison URLs that returned 404 remain unresolved; local patch inspection is not a full upstream/fork audit.',
+            'Earlier fork comparison URLs that returned 404 are preserved; the resolved Triton parent-to-tip comparison is narrower than a full upstream/fork audit.',
             'No GPU throughput or correctness measurement is implied by native architecture targets.',
         ],
     }
