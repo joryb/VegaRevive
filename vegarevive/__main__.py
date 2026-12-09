@@ -1,6 +1,6 @@
 """Install an isolated llama runtime, diagnose devices, benchmark and serve locally."""
 import argparse
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 from hashlib import sha256
 import json
 import os
@@ -66,6 +66,22 @@ def runtime_use(root, backend, *, removing=False):
             fcntl.flock(stream, mode)
         except BlockingIOError as error:
             raise ValueError('runtime is in use; stop its workloads before uninstalling') from error
+        yield
+
+
+@contextmanager
+def gpu_workload(root, cards):
+    from control.sysfs import BDF
+    from control.trial import lock as device_lock
+
+    with ExitStack() as locks:
+        for bdf in sorted({card['identity']['bdf'] for card in cards}):
+            if not BDF.fullmatch(bdf):
+                raise ValueError('canonical PCI device address required')
+            try:
+                locks.enter_context(device_lock(private(root / 'device-locks') / bdf))
+            except ControlError as error:
+                raise ControlError(f'GPU {bdf} is reserved by another VegaRevive workload') from error
         yield
 
 
@@ -512,7 +528,7 @@ def serve(root,args):
         stop(root,args.name);raise
 
 
-def worker(path):
+def worker(root, path):
     spec=read(path);run=Path(spec['run']);canceled=False
     def cancel(*_):
         nonlocal canceled
@@ -521,10 +537,11 @@ def worker(path):
     env=environment(spec['runtime'],spec['backend']);env['LLAMA_API_KEY']=spec['api_key']
     if spec['backend']!='cpu':
         from control.thermal import supervise
-        sampler,policy=monitoring([Path(p) for p in spec['board_states']],spec['devices'])
-        result = supervise(spec['argv'], spec['timeout'], sampler, policy, run,
-                           canceled=lambda: canceled, output_limit=4*1024**2,
-                           memory_limit_bytes=spec['memory_limit_bytes'], workload_env=env)
+        with runtime_use(root, spec['backend']), gpu_workload(root, spec['devices']):
+            sampler,policy=monitoring([Path(p) for p in spec['board_states']],spec['devices'])
+            result = supervise(spec['argv'], spec['timeout'], sampler, policy, run,
+                               canceled=lambda: canceled, output_limit=4*1024**2,
+                               memory_limit_bytes=spec['memory_limit_bytes'], workload_env=env)
     else:
         from control.workloads import terminate
         with (run/'server.log').open('xb') as log:
@@ -614,8 +631,9 @@ def benchmark(root, args):
     if cards:
         from control.thermal import supervise
         # The existing supervisor owns cleanup, fault monitoring and its watchdog.
-        report = supervise(command, args.timeout, sampler, policy, directory,
-                           output_limit=4*1024**2, memory_limit_bytes=budget, workload_env=env)
+        with gpu_workload(root, cards):
+            report = supervise(command, args.timeout, sampler, policy, directory,
+                               output_limit=4*1024**2, memory_limit_bytes=budget, workload_env=env)
         save(directory/'supervision.json',report)
         if report['status']!='PASS' or report['cleanup']['status']!='PASS':raise ValueError('attended benchmark failed; inspect '+str(directory))
         data=report['result']
@@ -722,7 +740,7 @@ def main():
         elif args.command=='benchmark':
             with runtime_use(root,args.backend):
                 result=benchmark(root,args)
-        elif args.command=='_worker':worker(args.spec);return
+        elif args.command=='_worker':worker(root,args.spec);return
         else:
             from validation import stock
             state=stock.load(args.board_state);selected=selected_devices(args.device,'hip')
@@ -758,7 +776,8 @@ def main():
             if args.command=='vram-test':
                 if args.vram_build is None:raise ValueError('--vram-build directory required')
                 command+=['--vram-build',str(args.vram_build),'--vram-coverage',str(args.coverage)]
-            raise SystemExit(subprocess.call(command,cwd=Path(__file__).resolve().parents[1],env=env))
+            with runtime_use(root, 'hip'), gpu_workload(root, selected):
+                raise SystemExit(subprocess.call(command,cwd=Path(__file__).resolve().parents[1],env=env))
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,ValueError,KeyError,TypeError,ControlError,LabError,subprocess.SubprocessError) as error:parser.exit(2,'VegaRevive: '+str(error)+'\n')
 

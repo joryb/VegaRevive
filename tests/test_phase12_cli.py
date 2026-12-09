@@ -11,6 +11,17 @@ from unittest.mock import patch
 from vegarevive import __main__ as cli
 
 class OperatorLifecycle(unittest.TestCase):
+    def test_gpu_workload_collision_releases_the_partial_claim(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = cli.private(Path(tmp) / 'state')
+            a, b = ({'identity': {'bdf': addr}} for addr in ('0000:02:00.0', '0000:03:00.0'))
+            with cli.gpu_workload(root, [b]):
+                with self.assertRaisesRegex(cli.ControlError, '0000:03:00.0 is reserved'):
+                    with cli.gpu_workload(root, [a, b]):
+                        self.fail('overlapping GPU work was admitted')
+                with cli.gpu_workload(root, [a]):
+                    pass
+
     def test_uninstall_removes_only_the_inactive_managed_copy(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = cli.private(Path(tmp) / 'state')
