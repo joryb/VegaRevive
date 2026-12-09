@@ -1,3 +1,14 @@
+# Phase 12 — PARTIAL operational preview
+
+Implemented: operator CLI and user-prefix installation, pinned runtime acquisition
+integration, matched Vulkan build, scalable native VRAM tester, actual PCIe
+reporting, corrected energy accounting, guarded RAM PowerPlay previews and HP ROM
+quarantine. Physical gfx902 Vulkan dispatch and tiny-model inference passed;
+native HIP microkernels also passed on gfx902 through an unprivileged Docker diagnostic. Physical MI25 execution remains NOT_RUN; the published gfx900 HIP llama build crashed on gfx902 after enumeration.
+See [the concise engineering report](docs/PHASE12.md) for commands and evidence.
+
+## Preserved Phase 11 progress
+
 # Current development status — Phase11
 
 SDK0.11.0-dev is experimental. Phase11 is PARTIAL overall: community source,

@@ -1,3 +1,16 @@
+# Current priorities after the Phase 12 operational preview
+
+1. Verify a fresh one-command HIP install with sufficient persistent storage.
+2. Independently commission MI25-A/B with their original firmware and forced airflow.
+3. Run scalable VRAM, native HIP/BLAS, Vulkan and sustained stock correctness.
+4. Qualify transfers/RCCL and one large layer-split model across admitted cards.
+5. Add measured model/KV admission and hard host-memory containment for GPU jobs.
+6. Compare matched HIP/Vulkan runs with valid time-aligned telemetry; benchmark
+   optimization candidates only after correctness and a physical baseline.
+7. Admit reversible runtime tuning only after separate board-specific authorization.
+
+## Preserved earlier roadmap
+
 # Phase11 follow-up
 
 The selected ROCm6.4.4/7.2.1 library closures and native rocBLAS kernel inventories

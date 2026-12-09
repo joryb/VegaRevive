@@ -1,5 +1,14 @@
 # Changelog
 
+## Phase12 — operational preview, MI25 qualification pending
+
+- Added an authenticated loopback llama operator CLI and source-only installer.
+- Built matched c08d28d Vulkan; executed real gfx902 dispatch and tiny-model inference.
+- Fixed short/reused power windows, PCIe assumptions and scalable VRAM qualification.
+- Added read-only RAM PowerPlay backup/preview and digest-bound HP ROM quarantine.
+- Repaired linked compressed RCCL inventory and included its actual SMI dependency.
+- Preserved all research, originals, hardware admission and main history.
+
 ## Phase11 — SDK0.11.0-dev (experimental; physical execution NOT_RUN)
 
 - Pinned seven community OCI image manifests and audited actual source changes,

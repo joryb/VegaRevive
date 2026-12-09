@@ -1,0 +1,45 @@
+{
+  "startup": {
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"scope\":\"RUNTIME_API_STARTUP\",\"rccl_version\":22707,\"gpu_execution\":\"NOT_RUN\"}\n",
+    "stderr": "",
+    "gpu_execution": "NOT_RUN"
+  },
+  "dependencies": {
+    "image": "docker.io/kyuz0/rocm-toolbox-gfx900@sha256:a37cc39ed981ff9dccbb76d3af07a1d52ce29ed492fa429d953e4f0bf94b9543",
+    "files": [
+      {
+        "layer": "sha256:d926879fa7c4ad1eb8aa9ac1ba7ad78112923d75344ca3a587b953f3f9ccf853",
+        "member": "opt/rocm-7.2.1/lib/librocm_smi64.so.1.0.70201",
+        "sha256": "cca245677e869de87b11b3f4c0358be63c60190f26a0821ed06f6801764125a5",
+        "bytes": 1396128
+      }
+    ],
+    "gpu_execution": "NOT_RUN"
+  },
+  "rccl_sha256": "b13501e73a86afe5350b5d598f0964b9e48fea9de4ef6eed1a27e3927668b92c",
+  "architectures": {
+    "gfx900": 1
+  },
+  "code_objects": [
+    {
+      "bundle_target": "hipv4-amdgcn-amd-amdhsa--gfx900",
+      "decoded_offset": 4096,
+      "decoded_bytes": 81635368,
+      "decoded_sha256": "f94a0652d02d96985bdb23e29529bc465865e9155a48f61b2fa99b048cd9bdae",
+      "arch": "gfx900",
+      "elf_flags": "0x12c",
+      "abi_version": 4,
+      "osabi": 64,
+      "elf_type": 3,
+      "native_gfx900_hsa": true,
+      "compression": "CCOB_V3_ZSTD",
+      "container_section_offset": 0,
+      "section_relative_offset": null,
+      "bytes": 81635368,
+      "sha256": "f94a0652d02d96985bdb23e29529bc465865e9155a48f61b2fa99b048cd9bdae"
+    }
+  ],
+  "scope": "STATIC_ARCHITECTURE_AND_RUNTIME_API_STARTUP",
+  "gpu_collectives": "NOT_RUN"
+}

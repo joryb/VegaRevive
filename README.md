@@ -1,5 +1,25 @@
 # VegaRevive
 
+Phase 12 adds an operational CLI for runtime installation, device diagnostics,
+local llama.cpp serving, benchmarking and attended Stock qualification. A tiny
+model has executed on the development host's **gfx902 RADV GPU**, with 6/6 layers
+offloaded and exact CPU-reference tokens. **MI25/gfx900 execution is still NOT_RUN.**
+
+```sh
+./install.sh --operator-prefix "$HOME/vegarevive-preview"
+"$HOME/vegarevive-preview/bin/vegarevive" doctor
+"$HOME/vegarevive-preview/bin/vegarevive" devices
+bash scripts/verify.sh
+```
+
+See [installation, commands, actual results and limitations](docs/PHASE12.md).
+Current source: [phase-12](https://github.com/joryb/VegaRevive/tree/phase-12).
+Main remains the preserved Phase 2 branch. Historical SDK/research tooling is
+retained; the source-only operator installation excludes analysis archives,
+firmware binaries, model weights and third-party runtime binaries.
+
+## Preserved Phase 11 baseline
+
 VegaRevive develops native Vega 10 compute tooling and firmware research for the
 AMD Instinct MI25. Phase11 audits pinned community implementations, acquires
 immutable runtime layers, verifies selected ROCm6.4.4/7.2.1 library dependencies,

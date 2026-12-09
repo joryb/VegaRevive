@@ -1,0 +1,77 @@
+{
+  "dispatch": {
+    "backend": "Vulkan RADV",
+    "architecture": "gfx902",
+    "bdf": "0000:09:00.0",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"backend\":\"vulkan-amd-explicit-pci\",\"checked_elements\":64,\"architecture\":\"gfx902\",\"hardware_certification\":\"NOT_RUN\",\"bdf\":\"0000:09:00.0\"}\n",
+    "stderr": "",
+    "elapsed_seconds": 0.11609550600405782,
+    "temperature_before_mC": 60000,
+    "temperature_after_mC": 60000,
+    "driver_critical_temperature_mC": null,
+    "scope": "single 64-element functional dispatch; no stress/thermal qualification",
+    "memory_payload_bytes": 256,
+    "requested_dispatches": 1,
+    "mi25_validation": "NOT_RUN",
+    "hardware_tuning": false
+  },
+  "inference": {
+    "status": "PASS",
+    "scope": "GFX902_VULKAN_NUMERICAL_INFERENCE",
+    "architecture": "gfx902",
+    "bdf": "0000:09:00.0",
+    "runtime": "RADV Vulkan",
+    "llama_commit": "c08d28d08871715fd68accffaeeb76ddcaede658",
+    "model_sha256": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+    "tokens": [
+      [
+        432,
+        383,
+        286,
+        261,
+        376,
+        298,
+        315,
+        421
+      ],
+      [
+        432,
+        383,
+        286,
+        261,
+        376,
+        298,
+        315,
+        421
+      ]
+    ],
+    "offload_log": [
+      [
+        "6",
+        "6"
+      ]
+    ],
+    "temperature_before_mC": 65000,
+    "temperature_after_mC": 65000,
+    "elapsed_seconds_including_startup": 0.7808432540041395,
+    "mi25_validation": "NOT_RUN",
+    "energy": "UNAVAILABLE",
+    "limitation": "Two eight-token requests with a tiny model on Raven; not an MI25/performance/thermal certification."
+  },
+  "source_hashes": {
+    "kernels/vulkan_probe.cpp": "7fe01ba38c2cd80e91efdef3b6cf47f212f2d145c8c12c14501cf014b442f4ec",
+    "kernels/vulkan_probe.comp": "94ebacd87c1b5943fc82366873453d805f09b9f8292541360da7e02400a4a92f",
+    "inference/llama_lab.py": "ae90292f787683ef953e409f77367b3189d994bc9009aba01ff2432911ec327f",
+    "inference/vulkan_devices.cpp": "e98c9b28a71dc3d89ef8b7e3b03e1765510eb6f9728ac2c75b78013c9d4e3f7c"
+  },
+  "artifact_hashes": {
+    "vulkan-gfx902-smoke/probe": "11e2ceb69915a8fe52794c6eb51c1dd61c8f16b23690edc4429a2fc49888a8c1",
+    "vulkan-gfx902-smoke/probe.spv": "5a7bf0da776bef72b08ef61b66fa31debedadda14341a548e9918886a9e04757",
+    "llama-vulkan-c08/build/bin/llama-server": "1602dcaea7cfb7eeb740830713a015044a266dd8e6326396182e6554f3103b4d"
+  },
+  "evidence_type": "PHYSICAL_GFX902_VULKAN_EXECUTION",
+  "mi25_execution": "NOT_RUN",
+  "hardware_certification": "NOT_RUN",
+  "kernel": "7.0.0-44-generic"
+}

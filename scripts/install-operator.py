@@ -21,7 +21,7 @@ def main():
         source=prefix/'lib/vegarevive';source.mkdir(parents=True,mode=0o700)
         files={}
         for package in PACKAGES:
-            for path in (ROOT/package).rglob('*'):
+            for path in sorted((ROOT/package).rglob('*')):
                 relative=path.relative_to(ROOT)
                 if relative.parts[0]=='benchmarks' and len(relative.parts)>2:continue
                 if any(part in ('analysis','reference','original','modified','__pycache__') for part in relative.parts):continue
@@ -45,7 +45,7 @@ def main():
             path=ROOT/'docs'/name
             if path.is_file():shutil.copyfile(path,share/name)
         (prefix/'USAGE.md').write_text('# VegaRevive operator preview\n\nUse `bin/vegarevive doctor`, `devices`, `install --backend vulkan`, or `install --backend hip`.\nRegister an existing build using `install --backend hip --bin-dir PATH --library-dir PATH`.\nStart a local model using `serve --backend cpu --model /srv/models/model.gguf`; GPU serving also requires Stock board evidence.\nUse `status` and `stop` to manage a named instance. See each command with `--help`.\nOriginal-ROM backup and commissioning instructions are in `share/vegarevive/FIRST_BOOT_RUNBOOK.md`.\nNo firmware, model weights or third-party runtime binaries are bundled. This is not hardware certification.\n')
-        (prefix/'INSTALLATION.json').write_text(json.dumps(record,indent=2)+'\n')
+        (prefix/'INSTALLATION.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
         print(json.dumps({'status':'INSTALLED','command':str(launcher),'manifest':str(prefix/'INSTALLATION.json')},indent=2))
     except (OSError,ValueError,subprocess.SubprocessError) as error:parser.exit(2,'Operator install: '+str(error)+'\n')
 

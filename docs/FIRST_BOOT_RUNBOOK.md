@@ -26,6 +26,18 @@ python3 -m validation.stock init "$VEGA_EVIDENCE/state-MI25-A" \
 python3 -m validation.stock plan "$VEGA_EVIDENCE/state-MI25-A"
 ```
 
+The operator has EVGA 1300 W and 750 W supplies (2050 W combined nameplate).
+Their ratings are not a verified common DC budget. Review each exact PSU model,
+12 V rail/cable ratings, protection behavior and cable topology independently.
+Verify the board's actual auxiliary connector pinout and keying against its
+manufacturer documentation; EPS/CPU and PCIe cables are not interchangeable.
+Use only modular cables approved for the exact PSU model. Before energizing,
+have a competent operator verify wiring/pinout with appropriate unpowered checks.
+Do not split one card's slot and auxiliary supply across independent PSUs without
+an independently engineered isolation/power-sequencing arrangement. A second PSU
+requires reviewed synchronization, grounding and fault behavior; do not improvise
+live wiring or adapters. No particular MI25 connector variant is assumed here.
+
 Before running load, verify PSU capacity, actual connector wiring, dedicated
 forced airflow and a safe external tachometer/controller. The following
 attestation records the physical inspection; it proves no thermal capacity.
