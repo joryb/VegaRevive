@@ -1,0 +1,476 @@
+"""Install an isolated llama runtime, diagnose devices, benchmark and serve locally."""
+import argparse
+from contextlib import contextmanager
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import time
+from urllib.request import Request, urlopen
+
+from control.sysfs import ControlError
+
+_OWNED_WORKERS={}
+
+
+def digest(path):
+    h=sha256()
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda:stream.read(1024*1024),b''):h.update(block)
+    return h.hexdigest()
+
+
+def private(path):
+    path=Path(path).absolute()
+    if any(p.is_symlink() for p in (path,*path.parents)):raise ValueError('private state must not traverse symlinks')
+    path.mkdir(parents=True,mode=0o700,exist_ok=True)
+    if path.stat().st_uid!=os.geteuid() or path.stat().st_mode&0o077:raise ValueError('state directory must be owned by you with mode 0700')
+    return path
+
+
+def save(path,value):
+    import tempfile
+    with tempfile.NamedTemporaryFile(mode='w',dir=path.parent,prefix=path.name+'.',delete=False) as stream:
+        pending=Path(stream.name)
+        json.dump(value,stream,indent=2,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
+    os.replace(pending,path)
+
+
+def read(path):
+    if path.is_symlink() or not path.is_file() or path.stat().st_uid!=os.geteuid() or path.stat().st_size>4*1024**2:
+        raise ValueError('owned regular bounded state file required')
+    return json.loads(path.read_text())
+
+
+@contextmanager
+def lock(root):
+    import fcntl
+    with (root/'operator.lock').open('a') as stream:
+        fcntl.flock(stream,fcntl.LOCK_EX)
+        yield
+
+
+def environment(runtime,backend):
+    if any(k.startswith('HSA_OVERRIDE_GFX_VERSION') for k in os.environ):raise ValueError('architecture spoofing is prohibited')
+    env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','HOME':str(Path.home()),'OMP_NUM_THREADS':'2',
+         'LD_LIBRARY_PATH':':'.join([runtime['bin'],*runtime['libraries']])}
+    if backend=='cpu':env.update(HIP_VISIBLE_DEVICES='',ROCR_VISIBLE_DEVICES='',GGML_VK_VISIBLE_DEVICES='')
+    return env
+
+
+def acquire_hip(root,args):
+    """Wire the existing digest-bound acquisition/stager/loader into one install."""
+    from rocm.community import record
+    from rocm.community_runtime import cache_layer,stage
+    from rocm.oci import extract_artifacts
+    from rocm.community_loader import inspect
+    cache=private(args.cache if args.cache else root/'cache')
+    image=record('rocm-7.2.1');application=record('llama-7.2.1')
+    needed=sum(r['size'] for r in image['layers']+application['layers'][9:11]
+               if not (cache/(r['digest'][7:]+'.tar.gz')).exists())+5*1024**3
+    if shutil.disk_usage(root).free<needed or shutil.disk_usage(cache).free<needed:
+        raise ValueError('HIP acquisition needs cached locked layers plus about 5GiB extraction/reserve; use --cache on persistent storage with at least '+str((needed+1024**3-1)//1024**3)+'GiB free. No downloads started.')
+    work=private(private(root/'builds')/('hip721-'+secrets.token_hex(6)))
+    for i in range(len(image['layers'])):cache_layer('rocm-7.2.1',i,cache)
+    stage('rocm-7.2.1',cache,work/'runtime',2*1024**3,selection='compute')
+    sources=[]
+    for i in (9,10):
+        layer=cache_layer('llama-7.2.1',i,cache)
+        folder=private(work/('application-layer-'+str(i)))
+        # Bind_sources expects an original, hash-checked layer next to artifacts.
+        try:os.link(layer['path'],folder/'layer.tar.gz')
+        except OSError:shutil.copyfile(layer['path'],folder/'layer.tar.gz')
+        extract_artifacts(folder/'layer.tar.gz',folder/'artifacts');sources.append(folder/'artifacts')
+    inspect('7.2.1',work/'runtime',sources[0],sources[1],work/'loader')
+    source=work/'llama-source'
+    subprocess.run(['git','init','-q',str(source)],check=True)
+    subprocess.run(['git','-C',str(source),'fetch','--depth','1','https://github.com/ggml-org/llama.cpp','c08d28d08871715fd68accffaeeb76ddcaede658'],check=True,timeout=120)
+    subprocess.run(['git','-C',str(source),'checkout','-q','--detach','FETCH_HEAD'],check=True)
+    args.bin_dir=work/'loader/application';args.ggml_source=source
+    args.library_dir=sorted({p.parent for p in (work/'runtime').rglob('*.so*') if p.is_file()})
+    return args
+
+
+def install(root,args):
+    if args.bin_dir is None:
+        if args.backend=='hip':
+            return install(root,acquire_hip(root,args))
+        if args.backend!='vulkan':raise ValueError('CPU backend requires --bin-dir from an existing llama build')
+        build=private(root/'builds')/('vulkan-'+secrets.token_hex(6))
+        if shutil.disk_usage(root).free<2*1024**3:raise ValueError('Vulkan build requires at least 2GiB free persistent space')
+        env={**os.environ,'VEGAREVIVE_LLAMA_COMMIT':'c08d28d08871715fd68accffaeeb76ddcaede658','VEGAREVIVE_BUILD_JOBS':'1'}
+        subprocess.run([str(Path(__file__).resolve().parents[1]/'inference/build-llama-vulkan.sh'),str(build)],env=env,check=True)
+        args.bin_dir=build/'build/bin' 
+    binary=args.bin_dir.resolve(strict=True)
+    libraries=[str(p.resolve(strict=True)) for p in args.library_dir]
+    if any(':' in p or '\n' in p for p in [str(binary),*libraries]):raise ValueError('library paths cannot contain list separators')
+    files={}
+    for name in ('llama-server','llama-bench'):
+        p=binary/name
+        if not p.is_file():raise ValueError('missing executable '+str(p))
+        files[str(p)]=digest(p)
+    for helper in ('vr-compute-devices','vr-vulkan-devices'):
+        if (binary/helper).is_file():files[str(binary/helper)]=digest(binary/helper)
+    for base in [binary,*map(Path,libraries)]:
+        if not base.is_dir():raise ValueError('library directory required')
+        candidates=list(base.glob('*.so*'))
+        if (base/'rocblas/library').is_dir():candidates+=list((base/'rocblas/library').rglob('*'))
+        for p in sorted(candidates):
+            if p.is_file():files[str(p)]=digest(p)
+    if args.backend=='hip' and not (binary/'libggml-hip.so').is_file():raise ValueError('native HIP backend library missing')
+    if args.backend=='vulkan' and not list(binary.glob('libggml-vulkan.so*')):raise ValueError('Vulkan backend library missing')
+    source_hashes={str(p):h for p,h in files.items()}
+    current=root/('runtime-'+args.backend+'.json')
+    if current.exists():
+        installed=read(current)
+        if installed.get('source_files')==source_hashes and installed.get('libraries')==libraries:
+            runtime_for(root,args.backend)
+            return {'status':'ALREADY_INSTALLED','backend':args.backend,'bin':installed['bin'],'gpu_execution':'NOT_RUN'}
+    # Never chmod or mutate retained research inputs. Promote an owned copy.
+    target=private(root/'runtimes')/(args.backend+'-'+secrets.token_hex(6))
+    if shutil.disk_usage(root).free<sum(p.stat().st_size for p in binary.iterdir() if p.is_file())+512*1024**2:
+        raise ValueError('insufficient persistent space for application copy plus 512MiB reserve')
+    shutil.copytree(binary,target,symlinks=True)
+    for name in ('llama-server','llama-bench','vr-compute-devices','vr-vulkan-devices'):
+        if (target/name).is_file():(target/name).chmod(0o700)
+    files={str(target/Path(p).name) if Path(p).parent==binary else p:h for p,h in files.items()}
+    if getattr(args,'ggml_source',None) is not None:
+        source=args.ggml_source.resolve(strict=True)
+        commit=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
+        if commit!='c08d28d08871715fd68accffaeeb76ddcaede658':raise ValueError('PCI helper source must match pinned community c08d28d build')
+        subprocess.run(['c++','-O2','-I'+str(source/'ggml/include'),str(Path(__file__).resolve().parents[1]/'inference/vulkan_devices.cpp'),
+                        '-L'+str(target),'-Wl,-rpath,$ORIGIN','-l:libggml.so.0','-l:libggml-base.so.0','-o',str(target/'vr-compute-devices')],check=True,timeout=60)
+        files[str(target/'vr-compute-devices')]=digest(target/'vr-compute-devices')
+    binary=target
+    runtime={'schema':1,'backend':args.backend,'bin':str(binary),'libraries':libraries,'files':files,'source_files':source_hashes,
+             'installation':'local user runtime registration; source artifacts retained','hardware_execution':'NOT_RUN'}
+    # An explicitly CPU-selected version check cannot admit hardware execution.
+    result=subprocess.run([str(binary/'llama-server'),'--version'],env=environment(runtime,'cpu'),cwd='/',capture_output=True,text=True,timeout=20)
+    if result.returncode:raise ValueError('runtime loader/startup failed: '+result.stderr[-2000:])
+    runtime['version']=(result.stdout+result.stderr)[-2000:]
+    with lock(root):save(root/('runtime-'+args.backend+'.json'),runtime)
+    return {'status':'INSTALLED','backend':args.backend,'bin':str(binary),'version':runtime['version'],'gpu_execution':'NOT_RUN'}
+
+
+def runtime_for(root,backend):
+    path=root/('runtime-'+backend+'.json')
+    if not path.exists():raise ValueError('backend not installed; run vegarevive install --backend '+backend+' --bin-dir /path/to/bin')
+    runtime=read(path)
+    if runtime.get('backend')!=backend:raise ValueError('runtime backend mismatch')
+    for name,expected in runtime['files'].items():
+        if digest(name)!=expected:raise ValueError('runtime file changed; inspect/reinstall: '+name)
+    return runtime
+
+
+def devices():
+    from control.sysfs import inventory
+    result=inventory()
+    for index,d in enumerate(result['devices']):
+        d['operator_index']=index
+    result['gpu_execution']='NOT_RUN'
+    return result
+
+
+def selected_devices(selection,backend):
+    from control.access import accessible
+    fleet=devices()['devices'];selected=[]
+    for token in selection.split(','):
+        matches=[d for d in fleet if d['identity']['bdf']==token] if ':' in token else ([fleet[int(token)]] if token.isdecimal() and int(token)<len(fleet) else [])
+        if len(matches)!=1:raise ValueError('device absent or ambiguous: '+token+'; run vegarevive devices')
+        d=matches[0]
+        if d['identity']['bdf'] in [x['identity']['bdf'] for x in selected]:raise ValueError('duplicate device selection')
+        if not accessible(d,hip=backend=='hip'):raise ValueError('device '+d['identity']['bdf']+' render/KFD access denied or mismatched; run vegarevive doctor')
+        selected.append(d)
+    if not selected:raise ValueError('explicit device selection required')
+    return selected
+
+
+def runtime_names(runtime,backend,cards):
+    if backend=='cpu':return []
+    # Use ggml's own PCI-bound helper, linked to this exact llama build. Backend
+    # ordinal alone is never assumed to correspond to a sysfs enumeration index.
+    helper=Path(runtime['bin'])/'vr-compute-devices'
+    if not helper.is_file() and backend=='vulkan':helper=Path(runtime['bin'])/'vr-vulkan-devices'
+    if not helper.is_file():raise ValueError('missing PCI-bound enumeration helper; build inference/vulkan_devices.cpp against this llama runtime as vr-compute-devices')
+    result=subprocess.run([str(helper)],env=environment(runtime,backend),capture_output=True,text=True,timeout=15,check=True)
+    found=[]
+    for line in result.stdout.splitlines():
+        values=line.split('\t')
+        if len(values)==4:found.append(values)
+    names=[]
+    for card in cards:
+        bdf=card['identity']['bdf']
+        rows=[r for r in found if r[1].lower()==bdf and r[0].startswith('ROCm' if backend=='hip' else 'Vulkan')]
+        if len(rows)!=1:raise ValueError('runtime did not enumerate exactly one selected PCI device: '+bdf)
+        names.append(rows[0][0])
+    return names
+
+
+def monitoring(paths,cards):
+    from validation import stock
+    from control.thermal import ThermalPolicy,SysfsSampler,KernelFaultMonitor
+    states=[stock.load(p) for p in paths];samplers=[];policies=[]
+    by_bdf={(s.get('binding') or {}).get('bdf'):s for s in states}
+    if set(by_bdf)!={d['identity']['bdf'] for d in cards} or len(states)!=len(cards):raise ValueError('one independent --board-state for every selected GPU required')
+    for card in cards:
+        state=by_bdf[card['identity']['bdf']];device=stock.selected_device(state)
+        if not stock.plan(state)['stock_baseline_complete']:raise ValueError('complete attended stock baseline before inference: '+state['board'])
+        record=state['monitoring_policy']
+        policies.append(ThermalPolicy.from_document(record['document'],state['board'],device.fingerprint()))
+        samplers.append(SysfsSampler(device,record['tach'],KernelFaultMonitor(device.path.name)))
+    class Group:
+        maximum_age_s=min(p.maximum_age_s for p in policies)
+        def check(self,sample,now):
+            for p,s in zip(policies,sample['devices']):p.check(s,now)
+            return sample
+    return lambda:{'devices':[s() for s in samplers],'monotonic':time.monotonic()},Group()
+
+
+def process_identity(pid):
+    try:
+        fields=Path('/proc/'+str(pid)+'/stat').read_text().rsplit(')',1)[1].split()
+        return None if fields[0]=='Z' else Path('/proc/sys/kernel/random/boot_id').read_text().strip()+':'+fields[19]
+    except (OSError,IndexError):return None
+
+
+def http(port,key,route,body=None):
+    data=None if body is None else json.dumps(body).encode()
+    request=Request('http://127.0.0.1:'+str(port)+route,data=data,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
+    with urlopen(request,timeout=10) as response:return json.load(response)
+
+
+def status(root,name):
+    path=root/name/'job.json'
+    if not path.exists():return {'status':'STOPPED','name':name}
+    job=read(path);alive=job.get('start_ticks') is not None and process_identity(job['pid'])==job['start_ticks']
+    return {k:v for k,v in {**job,'status':'RUNNING' if alive else 'STOPPED','health':None}.items() if k!='api_key'}
+
+
+def stop(root,name):
+    with lock(root):
+        job=status(root,name)
+        if job['status']=='RUNNING':
+            # Ask llama itself to finish before canceling its watchdog. The
+            # watchdog remains armed for temperature, memory and parent failure.
+            try:
+                children=Path('/proc/'+str(job['pid'])+'/task/'+str(job['pid'])+'/children').read_text().split()
+                for child in children:
+                    nested=Path('/proc/'+child+'/task/'+child+'/children').read_text().split()
+                    for target in nested:
+                        if os.getpgid(int(target))!=int(child):continue
+                        descriptor=os.pidfd_open(int(target))
+                        try:signal.pidfd_send_signal(descriptor,signal.SIGTERM)
+                        finally:os.close(descriptor)
+                deadline=time.monotonic()+2
+                while process_identity(job['pid'])==job['start_ticks'] and time.monotonic()<deadline:time.sleep(.05)
+            except (OSError,AttributeError):pass
+            if process_identity(job['pid'])==job['start_ticks']:os.kill(job['pid'],signal.SIGTERM)
+            for _ in range(100):
+                if process_identity(job['pid'])!=job['start_ticks']:break
+                time.sleep(.1)
+            else:raise ValueError('supervisor did not exit; inspect '+str(root/name)+' before retrying')
+        owned=_OWNED_WORKERS.pop(job.get('pid'),None)
+        if owned is not None:owned.wait(timeout=3)
+    return status(root,name)
+
+
+def memory_budget(model,args,cpu):
+    from rocm.resources import memory_available
+    available=memory_available()
+    if available is None:raise ValueError('cannot determine available host RAM')
+    reserve=args.host_reserve_mib*1024**2
+    budget=(args.memory_mib*1024**2) if args.memory_mib else min(available-reserve,8*1024**3)
+    if reserve<256*1024**2 or budget<256*1024**2 or budget>available-reserve:
+        raise ValueError('workload memory budget plus host reserve exceeds available RAM')
+    if cpu and model.stat().st_size+256*1024**2>budget:raise ValueError('CPU model weights plus runtime reserve exceed host RAM budget')
+    return budget
+
+
+def serve(root,args):
+    backend=args.backend;runtime=runtime_for(root,backend);model=args.model.resolve(strict=True)
+    with model.open('rb') as stream:
+        if not model.is_file() or stream.read(4)!=b'GGUF':raise ValueError('local GGUF model file required')
+    if args.context<256 or args.context>1048576 or not 1<=args.threads<=256 or not 1<=args.port<=65535:raise ValueError('invalid context, thread count or port')
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1',args.port))
+    budget=memory_budget(model,args,backend=='cpu')
+    cards=[] if backend=='cpu' else selected_devices(args.devices,backend)
+    if backend!='cpu':
+        if args.gpu_layers<1:raise ValueError('GPU backend needs positive GPU layer offload; select --backend cpu explicitly for CPU execution')
+        monitoring(args.board_state,cards)
+    names=runtime_names(runtime,backend,cards)
+    if args.tensor_split:
+        weights=[float(s) for s in args.tensor_split.split(',')]
+        if len(weights)!=len(cards) or any(not 0<w<1e9 for w in weights):raise ValueError('one positive finite split weight per GPU required')
+    with lock(root):
+        if status(root,args.name)['status']=='RUNNING':raise ValueError('instance already running; choose --name or stop it first')
+        directory=private(root/args.name)
+        # Preserve previous logs/attempts; each invocation has its own directory.
+        run=private(directory/('run-'+secrets.token_hex(6)))
+        key=secrets.token_urlsafe(32);(run/'api-key').write_text(key);(run/'api-key').chmod(0o600)
+        argv=[str(Path(runtime['bin'])/'llama-server'),'--host','127.0.0.1','--port',str(args.port),
+              '--model',str(model),'--ctx-size',str(args.context),'--threads',str(args.threads),
+              '--parallel',str(args.parallel),'--device',','.join(names) if names else 'none',
+              '--gpu-layers',str(args.gpu_layers if names else 0),'--split-mode',args.split_mode]
+        if not names:argv+=['--main-gpu','-1']
+        if args.tensor_split:argv+=['--tensor-split',args.tensor_split]
+        spec={'backend':backend,'runtime':runtime,'model':str(model),'model_sha256':digest(model),'argv':argv,
+              'board_states':[str(p.resolve()) for p in args.board_state],'devices':cards,'timeout':args.timeout,
+              'port':args.port,'run':str(run),'api_key':key,'name':args.name,'memory_limit_bytes':budget}
+        save(run/'spec.json',spec)
+        with (run/'supervisor.log').open('xb') as log:
+            worker=subprocess.Popen([sys.executable,'-m','vegarevive','--state-dir',str(root),'_worker',str(run/'spec.json')],
+                cwd=Path(__file__).resolve().parents[1],stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
+        _OWNED_WORKERS[worker.pid]=worker
+        job={'pid':worker.pid,'start_ticks':process_identity(worker.pid),'name':args.name,'backend':backend,'port':args.port,'memory_limit_bytes':budget,
+             'run':str(run),'model':str(model),'api_key_file':str(run/'api-key'),'gpu_execution':'NOT_RUN' if backend=='cpu' else 'REQUIRES_OBSERVED_OFFLOAD'}
+        try:
+            save(directory/'job.json',job)
+        except BaseException:
+            worker.terminate()
+            try:worker.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                worker.kill();worker.wait()
+            _OWNED_WORKERS.pop(worker.pid,None)
+            raise
+    deadline=time.monotonic()+60
+    try:
+        while worker.poll() is None and time.monotonic()<deadline:
+            try:
+                if http(args.port,key,'/health').get('status')=='ok' and http(args.port,key,'/v1/models').get('data'):
+                    if cards and not re.search(r'offloaded [1-9][0-9]*/[1-9][0-9]* layers to GPU',((run/'stdout.json').read_text(errors='replace')+(run/'stderr.log').read_text(errors='replace'))):
+                        raise ControlError('server initialized without observed GPU layer offload; inspect '+str(run))
+                    return {**status(root,args.name),'endpoint':'http://127.0.0.1:'+str(args.port)+'/v1'}
+            except (OSError,ValueError):pass
+            time.sleep(.2)
+        raise ValueError('server startup failed or timed out; inspect '+str(run))
+    except BaseException:
+        stop(root,args.name);raise
+
+
+def worker(path):
+    spec=read(path);run=Path(spec['run']);canceled=False
+    def cancel(*_):
+        nonlocal canceled
+        canceled=True
+    signal.signal(signal.SIGTERM,cancel);signal.signal(signal.SIGINT,cancel)
+    env=environment(spec['runtime'],spec['backend']);env['LLAMA_API_KEY']=spec['api_key']
+    if spec['backend']!='cpu':
+        from control.thermal import supervise
+        sampler,policy=monitoring([Path(p) for p in spec['board_states']],spec['devices'])
+        os.environ.update(env)
+        result=supervise(spec['argv'],spec['timeout'],sampler,policy,run,canceled=lambda:canceled,output_limit=4*1024**2,memory_limit_bytes=spec['memory_limit_bytes'])
+    else:
+        from control.workloads import terminate
+        with (run/'server.log').open('xb') as log:
+            child=subprocess.Popen([sys.executable,'-m','control.thermal','--worker',str(os.getpid()),str(spec['timeout']),json.dumps(['/usr/bin/prlimit','--as='+str(spec['memory_limit_bytes']), '--',*spec['argv']])],env={**env,'PYTHONPATH':str(Path(__file__).resolve().parents[1])},cwd=run,stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
+            start=time.monotonic()
+            try:
+                while child.poll() is None and not canceled and time.monotonic()-start<spec['timeout']:
+                    if log.tell()>4*1024**2:break
+                    time.sleep(.1)
+            finally:terminate(child)
+            result={'exit_code':child.returncode,'scope':'CPU_EXECUTION','gpu_execution':'NOT_RUN'}
+    save(run/'result.json',result)
+
+
+def benchmark(root,args):
+    runtime=runtime_for(root,args.backend);model=args.model.resolve(strict=True)
+    if not model.is_file():raise ValueError('local model required')
+    if not 1<=args.threads<=256 or not 0<=args.prompt<=1048576 or not 0<=args.tokens<=1048576 or args.prompt+args.tokens==0:raise ValueError('invalid benchmark sizes')
+    budget=memory_budget(model,args,args.backend=='cpu')
+    cards=[] if args.backend=='cpu' else selected_devices(args.devices,args.backend)
+    names=runtime_names(runtime,args.backend,cards)
+    directory=private(private(root/'benchmarks')/('bench-'+secrets.token_hex(6)))
+    env=environment(runtime,args.backend)
+    # Match the producer syntax rather than treating comma-separated benchmark
+    # runs as a multi-GPU device list (c08d28d uses slash for selected devices).
+    help_text=subprocess.run([str(Path(runtime['bin'])/'llama-bench'),'--help'],env=environment(runtime,'cpu'),capture_output=True,text=True,timeout=15)
+    sep='/' if '<dev0/dev1/' in help_text.stdout+help_text.stderr else ','
+    command=[str(Path(runtime['bin'])/'llama-bench'),'-m',str(model),'-p',str(args.prompt),'-n',str(args.tokens),
+             '-r','3','-ngl','999' if cards else '0','-dev',sep.join(names) if names else 'none',
+             '-t',str(args.threads),'-sm','layer','-o','json']
+    if cards:
+        from control.thermal import supervise
+        sampler,policy=monitoring(args.board_state,cards)
+        # The existing supervisor owns cleanup, fault monitoring and its watchdog.
+        previous=os.environ.copy()
+        try:
+            os.environ.update(env)
+            report=supervise(command,args.timeout,sampler,policy,directory,output_limit=4*1024**2,memory_limit_bytes=budget)
+        finally:
+            os.environ.clear();os.environ.update(previous)
+        save(directory/'supervision.json',report)
+        if report['status']!='PASS' or report['cleanup']['status']!='PASS':raise ValueError('attended benchmark failed; inspect '+str(directory))
+        data=report['result']
+    else:
+        result=subprocess.run(['/usr/bin/prlimit','--as='+str(budget),'--',*command],env=env,capture_output=True,timeout=args.timeout)
+        if result.returncode:raise ValueError('benchmark failed: '+result.stderr.decode(errors='replace')[-2000:])
+        data=json.loads(result.stdout);(directory/'stdout.json').write_bytes(result.stdout)
+    if not isinstance(data,list) or not data:raise ValueError('benchmark returned no structured measurements')
+    if cards:
+        log=(directory/'stderr.log').read_text(errors='replace')
+        if not re.search(r'offloaded [1-9][0-9]*/[1-9][0-9]* layers to GPU',log):raise ValueError('no observed GPU offload; results not admitted')
+    record={'status':'PASS','scope':'GPU_BENCHMARK_EXECUTION' if cards else 'CPU_BENCHMARK',
+            'backend':args.backend,'model_sha256':digest(model),'results':data,'command':command,
+            'devices':[d['identity'] for d in cards],'energy':'UNAVAILABLE',
+            'energy_reason':'upstream aggregate repetitions have no exact per-repeat power timestamps',
+            'numerical_correctness':'NOT_TESTED_BY_LLAMA_BENCH','hardware_certification':'NOT_RUN'}
+    save(directory/'benchmark.json',record)
+    return {**record,'report':str(directory/'benchmark.json')}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--state-dir',type=Path,default=Path(os.environ.get('XDG_STATE_HOME',Path.home()/'.local/state'))/'vegarevive')
+    sub=parser.add_subparsers(dest='command',required=True)
+    sub.add_parser('doctor');sub.add_parser('devices')
+    p=sub.add_parser('install');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True);p.add_argument('--bin-dir',type=Path);p.add_argument('--ggml-source',type=Path);p.add_argument('--cache',type=Path);p.add_argument('--library-dir',action='append',type=Path,default=[])
+    p=sub.add_parser('serve');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True);p.add_argument('--model',type=Path,required=True);p.add_argument('--devices',default='0');p.add_argument('--board-state',action='append',type=Path,default=[])
+    p.add_argument('--name',default='default');p.add_argument('--port',type=int,default=8080);p.add_argument('--context',type=int,default=4096);p.add_argument('--threads',type=int,default=2);p.add_argument('--parallel',type=int,choices=range(1,17),default=1)
+    p.add_argument('--gpu-layers',type=int,choices=range(0,1000),default=999,metavar='0..999');p.add_argument('--split-mode',choices=['none','layer','row'],default='layer');p.add_argument('--tensor-split');p.add_argument('--timeout',type=int,default=86400);p.add_argument('--memory-mib',type=int);p.add_argument('--host-reserve-mib',type=int,default=1024)
+    for name in ('status','stop'):
+        p=sub.add_parser(name);p.add_argument('--name',default='default')
+    p=sub.add_parser('benchmark');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True);p.add_argument('--model',required=True,type=Path);p.add_argument('--threads',type=int,default=2);p.add_argument('--prompt',type=int,default=512);p.add_argument('--tokens',type=int,default=128);p.add_argument('--timeout',type=int,default=600);p.add_argument('--devices',default='0');p.add_argument('--board-state',action='append',type=Path,default=[]);p.add_argument('--memory-mib',type=int);p.add_argument('--host-reserve-mib',type=int,default=1024)
+    for name in ('test','vram-test'):
+        p=sub.add_parser(name);p.add_argument('--device',default='0');p.add_argument('--board-state',type=Path,required=True);p.add_argument('--hip-lab',type=Path,required=True);p.add_argument('--hip-index',type=int,required=True);p.add_argument('--vram-build',type=Path);p.add_argument('--coverage',type=int,choices=range(90,96),default=90)
+    p=sub.add_parser('_worker',help=argparse.SUPPRESS);p.add_argument('spec',type=Path)
+    args=parser.parse_args()
+    try:
+        root=private(args.state_dir)
+        if hasattr(args,'name') and not re.fullmatch('[a-zA-Z0-9_-]{1,64}',args.name):raise ValueError('invalid instance name')
+        if hasattr(args,'timeout') and not 0<args.timeout<=86400:raise ValueError('timeout must be 1..86400 seconds')
+        if args.command=='install':result=install(root,args)
+        elif args.command=='devices':result=devices()
+        elif args.command=='doctor':
+            result={'devices':devices(),'storage':{str(p):dict(zip(('total','used','free'),shutil.disk_usage(p))) for p in (Path('/'),root)},'docker':shutil.which('docker'),'podman':shutil.which('podman'),'host_changes':False}
+        elif args.command=='serve':result=serve(root,args)
+        elif args.command=='status':result=status(root,args.name)
+        elif args.command=='stop':result=stop(root,args.name)
+        elif args.command=='benchmark':result=benchmark(root,args)
+        elif args.command=='_worker':worker(args.spec);return
+        else:
+            from validation import stock
+            state=stock.load(args.board_state);selected=selected_devices(args.device,'hip')
+            if len(selected)!=1 or state.get('binding',{}).get('bdf')!=selected[0]['identity']['bdf']:raise ValueError('selected device does not match board state')
+            # Stock runner already enforces device identity, prerequisites,
+            # attended operation, cooling, telemetry and numerical evidence.
+            command=[sys.executable,'-m','validation.stock','run',str(args.board_state),
+                     'hip' if args.command=='test' else 'vram','--attended','--hip-lab',str(args.hip_lab),
+                     '--hip-index',str(args.hip_index)]
+            if args.command=='vram-test':
+                if args.vram_build is None:raise ValueError('--vram-build directory required')
+                command+=['--vram-build',str(args.vram_build),'--vram-coverage',str(args.coverage)]
+            raise SystemExit(subprocess.call(command,cwd=Path(__file__).resolve().parents[1]))
+        print(json.dumps(result,indent=2,allow_nan=False))
+    except (OSError,ValueError,KeyError,TypeError,ControlError,subprocess.SubprocessError) as error:parser.exit(2,'VegaRevive: '+str(error)+'\n')
+
+
+if __name__=='__main__':main()

@@ -92,6 +92,8 @@ def main():
             if args.action=='inspect':result={'fields':decode(raw),'sha256':sha256(raw).hexdigest(),'hardware_validation':'NOT_RUN','live_upload':'DISABLED'}
             else:
                 candidate,result=preview(raw,json.loads(args.request.read_text()))
+                from validation.stock import private_directory
+                private_directory(args.destination.absolute().parent)
                 if args.destination.exists():raise ControlError('new preview directory required')
                 args.destination.mkdir(mode=0o700)
                 for name,data in [('original.bin',raw),('candidate.bin',candidate)]:

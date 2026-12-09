@@ -7,6 +7,9 @@
 #include <cstring>
 #include <vector>
 #include "vega_compute.hpp"
+#ifndef VEGA_DIAGNOSTIC_ARCH
+#define VEGA_DIAGNOSTIC_ARCH "gfx900"
+#endif
 
 __global__ void packed_half_add(const __half2* a, const __half2* b, __half2* c) {
     const unsigned i = threadIdx.x;
@@ -94,7 +97,7 @@ int main(int argc, char** argv) {
     int count = 0;
     if (hipGetDeviceCount(&count) != hipSuccess || index >= count) return 2;
     check(hipGetDeviceProperties(&properties, static_cast<int>(index)));
-    if (std::strncmp(properties.gcnArchName, "gfx900", 6) ||
+    if (std::strncmp(properties.gcnArchName, VEGA_DIAGNOSTIC_ARCH, 6) ||
         (properties.gcnArchName[6] && properties.gcnArchName[6] != ':')) return 2;
     char bdf[32]{};
     check(hipDeviceGetPCIBusId(bdf, sizeof(bdf), static_cast<int>(index)));
@@ -143,7 +146,7 @@ int main(int argc, char** argv) {
         const int q = i % 2 ? packed[i / 2] / 16 : packed[i / 2] % 16;
         if (observed[i] != (q - 8) * scales[i / 16]) return 1;
     }
-    std::printf("{\"status\":\"PASS\",\"architecture\":\"gfx900\",\"bdf\":\"%s\","
+    std::printf("{\"status\":\"PASS\",\"architecture\":\"%s\",\"bdf\":\"%s\","
                 "\"fp16_values\":128,\"q4_values\":64,\"gemm_values\":874,"
-                "\"dequant_i8_values\":111,\"silu_values\":111,\"softmax_values\":111,\"rms_norm_values\":111}\n", bdf);
+                "\"dequant_i8_values\":111,\"silu_values\":111,\"softmax_values\":111,\"rms_norm_values\":111}\n", VEGA_DIAGNOSTIC_ARCH, bdf);
 }

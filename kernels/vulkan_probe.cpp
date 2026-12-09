@@ -47,7 +47,12 @@ bool matches(VkPhysicalDevice gpu, bool fixture, const std::array<unsigned, 4>& 
     VkPhysicalDeviceProperties properties{};
     vkGetPhysicalDeviceProperties(gpu, &properties);
     if (fixture) return properties.deviceType == VK_PHYSICAL_DEVICE_TYPE_CPU;
+    #ifdef VEGAREVIVE_GFX902_SMOKE
+    // Separate APU smoke build. It cannot select or qualify an MI25.
+    if (properties.vendorID != 0x1002 || properties.deviceID != 0x15dd) return false;
+#else
     if (properties.vendorID != 0x1002 || (properties.deviceID != 0x6860 && properties.deviceID != 0x6861)) return false;
+#endif
     uint32_t count = 0;
     VK_CHECK(vkEnumerateDeviceExtensionProperties(gpu, nullptr, &count, nullptr));
     std::vector<VkExtensionProperties> extensions(count);
@@ -241,7 +246,12 @@ int main(int argc, char** argv) try {
         std::puts("{\"status\":\"PASS\",\"backend\":\"vulkan-cpu-fixture\",\"checked_elements\":64}");
     } else {
         std::printf("{\"status\":\"PASS\",\"backend\":\"vulkan-amd-explicit-pci\","
-                    "\"checked_elements\":64,\"bdf\":\"%04x:%02x:%02x.%x\"}\n",
+                    "\"checked_elements\":64,\"architecture\":\"%s\",\"hardware_certification\":\"NOT_RUN\",\"bdf\":\"%04x:%02x:%02x.%x\"}\n",
+#ifdef VEGAREVIVE_GFX902_SMOKE
+                    "gfx902",
+#else
+                    "gfx900",
+#endif
                     bdf[0], bdf[1], bdf[2], bdf[3]);
     }
     return 0;

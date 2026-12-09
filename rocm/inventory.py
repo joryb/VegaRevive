@@ -126,12 +126,13 @@ def inspect_kpack(stream, size):
     return [{**row, **descriptors[row["ordinal"]]} for row in rows]
 
 
-def paired_code_objects(raw):
+def paired_code_objects(raw, maximum_unpacked=32*CHUNK):
+    if type(maximum_unpacked) is not int or not 32<=maximum_unpacked<=128*CHUNK:raise LabError('bounded compressed output budget required')
     if len(raw) < 32:
         raise LabError("truncated compressed Clang bundle")
     magic, version, compression, length, unpacked, _ = struct.unpack_from("<4sHHQQQ", raw)
     if (magic != b"CCOB" or version != 3 or compression != 1 or length != len(raw)
-            or not 32 <= unpacked <= 32 * CHUNK or not raw[32:].startswith(b"\x28\xb5\x2f\xfd")):
+            or not 32 <= unpacked <= maximum_unpacked or not raw[32:].startswith(b"\x28\xb5\x2f\xfd")):
         raise LabError("unsupported compressed Clang bundle")
     lib = c.CDLL("libzstd.so.1")
     lib.ZSTD_decompress.argtypes = (c.c_void_p, c.c_size_t, c.c_void_p, c.c_size_t)
@@ -168,7 +169,7 @@ def paired_code_objects(raw):
             continue
         payload = data[offset:offset+size]
         elf = elf_code_object(payload[:64])
-        if elf["native_gfx900_hsa"] != (target.split("--")[-1].split(":")[0] == "gfx900"):
+        if elf["arch"] != target.split("--")[-1].split(":")[0]:
             raise LabError("Clang bundle target and ELF flags disagree")
         records.append({"bundle_target": target, "decoded_offset": offset, "decoded_bytes": size,
                         "decoded_sha256": hashlib.sha256(payload).hexdigest(), **elf})
@@ -303,7 +304,7 @@ def linked_bundle(raw,start):
 
 
 def linked_library(path):
-    """Inventory every uncompressed Clang image in a linked ELF .hip_fatbin.
+    """Inventory every recognized Clang/CCOB image in a linked ELF .hip_fatbin.
 
     Unsupported container forms fail explicitly; no missing image is silently
     treated as covered. Reads regular offline files, never loads the library.
@@ -333,7 +334,17 @@ def linked_library(path):
             while at<len(raw):
                 while at<len(raw) and raw[at]==0:at+=1
                 if at==len(raw):break
-                found,at=linked_bundle(raw,at);records.extend(found);bundles+=1
+                if raw[at:at+4]==b'CCOB':
+                    if len(raw)-at<32:raise LabError('truncated linked compressed header')
+                    compressed_size,=struct.unpack_from('<Q',raw,at+8)
+                    if not 32<=compressed_size<=len(raw)-at:raise LabError('linked compressed extent exceeds section')
+                    found=paired_code_objects(raw[at:at+compressed_size],maximum_unpacked=128*CHUNK)
+                    found=[{**r,'compression':'CCOB_V3_ZSTD','container_section_offset':at,
+                            'section_relative_offset':None,'bytes':r['decoded_bytes'],'sha256':r['decoded_sha256']} for r in found]
+                    at+=compressed_size
+                else:
+                    found,at=linked_bundle(raw,at)
+                records.extend(found);bundles+=1
                 if bundles>4096:raise LabError('linked bundle count exceeds budget')
         after=os.fstat(stream.fileno())
         if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):raise LabError('linked ELF changed during analysis')
@@ -344,7 +355,7 @@ def linked_library(path):
             'file_sha256':digest,'file_bytes':size,'fatbin_sections':section_count,'bundle_count':bundles,
             'code_objects':records,'architectures':dict(Counter(r['arch'] for r in records)),
             'all_native_gfx900':all(r['native_gfx900_hsa'] for r in records),'gpu_execution':'NOT_RUN',
-            'limitations':['Exact coverage of recognized uncompressed Clang bundles in this library only',
+            'limitations':['Exact coverage of recognized Clang and bounded CCOB-v3 Zstd bundles in this library only',
                            'Other runtime libraries and on-device execution are separate qualification',
                            'Kernel symbols/entry points not enumerated by this container audit']}
 

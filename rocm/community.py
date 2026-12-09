@@ -48,7 +48,8 @@ def external(path):
     return ensure_outside_repo(path)
 
 
-def plan(profile,storage):
+def plan(profile,storage,engine="podman"):
+    if engine not in ('podman','docker'):raise LabError('explicit Podman or Docker engine required')
     storage=external(storage);image=record(profile)
     parent=storage
     while not parent.exists():parent=parent.parent
@@ -58,10 +59,21 @@ def plan(profile,storage):
     reasons=[]
     if os.name!='posix' or not Path('/proc').is_dir():reasons.append('rootless deployment requires Linux')
     if hasattr(os,'geteuid') and os.geteuid()==0:reasons.append('run as an unprivileged operator')
-    if not shutil.which('podman'):reasons.append('rootless Podman unavailable; Docker daemon is not an admitted fallback')
+    if not shutil.which(engine):reasons.append(engine+' unavailable; no host installation attempted')
+    docker_store=None
+    if engine=='docker' and shutil.which('docker'):
+        try:
+            observed=subprocess.run([shutil.which('docker'),'info','--format','{{.DockerRootDir}}'],capture_output=True,text=True,timeout=5,check=True)
+            docker_store=observed.stdout.strip()
+            # Docker stores layers on its daemon filesystem, not --storage.
+            # Never assume an output directory moves the daemon's image store.
+            probe=Path(docker_store)
+            while not probe.exists() and probe.parent!=probe:probe=probe.parent
+            free=min(free,shutil.disk_usage(probe).free)
+        except (OSError,subprocess.SubprocessError,ValueError) as exc:reasons.append('Docker daemon/storage inspection failed: '+str(exc))
     if free<estimate:reasons.append('insufficient storage for conservative image expansion estimate and reserve')
-    return {'schema':1,'profile':profile,'status':'BLOCKED' if reasons else 'PASS','scope':'ROOTLESS_ACQUISITION_PLAN',
-        'image':image['immutable_image'],'source_commit':load()['source_commit'],'storage':str(storage),
+    return {'schema':1,'profile':profile,'status':'BLOCKED' if reasons else 'PASS','scope':'ROOTLESS_ACQUISITION_PLAN' if engine=='podman' else 'DOCKER_ACQUISITION_PLAN',
+        'engine':engine,'docker_store':docker_store,'image':image['immutable_image'],'source_commit':load()['source_commit'],'storage':str(storage),
         'compressed_bytes':image['compressed_layer_bytes'],'estimated_required_bytes':estimate,'available_bytes':free,
         'reserve_bytes':RESERVE,'reasons':reasons,'host_driver_changes':False,'host_security_changes':False,
         'hardware_execution':'NOT_RUN','production_qualified':False,
@@ -111,8 +123,8 @@ def terminate_group(child):
     child.wait()
 
 
-def acquire(profile,storage):
-    preview=plan(profile,storage)
+def acquire(profile,storage,engine='podman'):
+    preview=plan(profile,storage,engine)
     if preview['status']!='PASS':raise LabError('; '.join(preview['reasons']))
     storage=external(storage)
     if storage.exists():raise LabError('new private image workspace required; preserve previous attempts')
@@ -122,7 +134,8 @@ def acquire(profile,storage):
     try:
         env=private_environment(storage,create=True)
         auth=storage/'auth.json';auth.write_text('{"auths":{}}\n');auth.chmod(0o600)
-        argv=podman_prefix(storage)+['pull','--authfile',str(auth),'--platform','linux/amd64',preview['image']]
+        argv=(podman_prefix(storage)+['pull','--authfile',str(auth),'--platform','linux/amd64',preview['image']] if engine=='podman' else
+              [shutil.which('docker'),'--config',str(storage/'docker-config'),'pull','--platform','linux/amd64',preview['image']])
         # A pipe bounds parent log writes without RLIMIT_FSIZE, which would also
         # truncate every image/storage file created by Podman and its helpers.
         with log_path.open('ab',buffering=0) as log,selectors.DefaultSelector() as selector:
@@ -133,7 +146,7 @@ def acquire(profile,storage):
             written=0;group_finished=False
             while True:
                 if time.monotonic()-start>900:raise LabError('rootless pull exceeded 15 minute limit')
-                if shutil.disk_usage(storage).free<RESERVE:raise LabError('rootless pull reached required free-space reserve')
+                if min(shutil.disk_usage(storage).free,shutil.disk_usage('/').free if engine=='docker' else shutil.disk_usage(storage).free)<RESERVE:raise LabError('rootless pull reached required free-space reserve')
                 events=selector.select(.25)
                 for key,_ in events:
                     block=os.read(key.fileobj.fileno(),64*1024)
@@ -157,7 +170,7 @@ def acquire(profile,storage):
             terminate_group(child)
             exit_code=child.returncode
             child.stdout.close()
-        result={**preview,'status':status,'scope':'ROOTLESS_IMAGE_ACQUISITION','argv':argv,'exit_code':exit_code,
+        result={**preview,'status':status,'scope':'ROOTLESS_IMAGE_ACQUISITION' if engine=='podman' else 'DOCKER_IMAGE_ACQUISITION','argv':argv,'exit_code':exit_code,
             'reason':reason,'log_sha256':hash_file(log_path),'image_code_executed':False,
             'hardware_execution':'NOT_RUN','elapsed_s':time.monotonic()-start,
             'private_configuration':True,'log_limit_bytes':4*1024**2,'reserve_monitor_interval_s':.25}
@@ -184,15 +197,17 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);s=p.add_subparsers(dest='action',required=True)
     s.add_parser('list')
     for name in ('plan','acquire','version-plan'):
-        a=s.add_parser(name);a.add_argument('profile');a.add_argument('--storage',required=True,type=Path)
+        a=s.add_parser(name);a.add_argument('profile');a.add_argument('--storage',required=True,type=Path);a.add_argument('--engine',choices=('podman','docker'),default='podman')
         if name=='version-plan':a.add_argument('--output',required=True,type=Path)
     a=p.parse_args()
     try:
         if a.action=='list':result={'profiles':sorted(load()['images']),'existing_native_hip':'python3 -m inference.hip_deployment --help',
             'existing_vulkan':'python3 -m inference.llama_lab --help','hardware_execution':'NOT_RUN'}
-        elif a.action=='plan':result=plan(a.profile,a.storage)
-        elif a.action=='acquire':result=acquire(a.profile,a.storage)
-        else:result=sandbox(a.profile,a.storage,a.output)
+        elif a.action=='plan':result=plan(a.profile,a.storage,a.engine)
+        elif a.action=='acquire':result=acquire(a.profile,a.storage,a.engine)
+        else:
+            if a.engine!='podman':raise LabError('version-plan is rootless Podman only; Docker acquisition is available independently')
+            result=sandbox(a.profile,a.storage,a.output)
         print(json.dumps(result,indent=2))
     except (OSError,ValueError,KeyError,TypeError,LabError) as error:p.exit(2,f'Community runtime: {error}\n')
 

@@ -52,6 +52,7 @@ def cache_layer(profile,index,cache):
 
 def selected(name):
     path=PurePosixPath(name.removeprefix('./'));parts=path.parts
+    if path.parent.as_posix()=='usr/local/lib' and re.fullmatch(r'librccl\.so(?:\.[0-9.]+)?',path.name):return True
     if len(parts)<3 or parts[0]!='opt' or not re.fullmatch(r'rocm(?:-[0-9.]+)?',parts[1]):return False
     # Preserve shared runtime libraries, native rocBLAS kernels and their index.
     return bool(re.search(r'\.so(?:\.[A-Za-z0-9_.-]+)?$',path.name) or
@@ -61,6 +62,7 @@ def selected(name):
 def included(name,selection):
     if not selected(name):return False
     if selection=='all':return True
+    if selection=='compute':return included(name,'llama') or bool(re.fullmatch(r'lib(?:rccl|rocm_smi64)\.so(?:\.[0-9.]+)?',PurePosixPath(name).name))
     if selection!='llama':raise LabError('unknown runtime selection policy')
     path=PurePosixPath(name)
     # Derived from the actual published ggml HIP/BLAS DT_NEEDED closure.
@@ -123,14 +125,15 @@ def link_target(name,target):
 def runtime_subtree(name):
     """Whether replacing this path could remove any selected runtime member."""
     parts=PurePosixPath(name).parts
-    return (not parts or parts==('opt',) or
+    return (not parts or parts in (('usr',),('usr','local'),('usr','local','lib')) or
+            PurePosixPath(name).parent.as_posix()=='usr/local/lib' and bool(re.fullmatch(r'librccl\.so(?:\.[0-9.]+)?',PurePosixPath(name).name)) or parts==('opt',) or
             len(parts)>=2 and parts[0]=='opt' and bool(re.fullmatch(r'rocm(?:-[0-9.]+)?',parts[1])))
 
 
 def stage(profile,cache,destination,budget,selection='all'):
     image=record(profile);cache=external(cache);destination=external(destination)
     if type(budget) is not int or not 0<budget<=12*GIB:raise LabError('explicit positive runtime budget up to12GiB required')
-    if selection not in ('all','llama'):raise LabError('unknown runtime selection policy')
+    if selection not in ('all','llama','compute'):raise LabError('unknown runtime selection policy')
     if destination.exists():raise LabError('new private runtime output required')
     if shutil.disk_usage(destination.parent).free<budget+RESERVE:raise LabError('runtime budget plus reserve unavailable')
     blobs=[]
@@ -274,7 +277,7 @@ def stage(profile,cache,destination,budget,selection='all'):
 def main():
     p=argparse.ArgumentParser(description=__doc__);s=p.add_subparsers(dest='action',required=True)
     a=s.add_parser('fetch');a.add_argument('profile');a.add_argument('--layer',required=True,type=int);a.add_argument('--cache',required=True,type=Path)
-    a=s.add_parser('stage');a.add_argument('profile');a.add_argument('--cache',required=True,type=Path);a.add_argument('--destination',required=True,type=Path);a.add_argument('--budget-bytes',required=True,type=int);a.add_argument('--selection',choices=['all','llama'],default='all')
+    a=s.add_parser('stage');a.add_argument('profile');a.add_argument('--cache',required=True,type=Path);a.add_argument('--destination',required=True,type=Path);a.add_argument('--budget-bytes',required=True,type=int);a.add_argument('--selection',choices=['all','llama','compute'],default='all')
     a=s.add_parser('audit-kernels');a.add_argument('runtime',type=Path)
     a=p.parse_args()
     try:

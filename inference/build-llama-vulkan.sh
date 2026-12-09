@@ -32,14 +32,22 @@ print(item["commit"])
 PY
 )
 [[ ${#source[@]} -eq 2 ]]
+# Match the community HIP build when explicitly requested, retaining the
+# historical default for existing SDK replay callers.
+if [[ -n "${VEGAREVIVE_LLAMA_COMMIT:-}" ]]; then
+    [[ "$VEGAREVIVE_LLAMA_COMMIT" =~ ^[0-9a-f]{40}$ ]] || exit 64
+    source[1]="$VEGAREVIVE_LLAMA_COMMIT"
+fi
+jobs="${VEGAREVIVE_BUILD_JOBS:-2}"
+[[ "$jobs" =~ ^[12]$ ]] || exit 64
 mkdir -- "$1"
 work="$(cd -- "$1" && pwd)"
 git init -q "$work/source"
 git -C "$work/source" fetch --depth 1 "${source[0]}" "${source[1]}"
 git -C "$work/source" checkout -q --detach FETCH_HEAD
 [[ "$(git -C "$work/source" rev-parse HEAD)" == "${source[1]}" ]]
-cmake -S "$work/source" -B "$work/build" -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build "$work/build" --parallel 2 --target llama-cli llama-server llama-bench llama-quantize
+cmake -S "$work/source" -B "$work/build" -DGGML_VULKAN=ON -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build "$work/build" --parallel "$jobs" --target llama-cli llama-server llama-bench llama-quantize
 bin="$work/build/bin"
 c++ -O2 -I"$work/source/ggml/include" "$root/inference/vulkan_devices.cpp" \
     -o "$bin/vr-vulkan-devices" -L"$bin" '-Wl,-rpath,$ORIGIN' -lggml -lggml-base

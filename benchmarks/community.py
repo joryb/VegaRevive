@@ -165,6 +165,8 @@ def plan(declared,binary,model,repeats=5):
     if not Path(binary).is_absolute() or not Path(model).is_absolute():raise ValueError('explicit absolute binary/model paths required')
     if Path(model).name!=declared['model']['files'][0]['file']:raise ValueError('planned model basename differs')
     config=declared['configuration'];fa=config['flash_attention']
+    if declared['backend']=='cpu' and config['split_mode']=='none':
+        raise ValueError('pinned c08d28d llama-bench cannot parse main_gpu=-1; explicitly declare CPU split_mode=layer with no devices and gpu_layers=0')
     fa_arg=('on' if fa else 'off') if declared['build']['flash_attention_syntax']=='on-off' else str(int(fa))
     commands=[]
     for name,(prompt,generation) in WORKLOADS.items():

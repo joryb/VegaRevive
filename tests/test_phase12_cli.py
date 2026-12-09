@@ -1,0 +1,88 @@
+"""Operational CLI integrity and lifecycle regressions; never executes GPUs."""
+import json
+import os
+from pathlib import Path
+from types import SimpleNamespace
+import tempfile
+import unittest
+from unittest.mock import patch
+from vegarevive import __main__ as cli
+
+class OperatorLifecycle(unittest.TestCase):
+    def test_install_copies_inputs_and_verifies_helpers_before_any_execution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp);root=cli.private(base/'state');source=base/'bin';source.mkdir()
+            for name in ('llama-server','llama-bench','vr-compute-devices'):
+                (source/name).write_bytes(b'fixture retained source');(source/name).chmod(0o600)
+            args=SimpleNamespace(bin_dir=source,backend='cpu',library_dir=[],ggml_source=None)
+            with patch.object(cli.subprocess,'run',return_value=SimpleNamespace(returncode=0,stdout='test version',stderr='')):
+                result=cli.install(root,args)
+                runtime=cli.runtime_for(root,'cpu')
+                self.assertNotEqual(Path(result['bin']),source)
+                self.assertEqual((source/'llama-server').stat().st_mode&0o777,0o600)
+                self.assertIn(str(Path(result['bin'])/'vr-compute-devices'),runtime['files'])
+                (Path(result['bin'])/'vr-compute-devices').write_bytes(b'changed helper')
+                with self.assertRaisesRegex(ValueError,'changed'):cli.runtime_for(root,'cpu')
+
+    def test_job_identity_cannot_survive_reboot_or_zombie(self):
+        fake=SimpleNamespace(read_text=lambda:'123 (example name) Z '+' '.join(['1']*21))
+        with patch.object(cli,'Path',return_value=fake):self.assertIsNone(cli.process_identity(123))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=cli.private(Path(tmp)/'state');jobdir=cli.private(root/'default')
+            cli.save(jobdir/'job.json',{'pid':123,'start_ticks':'oldboot:123','name':'default'})
+            with patch.object(cli,'process_identity',return_value='newboot:123'),patch.object(cli.os,'kill') as kill:
+                self.assertEqual(cli.stop(root,'default')['status'],'STOPPED');kill.assert_not_called()
+
+    def test_stale_pending_file_does_not_prevent_atomic_state_update(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=cli.private(Path(tmp)/'state');(root/'job.pending').write_text('interrupted')
+            cli.save(root/'job.json',{'status':'STOPPED'})
+            self.assertEqual(cli.read(root/'job.json')['status'],'STOPPED')
+
+    def test_gpu_absence_is_rejected_before_enumerating_or_launching_runtime(self):
+        with patch.object(cli,'devices',return_value={'devices':[]}):
+            with self.assertRaisesRegex(ValueError,'absent'):cli.selected_devices('0','hip')
+        with patch.dict(os.environ,{'HSA_OVERRIDE_GFX_VERSION':'9.0.0'}):
+            with self.assertRaisesRegex(ValueError,'spoofing'):cli.environment({'bin':'/x','libraries':[]},'hip')
+
+class HostMemoryAdmission(unittest.TestCase):
+    def test_low_ram_and_model_larger_than_budget_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            model=Path(tmp)/'model.gguf';model.write_bytes(b'GGUF')
+            args=SimpleNamespace(host_reserve_mib=1024,memory_mib=2048)
+            with patch('rocm.resources.memory_available',return_value=2*1024**3):
+                with self.assertRaisesRegex(ValueError,'exceeds'):cli.memory_budget(model,args,True)
+            args.memory_mib=256
+            with patch('rocm.resources.memory_available',return_value=4*1024**3):
+                with self.assertRaisesRegex(ValueError,'weights'):cli.memory_budget(model,args,True)
+
+
+@unittest.skipUnless(os.environ.get('VEGAREVIVE_TEST_LLAMA_BIN') and os.environ.get('VEGAREVIVE_TEST_MODEL'),
+                     'local llama binaries and permitted tiny model not supplied; no model download or GPU execution in CI')
+class RealCpuServer(unittest.TestCase):
+    def test_actual_authenticated_inference_and_stop_match_golden_tokens(self):
+        import socket
+        with tempfile.TemporaryDirectory() as tmp:
+            root=cli.private(Path(tmp)/'state')
+            args=SimpleNamespace(bin_dir=Path(os.environ['VEGAREVIVE_TEST_LLAMA_BIN']),backend='cpu',library_dir=[],ggml_source=None)
+            cli.install(root,args)
+            with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+            args=SimpleNamespace(backend='cpu',model=Path(os.environ['VEGAREVIVE_TEST_MODEL']),context=256,threads=1,
+                port=port,devices='',board_state=[],tensor_split=None,name='actual-cpu',parallel=1,gpu_layers=0,split_mode='none',
+                timeout=45,memory_mib=768,host_reserve_mib=1024)
+            try:
+                result=cli.serve(root,args);key=Path(result['api_key_file']).read_text()
+                tokens=[]
+                for _ in range(2):
+                    response=cli.http(port,key,'/completion',{'prompt':'Once upon a time','n_predict':8,'seed':1,'temperature':0,'return_tokens':True,'cache_prompt':False})
+                    tokens.append(response['tokens'])
+                self.assertEqual(tokens,[[432,383,286,261,376,298,315,421]]*2)
+                self.assertEqual(result['gpu_execution'],'NOT_RUN')
+            except BaseException:
+                for log in root.rglob('*.log'):
+                    print(str(log),log.read_text(errors='replace')[-3000:])
+                raise
+            finally:self.assertEqual(cli.stop(root,'actual-cpu')['status'],'STOPPED')
+            results=list((root/'actual-cpu').glob('run-*/result.json'))
+            self.assertEqual(len(results),1)
+            self.assertEqual(json.loads(results[0].read_text())['exit_code'],0)

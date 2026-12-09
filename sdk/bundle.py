@@ -22,7 +22,7 @@ VERSION = "0.11.0-dev"
 MAX_MEMBER = 64 * 1024**2
 MAX_TOTAL = 96 * 1024**2
 PARTS = {"benchmarks", "control", "dashboard", "docs", "firmware", "hip", "inference", "kernels",
-         "rocm", "scripts", "sdk", "validation", "video-generation", "compute", "drivers", "windows", "tests"}
+         "rocm", "scripts", "sdk", "vegarevive", "validation", "video-generation", "compute", "drivers", "windows", "tests"}
 # These workflow sources are required by shipped tracking validators.
 # Analysis inputs below are admitted only as checked-in text, never ROM binaries.
 VERIFICATION_INPUTS = {
@@ -35,7 +35,7 @@ VERIFICATION_INPUTS = {
     ".github/workflows/phase6.yml",
     ".github/workflows/phase9-windows-catalog.yml",
 }
-TOP = {"README.md", "diagnose.sh", "install.sh", "uninstall.sh", "CHANGELOG.md", "PROGRESS.md", ".gitattributes"}
+TOP = {"vegarevive-cli", "README.md", "diagnose.sh", "install.sh", "uninstall.sh", "CHANGELOG.md", "PROGRESS.md", ".gitattributes"}
 LLAMA_EXECUTABLES = {"llama-server", "llama-cli", "llama-bench", "llama-quantize", "vr-vulkan-devices"}
 LLAMA_LIBRARIES = {"libggml-base.so.1", "libggml-cpu.so.1", "libggml-vulkan.so.1", "libggml.so.1",
                    "libllama.so.1", "libllama-common.so.1", "libmtmd.so.1",
