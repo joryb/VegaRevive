@@ -72,8 +72,18 @@ runtime enumeration and independently completed Stock states/thermal policies:
   --model /srv/models/model.gguf --tensor-split 1,1 --context 8192
 "$VR" benchmark --backend hip --devices 0000:03:00.0 \
   --board-state /srv/evidence/state-MI25-A --model /srv/models/model.gguf \
-  --prompt 512 --tokens 0
+  --suite --batch 2048 --ubatch 512 --depth 0 --repeats 3 \
+  --flash-attention off --cache-type-k f16 --cache-type-v f16
 ```
+
+Use `--backend vulkan` with the same model, devices and settings for the other
+run. `--suite` runs PP512, PP2048, TG128 and TG512. `--depth` sets the prefilled
+context before each timed segment. `--gpu-layers` and `--tensor-split` control
+requested placement. The report preserves the raw rows, every model shard hash,
+stock firmware bindings and the observed offload counts. Compare actual placement,
+power policy and build provenance before attributing a difference to the backend.
+The complete suite passed on the tiny CPU fixture with three repeats per workload.
+Physical HIP and Vulkan comparisons remain NOT_RUN.
 
 CPU workloads have an address-space bound. GPU workloads have an independent
 sampled RSS watchdog, per-card thermal/fan/fault monitoring and a timeout. RSS
@@ -117,7 +127,8 @@ need actual tests. Card count and x16/x8/x4 arrangements are discovery-based.
 ## Verified results and audit corrections
 
 - Original baseline: 426 tests, no failures, 33 skips. With local ROM fixtures
-  and the real CPU-server test enabled: **448 tests, 434 passed, 14 skipped**.
+  and the real CPU-server and benchmark tests enabled: **450 tests, 436 passed,
+  14 skipped**.
   Skips: one optional EFI decompressor, one pinned UPP checkout, twelve isolated
   Torch-dependent tests. All four Phase 2 reports reproduced byte for byte.
 - Physical Raven `1002:15dd`, gfx902, `0000:09:00.0`: RADV allocated/read back a

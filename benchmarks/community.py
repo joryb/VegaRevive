@@ -160,26 +160,32 @@ def provenance(value):
     return deepcopy({key:value[key] for key in ('schema','backend','model','build','runtime','host','configuration','devices','offload','power')})
 
 
+def configuration_arguments(config, names, separator, flash_syntax):
+    """Render shared llama-bench settings for offline plans and live runs."""
+    flash = config['flash_attention']
+    flash_arg = ('on' if flash else 'off') if flash_syntax == 'on-off' else str(int(flash))
+    argv = ['-t', str(config['threads']), '-b', str(config['batch']), '-ub', str(config['ubatch']),
+            '-ngl', str(config['gpu_layers']), '-fa', flash_arg, '-ctk', config['cache_type_k'],
+            '-ctv', config['cache_type_v'], '-sm', config['split_mode'],
+            '-dev', separator.join(names) if names else 'none', '-nkvo', '0']
+    if config['tensor_split']:
+        argv += ['-ts', separator.join(format(weight, '.9g') for weight in config['tensor_split'])]
+    return argv
+
+
 def plan(declared,binary,model,repeats=5):
     declared=provenance(declared);integer(repeats,3,50,'repeat count')
     if not Path(binary).is_absolute() or not Path(model).is_absolute():raise ValueError('explicit absolute binary/model paths required')
     if Path(model).name!=declared['model']['files'][0]['file']:raise ValueError('planned model basename differs')
-    config=declared['configuration'];fa=config['flash_attention']
+    config=declared['configuration']
     if declared['backend']=='cpu' and config['split_mode']=='none':
         raise ValueError('pinned c08d28d llama-bench cannot parse main_gpu=-1; explicitly declare CPU split_mode=layer with no devices and gpu_layers=0')
-    fa_arg=('on' if fa else 'off') if declared['build']['flash_attention_syntax']=='on-off' else str(int(fa))
+    settings = configuration_arguments(config, [d['runtime_name'] for d in declared['devices']],
+                                       declared['build']['device_separator'], declared['build']['flash_attention_syntax'])
     commands=[]
     for name,(prompt,generation) in WORKLOADS.items():
         argv=[str(binary),'-m',str(model),'-p',str(prompt),'-n',str(generation),'-d','0','-r',str(repeats),'-o','json',
-              '-t',str(config['threads']),'-b',str(config['batch']),'-ub',str(config['ubatch']),
-              '-ngl',str(config['gpu_layers']),'-fa',fa_arg,'-ctk',config['cache_type_k'],'-ctv',config['cache_type_v'],
-              '-sm',config['split_mode']]
-        if declared['devices']:
-            separator=declared['build']['device_separator']
-            argv+=['-dev',separator.join(d['runtime_name'] for d in declared['devices']),
-                   '-ts',separator.join(format(n,'.9g') for n in config['tensor_split'])]
-        else:argv+=['-dev','none']
-        argv+=['-nkvo','0']
+              *settings]
         commands.append({'workload':name,'argv':argv,'device_mapping':'REQUIRES_EXISTING_BDF_BOUND_SUPERVISOR'})
     return {'schema':1,'scope':'OFFLINE_BENCHMARK_PLAN','execution':'NOT_RUN','commands':commands,
             'provenance_sha256':sha256(canonical(declared)).hexdigest(),'warmup':'upstream default warmup; do not add --no-warmup',
@@ -239,6 +245,32 @@ def energy(trace,declared,window,tokens):
             'limitation':'GPU package sensors are not total-board/host/wall power; external window includes its own overhead.'}
 
 
+def verify_configuration(row, config, names, depth=0):
+    for field, expected in [('n_gpu_layers', config['gpu_layers']), ('n_threads', config['threads']),
+                            ('n_batch', config['batch']), ('n_ubatch', config['ubatch']), ('n_depth', depth)]:
+        if row.get(field) != expected or type(row[field]) is not int:
+            raise ValueError('raw ' + field + ' differs from benchmark configuration')
+    actual_fa = row.get('flash_attn')
+    if type(actual_fa) not in (bool, int) or actual_fa not in (0, 1) or bool(actual_fa) != config['flash_attention']:
+        raise ValueError('raw flash attention differs')
+    for field, expected in [('type_k', config['cache_type_k']), ('type_v', config['cache_type_v']),
+                            ('split_mode', config['split_mode'])]:
+        if row.get(field) != expected:
+            raise ValueError('raw ' + field + ' differs from benchmark configuration')
+    if row.get('no_kv_offload') is not False:
+        raise ValueError('protocol requires KV offload enabled')
+    # The pinned producer prints '/' and rounds float32 weights to two decimals.
+    if row.get('devices') != ('/'.join(names) or 'none'):
+        raise ValueError('raw selected device names differ')
+    try:
+        printed_split = '/'.join(format(struct.unpack('f', struct.pack('f', value))[0], '.2f')
+                                 for value in config['tensor_split']) or '0.00'
+    except (OverflowError, struct.error):
+        raise ValueError('split weights must fit runtime float32') from None
+    if row.get('tensor_split') != printed_split:
+        raise ValueError('raw rounded tensor split differs')
+
+
 def normalize(raw,declared,*,trace=None,windows=None):
     declared=provenance(declared)
     if not isinstance(raw,list) or not raw or len(raw)>256:raise ValueError('bounded llama-bench JSON row array required')
@@ -255,26 +287,7 @@ def normalize(raw,declared,*,trace=None,windows=None):
         supplied=row.get('build_commit')
         if not isinstance(supplied,str) or len(supplied)<7 or not declared['build']['llama_commit'].startswith(supplied):raise ValueError('raw llama build commit differs')
         if Path(row['model_filename']).name!=declared['model']['files'][0]['file']:raise ValueError('raw model basename differs')
-        for field,expected in [('n_gpu_layers',declared['configuration']['gpu_layers']),('n_threads',declared['configuration']['threads']),
-                               ('n_batch',declared['configuration']['batch']),('n_ubatch',declared['configuration']['ubatch'])]:
-            if row.get(field)!=expected or type(row[field]) is not int:raise ValueError('raw '+field+' differs from provenance')
-        actual_fa=row.get('flash_attn')
-        if type(actual_fa) not in (bool,int) or actual_fa not in (0,1) or bool(actual_fa)!=declared['configuration']['flash_attention']:
-            raise ValueError('raw flash attention differs')
-        for field,expected in [('type_k',declared['configuration']['cache_type_k']),
-                               ('type_v',declared['configuration']['cache_type_v']),
-                               ('split_mode',declared['configuration']['split_mode'])]:
-            if row.get(field)!=expected:raise ValueError('raw '+field+' differs from provenance')
-        if row.get('n_depth')!=0 or type(row['n_depth']) is not int:raise ValueError('raw depth must be explicit zero')
-        if row.get('no_kv_offload') is not False:raise ValueError('protocol requires KV offload enabled')
-        # Pinned c08d28d producer always prints '/' and rounds float32 weights
-        # to two decimals, independently of the command-line device separator.
-        expected_devices='/'.join(d['runtime_name'] for d in declared['devices']) or 'none'
-        if row.get('devices')!=expected_devices:raise ValueError('raw selected device names differ')
-        weights=declared['configuration']['tensor_split']
-        try:printed_split='/'.join(format(struct.unpack('f',struct.pack('f',v))[0],'.2f') for v in weights) or '0.00'
-        except (OverflowError,struct.error):raise ValueError('split weights must fit runtime float32') from None
-        if row.get('tensor_split')!=printed_split:raise ValueError('raw rounded tensor split differs')
+        verify_configuration(row, declared['configuration'], [d['runtime_name'] for d in declared['devices']])
         backend_registry=text(row.get('backends'),'raw backend registry')
         expected_backend={'hip':'ROCm','vulkan':'Vulkan'}.get(declared['backend'])
         if expected_backend and expected_backend not in backend_registry.split(','):raise ValueError('raw backend registry lacks requested backend')

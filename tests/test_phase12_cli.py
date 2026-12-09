@@ -2,6 +2,8 @@
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 from types import SimpleNamespace
 import tempfile
 import unittest
@@ -77,6 +79,18 @@ class OperatorLifecycle(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'same device name'):
                     cli.runtime_names(runtime, 'vulkan', cards)
 
+    def test_benchmark_requires_all_gguf_shards_and_starts_with_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            first = Path(tmp) / 'model-00001-of-00002.gguf'
+            second = Path(tmp) / 'model-00002-of-00002.gguf'
+            first.write_bytes(b'GGUF')
+            with self.assertRaisesRegex(ValueError, 'missing local GGUF'):
+                cli.benchmark_model_files(first)
+            second.write_bytes(b'GGUF')
+            self.assertEqual(cli.benchmark_model_files(first), [first, second])
+            with self.assertRaisesRegex(ValueError, 'first GGUF shard'):
+                cli.benchmark_model_files(second)
+
 class HostMemoryAdmission(unittest.TestCase):
     def test_low_ram_and_model_larger_than_budget_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -121,3 +135,27 @@ class RealCpuServer(unittest.TestCase):
             results=list((root/'actual-cpu').glob('run-*/result.json'))
             self.assertEqual(len(results),1)
             self.assertEqual(json.loads(results[0].read_text())['exit_code'],0)
+
+    def test_real_benchmark_suite_records_all_four_workloads_and_configuration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = cli.private(Path(tmp) / 'state')
+            cli.install(root, SimpleNamespace(bin_dir=Path(os.environ['VEGAREVIVE_TEST_LLAMA_BIN']),
+                                             backend='cpu', library_dir=[], ggml_source=None))
+            process = subprocess.run(
+                [sys.executable, '-m', 'vegarevive', '--state-dir', str(root), 'benchmark', '--backend', 'cpu',
+                 '--model', os.environ['VEGAREVIVE_TEST_MODEL'], '--suite', '--threads', '1', '--batch', '128',
+                 '--ubatch', '64', '--depth', '32', '--memory-mib', '768', '--timeout', '35'],
+                capture_output=True, text=True, timeout=45,
+            )
+            self.assertEqual(process.returncode, 0, process.stderr)
+            report = json.loads(process.stdout)
+            self.assertEqual(report['scope'], 'CPU_BENCHMARK')
+            self.assertEqual({(row['n_prompt'], row['n_gen']) for row in report['results']},
+                             {(512, 0), (2048, 0), (0, 128), (0, 512)})
+            for row in report['results']:
+                self.assertEqual((row['n_batch'], row['n_ubatch'], row['n_depth']), (128, 64, 32))
+                self.assertEqual(len(row['samples_ns']), 3)
+            log = Path(report['report']).with_name('stderr.log').read_text()
+            self.assertIn('llama_model_loader: loaded meta data', log)
+            self.assertEqual(report['observed_offloaded_layers'], [])
+            self.assertEqual(report['energy'], 'UNAVAILABLE')

@@ -257,6 +257,7 @@ def monitoring(paths,cards):
         samplers.append(SysfsSampler(device,record['tach'],KernelFaultMonitor(device.path.name)))
     class Group:
         maximum_age_s=min(p.maximum_age_s for p in policies)
+        bindings = [by_bdf[card['identity']['bdf']]['binding'] for card in cards]
         def check(self,sample,now):
             for p,s in zip(policies,sample['devices']):p.check(s,now)
             return sample
@@ -312,7 +313,7 @@ def stop(root,name):
     return status(root,name)
 
 
-def memory_budget(model,args,cpu):
+def memory_budget(model,args,cpu,model_bytes=None):
     from rocm.resources import memory_available
     available=memory_available()
     if available is None:raise ValueError('cannot determine available host RAM')
@@ -320,7 +321,8 @@ def memory_budget(model,args,cpu):
     budget=(args.memory_mib*1024**2) if args.memory_mib else min(available-reserve,8*1024**3)
     if reserve<256*1024**2 or budget<256*1024**2 or budget>available-reserve:
         raise ValueError('workload memory budget plus host reserve exceeds available RAM')
-    if cpu and model.stat().st_size+256*1024**2>budget:raise ValueError('CPU model weights plus runtime reserve exceed host RAM budget')
+    if cpu and (model.stat().st_size if model_bytes is None else model_bytes) + 256*1024**2 > budget:
+        raise ValueError('CPU model weights plus runtime reserve exceed host RAM budget')
     return budget
 
 
@@ -413,25 +415,80 @@ def worker(path):
     save(run/'result.json',result)
 
 
-def benchmark(root,args):
-    runtime=runtime_for(root,args.backend);model=args.model.resolve(strict=True)
-    if not model.is_file():raise ValueError('local model required')
-    if not 1<=args.threads<=256 or not 0<=args.prompt<=1048576 or not 0<=args.tokens<=1048576 or args.prompt+args.tokens==0:raise ValueError('invalid benchmark sizes')
-    budget=memory_budget(model,args,args.backend=='cpu')
-    cards=[] if args.backend=='cpu' else selected_devices(args.devices,args.backend)
-    names=runtime_names(runtime,args.backend,cards)
-    directory=private(private(root/'benchmarks')/('bench-'+secrets.token_hex(6)))
-    env=environment(runtime,args.backend)
-    # Match the producer syntax rather than treating comma-separated benchmark
-    # runs as a multi-GPU device list (c08d28d uses slash for selected devices).
-    help_text=subprocess.run([str(Path(runtime['bin'])/'llama-bench'),'--help'],env=environment(runtime,'cpu'),capture_output=True,text=True,timeout=15)
-    sep='/' if '<dev0/dev1/' in help_text.stdout+help_text.stderr else ','
-    command=[str(Path(runtime['bin'])/'llama-bench'),'-m',str(model),'-p',str(args.prompt),'-n',str(args.tokens),
-             '-r','3','-ngl','999' if cards else '0','-dev',sep.join(names) if names else 'none',
-             '-t',str(args.threads),'-sm','layer','-o','json']
+def benchmark_model_files(model):
+    split = re.fullmatch(r'(.+)-(\d{5})-of-(\d{5})\.gguf', model.name)
+    if split:
+        prefix, start, total = split.groups()
+        if int(start) != 1 or not 2 <= int(total) <= 64:
+            raise ValueError('select the first GGUF shard in a set of two to 64 files')
+        files = [model.with_name(f'{prefix}-{index:05d}-of-{total}.gguf') for index in range(1, int(total) + 1)]
+    else:
+        files = [model]
+    for path in files:
+        if not path.is_file():
+            raise ValueError('missing local GGUF file: ' + str(path))
+        with path.open('rb') as stream:
+            if stream.read(4) != b'GGUF':
+                raise ValueError('invalid local GGUF file: ' + str(path))
+    return files
+
+
+def benchmark(root, args):
+    from benchmarks.community import WORKLOADS, configuration_arguments, number, verify_configuration
+
+    gpu = args.backend != 'cpu'
+    if args.suite and (args.prompt is not None or args.tokens is not None):
+        raise ValueError('--suite cannot be combined with --prompt or --tokens')
+    if args.suite:
+        workloads = list(WORKLOADS.values())
+    else:
+        prompt = 512 if args.prompt is None else args.prompt
+        generation = 128 if args.tokens is None else args.tokens
+        workloads = [(prompt, 0), (0, generation)]
+    workloads = [pair for pair in workloads if sum(pair)]
+    if (not workloads or args.depth < 0
+            or any(min(pair) < 0 or sum(pair) + args.depth > 1048576 for pair in workloads)
+            or not 1 <= args.threads <= 256 or not 1 <= args.ubatch <= args.batch <= 16384):
+        raise ValueError('invalid benchmark sizes, context depth or batch settings')
+    layers = (999 if gpu else 0) if args.gpu_layers is None else args.gpu_layers
+    if (gpu and not 1 <= layers <= 999) or (not gpu and layers != 0):
+        raise ValueError('GPU benchmarks require positive offload and CPU benchmarks require zero GPU layers')
+    weights = [float(value) for value in args.tensor_split.split(',')] if args.tensor_split else []
+    if any(not 0.01 <= weight <= 1e6 for weight in weights):
+        raise ValueError('tensor split weights must be finite and between 0.01 and 1000000')
+    config = {'threads': args.threads, 'batch': args.batch, 'ubatch': args.ubatch,
+              'gpu_layers': layers, 'flash_attention': args.flash_attention == 'on', 'split_mode': 'layer',
+              'cache_type_k': args.cache_type_k, 'cache_type_v': args.cache_type_v, 'tensor_split': weights}
+
+    runtime = runtime_for(root, args.backend)
+    model = args.model.resolve(strict=True)
+    files = benchmark_model_files(model)
+    snapshots = [path.stat() for path in files]
+    budget = memory_budget(model, args, not gpu, sum(row.st_size for row in snapshots))
+    cards = selected_devices(args.devices, args.backend) if gpu else []
+    if weights and len(weights) != len(cards):
+        raise ValueError('one positive tensor split weight per selected GPU required')
+    if gpu:
+        sampler, policy = monitoring(args.board_state, cards)
+    names = runtime_names(runtime, args.backend, cards)
+    models = [{'file': path.name, 'bytes': snapshot.st_size, 'sha256': digest(path)}
+              for path, snapshot in zip(files, snapshots)]
+    directory = private(private(root/'benchmarks')/('bench-'+secrets.token_hex(6)))
+    env = environment(runtime, args.backend)
+    binary = str(Path(runtime['bin'])/'llama-bench')
+    help_result = subprocess.run([binary, '--help'], env=environment(runtime, 'cpu'),
+                                 capture_output=True, text=True, timeout=15, check=True)
+    help_text = help_result.stdout + help_result.stderr
+    sep = '/' if '<dev0/dev1/' in help_text else ','
+    flash_syntax = 'on-off' if re.search(r'--flash-attn\s+<on\|off>', help_text) else '0-1'
+    prompts = ','.join(str(p) for p, _ in workloads if p) or '0'
+    generations = ','.join(str(g) for _, g in workloads if g) or '0'
+    # llama-bench discards llama's offload logs unless verbose is enabled.
+    command = [binary, '-m', str(model), '-p', prompts, '-n', generations, '-d', str(args.depth),
+               '-r', str(args.repeats), '-o', 'json', '--verbose',
+               *configuration_arguments(config, names, sep, flash_syntax)]
     if cards:
         from control.thermal import supervise
-        sampler,policy=monitoring(args.board_state,cards)
         # The existing supervisor owns cleanup, fault monitoring and its watchdog.
         report = supervise(command, args.timeout, sampler, policy, directory,
                            output_limit=4*1024**2, memory_limit_bytes=budget, workload_env=env)
@@ -442,12 +499,44 @@ def benchmark(root,args):
         result=subprocess.run(['/usr/bin/prlimit','--as='+str(budget),'--',*command],env=env,capture_output=True,timeout=args.timeout)
         if result.returncode:raise ValueError('benchmark failed: '+result.stderr.decode(errors='replace')[-2000:])
         data=json.loads(result.stdout);(directory/'stdout.json').write_bytes(result.stdout)
-    if not isinstance(data,list) or not data:raise ValueError('benchmark returned no structured measurements')
+        (directory/'stderr.log').write_bytes(result.stderr)
+    if not isinstance(data, list) or len(data) != len(workloads):
+        raise ValueError('benchmark did not return exactly one row per workload')
+    expected_backend = {'hip': 'ROCm', 'vulkan': 'Vulkan'}.get(args.backend)
+    observed = set()
+    for row in data:
+        pair = (row['n_prompt'], row['n_gen'])
+        if any(type(size) is not int for size in pair) or pair not in workloads or pair in observed:
+            raise ValueError('benchmark returned an unexpected or duplicate workload')
+        observed.add(pair)
+        if row.get('model_filename') != str(model):
+            raise ValueError('benchmark result model path differs from the selected model')
+        if expected_backend and expected_backend not in row.get('backends', '').split(','):
+            raise ValueError('benchmark result is missing the selected backend')
+        verify_configuration(row, config, names, args.depth)
+        samples = row['samples_ns']
+        if not isinstance(samples, list) or len(samples) != args.repeats:
+            raise ValueError('benchmark repetition count differs from requested settings')
+        for sample in samples:
+            number(sample, 'benchmark sample duration', positive=True)
+    for path, snapshot in zip(files, snapshots):
+        updated = path.stat()
+        keys = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+        if any(getattr(updated, key) != getattr(snapshot, key) for key in keys):
+            raise ValueError('model file changed during the benchmark: ' + str(path))
+    log = (directory/'stderr.log').read_text(errors='replace')
+    offload = [[int(val) for val in pair] for pair in re.findall(r'offloaded ([0-9]+)/([0-9]+) layers to GPU', log)]
     if cards:
-        log=(directory/'stderr.log').read_text(errors='replace')
-        if not re.search(r'offloaded [1-9][0-9]*/[1-9][0-9]* layers to GPU',log):raise ValueError('no observed GPU offload; results not admitted')
+        if not offload or any(not 1 <= loaded <= total for loaded, total in offload):
+            raise ValueError('no observed GPU offload; results not admitted')
+    elif any(loaded for loaded, _ in offload):
+        raise ValueError('unexpected GPU offload in CPU benchmark')
     record={'status':'PASS','scope':'GPU_BENCHMARK_EXECUTION' if cards else 'CPU_BENCHMARK',
-            'backend':args.backend,'model_sha256':digest(model),'results':data,'command':command,
+            'backend':args.backend,'model_sha256':models[0]['sha256'],'model_files':models,'results':data,'command':command,
+            'configuration':{**config, 'depth':args.depth, 'repeats':args.repeats},
+            'benchmark_sha256':runtime['files'][binary], 'runtime_version':runtime['version'],
+            'kernel_release':os.uname().release, 'stock_bindings':policy.bindings if cards else [],
+            'observed_offloaded_layers':offload, 'log_sha256':digest(directory/'stderr.log'),
             'devices':[d['identity'] for d in cards],'energy':'UNAVAILABLE',
             'energy_reason':'upstream aggregate repetitions have no exact per-repeat power timestamps',
             'numerical_correctness':'NOT_TESTED_BY_LLAMA_BENCH','hardware_certification':'NOT_RUN'}
@@ -466,7 +555,27 @@ def main():
     p.add_argument('--gpu-layers',type=int,choices=range(0,1000),default=999,metavar='0..999');p.add_argument('--split-mode',choices=['none','layer','row'],default='layer');p.add_argument('--tensor-split');p.add_argument('--timeout',type=int,default=86400);p.add_argument('--memory-mib',type=int);p.add_argument('--host-reserve-mib',type=int,default=1024)
     for name in ('status','stop'):
         p=sub.add_parser(name);p.add_argument('--name',default='default')
-    p=sub.add_parser('benchmark');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True);p.add_argument('--model',required=True,type=Path);p.add_argument('--threads',type=int,default=2);p.add_argument('--prompt',type=int,default=512);p.add_argument('--tokens',type=int,default=128);p.add_argument('--timeout',type=int,default=600);p.add_argument('--devices',default='0');p.add_argument('--board-state',action='append',type=Path,default=[]);p.add_argument('--memory-mib',type=int);p.add_argument('--host-reserve-mib',type=int,default=1024)
+    p = sub.add_parser('benchmark')
+    p.add_argument('--backend', choices=['cpu','hip','vulkan'], required=True)
+    p.add_argument('--model', required=True, type=Path)
+    p.add_argument('--threads', type=int, default=2)
+    p.add_argument('--prompt', type=int, help='prompt tokens (default 512)')
+    p.add_argument('--tokens', type=int, help='generation tokens (default 128)')
+    p.add_argument('--suite', action='store_true', help='run PP512, PP2048, TG128 and TG512')
+    p.add_argument('--depth', type=int, default=0, help='prefill this many context tokens before timing')
+    p.add_argument('--batch', type=int, default=2048)
+    p.add_argument('--ubatch', type=int, default=512)
+    p.add_argument('--repeats', type=int, choices=range(3, 51), default=3, metavar='3..50')
+    p.add_argument('--flash-attention', choices=['on','off'], default='off')
+    for key in ('k', 'v'):
+        p.add_argument('--cache-type-' + key, choices=['f16','f32','q8_0'], default='f16')
+    p.add_argument('--gpu-layers', type=int)
+    p.add_argument('--tensor-split', help='comma separated layer split weights for selected GPUs')
+    p.add_argument('--timeout', type=int, default=600)
+    p.add_argument('--devices', default='0')
+    p.add_argument('--board-state', action='append', type=Path, default=[])
+    p.add_argument('--memory-mib', type=int)
+    p.add_argument('--host-reserve-mib', type=int, default=1024)
     for name in ('test','vram-test'):
         p=sub.add_parser(name);p.add_argument('--device',default='0');p.add_argument('--board-state',type=Path,required=True);p.add_argument('--hip-lab',type=Path,required=True);p.add_argument('--hip-index',type=int,required=True);p.add_argument('--vram-build',type=Path);p.add_argument('--coverage',type=int,choices=range(90,96),default=90)
     p=sub.add_parser('_worker',help=argparse.SUPPRESS);p.add_argument('spec',type=Path)
