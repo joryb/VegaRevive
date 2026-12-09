@@ -24,6 +24,18 @@ class OperatorLifecycle(unittest.TestCase):
                 (Path(result['bin'])/'vr-compute-devices').write_bytes(b'changed helper')
                 with self.assertRaisesRegex(ValueError,'changed'):cli.runtime_for(root,'cpu')
 
+    def test_changed_copy_is_rejected_before_executing_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp);root=cli.private(base/'state');source=base/'bin';source.mkdir()
+            for name in ('llama-server','llama-bench'):(source/name).write_bytes(b'original')
+            copy=cli.shutil.copytree
+            def changed(src,dst,**kwargs):
+                result=copy(src,dst,**kwargs);(Path(dst)/'llama-server').write_bytes(b'changed');return result
+            args=SimpleNamespace(bin_dir=source,backend='cpu',library_dir=[],ggml_source=None)
+            with patch.object(cli.shutil,'copytree',side_effect=changed),patch.object(cli.subprocess,'run') as execute:
+                with self.assertRaisesRegex(ValueError,'changed during installation'):cli.install(root,args)
+                execute.assert_not_called()
+
     def test_job_identity_cannot_survive_reboot_or_zombie(self):
         fake=SimpleNamespace(read_text=lambda:'123 (example name) Z '+' '.join(['1']*21))
         with patch.object(cli,'Path',return_value=fake):self.assertIsNone(cli.process_identity(123))

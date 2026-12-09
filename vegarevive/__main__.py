@@ -159,6 +159,8 @@ def install(root,args):
     binary=target
     runtime={'schema':1,'backend':args.backend,'bin':str(binary),'libraries':libraries,'files':files,'source_files':source_hashes,
              'installation':'local user runtime registration; source artifacts retained','hardware_execution':'NOT_RUN'}
+    for name,expected in files.items():
+        if digest(name)!=expected:raise ValueError('runtime changed during installation: '+name)
     # An explicitly CPU-selected version check cannot admit hardware execution.
     result=subprocess.run([str(binary/'llama-server'),'--version'],env=environment(runtime,'cpu'),cwd='/',capture_output=True,text=True,timeout=20)
     if result.returncode:raise ValueError('runtime loader/startup failed: '+result.stderr[-2000:])

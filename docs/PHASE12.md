@@ -106,13 +106,13 @@ need actual tests. Card count and x16/x8/x4 arrangements are discovery-based.
 ## Verified results and audit corrections
 
 - Original baseline: 426 tests, no failures, 33 skips. With local ROM fixtures
-  and the real CPU-server test enabled: **446 tests, 432 passed, 14 skipped**.
+  and the real CPU-server test enabled: **447 tests, 433 passed, 14 skipped**.
   Skips: one optional EFI decompressor, one pinned UPP checkout, twelve isolated
   Torch-dependent tests. All four Phase 2 reports reproduced byte for byte.
 - Physical Raven `1002:15dd`, gfx902, `0000:09:00.0`: RADV allocated/read back a
   256-byte buffer and checked all 64 FP32 outputs. A separate tiny-model run
   offloaded **6/6 layers**, and two eight-token requests matched the CPU golden
-  sequence exactly. Startup plus requests took 0.78 seconds; exposed edge
+  sequence exactly. A separate repeat observed positive per-process DRM compute-engine time on the selected PCI device during the requests; duplicate descriptors were not summed. Startup plus requests took 0.78 seconds; exposed edge
   temperature was 65 C before/after. This is **not MI25 qualification**, a useful
   model benchmark, sustained stability or FP16/INT8/MXFP4 kernel certification.
 - ROCm 7.2.1 HIP application startup passes from an owned copy. KFD access remains

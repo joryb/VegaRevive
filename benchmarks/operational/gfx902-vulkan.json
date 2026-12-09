@@ -73,5 +73,92 @@
   "evidence_type": "PHYSICAL_GFX902_VULKAN_EXECUTION",
   "mi25_execution": "NOT_RUN",
   "hardware_certification": "NOT_RUN",
-  "kernel": "7.0.0-44-generic"
+  "kernel": "7.0.0-44-generic",
+  "inference_gpu_engine_observation": {
+    "bdf": "0000:09:00.0",
+    "architecture": "gfx902",
+    "tokens": [
+      [
+        432,
+        383,
+        286,
+        261,
+        376,
+        298,
+        315,
+        421
+      ],
+      [
+        432,
+        383,
+        286,
+        261,
+        376,
+        298,
+        315,
+        421
+      ]
+    ],
+    "before": [
+      {
+        "fd": "8",
+        "text": "pos:\t0\nflags:\t02100002\nmnt_id:\t30\nino:\t819\ndrm-driver:\tamdgpu\ndrm-client-id:\t44\ndrm-pdev:\t0000:09:00.0\npasid:\t42\ndrm-total-cpu:\t0\ndrm-shared-cpu:\t0\ndrm-resident-cpu:\t0\ndrm-purgeable-cpu:\t0\ndrm-total-gtt:\t4804 KiB\ndrm-shared-gtt:\t0\ndrm-resident-gtt:\t4804 KiB\ndrm-purgeable-gtt:\t0\ndrm-total-vram:\t2524 KiB\ndrm-shared-vram:\t0\ndrm-resident-vram:\t2524 KiB\ndrm-purgeable-vram:\t0\ndrm-total-gds:\t0\ndrm-shared-gds:\t0\ndrm-resident-gds:\t0\ndrm-purgeable-gds:\t0\ndrm-total-gws:\t0\ndrm-shared-gws:\t0\ndrm-resident-gws:\t0\ndrm-purgeable-gws:\t0\ndrm-total-oa:\t0\ndrm-shared-oa:\t0\ndrm-resident-oa:\t0\ndrm-purgeable-oa:\t0\ndrm-total-doorbell:\t0\ndrm-shared-doorbell:\t0\ndrm-resident-doorbell:\t0\ndrm-purgeable-doorbell:\t0\ndrm-total-mmioremap:\t0\ndrm-shared-mmioremap:\t0\ndrm-resident-mmioremap:\t0\ndrm-purgeable-mmioremap:\t0\ndrm-memory-vram:\t2524 KiB\ndrm-memory-gtt: \t4804 KiB\ndrm-memory-cpu: \t0 KiB\namd-evicted-vram:\t0 KiB\namd-requested-vram:\t2524 KiB\namd-requested-gtt:\t4804 KiB\ndrm-engine-gfx:\t3333336 ns\ndrm-engine-compute:\t8214718 ns\n",
+        "engines": {
+          "drm-engine-gfx": 3333336,
+          "drm-engine-compute": 8214718
+        }
+      },
+      {
+        "fd": "9",
+        "text": "pos:\t0\nflags:\t02100002\nmnt_id:\t30\nino:\t819\ndrm-driver:\tamdgpu\ndrm-client-id:\t44\ndrm-pdev:\t0000:09:00.0\npasid:\t42\ndrm-total-cpu:\t0\ndrm-shared-cpu:\t0\ndrm-resident-cpu:\t0\ndrm-purgeable-cpu:\t0\ndrm-total-gtt:\t4804 KiB\ndrm-shared-gtt:\t0\ndrm-resident-gtt:\t4804 KiB\ndrm-purgeable-gtt:\t0\ndrm-total-vram:\t2524 KiB\ndrm-shared-vram:\t0\ndrm-resident-vram:\t2524 KiB\ndrm-purgeable-vram:\t0\ndrm-total-gds:\t0\ndrm-shared-gds:\t0\ndrm-resident-gds:\t0\ndrm-purgeable-gds:\t0\ndrm-total-gws:\t0\ndrm-shared-gws:\t0\ndrm-resident-gws:\t0\ndrm-purgeable-gws:\t0\ndrm-total-oa:\t0\ndrm-shared-oa:\t0\ndrm-resident-oa:\t0\ndrm-purgeable-oa:\t0\ndrm-total-doorbell:\t0\ndrm-shared-doorbell:\t0\ndrm-resident-doorbell:\t0\ndrm-purgeable-doorbell:\t0\ndrm-total-mmioremap:\t0\ndrm-shared-mmioremap:\t0\ndrm-resident-mmioremap:\t0\ndrm-purgeable-mmioremap:\t0\ndrm-memory-vram:\t2524 KiB\ndrm-memory-gtt: \t4804 KiB\ndrm-memory-cpu: \t0 KiB\namd-evicted-vram:\t0 KiB\namd-requested-vram:\t2524 KiB\namd-requested-gtt:\t4804 KiB\ndrm-engine-gfx:\t3333336 ns\ndrm-engine-compute:\t8214718 ns\n",
+        "engines": {
+          "drm-engine-gfx": 3333336,
+          "drm-engine-compute": 8214718
+        }
+      }
+    ],
+    "after": [
+      {
+        "fd": "8",
+        "text": "pos:\t0\nflags:\t02100002\nmnt_id:\t30\nino:\t819\ndrm-driver:\tamdgpu\ndrm-client-id:\t44\ndrm-pdev:\t0000:09:00.0\npasid:\t42\ndrm-total-cpu:\t0\ndrm-shared-cpu:\t0\ndrm-resident-cpu:\t0\ndrm-purgeable-cpu:\t0\ndrm-total-gtt:\t4804 KiB\ndrm-shared-gtt:\t0\ndrm-resident-gtt:\t4804 KiB\ndrm-purgeable-gtt:\t0\ndrm-total-vram:\t2524 KiB\ndrm-shared-vram:\t0\ndrm-resident-vram:\t2524 KiB\ndrm-purgeable-vram:\t0\ndrm-total-gds:\t0\ndrm-shared-gds:\t0\ndrm-resident-gds:\t0\ndrm-purgeable-gds:\t0\ndrm-total-gws:\t0\ndrm-shared-gws:\t0\ndrm-resident-gws:\t0\ndrm-purgeable-gws:\t0\ndrm-total-oa:\t0\ndrm-shared-oa:\t0\ndrm-resident-oa:\t0\ndrm-purgeable-oa:\t0\ndrm-total-doorbell:\t0\ndrm-shared-doorbell:\t0\ndrm-resident-doorbell:\t0\ndrm-purgeable-doorbell:\t0\ndrm-total-mmioremap:\t0\ndrm-shared-mmioremap:\t0\ndrm-resident-mmioremap:\t0\ndrm-purgeable-mmioremap:\t0\ndrm-memory-vram:\t2524 KiB\ndrm-memory-gtt: \t4804 KiB\ndrm-memory-cpu: \t0 KiB\namd-evicted-vram:\t0 KiB\namd-requested-vram:\t2524 KiB\namd-requested-gtt:\t4804 KiB\ndrm-engine-gfx:\t7960625 ns\ndrm-engine-compute:\t124020984 ns\n",
+        "engines": {
+          "drm-engine-gfx": 7960625,
+          "drm-engine-compute": 124020984
+        }
+      },
+      {
+        "fd": "9",
+        "text": "pos:\t0\nflags:\t02100002\nmnt_id:\t30\nino:\t819\ndrm-driver:\tamdgpu\ndrm-client-id:\t44\ndrm-pdev:\t0000:09:00.0\npasid:\t42\ndrm-total-cpu:\t0\ndrm-shared-cpu:\t0\ndrm-resident-cpu:\t0\ndrm-purgeable-cpu:\t0\ndrm-total-gtt:\t4804 KiB\ndrm-shared-gtt:\t0\ndrm-resident-gtt:\t4804 KiB\ndrm-purgeable-gtt:\t0\ndrm-total-vram:\t2524 KiB\ndrm-shared-vram:\t0\ndrm-resident-vram:\t2524 KiB\ndrm-purgeable-vram:\t0\ndrm-total-gds:\t0\ndrm-shared-gds:\t0\ndrm-resident-gds:\t0\ndrm-purgeable-gds:\t0\ndrm-total-gws:\t0\ndrm-shared-gws:\t0\ndrm-resident-gws:\t0\ndrm-purgeable-gws:\t0\ndrm-total-oa:\t0\ndrm-shared-oa:\t0\ndrm-resident-oa:\t0\ndrm-purgeable-oa:\t0\ndrm-total-doorbell:\t0\ndrm-shared-doorbell:\t0\ndrm-resident-doorbell:\t0\ndrm-purgeable-doorbell:\t0\ndrm-total-mmioremap:\t0\ndrm-shared-mmioremap:\t0\ndrm-resident-mmioremap:\t0\ndrm-purgeable-mmioremap:\t0\ndrm-memory-vram:\t2524 KiB\ndrm-memory-gtt: \t4804 KiB\ndrm-memory-cpu: \t0 KiB\namd-evicted-vram:\t0 KiB\namd-requested-vram:\t2524 KiB\namd-requested-gtt:\t4804 KiB\ndrm-engine-gfx:\t7960625 ns\ndrm-engine-compute:\t124020984 ns\n",
+        "engines": {
+          "drm-engine-gfx": 7960625,
+          "drm-engine-compute": 124020984
+        }
+      }
+    ],
+    "deltas": [
+      {
+        "fd": "8",
+        "engine": "drm-engine-gfx",
+        "delta_ns": 4627289
+      },
+      {
+        "fd": "8",
+        "engine": "drm-engine-compute",
+        "delta_ns": 115806266
+      },
+      {
+        "fd": "9",
+        "engine": "drm-engine-gfx",
+        "delta_ns": 4627289
+      },
+      {
+        "fd": "9",
+        "engine": "drm-engine-compute",
+        "delta_ns": 115806266
+      }
+    ],
+    "gpu_engine_activity_observed": true,
+    "mi25_validation": "NOT_RUN",
+    "counter_semantics": "Cumulative counters for the same drm-pdev/client before and after requests. Duplicate descriptors of the same client are not independent and must not be summed."
+  }
 }
