@@ -57,6 +57,18 @@ def lock(root):
         yield
 
 
+@contextmanager
+def runtime_use(root, backend, *, removing=False):
+    import fcntl
+    with (root / ('runtime-' + backend + '.lock')).open('a') as stream:
+        try:
+            mode = fcntl.LOCK_EX | fcntl.LOCK_NB if removing else fcntl.LOCK_SH
+            fcntl.flock(stream, mode)
+        except BlockingIOError as error:
+            raise ValueError('runtime is in use; stop its workloads before uninstalling') from error
+        yield
+
+
 def environment(runtime,backend):
     if any(k.startswith('HSA_OVERRIDE_GFX_VERSION') for k in os.environ):raise ValueError('architecture spoofing is prohibited')
     env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','HOME':str(Path.home()),'OMP_NUM_THREADS':'2',
@@ -119,7 +131,13 @@ def acquire_hip(root,args):
 
 def install(root,args):
     if args.bin_dir is None:
+        if (root / ('runtime-' + args.backend + '.json')).exists():
+            installed = runtime_for(root, args.backend)
+            return {'status': 'ALREADY_INSTALLED', 'backend': args.backend, 'bin': installed['bin'], 'gpu_execution': 'NOT_RUN'}
         if args.backend=='hip':
+            missing = [tool for tool in ('git', 'c++') if not shutil.which(tool)]
+            if missing:
+                raise ValueError('install Ubuntu build dependencies before staging HIP: ' + ', '.join(missing))
             return install(root,acquire_hip(root,args))
         if args.backend!='vulkan':raise ValueError('CPU backend requires --bin-dir from an existing llama build')
         build=private(root/'builds')/('vulkan-'+secrets.token_hex(6))
@@ -182,7 +200,10 @@ def install(root,args):
     result=subprocess.run([str(binary/'llama-server'),'--version'],env=environment(runtime,'cpu'),cwd='/',capture_output=True,text=True,timeout=20)
     if result.returncode:raise ValueError('runtime loader/startup failed: '+result.stderr[-2000:])
     runtime['version']=(result.stdout+result.stderr)[-2000:]
-    with lock(root):save(root/('runtime-'+args.backend+'.json'),runtime)
+    with lock(root):
+        if any(job['backend'] == args.backend for job in running_jobs(root)):
+            raise ValueError('stop servers using this backend before replacing its registered runtime')
+        save(root/('runtime-'+args.backend+'.json'),runtime)
     return {'status':'INSTALLED','backend':args.backend,'bin':str(binary),'version':runtime['version'],'gpu_execution':'NOT_RUN'}
 
 
@@ -194,6 +215,28 @@ def runtime_for(root,backend):
     for name,expected in runtime['files'].items():
         if digest(name)!=expected:raise ValueError('runtime file changed; inspect/reinstall: '+name)
     return runtime
+
+
+def uninstall(root, backend):
+    registration = root / ('runtime-' + backend + '.json')
+    with lock(root), runtime_use(root, backend, removing=True):
+        if any(job['backend'] == backend for job in running_jobs(root)):
+            raise ValueError('runtime is in use; stop its servers before uninstalling')
+        if not registration.exists():
+            return {'status': 'NOT_INSTALLED', 'backend': backend}
+        runtime = read(registration)
+        binary = Path(runtime['bin'])
+        owned = root / 'runtimes'
+        if (runtime.get('backend') != backend or binary.parent != owned or owned.is_symlink()
+                or binary.is_symlink() or not re.fullmatch(backend + r'-[0-9a-f]{12}', binary.name)):
+            raise ValueError('runtime is outside the managed installation directory')
+        if binary.exists():
+            private(owned)
+            if not binary.is_dir() or binary.stat().st_uid != os.geteuid():
+                raise ValueError('expected an owned runtime directory')
+            shutil.rmtree(binary)
+        registration.unlink()
+    return {'status': 'UNINSTALLED', 'backend': backend}
 
 
 def devices():
@@ -296,6 +339,15 @@ def status(root,name):
     return {k:v for k,v in {**job,'status':'RUNNING' if alive else 'STOPPED','health':None}.items() if k!='api_key'}
 
 
+def running_jobs(root):
+    for directory in root.iterdir():
+        if directory.is_symlink() or not directory.is_dir() or not (directory / 'job.json').is_file():
+            continue
+        job = status(root, directory.name)
+        if job['status'] == 'RUNNING':
+            yield job
+
+
 def stop(root,name):
     with lock(root):
         job=status(root,name)
@@ -339,22 +391,45 @@ def memory_budget(model,args,cpu,model_bytes=None):
 
 def serve(root,args):
     backend=args.backend;runtime=runtime_for(root,backend);model=args.model.resolve(strict=True)
-    with model.open('rb') as stream:
-        if not model.is_file() or stream.read(4)!=b'GGUF':raise ValueError('local GGUF model file required')
+    model_files = benchmark_model_files(model)
+    model_inventory = [{'path': str(path), 'sha256': digest(path)} for path in model_files]
     if args.context<256 or args.context>1048576 or not 1<=args.threads<=256 or not 1<=args.port<=65535:raise ValueError('invalid context, thread count or port')
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',args.port))
-    budget=memory_budget(model,args,backend=='cpu')
+    budget=memory_budget(model,args,backend=='cpu',sum(path.stat().st_size for path in model_files))
     cards=[] if backend=='cpu' else selected_devices(args.devices,backend)
     if backend!='cpu':
         if args.gpu_layers<1:raise ValueError('GPU backend needs positive GPU layer offload; select --backend cpu explicitly for CPU execution')
         monitoring(args.board_state,cards)
     names=runtime_names(runtime,backend,cards)
+    addresses = [card['identity']['bdf'] for card in cards]
+    if len(addresses) > 1 and args.split_mode == 'none':
+        raise ValueError('multiple devices need a layer or row split')
+    if args.tensor_split and args.split_mode == 'none':
+        raise ValueError('tensor split weights need a layer or row split')
     if args.tensor_split:
         weights=[float(s) for s in args.tensor_split.split(',')]
         if len(weights)!=len(cards) or any(not 0<w<1e9 for w in weights):raise ValueError('one positive finite split weight per GPU required')
+    batch, ubatch = getattr(args, 'batch', None), getattr(args, 'ubatch', None)
+    if batch is None and ubatch is not None:
+        raise ValueError('--ubatch requires --batch')
+    if batch is not None:
+        ubatch = min(batch, 512) if ubatch is None else ubatch
+        if not 1 <= ubatch <= batch <= 16384:
+            raise ValueError('require 1 <= --ubatch <= --batch <= 16384')
     with lock(root):
         if status(root,args.name)['status']=='RUNNING':raise ValueError('instance already running; choose --name or stop it first')
+        current = read(root / ('runtime-' + backend + '.json'))
+        if current != runtime:
+            raise ValueError('runtime registration changed during server admission; retry')
+        for job in running_jobs(root):
+            claimed = job.get('device_bdfs')
+            if claimed is None and job['backend'] != 'cpu':
+                spec = read(Path(job['run']) / 'spec.json')
+                claimed = [card['identity']['bdf'] for card in spec['devices']]
+            collision = set(addresses).intersection(claimed or [])
+            if collision:
+                raise ValueError('GPU already serving instance ' + job['name'] + ': ' + ', '.join(sorted(collision)))
         directory=private(root/args.name)
         # Preserve previous logs/attempts; each invocation has its own directory.
         run=private(directory/('run-'+secrets.token_hex(6)))
@@ -365,7 +440,10 @@ def serve(root,args):
               '--gpu-layers',str(args.gpu_layers if names else 0),'--split-mode',args.split_mode]
         if not names:argv+=['--main-gpu','-1']
         if args.tensor_split:argv+=['--tensor-split',args.tensor_split]
-        spec={'backend':backend,'runtime':runtime,'model':str(model),'model_sha256':digest(model),'argv':argv,
+        if getattr(args, 'kv_on_cpu', False):argv+=['--no-kv-offload']
+        if batch is not None:argv+=['--batch-size',str(batch),'--ubatch-size',str(ubatch)]
+        spec={'backend':backend,'runtime':runtime,'model':str(model),'model_sha256':model_inventory[0]['sha256'],
+              'model_files':model_inventory,'argv':argv,
               'board_states':[str(p.resolve()) for p in args.board_state],'devices':cards,'timeout':args.timeout,
               'port':args.port,'run':str(run),'api_key':key,'name':args.name,'memory_limit_bytes':budget}
         save(run/'spec.json',spec)
@@ -374,7 +452,8 @@ def serve(root,args):
                 cwd=Path(__file__).resolve().parents[1],stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
         _OWNED_WORKERS[worker.pid]=worker
         job={'pid':worker.pid,'start_ticks':process_identity(worker.pid),'name':args.name,'backend':backend,'port':args.port,'memory_limit_bytes':budget,
-             'run':str(run),'model':str(model),'api_key_file':str(run/'api-key'),'gpu_execution':'NOT_RUN' if backend=='cpu' else 'REQUIRES_OBSERVED_OFFLOAD'}
+             'run':str(run),'model':str(model),'api_key_file':str(run/'api-key'),'device_bdfs':addresses,
+             'gpu_execution':'NOT_RUN' if backend=='cpu' else 'REQUIRES_OBSERVED_OFFLOAD'}
         try:
             save(directory/'job.json',job)
         except BaseException:
@@ -561,9 +640,11 @@ def main():
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('doctor');sub.add_parser('devices')
     p=sub.add_parser('install');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True);p.add_argument('--bin-dir',type=Path);p.add_argument('--ggml-source',type=Path);p.add_argument('--cache',type=Path);p.add_argument('--library-dir',action='append',type=Path,default=[])
+    p=sub.add_parser('uninstall');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True)
     p=sub.add_parser('serve');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True);p.add_argument('--model',type=Path,required=True);p.add_argument('--devices',default='0');p.add_argument('--board-state',action='append',type=Path,default=[])
     p.add_argument('--name',default='default');p.add_argument('--port',type=int,default=8080);p.add_argument('--context',type=int,default=4096);p.add_argument('--threads',type=int,default=2);p.add_argument('--parallel',type=int,choices=range(1,17),default=1)
     p.add_argument('--gpu-layers',type=int,choices=range(0,1000),default=999,metavar='0..999');p.add_argument('--split-mode',choices=['none','layer','row'],default='layer');p.add_argument('--tensor-split');p.add_argument('--timeout',type=int,default=86400);p.add_argument('--memory-mib',type=int);p.add_argument('--host-reserve-mib',type=int,default=1024)
+    p.add_argument('--kv-on-cpu',action='store_true');p.add_argument('--batch',type=int);p.add_argument('--ubatch',type=int)
     for name in ('status','stop'):
         p=sub.add_parser(name);p.add_argument('--name',default='default')
     p = sub.add_parser('benchmark')
@@ -596,13 +677,16 @@ def main():
         if hasattr(args,'name') and not re.fullmatch('[a-zA-Z0-9_-]{1,64}',args.name):raise ValueError('invalid instance name')
         if hasattr(args,'timeout') and not 0<args.timeout<=86400:raise ValueError('timeout must be 1..86400 seconds')
         if args.command=='install':result=install(root,args)
+        elif args.command=='uninstall':result=uninstall(root,args.backend)
         elif args.command=='devices':result=devices()
         elif args.command=='doctor':
             result={'devices':devices(),'storage':{str(p):dict(zip(('total','used','free'),shutil.disk_usage(p))) for p in (Path('/'),root)},'docker':shutil.which('docker'),'podman':shutil.which('podman'),'host_changes':False}
         elif args.command=='serve':result=serve(root,args)
         elif args.command=='status':result=status(root,args.name)
         elif args.command=='stop':result=stop(root,args.name)
-        elif args.command=='benchmark':result=benchmark(root,args)
+        elif args.command=='benchmark':
+            with runtime_use(root,args.backend):
+                result=benchmark(root,args)
         elif args.command=='_worker':worker(args.spec);return
         else:
             from validation import stock

@@ -11,6 +11,23 @@ from unittest.mock import patch
 from vegarevive import __main__ as cli
 
 class OperatorLifecycle(unittest.TestCase):
+    def test_uninstall_removes_only_the_inactive_managed_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = cli.private(Path(tmp) / 'state')
+            source = Path(tmp) / 'source'
+            source.mkdir()
+            for name in ('llama-server', 'llama-bench'):
+                (source / name).write_text('fixture')
+            args = SimpleNamespace(bin_dir=source, backend='cpu', library_dir=[], ggml_source=None)
+            with patch.object(cli.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout='', stderr='')):
+                installed = cli.install(root, args)
+            with cli.runtime_use(root, 'cpu'), self.assertRaisesRegex(ValueError, 'runtime is in use'):
+                cli.uninstall(root, 'cpu')
+            self.assertEqual(cli.uninstall(root, 'cpu')['status'], 'UNINSTALLED')
+            self.assertFalse(Path(installed['bin']).exists())
+            self.assertTrue((source / 'llama-server').is_file())
+            self.assertEqual(cli.uninstall(root, 'cpu')['status'], 'NOT_INSTALLED')
+
     def test_install_copies_inputs_and_verifies_helpers_before_any_execution(self):
         with tempfile.TemporaryDirectory() as tmp:
             base=Path(tmp);root=cli.private(base/'state');source=base/'bin';source.mkdir()

@@ -42,6 +42,14 @@ assert not Path('must-not-be-created').exists()
         argv=arguments(config,gpu=True);self.assertIn('--no-kv-offload',argv);self.assertEqual(argv[-4:],['--split-mode','layer','--tensor-split','1,2'])
         with self.assertRaises(ValueError):device_argument(selected,{'tensor_split':[1,2,3]})
         with self.assertRaises(ValueError):device_argument([selected[0],selected[0]],config)
+    def test_five_noncontiguous_devices_have_independent_split_weights(self):
+        order = [4, 9, 2, 8, 11]
+        bdfs = [f'0000:{i:02x}:00.0' for i in order]
+        output = ''.join(f'Vulkan{i}\t{bdf}\t100\t200\n' for i, bdf in reversed(list(zip(order, bdfs))))
+        with patch('inference.llama_lab.subprocess.check_output', return_value=output):
+            devices = discover_vulkan_group('fixture', bdfs)
+        self.assertEqual(device_argument(devices, {'tensor_split': [8, 8, 4, 4, 2]}),
+                         'Vulkan4,Vulkan9,Vulkan2,Vulkan8,Vulkan11')
     def test_stale_mapping_invalid_split_and_cpu_rejection(self):
         output='Vulkan0\t0000:01:00.0\t100\t200\nVulkan0\t0000:04:00.0\t100\t200\n'
         with patch('inference.llama_lab.subprocess.check_output',return_value=output):

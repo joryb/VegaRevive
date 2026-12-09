@@ -16,8 +16,8 @@ def arguments(spec,*,gpu=False):
     if cpu:result.append('--no-kv-offload')
     if 'tensor_split' in spec or 'split_mode' in spec:
         weights=spec.get('tensor_split');mode=spec.get('split_mode','layer')
-        if not gpu or mode!='layer' or not isinstance(weights,list) or not 2<=len(weights)<=4 or any(type(w) not in (int,float) or not math.isfinite(w) or not 0<w<=1000 for w in weights):
-            raise ValueError('two to four positive bounded weights and qualified layer split path required')
+        if not gpu or mode!='layer' or not isinstance(weights,list) or len(weights)<2 or any(type(w) not in (int,float) or not math.isfinite(w) or not 0<w<=1000 for w in weights):
+            raise ValueError('positive bounded weights for two or more devices and a qualified layer split path required')
         result+=['--split-mode','layer','--tensor-split',','.join(format(w,'.9g') for w in weights)]
     return result
 
@@ -25,8 +25,8 @@ def arguments(spec,*,gpu=False):
 def device_argument(devices, configuration, *, backend='vulkan'):
     import re
     prefix = {'vulkan': 'Vulkan', 'hip': 'ROCm'}.get(backend)
-    if prefix is None or not isinstance(devices,list) or not 1<=len(devices)<=4:
-        raise ValueError('one to four explicitly discovered GPU devices required')
+    if prefix is None or not isinstance(devices,list) or not devices:
+        raise ValueError('explicitly discovered GPU devices required')
     if any(not isinstance(d,dict) or not re.fullmatch(prefix+'[0-9]+',d.get('name','')) or not re.fullmatch(r'[0-9a-f]{4}:[0-9a-f]{2}:[01][0-9a-f]\.[0-7]',d.get('bdf','')) for d in devices):
         raise ValueError('exact backend names and canonical BDFs required')
     if len({d['bdf'] for d in devices})!=len(devices) or len({d['name'] for d in devices})!=len(devices):raise ValueError('ambiguous GPU device selection')

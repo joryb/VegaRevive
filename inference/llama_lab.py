@@ -108,7 +108,7 @@ def discover_vulkan(binary, bdf):
 
 
 def discover_vulkan_group(binary, bdfs):
-    if not isinstance(bdfs,list) or not 1<=len(bdfs)<=4 or len(set(bdfs))!=len(bdfs):raise LabError('unique selected BDF list required')
+    if not isinstance(bdfs,list) or not bdfs or len(set(bdfs))!=len(bdfs):raise LabError('unique selected BDF list required')
     output=subprocess.check_output([binary],env=inference_environment(),text=True,timeout=15)
     devices=[select_vulkan_device(output,bdf) for bdf in bdfs]
     if len({d['name'] for d in devices})!=len(devices):raise LabError('one Vulkan index maps to multiple PCI devices')

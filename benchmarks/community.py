@@ -120,8 +120,8 @@ def provenance(value):
     for key in ('cache_type_k','cache_type_v'):
         if config[key] not in ('f16','f32','q8_0'):raise ValueError('explicit supported KV precision required')
     devices=value['devices']
-    if not isinstance(devices,list) or len(devices)>4 or (not devices)!=(backend=='cpu'):
-        raise ValueError('CPU without devices or one to four explicitly bound GPUs required')
+    if not isinstance(devices,list) or (not devices)!=(backend=='cpu'):
+        raise ValueError('CPU without devices or explicitly bound GPUs required')
     addresses=[];indices=[];runtime_names=[]
     for device in devices:
         address=device['bdf']
