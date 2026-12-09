@@ -15,6 +15,10 @@ class HardwareCorrections(unittest.TestCase):
         self.assertTrue(pass_h01(report))
         self.assertFalse(aperture(report)['full_visible_aperture'])
         self.assertEqual(aperture(report)['allocation_correctness'],'NOT_RUN')
+        bad=deepcopy(report);bad['telemetry']['mem_info_vram_total']='-1'
+        self.assertIsNone(aperture(bad)['full_visible_aperture'])
+        bad=deepcopy(report);bad['telemetry']['mem_info_vis_vram_total']=str(32*1024**3)
+        self.assertIsNone(aperture(bad)['full_visible_aperture'])
         report['resources'].insert(0,{'start':0,'bytes':0,'flags':0})
         self.assertFalse(pass_h01(report))
 

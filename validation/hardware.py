@@ -98,6 +98,8 @@ def aperture(report):
     telemetry=report.get('telemetry',{})
     total=number(telemetry.get('mem_info_vram_total'))
     visible=number(telemetry.get('mem_info_vis_vram_total'))
+    total=total if total is not None and total>0 else None
+    visible=visible if visible is not None and visible>=0 and (total is None or visible<=total) else None
     assigned=bool(bar0.get('start') and bar0.get('bytes') and bar0.get('flags',0)&0x200)
     return {'bar0_assigned':assigned,'bar0_bytes':bar0.get('bytes'),
             'total_vram_bytes':total,'visible_vram_bytes':visible,

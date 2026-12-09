@@ -84,6 +84,9 @@ class RealCpuServer(unittest.TestCase):
                 timeout=45,memory_mib=768,host_reserve_mib=1024)
             try:
                 result=cli.serve(root,args);key=Path(result['api_key_file']).read_text()
+                from urllib.error import HTTPError
+                with self.assertRaises(HTTPError) as denied:cli.http(port,'incorrect-key','/completion',{'prompt':'test','n_predict':1})
+                self.assertEqual(denied.exception.code,401)
                 tokens=[]
                 for _ in range(2):
                     response=cli.http(port,key,'/completion',{'prompt':'Once upon a time','n_predict':8,'seed':1,'temperature':0,'return_tokens':True,'cache_prompt':False})

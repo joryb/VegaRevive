@@ -13,7 +13,6 @@ import socket
 import subprocess
 import sys
 import time
-from urllib.request import Request, urlopen
 
 from control.sysfs import ControlError
 
@@ -251,9 +250,10 @@ def process_identity(pid):
 
 
 def http(port,key,route,body=None):
-    data=None if body is None else json.dumps(body).encode()
-    request=Request('http://127.0.0.1:'+str(port)+route,data=data,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
-    with urlopen(request,timeout=10) as response:return json.load(response)
+    # Reuse the existing bounded loopback client. It explicitly disables
+    # environment proxies so a private API key cannot be sent to a proxy host.
+    from inference.llama_lab import request
+    return request(port,key,route,body)
 
 
 def status(root,name):
