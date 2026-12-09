@@ -192,10 +192,17 @@ exports.StdioClientTransport=class {
                         rea_env.execute([sys.executable,str(script)],env=env,stdout=stdout,stderr=stderr,timeout=0.5)
                 self.assertTrue(marker.is_file())
                 pid=int(marker.read_text());status=Path('/proc')/str(pid)/'status'
+
+                def stopped():
+                    try:
+                        return '\nState:\tZ' in status.read_text()
+                    except FileNotFoundError:
+                        return True
+
                 deadline=time.monotonic()+3
-                while status.exists() and '\nState:\tZ' not in status.read_text() and time.monotonic()<deadline:
+                while not stopped() and time.monotonic()<deadline:
                     time.sleep(0.02)
-                self.assertTrue(not status.exists() or '\nState:\tZ' in status.read_text(),'owned Java-like descendant remained running')
+                self.assertTrue(stopped(),'owned Java-like descendant remained running')
             finally:
                 if marker.is_file():
                     try:os.kill(int(marker.read_text()),signal.SIGKILL)
