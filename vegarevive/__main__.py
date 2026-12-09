@@ -130,21 +130,39 @@ def acquire_hip(root,args):
 
 
 def install(root,args):
+    override = getattr(args, 'hip_backend', None)
+    override_hash = None
+    if override is not None:
+        from inference.hip_deployment import elf_search_strings
+        from rocm.inventory import linked_library
+        if args.backend != 'hip' or override.is_symlink():
+            raise ValueError('--hip-backend requires the original regular file and --backend hip')
+        override = override.resolve(strict=True)
+        if set(linked_library(override)['architectures']) not in ({'gfx900'}, {'gfx902'}):
+            raise ValueError('experimental HIP module must contain one native Vega target')
+        if any(part != '$ORIGIN' and not (part.startswith('$ORIGIN/') and '..' not in part.split('/'))
+               for row in elf_search_strings(override) for part in row['value'].split(':')):
+            raise ValueError('experimental HIP module has an absolute or empty ELF library path; relocate it before registration')
+        override_hash = digest(override)
     if args.bin_dir is None:
         if (root / ('runtime-' + args.backend + '.json')).exists():
             installed = runtime_for(root, args.backend)
-            return {'status': 'ALREADY_INSTALLED', 'backend': args.backend, 'bin': installed['bin'], 'gpu_execution': 'NOT_RUN'}
-        if args.backend=='hip':
+            if override is None or override_hash == installed.get('hip_backend_override_sha256'):
+                return {'status': 'ALREADY_INSTALLED', 'backend': args.backend, 'bin': installed['bin'], 'gpu_execution': 'NOT_RUN'}
+            args.bin_dir = Path(installed['bin'])
+            args.library_dir = list(map(Path, installed['libraries']))
+        elif args.backend=='hip':
             missing = [tool for tool in ('git', 'c++') if not shutil.which(tool)]
             if missing:
                 raise ValueError('install Ubuntu build dependencies before staging HIP: ' + ', '.join(missing))
             return install(root,acquire_hip(root,args))
-        if args.backend!='vulkan':raise ValueError('CPU backend requires --bin-dir from an existing llama build')
-        build=private(root/'builds')/('vulkan-'+secrets.token_hex(6))
-        if shutil.disk_usage(root).free<2*1024**3:raise ValueError('Vulkan build requires at least 2GiB free persistent space')
-        env={**os.environ,'VEGAREVIVE_LLAMA_COMMIT':'c08d28d08871715fd68accffaeeb76ddcaede658','VEGAREVIVE_BUILD_JOBS':'1'}
-        subprocess.run([str(Path(__file__).resolve().parents[1]/'inference/build-llama-vulkan.sh'),str(build)],env=env,check=True)
-        args.bin_dir=build/'build/bin' 
+        else:
+            if args.backend!='vulkan':raise ValueError('CPU backend requires --bin-dir from an existing llama build')
+            build=private(root/'builds')/('vulkan-'+secrets.token_hex(6))
+            if shutil.disk_usage(root).free<2*1024**3:raise ValueError('Vulkan build requires at least 2GiB free persistent space')
+            env={**os.environ,'VEGAREVIVE_LLAMA_COMMIT':'c08d28d08871715fd68accffaeeb76ddcaede658','VEGAREVIVE_BUILD_JOBS':'1'}
+            subprocess.run([str(Path(__file__).resolve().parents[1]/'inference/build-llama-vulkan.sh'),str(build)],env=env,check=True)
+            args.bin_dir=build/'build/bin'
     binary=args.bin_dir.resolve(strict=True)
     libraries=[str(p.resolve(strict=True)) for p in args.library_dir]
     if any(':' in p or '\n' in p for p in [str(binary),*libraries]):raise ValueError('library paths cannot contain list separators')
@@ -167,7 +185,8 @@ def install(root,args):
     current=root/('runtime-'+args.backend+'.json')
     if current.exists():
         installed=read(current)
-        if installed.get('source_files')==source_hashes and installed.get('libraries')==libraries:
+        if (installed.get('source_files')==source_hashes and installed.get('libraries')==libraries
+                and installed.get('hip_backend_override_sha256')==override_hash):
             runtime_for(root,args.backend)
             return {'status':'ALREADY_INSTALLED','backend':args.backend,'bin':installed['bin'],'gpu_execution':'NOT_RUN'}
     # Never chmod or mutate retained research inputs. Promote an owned copy.
@@ -178,6 +197,11 @@ def install(root,args):
     for name in ('llama-server','llama-bench','vr-compute-devices','vr-vulkan-devices'):
         if (target/name).is_file():(target/name).chmod(0o700)
     files={str(target/Path(p).name) if Path(p).parent==binary else p:h for p,h in files.items()}
+    if override is not None:
+        module = target / 'libggml-hip.so'
+        module.unlink()  # Drop the copied entry before replacing it, including if it was a symlink.
+        shutil.copyfile(override, module)
+        files[str(module)] = override_hash
     if getattr(args,'ggml_source',None) is not None:
         source=args.ggml_source.resolve(strict=True)
         commit=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
@@ -194,11 +218,21 @@ def install(root,args):
     binary=target
     runtime={'schema':1,'backend':args.backend,'bin':str(binary),'libraries':libraries,'files':files,'source_files':source_hashes,
              'installation':'local user runtime registration; source artifacts retained','hardware_execution':'NOT_RUN'}
+    if override is not None:
+        runtime['hip_backend_override_sha256'] = override_hash
     for name,expected in files.items():
         if digest(name)!=expected:raise ValueError('runtime changed during installation: '+name)
     # An explicitly CPU-selected version check cannot admit hardware execution.
     result=subprocess.run([str(binary/'llama-server'),'--version'],env=environment(runtime,'cpu'),cwd='/',capture_output=True,text=True,timeout=20)
     if result.returncode:raise ValueError('runtime loader/startup failed: '+result.stderr[-2000:])
+    if override is not None:
+        result = subprocess.run([sys.executable, '-c', 'import ctypes, sys; ctypes.CDLL(sys.argv[1])',
+                                 str(binary / 'libggml-hip.so')],
+                                env={**environment(runtime, 'cpu'), 'LD_BIND_NOW': '1'}, cwd='/',
+                                capture_output=True, text=True, timeout=20)
+        if result.returncode:
+            raise ValueError('experimental HIP module failed immediate dependency resolution: ' + result.stderr[-2000:])
+        runtime['experimental_backend_loader'] = 'PASS'
     runtime['version']=(result.stdout+result.stderr)[-2000:]
     with lock(root):
         if any(job['backend'] == args.backend for job in running_jobs(root)):
@@ -640,6 +674,7 @@ def main():
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('doctor');sub.add_parser('devices')
     p=sub.add_parser('install');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True);p.add_argument('--bin-dir',type=Path);p.add_argument('--ggml-source',type=Path);p.add_argument('--cache',type=Path);p.add_argument('--library-dir',action='append',type=Path,default=[])
+    p.add_argument('--hip-backend',type=Path,help='register an experimental compiled HIP module after an isolated loader check')
     p=sub.add_parser('uninstall');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True)
     p=sub.add_parser('serve');p.add_argument('--backend',choices=['cpu','hip','vulkan'],required=True);p.add_argument('--model',type=Path,required=True);p.add_argument('--devices',default='0');p.add_argument('--board-state',action='append',type=Path,default=[])
     p.add_argument('--name',default='default');p.add_argument('--port',type=int,default=8080);p.add_argument('--context',type=int,default=4096);p.add_argument('--threads',type=int,default=2);p.add_argument('--parallel',type=int,choices=range(1,17),default=1)
@@ -669,7 +704,7 @@ def main():
     p.add_argument('--memory-mib', type=int)
     p.add_argument('--host-reserve-mib', type=int, default=1024)
     for name in ('test','vram-test'):
-        p=sub.add_parser(name);p.add_argument('--device',default='0');p.add_argument('--board-state',type=Path,required=True);p.add_argument('--hip-lab',type=Path,required=(name=='test'));p.add_argument('--hip-index',type=int,required=True);p.add_argument('--vram-build',type=Path);p.add_argument('--coverage',type=int,choices=range(90,96),default=90)
+        p=sub.add_parser(name);p.add_argument('--device',default='0');p.add_argument('--board-state',type=Path,required=True);p.add_argument('--hip-lab',type=Path,required=(name=='test'));p.add_argument('--hip-index',type=int,required=(name=='test'));p.add_argument('--vram-build',type=Path);p.add_argument('--coverage',type=int,choices=range(90,96),default=90)
     p=sub.add_parser('_worker',help=argparse.SUPPRESS);p.add_argument('spec',type=Path)
     args=parser.parse_args()
     try:
@@ -694,6 +729,12 @@ def main():
             if len(selected)!=1 or state.get('binding',{}).get('bdf')!=selected[0]['identity']['bdf']:raise ValueError('selected device does not match board state')
             lab = args.hip_lab
             env = None
+            if args.command == 'vram-test' and args.vram_build is None:
+                source = Path(__file__).resolve().parents[1]
+                if source.name == 'vegarevive' and source.parent.name == 'lib':
+                    packaged = source.parents[1] / 'share/vegarevive/vram'
+                    if packaged.is_dir():
+                        args.vram_build = packaged
             if args.command == 'vram-test' and lab is None:
                 if args.vram_build is None or not args.vram_build.is_dir():
                     raise ValueError('registered HIP VRAM testing requires an existing --vram-build directory')
@@ -703,7 +744,12 @@ def main():
                 if len(providers) != 1 or providers[0].name != 'lib':
                     raise ValueError('expected a single verified HIP provider in an isolated lib directory')
                 lab = providers[0].parent
-                env = {key: value for key, value in os.environ.items() if key != 'VEGAREVIVE_HIP_CORE'}
+                env = environment(runtime, 'hip')
+                if args.hip_index is None:
+                    name, = runtime_names(runtime, 'hip', selected)
+                    args.hip_index = int(name.removeprefix('ROCm'))
+            if args.hip_index is None or not 0 <= args.hip_index <= 255:
+                raise ValueError('an explicit or discovered HIP device index is required')
             # Stock runner already enforces device identity, prerequisites,
             # attended operation, cooling, telemetry and numerical evidence.
             command=[sys.executable,'-m','validation.stock','run',str(args.board_state),

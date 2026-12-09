@@ -9,6 +9,29 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGES=('vegarevive','control','compute','firmware','hip','inference','validation','rocm','kernels','sdk','benchmarks')
+VRAM_FILES = ('gfx900-vram', 'SOURCE-SHA256', 'SHA256SUMS')
+
+
+def verify_vram(build):
+    binary, sources, checksums = (build / name for name in VRAM_FILES)
+    if any(path.is_symlink() or not path.is_file() for path in (binary, sources, checksums)):
+        raise ValueError('select a compiled VegaRevive VRAM build with its two checksum files')
+    if not 0 < binary.stat().st_size <= 32 * 1024**2 or any(
+            path.stat().st_size > 1024 for path in (sources, checksums)):
+        raise ValueError('VRAM executable or checksum files exceed their bounds')
+    expected = [sha256((ROOT / name).read_bytes()).hexdigest() for name in ('hip/vram.cpp', 'hip/collector_common.hpp')]
+    if sources.read_text().splitlines() != expected or checksums.read_text().split() != [
+            sha256(binary.read_bytes()).hexdigest(), binary.name]:
+        raise ValueError('VRAM executable or its sources differ from the recorded build')
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from rocm.inventory import linked_library
+    if set(linked_library(binary)['architectures']) != {'gfx900'}:
+        raise ValueError('the VRAM executable must contain native gfx900 kernels')
+    dynamic = subprocess.check_output(['readelf', '-d', str(binary)], text=True)
+    if any(tag in dynamic for tag in ('(RUNPATH)', '(RPATH)')) or '[libamdhip64.so.7]' not in dynamic:
+        raise ValueError('VRAM executable must resolve HIP via the isolated runtime without a baked-in library path')
+    return {name: sha256((build / name).read_bytes()).hexdigest() for name in VRAM_FILES}
 
 
 def uninstall(prefix):
@@ -22,6 +45,8 @@ def uninstall(prefix):
     paths = {'INSTALLATION.json', 'bin/vegarevive', 'bin/vegarevive-uninstall', 'USAGE.md',
              'lib/vegarevive/scripts/install-operator.py',
              'share/vegarevive/FIRST_BOOT_RUNBOOK.md', 'share/vegarevive/RECOVERY.md'}
+    if set(record.get('vram_files', {})) == set(VRAM_FILES):
+        paths.update('share/vegarevive/vram/' + name for name in VRAM_FILES)
     for name in record['source_files']:
         relative = Path(name)
         if relative.is_absolute() or '..' in relative.parts or relative.parts[0] not in PACKAGES:
@@ -59,6 +84,7 @@ def uninstall(prefix):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('prefix',type=Path)
     parser.add_argument('--uninstall',action='store_true')
+    parser.add_argument('--vram-build',type=Path,help='include a compiled native gfx900 VRAM tester')
     args=parser.parse_args()
     prefix=args.prefix.absolute()
     try:
@@ -73,6 +99,7 @@ def main():
         if prefix.exists() or prefix.is_symlink():raise ValueError('new private prefix required; existing installs preserved')
         tracked = subprocess.check_output(['git','-C',str(ROOT),'ls-files','-z','--',*PACKAGES]).split(b'\0')
         sources = sorted(Path(os.fsdecode(name)) for name in tracked if name)
+        vram_files = verify_vram(args.vram_build) if args.vram_build else {}
         prefix.mkdir(parents=True,mode=0o700)
         source=prefix/'lib/vegarevive';source.mkdir(parents=True,mode=0o700)
         files={}
@@ -101,8 +128,17 @@ def main():
         record={'source_commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),
                 'uncommitted_source':bool(subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--untracked-files=no'])),
                 'source_files':files,'runtime_binaries_included':False,'firmware_or_models_included':False,
-                'hardware_certification':'NOT_RUN','uninstall':'bin/vegarevive-uninstall'}
+                'hardware_certification':'NOT_RUN','uninstall':'bin/vegarevive-uninstall','vram_files':vram_files}
         share=prefix/'share/vegarevive';share.mkdir(parents=True,mode=0o700)
+        if vram_files:
+            destination = share / 'vram'
+            destination.mkdir(mode=0o700)
+            for name, expected in vram_files.items():
+                target = destination / name
+                shutil.copyfile(args.vram_build / name, target)
+                if sha256(target.read_bytes()).hexdigest() != expected:
+                    raise ValueError('VRAM build changed during packaging')
+                target.chmod(0o700 if name == 'gfx900-vram' else 0o600)
         for name in ('FIRST_BOOT_RUNBOOK.md','RECOVERY.md'):
             path=ROOT/'docs'/name
             if path.is_file():shutil.copyfile(path,share/name)

@@ -236,7 +236,8 @@ def uninstall(installation, output):
     installed = json.loads(installation.read_text(encoding='utf-8'))
     instance, published = installed['instance_id'], installed['published_inf']
     if (not MI25.fullmatch(instance) or not re.fullmatch(r'oem\d+\.inf', published, re.I)
-            or installed.get('status') == 'ALREADY_INSTALLED'):
+            or installed.get('status') == 'ALREADY_INSTALLED'
+            or installed['prior_inf'].casefold() == published.casefold()):
         raise ValueError('this journal did not install a driver on a native MI25')
     output = output.absolute()
     output.mkdir(parents=True, exist_ok=False)
