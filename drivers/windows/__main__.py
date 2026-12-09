@@ -1,4 +1,4 @@
-"""Inspect and match Windows GPU driver packages offline."""
+"""Inspect Windows GPU driver packages and install a verified driver on a live MI25."""
 import argparse
 import json
 from pathlib import Path
@@ -22,6 +22,12 @@ def main():
     ranking=commands.add_parser('rank-known');ranking.add_argument('diagnostic',type=Path);ranking.add_argument('--instance-id',required=True)
     qualify=commands.add_parser('qualify');qualify.add_argument('package',type=Path);qualify.add_argument('diagnostic',type=Path)
     qualify.add_argument('--instance-id',required=True);qualify.add_argument('--signature',type=Path,action='append',default=[])
+    install = commands.add_parser('install', help='install an original signed driver on a present native MI25')
+    install.add_argument('--cache', type=Path, required=True)
+    install.add_argument('--output', type=Path, required=True, help='new directory for installation state and errors')
+    install.add_argument('--instance-id', help='required when Windows sees more than one native MI25')
+    install.add_argument('--signtool', type=Path, help='Windows SDK SignTool executable')
+    install.add_argument('--replace-working-driver', action='store_true')
     fetch = commands.add_parser("fetch")
     known=[r["id"] for r in json.loads(Path(__file__).with_name("candidates.json").read_text())["candidates"]]
     historical=Path(__file__).with_name("historical-lock.json")
@@ -54,6 +60,10 @@ def main():
                     if p.is_symlink() or p.stat().st_size>8*1024**2:raise ValueError('bounded regular signature evidence JSON required')
                     signatures.append(json.loads(p.read_text()))
                 report=rank([{'id':args.package.name,'report':source}],identity,target,signatures)
+        elif args.action == 'install':
+            from .install import install
+            report = install(args.cache, args.output, instance=args.instance_id, extractor=args.extractor,
+                             signtool=args.signtool, replace=args.replace_working_driver)
         elif args.action == "fetch":
             from .acquire import fetch
             report = {"path": str(fetch(args.candidate, args.directory)), "status": "PASS", "scope": "pinned archive digest"}

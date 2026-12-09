@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 from hashlib import file_digest, sha256
 from pathlib import Path, PurePosixPath
+import shutil
 import stat
 import struct
 import subprocess
@@ -28,7 +29,9 @@ def safe_member(name):
 
 
 @contextmanager
-def extracted(source, extractor=None, *, models_only=False):
+def extracted(source, extractor=None, *, models_only=False, display_package=False):
+    if display_package and (models_only or source.suffix.lower() != '.exe' or not source.is_file()):
+        raise ValueError('driver installation requires an original Windows EXE archive')
     if source.is_symlink():
         raise ValueError("driver input must not be a symbolic link")
     if source.is_dir():
@@ -59,7 +62,6 @@ def extracted(source, extractor=None, *, models_only=False):
                         continue
                     target.parent.mkdir(parents=True, exist_ok=True)
                     with archive.open(item) as src, target.open("xb") as dst:
-                        import shutil
                         shutil.copyfileobj(src, dst)
         else:
             if extractor is None or not Path(extractor).is_absolute():
@@ -73,7 +75,8 @@ def extracted(source, extractor=None, *, models_only=False):
             body = listing.read_text(errors="replace").partition("----------\n")[2]
             if not body:
                 raise ValueError("extractor did not produce a supported archive inventory")
-            seen, total = set(), 0
+            seen, selected, total = set(), {}, 0
+            display_prefix = 'packages/drivers/display/'
             for block in body.split("\n\n"):
                 props = dict(line.split(" = ", 1) for line in block.splitlines() if " = " in line)
                 if "Path" not in props:
@@ -82,6 +85,8 @@ def extracted(source, extractor=None, *, models_only=False):
                 if name.casefold() in seen or props.get("Symbolic Link") or props.get("Hard Link"):
                     raise ValueError("duplicate or linked external archive member")
                 seen.add(name.casefold())
+                if display_package and not name.casefold().startswith(display_prefix):
+                    continue
                 size = props.get("Size", "0")
                 if size == "":
                     if not models_only or Path(name).suffix.lower() in (".inf", ".cat"):
@@ -90,14 +95,24 @@ def extracted(source, extractor=None, *, models_only=False):
                     # Those members are never extracted in models-only mode.
                     size = "0"
                 if not models_only or Path(name).suffix.lower() in (".inf", ".cat"):
-                    total += int(size)
+                    count = int(size)
+                    if count < 0:
+                        raise ValueError('negative archive member size')
+                    total += count
+                    if display_package and props.get('Folder') != '+':
+                        selected[name.casefold()] = count
             if len(seen) > MAX_FILES or total > MAX_TOTAL:
                 raise ValueError("external archive exceeds extraction budget")
-            # Extract selected driver-analysis members only. Never run the installer.
-            patterns = (["*.inf", "*.cat"] if models_only else
-                        ["*.inf", "*.cat", "*.sys", "*.dll", "*.bin", "*.rom", "*.fw", "*license*", "*eula*"])
+            if display_package and (not selected or shutil.disk_usage(root).free < total + 512 * 1024**2):
+                raise ValueError('complete display driver payload and 512 MiB free reserve required')
+            if display_package:
+                includes = ['-i!Packages/Drivers/Display/*']
+            else:
+                patterns = (["*.inf", "*.cat"] if models_only else
+                            ["*.inf", "*.cat", "*.sys", "*.dll", "*.bin", "*.rom", "*.fw", "*license*", "*eula*"])
+                includes = ["-ir!" + pattern for pattern in patterns]
             command = [str(extractor), "x", "-y", "-bd", "-mmt=1", f"-o{root}", str(source.resolve()),
-                       *("-ir!" + pattern for pattern in patterns)]
+                       *includes]
             log = root / "extraction.log"
             with log.open("wb") as f:
                 proc = subprocess.Popen(command, stdout=f, stderr=subprocess.STDOUT)
@@ -117,6 +132,22 @@ def extracted(source, extractor=None, *, models_only=False):
                     if proc.poll() is None:
                         proc.kill()
                     proc.wait()
+            if display_package:
+                actual = {}
+                for path in root.rglob('*'):
+                    if path in (listing, log):
+                        continue
+                    item = path.lstat()
+                    if (path.is_symlink() or getattr(item, 'st_file_attributes', 0) & 0x400
+                            or not path.resolve().is_relative_to(root.resolve())):
+                        raise ValueError('display package contains a reparse point or escaped member')
+                    if path.is_file():
+                        key = path.relative_to(root).as_posix().casefold()
+                        if key in actual:
+                            raise ValueError('display package contains duplicate names')
+                        actual[key] = item.st_size
+                if selected != actual:
+                    raise ValueError('extracted display files differ from the reviewed archive inventory')
         yield root
 
 

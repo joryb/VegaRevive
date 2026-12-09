@@ -91,7 +91,7 @@ jobs:
         shell: pwsh
         run: |
           if (Test-Path tests/test_phase12_energy.py) {
-            foreach ($pattern in @('test_phase12_energy.py','test_phase12_runtime.py')) {
+            foreach ($pattern in @('test_phase12_energy.py','test_phase12_runtime.py','test_windows_mi25_installer.py')) {
               python -m unittest discover -s tests -p $pattern -v
               if ($LASTEXITCODE -ne 0) { throw "Phase12 portable regression failed: $pattern" }
             }
