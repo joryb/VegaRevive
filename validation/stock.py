@@ -280,7 +280,7 @@ def command_for(stage, state, args):
     if stage == 'vram':
         if args.hip_lab is None or args.hip_index is None or args.hip_index < 0 or args.vram_build is None:
             raise ControlError('VRAM stage requires the pinned HIP lab, build directory and device index')
-        return [str(PROJECT / 'hip/run-vram.sh'),str(args.hip_lab),str(args.vram_build),str(args.hip_index),bdf,'67108864']
+        return [str(PROJECT / 'hip/run-vram.sh'),str(args.hip_lab),str(args.vram_build),str(args.hip_index),bdf,str(getattr(args,'vram_coverage',90))+'%']
     if stage in DURATIONS:
         if args.hip_lab is None or args.hip_index is None or args.hip_index < 0 or args.stability_build is None:
             raise ControlError('native stability requires explicit HIP lab, build directory and device index')
@@ -333,11 +333,13 @@ def numerical_result(stage, report, bdf):
                 value.get('hardware_certification')=='NOT_RUN' and isinstance(measurements,list) and len(measurements)>=3 and
                 all(isinstance(r,dict) and r.get('tokens')==reference['expected_tokens']['F32'] for r in measurements))
     if stage == 'vram':
-        return (value.get('status') == 'PASS' and value.get('scope') == 'GPU_NUMERICAL_PASS' and
-                value.get('architecture') == 'gfx900' and value.get('bdf') == bdf and
-                value.get('allocated_bytes') == 67108864 and value.get('patterns') == 6 and
-                value.get('checked_words') == 67108864//4*6 and value.get('coverage') == 'allocated_buffer_only' and
-                value.get('full_hbm_integrity') == 'NOT_TESTED')
+        allocated=value.get('allocated_bytes');free=value.get('available_bytes_at_start');iterations=value.get('iterations')
+        return (value.get('status')=='PASS' and value.get('scope')=='GPU_NUMERICAL_PASS' and
+                value.get('architecture')=='gfx900' and value.get('bdf')==bdf and
+                type(allocated) is int and type(free) is int and 0<allocated<=free and allocated>=free*.899 and
+                type(iterations) is int and iterations>=1 and value.get('patterns')==40 and value.get('mismatches')==0 and
+                value.get('checked_words')==allocated//4*80*iterations and
+                value.get('coverage')=='allocated_buffer_only' and value.get('full_hbm_integrity')=='NOT_TESTED')
     if stage in DURATIONS:
         return (value.get('status') == 'PASS' and value.get('scope') == 'GPU_NUMERICAL_PASS' and
                 value.get('architecture') == 'gfx900' and value.get('bdf') == bdf and
@@ -460,6 +462,7 @@ def main():
             sub.add_argument('--torch-lab', type=Path)
             sub.add_argument('--stability-build', type=Path)
             sub.add_argument('--vram-build', type=Path)
+            sub.add_argument('--vram-coverage',type=int,choices=range(90,96),default=90,metavar='90..95')
             sub.add_argument('--llama-bin', type=Path); sub.add_argument('--model-cache', type=Path)
             sub.add_argument('--transfer-binary', type=Path); sub.add_argument('--transfer-sha256')
             sub.add_argument('--library-dir',type=Path,action='append')

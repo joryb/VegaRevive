@@ -124,6 +124,7 @@ class KernelFaultMonitor:
 class SysfsSampler:
     def __init__(self, device, tach, fault_monitor):
         self.device, self.tach, self.fault_monitor = device, Path(tach), fault_monitor
+        self.previous_counters = {}
         if not re.fullmatch(r"/sys/class/hwmon/hwmon[0-9]+/fan[0-9]+_input", str(self.tach)):
             raise ControlError("an independently identified external hwmon tachometer is required")
 
@@ -137,6 +138,21 @@ class SysfsSampler:
         temperatures = self.device.temperatures()
         rpm = number(read(self.tach))
         faults = self.fault_monitor.sample()
+        counters={}
+        # Driver-exposed RAS/AER counters are optional observations. When
+        # exposed, malformed data, counter resets or increases abort the load.
+        for name in ('ras/umc_err_count','aer_dev_correctable','aer_dev_nonfatal','aer_dev_fatal'):
+            node=self.device.path/name
+            if node.exists():
+                raw=read(node)
+                pairs=re.findall(r'^([^:\n]+):?\s+([0-9]+)\s*$',raw or '',re.M)
+                if not pairs:raise ControlError('unreadable/malformed error counter: '+name)
+                for key,value in pairs:
+                    label=name+'/'+key.strip();counters[label]=int(value)
+                    if label in self.previous_counters and counters[label]!=self.previous_counters[label]:
+                        faults.append('hardware error counter changed: '+label)
+        if set(self.previous_counters)-set(counters):raise ControlError('previously exposed RAS/AER counter disappeared')
+        self.previous_counters=counters.copy()
         return {"monotonic": time.monotonic(), "acquisition_started": started,
                 "freshness_source": "read_completion_monotonic", "hardware_sensor_timestamp": "UNAVAILABLE",
                 "fingerprint": fingerprint, "temperatures_mC": temperatures, "rpm": rpm,
@@ -151,7 +167,7 @@ class SysfsSampler:
                 "throttling_cause": "UNKNOWN unless independently reported in captured driver events",
                 "clock_states": {name: observed["interfaces"].get(name, {}).get("text")
                                  for name in ("pp_dpm_sclk", "pp_dpm_mclk", "pp_dpm_socclk")},
-                "driver_faults": faults, "fault_monitor": "PASS"}
+                "driver_faults": faults, "fault_monitor": "PASS", "ras_aer_counters":counters}
 
 
 
@@ -176,12 +192,14 @@ def cleanup(process):
             "scope": "owned process/session termination; kernel recovery independently observed"}
 
 
-def supervise(command, timeout, sampler, policy, directory, canceled=lambda: False, poll_s=0.25, output_limit=MAX_OUTPUT):
+def supervise(command, timeout, sampler, policy, directory, canceled=lambda: False, poll_s=0.25, output_limit=MAX_OUTPUT, memory_limit_bytes=None):
     """Execute caller-constructed registered argv, with no shell or live tuning."""
     if (not isinstance(command, (tuple, list)) or not command or any(not isinstance(x, str) for x in command)
             or not finite(timeout) or not 0 < timeout <= 90000 or not finite(poll_s) or not 0 < poll_s <= 1
             or type(output_limit) is not int or not MAX_OUTPUT <= output_limit <= 4 * 1024**2):
         raise ControlError("bounded structured workload command required")
+    if memory_limit_bytes is not None and (type(memory_limit_bytes) is not int or memory_limit_bytes<64*1024**2):
+        raise ControlError('bounded positive workload RSS budget required')
     if directory.is_symlink() or not directory.is_dir():
         raise ControlError("existing private attempt directory required")
     metadata = directory.stat()
@@ -221,7 +239,7 @@ def supervise(command, timeout, sampler, policy, directory, canceled=lambda: Fal
             if canceled():
                 raise ControlError("canceled before workload start")
             guarded = [sys.executable, "-m", "control.thermal", "--worker", str(os.getpid()),
-                       str(timeout), json.dumps(command), str(heartbeat), str(policy.maximum_age_s)]
+                       str(timeout), json.dumps(command), str(heartbeat), str(policy.maximum_age_s), str(memory_limit_bytes or 0)]
             process = subprocess.Popen(guarded, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                                        env=env, cwd=Path(__file__).resolve().parents[1], start_new_session=True)
             while process.poll() is None:
@@ -260,7 +278,19 @@ def supervise(command, timeout, sampler, policy, directory, canceled=lambda: Fal
             "stdout_sha256": sha256(raw).hexdigest()}
 
 
-def worker(parent_pid, timeout, command, heartbeat=None, maximum_age_s=None):
+def process_group_rss(pgid):
+    """Conservative resident-byte sum for this owned Linux process group."""
+    total=0
+    for entry in Path('/proc').iterdir():
+        if not entry.name.isdecimal():continue
+        try:
+            fields=(entry/'stat').read_text().rsplit(')',1)[1].split()
+            if int(fields[2])==pgid:total+=int(fields[21])*os.sysconf('SC_PAGE_SIZE')
+        except (OSError,ValueError,IndexError):continue
+    return total
+
+
+def worker(parent_pid, timeout, command, heartbeat=None, maximum_age_s=None, memory_limit_bytes=0):
     """Independent watchdog kills its owned session if the supervisor disappears."""
     if os.getpid() != os.getpgrp() or os.getppid() != parent_pid:
         return 2
@@ -281,7 +311,8 @@ def worker(parent_pid, timeout, command, heartbeat=None, maximum_age_s=None):
                 lease_valid = finite(seen) and 0 <= now - seen <= maximum_age_s
             except (OSError, ValueError):
                 lease_valid = False
-        if canceled or not lease_valid or os.getppid() != parent_pid or now - started > timeout + 1:
+        over_memory=bool(memory_limit_bytes and process_group_rss(os.getpgrp())>memory_limit_bytes)
+        if canceled or over_memory or not lease_valid or os.getppid() != parent_pid or now - started > timeout + 1:
             # The watchdog, numerical target and its children share this new
             # session. No unrelated process is admitted to that group.
             os.killpg(os.getpgrp(), signal.SIGKILL)
@@ -290,7 +321,7 @@ def worker(parent_pid, timeout, command, heartbeat=None, maximum_age_s=None):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (5, 7) or sys.argv[1] != '--worker':
+    if len(sys.argv) not in (5, 7, 8) or sys.argv[1] != '--worker':
         raise SystemExit('Internal watchdog entry point. Use validation.stock for attended workloads.')
-    lease = (sys.argv[5], float(sys.argv[6])) if len(sys.argv) == 7 else (None, None)
-    raise SystemExit(worker(int(sys.argv[2]), float(sys.argv[3]), json.loads(sys.argv[4]), *lease))
+    lease = (sys.argv[5], float(sys.argv[6])) if len(sys.argv) >= 7 else (None, None)
+    raise SystemExit(worker(int(sys.argv[2]), float(sys.argv[3]), json.loads(sys.argv[4]), *lease, int(sys.argv[7]) if len(sys.argv)==8 else 0))

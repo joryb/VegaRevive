@@ -36,6 +36,11 @@ def compose(branch, board, base, modules, donors):
             raise RomError(f"donor {label} fails a verified checksum")
         donor_rows[label] = {"sha256": rom["sha256"], "identity": identity_row}
     blockers = []
+    for label,row in donor_rows.items():
+        quarantined=catalog.get('quarantined_sources',{}).get(row['sha256'])
+        if quarantined:
+            blockers.append({'modules':sorted(m for m,d in modules.items() if d==label),
+                             'reason':'quarantined donor: '+quarantined['reason']})
     for group in TOGETHER:
         present = set(modules) & group
         if len({donors[modules[m]]["sha256"] for m in present}) > 1:

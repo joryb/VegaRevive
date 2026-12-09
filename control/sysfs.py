@@ -11,7 +11,7 @@ PCI_ROOT = Path("/sys/bus/pci/devices")
 BDF = re.compile(r"[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]")
 ATTRIBUTES = ("pp_od_clk_voltage", "pp_dpm_sclk", "pp_dpm_mclk", "pp_dpm_socclk",
               "pp_dpm_pcie", "pp_power_profile_mode", "pp_table", "power_dpm_force_performance_level")
-METRICS = ("gpu_busy_percent", "mem_busy_percent", "mem_info_vram_total", "mem_info_vram_used",
+METRICS = ("gpu_busy_percent", "mem_busy_percent", "mem_info_vram_total", "mem_info_vram_used", "mem_info_vis_vram_total",
            "current_link_speed", "current_link_width", "max_link_speed", "max_link_width", "numa_node")
 SENSOR = re.compile(r"(?:temp\d+_(?:input|label|crit)|power\d+_(?:average|input|label|cap|cap_min|cap_max|cap_default)"
                     r"|freq\d+_(?:input|label)|in\d+_(?:input|label)|fan\d+_input|pwm\d+(?:_enable|_min|_max)?)")

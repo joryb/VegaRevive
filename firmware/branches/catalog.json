@@ -113,5 +113,13 @@
       "reset_isolation"
     ]
   },
-  "production_foundation": null
+  "production_foundation": null,
+  "quarantined_sources": {
+    "f349ff60f39c98c62a6f89842bb9ca29231174b1a840f1af16811e89da831779": {
+      "status": "QUARANTINED",
+      "allowed": "read-only research",
+      "reason": "HP OEM VRM and initialization differ; D05133 electrical compatibility unverified",
+      "flash_authorized": false
+    }
+  }
 }

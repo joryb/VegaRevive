@@ -83,15 +83,34 @@ def snapshot(device, software=None):
         "iommu_group": device.path.joinpath("iommu_group").resolve().name
                        if device.path.joinpath("iommu_group").is_symlink() else None,
         "versions": software or versions(),
+        "aperture": aperture({"resources": resource_ranges(read(device.path / "resource")), "telemetry": device_report["telemetry"]}),
     }
+
+
+def aperture(report):
+    """Report the CPU-visible aperture separately from VRAM allocation capability.
+
+    Small BAR is not a universal KFD failure. Large allocations and P2P must be
+    tested using their collectors; neither mapped size nor a checksum proves it.
+    """
+    resources=report.get('resources',[])
+    bar0=resources[0] if resources else {}
+    telemetry=report.get('telemetry',{})
+    total=number(telemetry.get('mem_info_vram_total'))
+    visible=number(telemetry.get('mem_info_vis_vram_total'))
+    assigned=bool(bar0.get('start') and bar0.get('bytes') and bar0.get('flags',0)&0x200)
+    return {'bar0_assigned':assigned,'bar0_bytes':bar0.get('bytes'),
+            'total_vram_bytes':total,'visible_vram_bytes':visible,
+            'full_visible_aperture':None if total is None or visible is None else visible>=total,
+            'allocation_correctness':'NOT_RUN','p2p':'NOT_RUN',
+            'warning':'CPU-visible aperture may be smaller than VRAM. Qualify large allocations, transfers and P2P separately.'}
 
 
 def pass_h01(report):
     # IORESOURCE_MEM=0x200. PCI BARs are the first six resource slots.
     return (report["identity"]["device"] == "0x6860" and
             bool(report["fingerprint"]) and
-            any(r["bytes"] and r["start"] and r["flags"] & 0x200
-                for r in report["resources"][:6]))
+            aperture(report)["bar0_assigned"])
 
 
 def intake(paths, expected_capacity):

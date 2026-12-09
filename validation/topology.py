@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from control.sysfs import ControlError, PCI_ROOT, inventory, number
+from control.sysfs import ControlError, PCI_ROOT, inventory, number, read
 from control.sysfs import device_at
 
 LINK = re.compile(r"([0-9]+(?:\.[0-9]+)?) GT/s(?: PCIe)?")
@@ -29,6 +29,13 @@ def discover():
                        "vbios_version": ident["vbios_version"], "numa_node": number(data.get("numa_node")),
                        "root": current["physical_root"], "upstream": current["upstream_pci"],
                        "link_width": link_width, "link_speed_gtps": float(speed[1]) if speed else None,
+                       "bar0_bytes":current["resources"][0]["bytes"] if current["resources"] else None,
+                       "visible_vram_bytes":number(data.get("mem_info_vis_vram_total")),
+                       "max_link_width":number(data.get("max_link_width")),
+                       "max_link_speed":data.get("max_link_speed"),
+                       "aer": {name: read(device_at(PCI_ROOT,ident["bdf"]).path/name)
+                               for name in ("aer_dev_correctable","aer_dev_nonfatal","aer_dev_fatal")
+                               if (device_at(PCI_ROOT,ident["bdf"]).path/name).is_file()},
                        "memory_bar_bytes": sum(bar["bytes"] for bar in current["resources"][:6]
                                                if bar["flags"] & 0x200 and bar["start"]),
                        "access":row.get("access"),"identity":ident,

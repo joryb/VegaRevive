@@ -133,7 +133,9 @@ class ThreeCardPlacement(unittest.TestCase):
         cards,states,policy=fixture();states[0]['monitoring_policy']['document']['temperatures_mC']={}
         self.assertEqual(readiness(states,cards,policy)['cards'][0]['status'],'BLOCKED')
         cards,states,policy=fixture();cards[2]['link_width']=4
-        self.assertEqual(readiness(states,cards,policy)['topology_status'],'BLOCKED')
+        result=readiness(states,cards,policy)
+        self.assertEqual(result['topology_status'],'OBSERVED_TARGET')
+        self.assertTrue(result['topology_warnings'])
 
     def test_topology_cli_reports_invalid_review_as_an_admission_error(self):
         cards,_,policy=fixture();policy['review']['reviewed_by']=policy['review']['proposed_by']

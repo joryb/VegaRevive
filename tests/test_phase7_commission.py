@@ -19,8 +19,8 @@ class Commissioning(unittest.TestCase):
         state=self.state();state['passed'].pop('vram')
         self.assertEqual(next(r['status'] for r in stages_for(state)['stages'] if r['stage']=='native_hip'),'BLOCKED')
     def test_vram_results_bind_coverage_device_and_counts(self):
-        v={'status':'PASS','scope':'GPU_NUMERICAL_PASS','architecture':'gfx900','bdf':'0000:03:00.0','allocated_bytes':67108864,
-           'patterns':6,'checked_words':67108864//4*6,'coverage':'allocated_buffer_only','full_hbm_integrity':'NOT_TESTED'}
+        v={'status':'PASS','scope':'GPU_NUMERICAL_PASS','architecture':'gfx900','bdf':'0000:03:00.0','allocated_bytes':14*1024**3,'available_bytes_at_start':15*1024**3,'iterations':1,'mismatches':0,
+           'patterns':40,'checked_words':14*1024**3//4*80,'coverage':'allocated_buffer_only','full_hbm_integrity':'NOT_TESTED'}
         report={'status':'PASS','cleanup':{'status':'PASS'},'exit_code':0,'result':v}
         self.assertTrue(numerical_result('vram',report,'0000:03:00.0'))
         for key,value in [('bdf','0000:04:00.0'),('checked_words',1),('scope','synthetic'),('full_hbm_integrity','PASS')]:

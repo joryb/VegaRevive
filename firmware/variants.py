@@ -21,6 +21,17 @@ from .parser.__main__ import MAX_ROM_BYTES, byte_runs, catalog, comparison, extr
 from .powerplay_edit import inspect as powerplay
 
 LABELS = ('wx', 'wx_padded', 'mi25')
+QUARANTINED = {'f349ff60f39c98c62a6f89842bb9ca29231174b1a840f1af16811e89da831779':
+    'HP D05103 OEM: different voltage-controller configuration and SMU payload; no D05133 board-specific electrical validation'}
+
+
+def candidate_policy(source_sha256):
+    reason=QUARANTINED.get(source_sha256)
+    return {'status':'QUARANTINED' if reason else 'UNQUALIFIED',
+            'flash_authorized':False,'production_qualified':False,
+            'reason':reason or 'physical board qualification and separate authorization required',
+            'permitted':'read-only analysis; retain original bytes'}
+
 RESEARCH_WATTS = (100, 150, 170, 200, 230, 250, 300)
 LIMITATIONS = [
     'References are not authenticated originals for any physical board.',
@@ -126,7 +137,8 @@ def artifact(raw,*,decompress_efi=False):
              'psp_entries':len((report.get('psp') or {}).get('payloads',[])),
              'firmware_info_fields':field_values(data.get('firmwareinfo',{})),
              'beyond_pci_chain':byte_content(raw,sum(img['size'] for img in report['pci_images'])),
-             'firmware_execution':'NOT_RUN','hardware_write_authority':False}
+             'firmware_execution':'NOT_RUN','hardware_write_authority':False,
+             'candidate_policy':candidate_policy(report['sha256'])}
     try:
         pp=powerplay(raw)
         summary['powerplay']={'offset':pp['offset'],'length':pp['length'],'decoded_field_count':len(pp['fields']),

@@ -1,4 +1,4 @@
-"""Read-only three-MI25 commissioning readiness and unapproved power previews.
+"""Read-only per-card commissioning readiness and unapproved power previews.
 
 Uses existing Stock evidence, thermal policies and PCIe placement. There is no
 hardware executor, sensor synthesis or firmware/runtime-write path here.
@@ -21,12 +21,13 @@ PROTOCOL = Path(__file__).resolve().parents[1]/'benchmarks/phase10/platform-prot
 def readiness(states, devices, electrical_policy, *, live_errors=None, job=None):
     """Evaluate already validated Stock records; results never authorize writes."""
     live_errors = live_errors or {}
-    if len(states) != 3 or len({s['board'] for s in states}) != 3 or len({s['serial'] for s in states}) != 3:
-        raise ControlError('three distinct independent Stock board records required')
+    count=len(states)
+    if not 1<=count<=8 or len({s['board'] for s in states})!=count or len({s['serial'] for s in states})!=count:
+        raise ControlError('one to eight distinct independent Stock board records required')
     bound = [s.get('binding') or {} for s in states]
     if any(not b.get('bdf') or not b.get('fingerprint') for b in bound):
-        raise ControlError('all three records require explicit live PCI identities')
-    if any(len({b[k] for b in bound}) != 3 for k in ('bdf', 'fingerprint')):
+        raise ControlError('all records require explicit live PCI identities')
+    if any(len({b[k] for b in bound}) != count for k in ('bdf', 'fingerprint')):
         raise ControlError('duplicate physical Stock binding')
     fleet = {d['bdf']: d for d in devices}
     if len(fleet) != len(devices):raise ControlError('ambiguous observed PCI inventory')
@@ -47,7 +48,10 @@ def readiness(states, devices, electrical_policy, *, live_errors=None, job=None)
                       'observed_link_width': observed.get('link_width') if observed else None,
                       'observed_total_vram_bytes': observed.get('total_vram_bytes') if observed else None,
                       'stock_baseline_complete': stock.plan(state)['stock_baseline_complete']})
-    topology_ready = (len(devices) == 3 and sorted(d.get('link_width') or 0 for d in devices) == [8, 16, 16])
+    selected=[fleet.get(b['bdf'],{}) for b in bound]
+    topology_ready=all(type(d.get('link_width')) is int and 0<d['link_width']<=32 for d in selected)
+    warnings=[{'bdf':d.get('bdf'),'reason':'narrow negotiated link; benchmark transfers before distributed workloads'}
+              for d in selected if isinstance(d.get('link_width'),int) and d['link_width']<8]
     try:
         budget = ElectricalBudget(electrical_policy)
         electrical = budget.assess(devices);budget.bind_monitoring(states)
@@ -58,10 +62,11 @@ def readiness(states, devices, electrical_policy, *, live_errors=None, job=None)
               'scope': 'read-only commissioning preflight; not execution admission',
               'cards': cards, 'electrical': electrical,
               'topology_status': 'OBSERVED_TARGET' if topology_ready else 'BLOCKED',
-              'target': {'cards': 3, 'nominal_vram_bytes_per_card': 16*1024**3,
-                         'nominal_distributed_vram_bytes': 48*1024**3, 'link_widths': [16, 16, 8]},
+              'target': {'cards':count,'nominal_vram_bytes_per_card':16*1024**3,
+                         'nominal_distributed_vram_bytes':count*16*1024**3},
+              'topology_warnings':warnings,
               'links': topology.relations(devices), 'unified_vram': False,
-              'full_hbm_integrity': 'NOT_TESTED; Stock pattern checks allocate only 64MiB per card',
+              'full_hbm_integrity': 'requires per-card scalable VRAM test evidence; allocated virtual buffers do not prove every physical cell',
               'live_thermal_preflight': 'performed again by attended queue before each workload',
               'physical_certification': 'NOT_RUN', 'gpu_execution': 'NOT_RUN', 'control_authority': False}
     if job is not None:
