@@ -28,6 +28,9 @@ def main():
     install.add_argument('--instance-id', help='required when Windows sees more than one native MI25')
     install.add_argument('--signtool', type=Path, help='Windows SDK SignTool executable')
     install.add_argument('--replace-working-driver', action='store_true')
+    uninstall = commands.add_parser('uninstall', help='restore the earlier driver binding on one native MI25')
+    uninstall.add_argument('installation', type=Path, help='installation.json created by install')
+    uninstall.add_argument('--output', type=Path, required=True, help='new directory for removal state and errors')
     fetch = commands.add_parser("fetch")
     known=[r["id"] for r in json.loads(Path(__file__).with_name("candidates.json").read_text())["candidates"]]
     historical=Path(__file__).with_name("historical-lock.json")
@@ -64,6 +67,9 @@ def main():
             from .install import install
             report = install(args.cache, args.output, instance=args.instance_id, extractor=args.extractor,
                              signtool=args.signtool, replace=args.replace_working_driver)
+        elif args.action == 'uninstall':
+            from .install import uninstall
+            report = uninstall(args.installation, args.output)
         elif args.action == "fetch":
             from .acquire import fetch
             report = {"path": str(fetch(args.candidate, args.directory)), "status": "PASS", "scope": "pinned archive digest"}

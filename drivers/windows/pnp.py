@@ -83,6 +83,7 @@ class Pnp:
         self.copy_inf = api(setup, 'SetupCopyOEMInfW', BOOL, C.c_wchar_p, C.c_wchar_p, DWORD, DWORD,
                             P(WCHAR), DWORD, P(DWORD), HANDLE)
         self.install_device = api(newdev, 'DiInstallDevice', BOOL, HANDLE, HANDLE, P(Device), P(Driver), DWORD, P(BOOL))
+        self.rollback_driver = api(newdev, 'DiRollbackDriver', BOOL, HANDLE, P(Device), HANDLE, DWORD, P(BOOL))
         self.locate = api(cm, 'CM_Locate_DevNodeW', DWORD, P(DWORD), C.c_wchar_p, DWORD)
         self.node_status = api(cm, 'CM_Get_DevNode_Status', DWORD, P(DWORD), P(DWORD), DWORD, DWORD)
 
@@ -175,3 +176,18 @@ class Pnp:
             reboot = BOOL()
             checked(self.install_device, None, handle, C.byref(device), C.byref(driver), 0, C.byref(reboot))
             return {**record, 'reboot_required': bool(reboot.value)}
+
+    def restore(self, instance, expected_node, *, previously_unbound):
+        with self.device(instance) as (handle, device):
+            if device.devinst != expected_node:
+                raise ValueError('MI25 device instance was replaced during driver removal')
+            reboot = BOOL()
+            if previously_unbound:
+                # DIIDFLAG_INSTALLNULLDRIVER detaches this devnode only.
+                checked(self.install_device, None, handle, C.byref(device), None, 4, C.byref(reboot))
+            elif not self.rollback_driver(handle, C.byref(device), None, 1, C.byref(reboot)):
+                error = C.get_last_error()
+                if error == 259:  # ERROR_NO_MORE_ITEMS
+                    raise OSError(error, 'Windows has no backup driver for this device. Use Device Manager to select the previously installed driver.')
+                raise C.WinError(error)
+            return bool(reboot.value)

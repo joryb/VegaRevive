@@ -111,11 +111,25 @@ def verified_infs(root, matches, sign_tool, evidence, rejected):
         yield inf, inf_hash, allowed
 
 
-def install(cache, output, *, instance=None, extractor=None, signtool=None, replace=False):
+def require_administrator():
     if os.name != 'nt' or ctypes.sizeof(ctypes.c_void_p) != 8:
         raise OSError('run this installer on the target with native 64-bit Windows Python')
     if not ctypes.WinDLL('shell32.dll').IsUserAnAdmin():
         raise OSError('open an Administrator terminal before running the installer')
+
+
+def save_journal(journal, report):
+    with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=journal.parent, delete=False) as stream:
+        pending = Path(stream.name)
+        json.dump(report, stream, indent=2)
+        stream.write('\n')
+        stream.flush()
+        os.fsync(stream.fileno())
+    pending.replace(journal)
+
+
+def install(cache, output, *, instance=None, extractor=None, signtool=None, replace=False):
+    require_administrator()
     from .pnp import Pnp
 
     program_files = Path(os.environ['ProgramFiles'])
@@ -130,13 +144,7 @@ def install(cache, output, *, instance=None, extractor=None, signtool=None, repl
 
     def checkpoint(step):
         report['step'] = step
-        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=output, delete=False) as stream:
-            pending = Path(stream.name)
-            json.dump(report, stream, indent=2)
-            stream.write('\n')
-            stream.flush()
-            os.fsync(stream.fileno())
-        pending.replace(journal)
+        save_journal(journal, report)
 
     try:
         checkpoint('intake')
@@ -217,3 +225,58 @@ def install(cache, output, *, instance=None, extractor=None, signtool=None, repl
         report.update(status='FAIL', error=str(error))
         checkpoint(report['step'])
         raise ValueError(f'{error} (installation state: {journal})') from error
+
+
+def uninstall(installation, output):
+    require_administrator()
+    from .pnp import Pnp
+
+    if installation.is_symlink() or not installation.is_file() or installation.stat().st_size > 1024**2:
+        raise ValueError('select the original installation.json from VegaRevive')
+    installed = json.loads(installation.read_text(encoding='utf-8'))
+    instance, published = installed['instance_id'], installed['published_inf']
+    if (not MI25.fullmatch(instance) or not re.fullmatch(r'oem\d+\.inf', published, re.I)
+            or installed.get('status') == 'ALREADY_INSTALLED'):
+        raise ValueError('this journal did not install a driver on a native MI25')
+    output = output.absolute()
+    output.mkdir(parents=True, exist_ok=False)
+    journal = output / 'uninstall.json'
+    record = {'status': 'STARTED', 'instance_id': instance, 'published_inf': published}
+    save_journal(journal, record)
+    try:
+        device, identity, target = choose_device(
+            powershell('qualify-driver.ps1', ['-InstanceId', instance], output / 'before.json', 45), instance)
+        active = device['properties']
+        candidate, matches = candidate_for(identity, target, device['revision_id'])
+        inf = Path(os.environ['SystemRoot']) / 'INF' / published
+        if (candidate['package_sha256'] != installed['package_sha256']
+                or installed['inf_sha256'] not in {match['inf_sha256'] for match in matches}
+                or digest(inf) != installed['inf_sha256']
+                or (active.get('DEVPKEY_Device_DriverInfPath') or '').casefold() != published.casefold()
+                or active.get('DEVPKEY_Device_DriverVersion') != installed['driver']['version']):
+            raise ValueError('current device or driver differs from the journal; nothing was removed')
+
+        pnp = Pnp()
+        record['before'] = pnp.status(instance)
+        save_journal(journal, record)
+        prior_inf = installed['prior_inf']
+        reboot = pnp.restore(instance, record['before']['devinst'], previously_unbound=not prior_inf)
+        record.update(status='REBOOT_REQUIRED' if reboot else 'VERIFYING', reboot_required=reboot, prior_inf=prior_inf)
+        save_journal(journal, record)
+        if not reboot:
+            after, _, _ = choose_device(
+                powershell('qualify-driver.ps1', ['-InstanceId', instance], output / 'after.json', 45), instance)
+            props = after['properties']
+            record['after'] = pnp.status(instance)
+            if (props.get('DEVPKEY_Device_DriverInfPath') or '').casefold() != prior_inf.casefold():
+                raise ValueError('the active INF after removal differs from the pre-installation driver')
+            if prior_inf and (props.get('DEVPKEY_Device_DriverVersion') != installed['prior_version']
+                              or record['after']['problem_code']):
+                raise ValueError('the restored driver version or device status could not be verified')
+            record['status'] = 'DRIVER_RESTORED' if prior_inf else 'DRIVER_DETACHED'
+        save_journal(journal, record)
+        return record
+    except (KeyError, TypeError, OSError, ValueError, subprocess.SubprocessError) as error:
+        record.update(status='FAIL', error=str(error))
+        save_journal(journal, record)
+        raise ValueError(f'{error} (driver removal state: {journal})') from error
