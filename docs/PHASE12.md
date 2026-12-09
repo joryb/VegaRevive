@@ -25,11 +25,22 @@ prefix through PATH, PKG_CONFIG_PATH and CMAKE_PREFIX_PATH. Builds use one job
 and pin llama.cpp to `c08d28d08871715fd68accffaeeb76ddcaede658`.
 HIP installation reuses the existing hash-bound OCI acquisition, runtime staging
 and ELF relocation tools. It acquires ROCm 7.2.1, native gfx900 rocBLAS data and
-RCCL, then compiles the PCI-device enumeration helper. It needs about 13 GiB
-free without a cache; resource admission stops acquisition before downloading
-when space is insufficient. Interrupted source artifacts and caches are kept.
-A failed incomplete staging attempt currently needs a new attempt, reusing cache.
-This full fresh-install path is **not yet end-to-end verified** on this host.
+RCCL, then compiles the PCI-device enumeration helper. Allow about 11 GiB
+free when downloading and installing on the same filesystem. With a complete
+cache on a separate filesystem, admission requires 3.75 GiB for installation and
+2 GiB free on the cache filesystem. The selected runtime skips the base RCCL
+payload removed by the image overlay and retains the gfx900 RCCL provider and
+its SMI dependency. The installer can use `--ggml-source` to reuse unmodified
+headers from the pinned llama.cpp checkout. Interrupted staging keeps its
+evidence and can be retried with the same cache.
+
+A fresh Ubuntu installation from the verified layer cache completed with 2.2 GiB
+free on the installation filesystem. The loader resolved the private libraries,
+the PCI helper started with GPU visibility disabled, and RCCL reported API
+version `22707`. Inspection verified 125 gfx900 objects in the llama.cpp HIP
+backend, 99 gfx900 rocBLAS kernel files and one gfx900 RCCL object. The installed
+server matched both golden eight-token CPU requests. Cold registry acquisition
+and physical MI25 execution remain pending.
 
 Existing audited builds can be installed without rebuilding:
 
@@ -106,7 +117,7 @@ need actual tests. Card count and x16/x8/x4 arrangements are discovery-based.
 ## Verified results and audit corrections
 
 - Original baseline: 426 tests, no failures, 33 skips. With local ROM fixtures
-  and the real CPU-server test enabled: **447 tests, 433 passed, 14 skipped**.
+  and the real CPU-server test enabled: **448 tests, 434 passed, 14 skipped**.
   Skips: one optional EFI decompressor, one pinned UPP checkout, twelve isolated
   Torch-dependent tests. All four Phase 2 reports reproduced byte for byte.
 - Physical Raven `1002:15dd`, gfx902, `0000:09:00.0`: RADV allocated/read back a
@@ -118,8 +129,11 @@ need actual tests. Card count and x16/x8/x4 arrangements are discovery-based.
 - ROCm 7.2.1 HIP application startup passes from an owned copy. KFD access remains
   denied, so ordinary host HIP execution is BLOCKED. A separate unprivileged Docker diagnostic with explicit device passthrough passed on gfx902: 128 packed-half values, 874 GEMM values, 64 Q4 values and 111 each INT8-dequant/SiLU/softmax/RMS outputs. The compiled gfx902 image contains `v_pk_add_f16`. This is not MI25 validation. The published gfx900 llama HIP application enumerated the Raven device but then exited 139 in a separate bounded trial; its gfx902 inference is not working and the crash cause remains unresolved. RCCL's API reports `22707` after
   adding its matching SMI provider. Its compressed code object is native gfx900;
-  collectives are NOT_RUN. An inventory bug rejecting linked compressed CCOB
-  carriers was repaired with bounded decoding and exact architecture checks.
+  collectives are NOT_RUN. The published HIP backend contains 125 explicit
+  gfx900 code objects. A GFX902 debugger retry reached its temperature stop
+  and ended without a backtrace. The crash cause remains open. The inventory
+  now decodes linked compressed CCOB carriers within size bounds and checks
+  the exact architecture.
 - Blot's short/reused power-window defect is fixed. Windows must match timed
   repetition lengths, must not overlap, and need continuous bracketing power
   samples. Trace/window reuse across compared runs is rejected. Joules use
@@ -170,8 +184,8 @@ VEGAREVIVE_TEST_LLAMA_BIN=/path/to/matched/llama/build/bin \
 VEGAREVIVE_TEST_MODEL=/path/to/stories260K-f32.gguf bash scripts/verify.sh
 ```
 
-Remaining: end-to-end fresh HIP installation on sufficient persistent storage;
-physical MI25 Stock/VRAM/HIP/Vulkan correctness; multi-GPU transfers/collectives
+Remaining: cold HIP acquisition; physical MI25 Stock/VRAM/HIP/Vulkan correctness;
+multi-GPU transfers/collectives
 and model placement; model/KV-aware admission and hard GPU host-memory containment;
 matched representative model benchmarks; measured HIP optimization candidates;
 separately authorized runtime tuning. No firmware flashing or live tuning occurred.

@@ -83,6 +83,11 @@ class ThermalQualification(unittest.TestCase):
             good=attempt('good',[sys.executable,'-c','print("{\\"status\\":\\"PASS\\"}")'])
             self.assertEqual(good['status'],'PASS');self.assertEqual(good['cleanup']['status'],'PASS')
             self.assertEqual(good['physical_certification'],'NOT_RUN')
+            with patch.dict(os.environ, {'GGML_BACKEND_PATH': '/unregistered-backend.so'}):
+                isolated = attempt('isolated', [sys.executable, '-c',
+                    'import json,os; print(json.dumps([os.environ.get("GGML_BACKEND_PATH"),'
+                    'os.environ.get("VR_TEST_VALUE")]))'], workload_env={'VR_TEST_VALUE': 'isolated'})
+            self.assertEqual(isolated['result'], [None, 'isolated'])
             sleeping=[sys.executable,'-c','import time; time.sleep(3)']
             timed=attempt('timeout',sleeping,timeout=0.03)
             self.assertEqual(timed['status'],'TIMEOUT');self.assertEqual(timed['cleanup']['status'],'PASS')

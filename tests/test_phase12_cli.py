@@ -57,6 +57,26 @@ class OperatorLifecycle(unittest.TestCase):
         with patch.dict(os.environ,{'HSA_OVERRIDE_GFX_VERSION':'9.0.0'}):
             with self.assertRaisesRegex(ValueError,'spoofing'):cli.environment({'bin':'/x','libraries':[]},'hip')
 
+    def test_mixed_runtime_inventory_matches_backend_and_pci_device(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'vr-compute-devices').touch()
+            runtime = {'bin': tmp, 'libraries': []}
+            cards = [{'identity': {'bdf': '0000:04:00.0'}}, {'identity': {'bdf': '0000:02:00.0'}}]
+            output = ('Vulkan0\t0000:02:00.0\t800\t1600\n'
+                      'ROCm0\t0000:04:00.0\t900\t1600\n'
+                      'ROCm1\t0000:02:00.0\t800\t1600\n'
+                      'Vulkan1\t0000:04:00.0\t900\t1600\n')
+            with patch.object(cli.subprocess, 'run', return_value=SimpleNamespace(stdout=output)):
+                self.assertEqual(cli.runtime_names(runtime, 'vulkan', cards), ['Vulkan1', 'Vulkan0'])
+                self.assertEqual(cli.runtime_names(runtime, 'hip', cards), ['ROCm0', 'ROCm1'])
+                missing = [{'identity': {'bdf': '0000:05:00.0'}}]
+                with self.assertRaisesRegex(ValueError, 'did not enumerate exactly one'):
+                    cli.runtime_names(runtime, 'vulkan', missing)
+            duplicate = output.replace('Vulkan1', 'Vulkan0')
+            with patch.object(cli.subprocess, 'run', return_value=SimpleNamespace(stdout=duplicate)):
+                with self.assertRaisesRegex(ValueError, 'same device name'):
+                    cli.runtime_names(runtime, 'vulkan', cards)
+
 class HostMemoryAdmission(unittest.TestCase):
     def test_low_ram_and_model_larger_than_budget_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

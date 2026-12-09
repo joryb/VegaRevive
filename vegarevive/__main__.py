@@ -15,6 +15,7 @@ import sys
 import time
 
 from control.sysfs import ControlError
+from rocm.lab import LabError
 
 _OWNED_WORKERS={}
 
@@ -66,7 +67,7 @@ def environment(runtime,backend):
 
 def acquire_hip(root,args):
     """Wire the existing digest-bound acquisition/stager/loader into one install."""
-    from rocm.community import record
+    from rocm.community import RESERVE, record
     from rocm.community_runtime import cache_layer,stage
     from rocm.oci import extract_artifacts
     from rocm.community_loader import inspect
@@ -74,19 +75,27 @@ def acquire_hip(root,args):
     image=record('rocm-7.2.1');application=record('llama-7.2.1')
     layers={r['digest']:r for r in image['layers']+application['layers'][9:11]}
     cache_bytes=sum(r['size'] for r in layers.values() if not (cache/(r['digest'][7:]+'.tar.gz')).exists())
-    extraction_bytes=3*1024**3;reserve=2*1024**3
+    # The pinned compute subset stages about 1.2 GiB. Budget separately for
+    # the application layers, their private copies and the pinned headers.
+    runtime_budget = 1280 * 1024**2
+    application_budget = 512 * 1024**2
+    extraction_bytes = runtime_budget + application_budget
     if root.stat().st_dev==cache.stat().st_dev:
-        required=cache_bytes+extraction_bytes+reserve
+        required=cache_bytes+extraction_bytes+RESERVE
         admitted=shutil.disk_usage(root).free>=required
     else:
-        required=extraction_bytes+reserve
-        admitted=(shutil.disk_usage(root).free>=required and shutil.disk_usage(cache).free>=cache_bytes+reserve)
+        required=extraction_bytes+RESERVE
+        admitted=(shutil.disk_usage(root).free>=required and shutil.disk_usage(cache).free>=cache_bytes+RESERVE)
     if not admitted:
         raise ValueError('HIP acquisition needs '+str((required+1024**3-1)//1024**3)+
                          'GiB free on the installation filesystem, and missing locked layers plus 2GiB reserve on --cache. No downloads started.')
     work=private(private(root/'builds')/('hip721-'+secrets.token_hex(6)))
-    for i in range(len(image['layers'])):cache_layer('rocm-7.2.1',i,cache)
-    stage('rocm-7.2.1',cache,work/'runtime',2*1024**3,selection='compute')
+    # stage() hashes every cached base layer before extraction. Avoid an
+    # additional read of the multi-gigabyte base layer on every cache hit.
+    for index, layer in enumerate(image['layers']):
+        if not (cache / (layer['digest'][7:] + '.tar.gz')).exists():
+            cache_layer('rocm-7.2.1', index, cache)
+    stage('rocm-7.2.1',cache,work/'runtime',runtime_budget,selection='compute')
     sources=[]
     for i in (9,10):
         layer=cache_layer('llama-7.2.1',i,cache)
@@ -96,10 +105,13 @@ def acquire_hip(root,args):
         except OSError:shutil.copyfile(layer['path'],folder/'layer.tar.gz')
         extract_artifacts(folder/'layer.tar.gz',folder/'artifacts');sources.append(folder/'artifacts')
     inspect('7.2.1',work/'runtime',sources[0],sources[1],work/'loader')
-    source=work/'llama-source'
-    subprocess.run(['git','init','-q',str(source)],check=True)
-    subprocess.run(['git','-C',str(source),'fetch','--depth','1','https://github.com/ggml-org/llama.cpp','c08d28d08871715fd68accffaeeb76ddcaede658'],check=True,timeout=120)
-    subprocess.run(['git','-C',str(source),'checkout','-q','--detach','FETCH_HEAD'],check=True)
+    source = args.ggml_source
+    if source is None:
+        source = work / 'llama-source'
+        subprocess.run(['git','init','-q',str(source)],check=True)
+        subprocess.run(['git','-C',str(source),'sparse-checkout','set','--no-cone','/ggml/include/'],check=True)
+        subprocess.run(['git','-C',str(source),'fetch','--depth','1','https://github.com/ggml-org/llama.cpp','c08d28d08871715fd68accffaeeb76ddcaede658'],check=True,timeout=120)
+        subprocess.run(['git','-C',str(source),'checkout','-q','--detach','FETCH_HEAD'],check=True)
     args.bin_dir=work/'loader/application';args.ggml_source=source
     args.library_dir=sorted({p.parent for p in (work/'runtime').rglob('*.so*') if p.is_file()})
     return args
@@ -152,6 +164,12 @@ def install(root,args):
         source=args.ggml_source.resolve(strict=True)
         commit=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
         if commit!='c08d28d08871715fd68accffaeeb76ddcaede658':raise ValueError('PCI helper source must match pinned community c08d28d build')
+        changes = subprocess.check_output(
+            ['git', '-C', str(source), 'status', '--porcelain', '--untracked-files=all',
+             '--ignored=matching', '--', 'ggml/include'], text=True,
+        )
+        if changes:
+            raise ValueError('PCI helper requires an unmodified pinned ggml include directory')
         subprocess.run(['c++','-O2','-I'+str(source/'ggml/include'),str(Path(__file__).resolve().parents[1]/'inference/vulkan_devices.cpp'),
                         '-L'+str(target),'-Wl,-rpath,$ORIGIN','-l:libggml.so.0','-l:libggml-base.so.0','-o',str(target/'vr-compute-devices')],check=True,timeout=60)
         files[str(target/'vr-compute-devices')]=digest(target/'vr-compute-devices')
@@ -213,11 +231,14 @@ def runtime_names(runtime,backend,cards):
     for line in result.stdout.splitlines():
         values=line.split('\t')
         if len(values)==4:found.append(values)
-    names=[]
+    prefix = {'hip': 'ROCm', 'vulkan': 'Vulkan'}[backend]
+    names = []
     for card in cards:
         bdf=card['identity']['bdf']
-        rows=[r for r in found if r[1].lower()==bdf and r[0].startswith('ROCm' if backend=='hip' else 'Vulkan')]
+        rows = [row for row in found if row[1].lower() == bdf and re.fullmatch(prefix + '[0-9]+', row[0])]
         if len(rows)!=1:raise ValueError('runtime did not enumerate exactly one selected PCI device: '+bdf)
+        if rows[0][0] in names:
+            raise ValueError('runtime assigned the same device name to multiple PCI devices: ' + rows[0][0])
         names.append(rows[0][0])
     return names
 
@@ -375,8 +396,9 @@ def worker(path):
     if spec['backend']!='cpu':
         from control.thermal import supervise
         sampler,policy=monitoring([Path(p) for p in spec['board_states']],spec['devices'])
-        os.environ.update(env)
-        result=supervise(spec['argv'],spec['timeout'],sampler,policy,run,canceled=lambda:canceled,output_limit=4*1024**2,memory_limit_bytes=spec['memory_limit_bytes'])
+        result = supervise(spec['argv'], spec['timeout'], sampler, policy, run,
+                           canceled=lambda: canceled, output_limit=4*1024**2,
+                           memory_limit_bytes=spec['memory_limit_bytes'], workload_env=env)
     else:
         from control.workloads import terminate
         with (run/'server.log').open('xb') as log:
@@ -411,12 +433,8 @@ def benchmark(root,args):
         from control.thermal import supervise
         sampler,policy=monitoring(args.board_state,cards)
         # The existing supervisor owns cleanup, fault monitoring and its watchdog.
-        previous=os.environ.copy()
-        try:
-            os.environ.update(env)
-            report=supervise(command,args.timeout,sampler,policy,directory,output_limit=4*1024**2,memory_limit_bytes=budget)
-        finally:
-            os.environ.clear();os.environ.update(previous)
+        report = supervise(command, args.timeout, sampler, policy, directory,
+                           output_limit=4*1024**2, memory_limit_bytes=budget, workload_env=env)
         save(directory/'supervision.json',report)
         if report['status']!='PASS' or report['cleanup']['status']!='PASS':raise ValueError('attended benchmark failed; inspect '+str(directory))
         data=report['result']
@@ -480,7 +498,7 @@ def main():
                 command+=['--vram-build',str(args.vram_build),'--vram-coverage',str(args.coverage)]
             raise SystemExit(subprocess.call(command,cwd=Path(__file__).resolve().parents[1]))
         print(json.dumps(result,indent=2,allow_nan=False))
-    except (OSError,ValueError,KeyError,TypeError,ControlError,subprocess.SubprocessError) as error:parser.exit(2,'VegaRevive: '+str(error)+'\n')
+    except (OSError,ValueError,KeyError,TypeError,ControlError,LabError,subprocess.SubprocessError) as error:parser.exit(2,'VegaRevive: '+str(error)+'\n')
 
 
 if __name__=='__main__':main()

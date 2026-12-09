@@ -62,7 +62,13 @@ def selected(name):
 def included(name,selection):
     if not selected(name):return False
     if selection=='all':return True
-    if selection=='compute':return included(name,'llama') or bool(re.fullmatch(r'lib(?:rccl|rocm_smi64)\.so(?:\.[0-9.]+)?',PurePosixPath(name).name))
+    if selection == 'compute':
+        path = PurePosixPath(name)
+        # The locked images replace the /opt RCCL package with gfx900 RCCL
+        # under /usr/local/lib. Skip the base payload that the overlay removes.
+        if re.fullmatch(r'librccl\.so(?:\.[0-9.]+)?', path.name):
+            return path.parent.as_posix() == 'usr/local/lib'
+        return included(name, 'llama') or bool(re.fullmatch(r'librocm_smi64\.so(?:\.[0-9.]+)?', path.name))
     if selection!='llama':raise LabError('unknown runtime selection policy')
     path=PurePosixPath(name)
     # Derived from the actual published ggml HIP/BLAS DT_NEEDED closure.

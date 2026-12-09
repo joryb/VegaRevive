@@ -16,6 +16,8 @@ class ComputeRuntimeSelection(unittest.TestCase):
         for name in ('usr/local/lib/librccl.so.1.0.70201','opt/rocm-7.2.1/lib/librocm_smi64.so.1'):
             self.assertTrue(included(name,'compute'));self.assertFalse(included(name,'llama'))
         self.assertFalse(included('usr/local/bin/run-user-script','compute'))
+        self.assertFalse(included('opt/rocm-7.2.1/lib/librccl.so.1.0.70201','compute'))
+        self.assertTrue(included('opt/rocm-7.2.1/lib/librccl.so.1.0.70201','all'))
 
 
 @unittest.skipUnless(ctypes.util.find_library('zstd'),'system libzstd not available; no dependency installed automatically')

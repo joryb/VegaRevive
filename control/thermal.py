@@ -192,7 +192,8 @@ def cleanup(process):
             "scope": "owned process/session termination; kernel recovery independently observed"}
 
 
-def supervise(command, timeout, sampler, policy, directory, canceled=lambda: False, poll_s=0.25, output_limit=MAX_OUTPUT, memory_limit_bytes=None):
+def supervise(command, timeout, sampler, policy, directory, canceled=lambda: False, poll_s=0.25,
+              output_limit=MAX_OUTPUT, memory_limit_bytes=None, workload_env=None):
     """Execute caller-constructed registered argv, with no shell or live tuning."""
     if (not isinstance(command, (tuple, list)) or not command or any(not isinstance(x, str) for x in command)
             or not finite(timeout) or not 0 < timeout <= 90000 or not finite(poll_s) or not 0 < poll_s <= 1
@@ -208,7 +209,8 @@ def supervise(command, timeout, sampler, policy, directory, canceled=lambda: Fal
     original = policy.check(sampler(), time.monotonic())
     samples = deque([original], maxlen=256)
     started, failure, status, process = time.monotonic(), None, "RUNNING", None
-    env = {key: value for key, value in os.environ.items()
+    source_env = os.environ if workload_env is None else workload_env
+    env = {key: value for key, value in source_env.items()
            if not key.startswith("HSA_OVERRIDE_GFX_VERSION") and key not in
            {"CUDA_VISIBLE_DEVICES", "HIP_VISIBLE_DEVICES", "ROCR_VISIBLE_DEVICES"}}
     # A synthetic source is test-only and cannot grant hardware certification.
