@@ -9,8 +9,10 @@ fi
 architecture="${4:-gfx900}"
 build_target="${5:-all}"
 exact_dot="${VEGAREVIVE_MXFP4_EXACT_HIP:-0}"
-if [[ ! "$exact_dot" =~ ^[01]$ ]]; then exit 64; fi
-compiler_tmp_dir="$(python3 - "$root" "$1" "$2" "$3" "$architecture" "$exact_dot" "$build_target" <<'PY'
+generic_attention="${VEGAREVIVE_HIP_GENERIC_ATTENTION:-0}"
+if [[ ! "$exact_dot" =~ ^[01]$ || ! "$generic_attention" =~ ^[01]$ ]]; then exit 64; fi
+if [[ "$architecture" == gfx902 ]]; then generic_attention=1; fi
+compiler_tmp_dir="$(python3 - "$root" "$1" "$2" "$3" "$architecture" "$exact_dot" "$build_target" "$generic_attention" <<'PY'
 import json,os,sys
 from hashlib import sha256
 from pathlib import Path
@@ -22,7 +24,7 @@ from rocm.resources import locations,plan,compiler_tmp_path
 repo=Path(sys.argv[1]);source,devel,build=(ensure_outside_repo(Path(p)) for p in sys.argv[2:5])
 from rocm.community_audit import LLAMA_COMMIT
 legacy=json.loads((repo/'inference/model-lock.json').read_text())['llama_commit']
-allowed={LLAMA_COMMIT} if sys.argv[5]=='gfx902' or sys.argv[6]=='1' else {legacy,LLAMA_COMMIT}
+allowed={LLAMA_COMMIT} if '1' in (sys.argv[6],sys.argv[8]) else {legacy,LLAMA_COMMIT}
 observed=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
 dirty=subprocess.check_output(['git','-C',str(source),'status','--porcelain','--untracked-files=all'])
 if observed not in allowed or dirty:raise LabError('clean pinned llama source required')
@@ -33,9 +35,9 @@ admission=plan(paths,dict(build=1024**3,cache=0,artifact=0,tmp=256*1024**2),memo
 if admission['status']!='PASS':raise LabError('build resource reserve blocked')
 binding={'schema':1,'source_commit':observed,'source':str(source),'development_prefix':str(devel),
          'development_staging_sha256':sha256(staging.read_bytes()).hexdigest(),'architecture':sys.argv[5]}
-if sys.argv[5]=='gfx902':
-    binding['gfx902_build_profile_sha256']={name:sha256((repo/'inference'/name).read_bytes()).hexdigest()
-                                          for name in ('gfx902-hip.cmake','gfx902-mmvq.h')}
+if sys.argv[8]=='1':
+    binding['generic_attention_profile_sha256']={name:sha256((repo/'inference'/name).read_bytes()).hexdigest()
+                                                for name in ('vega-hip-compat.cmake','gfx902-mmvq.h')}
 if sys.argv[6]=='1':
     binding['mxfp4_candidate_sha256']={name:sha256((repo/'inference'/name).read_bytes()).hexdigest()
                                      for name in ('mxfp4-hip.cmake','mxfp4-hip.cuh')}
@@ -62,9 +64,9 @@ export TMPDIR="$compiler_tmp_dir"
 ulimit -v 2097152
 backend_flags=()
 project_includes=()
-if [[ "$architecture" == gfx902 ]]; then
-    backend_flags+=(-DGGML_BACKEND_DL=ON -DGGML_HIP_GRAPHS=OFF -DGGML_HIP_RCCL=OFF)
-    project_includes+=("$root/inference/gfx902-hip.cmake")
+if [[ "$generic_attention" == 1 ]]; then
+    backend_flags+=(-DGGML_BACKEND_DL=ON -DGGML_HIP_GRAPHS=OFF)
+    project_includes+=("$root/inference/vega-hip-compat.cmake")
 fi
 if [[ "$exact_dot" == 1 ]]; then project_includes+=("$root/inference/mxfp4-hip.cmake"); fi
 if (( ${#project_includes[@]} )); then
