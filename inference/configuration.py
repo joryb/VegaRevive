@@ -22,12 +22,14 @@ def arguments(spec,*,gpu=False):
     return result
 
 
-def device_argument(devices, configuration):
+def device_argument(devices, configuration, *, backend='vulkan'):
     import re
-    if not isinstance(devices,list) or not 1<=len(devices)<=4:raise ValueError('one to four discovered Vulkan devices required')
-    if any(not isinstance(d,dict) or not re.fullmatch('Vulkan[0-9]+',d.get('name','')) or not re.fullmatch(r'[0-9a-f]{4}:[0-9a-f]{2}:[01][0-9a-f]\.[0-7]',d.get('bdf','')) for d in devices):
-        raise ValueError('exact Vulkan backend names and canonical BDFs required')
-    if len({d['bdf'] for d in devices})!=len(devices) or len({d['name'] for d in devices})!=len(devices):raise ValueError('ambiguous Vulkan device selection')
+    prefix = {'vulkan': 'Vulkan', 'hip': 'ROCm'}.get(backend)
+    if prefix is None or not isinstance(devices,list) or not 1<=len(devices)<=4:
+        raise ValueError('one to four explicitly discovered GPU devices required')
+    if any(not isinstance(d,dict) or not re.fullmatch(prefix+'[0-9]+',d.get('name','')) or not re.fullmatch(r'[0-9a-f]{4}:[0-9a-f]{2}:[01][0-9a-f]\.[0-7]',d.get('bdf','')) for d in devices):
+        raise ValueError('exact backend names and canonical BDFs required')
+    if len({d['bdf'] for d in devices})!=len(devices) or len({d['name'] for d in devices})!=len(devices):raise ValueError('ambiguous GPU device selection')
     arguments(configuration,gpu=True)
     weights=configuration.get('tensor_split')
     if (len(devices)>1 and (not weights or len(weights)!=len(devices))) or (len(devices)==1 and weights):

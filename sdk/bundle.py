@@ -57,7 +57,7 @@ def included(path):
     if parts[0] == "firmware" and parts[1] == "analysis":
         return PurePosixPath(path).suffix in {".json", ".md", ".txt", ".c", ".tsv"}
     return PurePosixPath(path).suffix in (".md", ".py", ".cpp", ".hpp", ".h", ".c", ".sh", ".comp", ".cl",
-                                          ".txt", ".json", ".sha256", ".ps1", ".mjs")
+                                          ".txt", ".json", ".sha256", ".ps1", ".mjs", ".cmake")
 
 
 def stage_plan():

@@ -88,6 +88,33 @@ def accessible(gpu, *, hip=False):
             (not hip or observed.get('kfd',{}).get('status')=='PASS'))
 
 
+def kfd_architecture(gpu, topology=Path('/sys/class/kfd/kfd/topology/nodes')):
+    """Read the architecture from the KFD node bound to this PCI/render pair."""
+    identity = gpu['identity']
+    match = re.fullmatch(r'([0-9a-f]{4}):([0-9a-f]{2}):([01][0-9a-f])\.([0-7])', identity['bdf'])
+    if not match:
+        raise ValueError('canonical PCI address required for KFD architecture discovery')
+    domain, bus, slot, function = (int(part, 16) for part in match.groups())
+    expected = {'domain': domain, 'location_id': bus << 8 | slot << 3 | function,
+                'vendor_id': int(identity['vendor'], 16), 'device_id': int(identity['device'], 16),
+                'drm_render_minor': gpu['access']['render']['minor']}
+    matches = []
+    for path in topology.glob('[0-9]*/properties'):
+        fields = dict(line.split() for line in (read(path) or '').splitlines() if len(line.split()) == 2)
+        try:
+            if all(int(fields[key]) == value for key, value in expected.items()):
+                matches.append(int(fields['gfx_target_version']))
+        except (KeyError, ValueError):
+            continue
+    if len(matches) != 1:
+        raise ValueError(f'KFD topology does not identify exactly one architecture for {identity["bdf"]}')
+    major, trailing = divmod(matches[0], 10000)
+    minor, stepping = divmod(trailing, 100)
+    if not 1 <= major <= 99 or minor > 15 or stepping > 15:
+        raise ValueError('invalid KFD graphics target version')
+    return f'gfx{major}{minor:x}{stepping:x}'
+
+
 def main():
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)

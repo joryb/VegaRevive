@@ -221,6 +221,17 @@ def selected_devices(selection,backend):
 
 def runtime_names(runtime,backend,cards):
     if backend=='cpu':return []
+    if backend == 'hip':
+        from control.access import kfd_architecture
+        from rocm.inventory import linked_library
+        carrier = (Path(runtime['bin']) / 'libggml-hip.so').resolve(strict=True)
+        coverage = linked_library(carrier)['architectures']
+        for card in cards:
+            architecture = kfd_architecture(card)
+            if architecture not in coverage:
+                device = card['identity']['bdf']
+                raise ValueError(f'HIP backend has no native {architecture} code objects for {device}; '
+                                 f'installed targets: {", ".join(sorted(coverage))}')
     # Use ggml's own PCI-bound helper, linked to this exact llama build. Backend
     # ordinal alone is never assumed to correspond to a sysfs enumeration index.
     helper=Path(runtime['bin'])/'vr-compute-devices'
@@ -577,7 +588,7 @@ def main():
     p.add_argument('--memory-mib', type=int)
     p.add_argument('--host-reserve-mib', type=int, default=1024)
     for name in ('test','vram-test'):
-        p=sub.add_parser(name);p.add_argument('--device',default='0');p.add_argument('--board-state',type=Path,required=True);p.add_argument('--hip-lab',type=Path,required=True);p.add_argument('--hip-index',type=int,required=True);p.add_argument('--vram-build',type=Path);p.add_argument('--coverage',type=int,choices=range(90,96),default=90)
+        p=sub.add_parser(name);p.add_argument('--device',default='0');p.add_argument('--board-state',type=Path,required=True);p.add_argument('--hip-lab',type=Path,required=(name=='test'));p.add_argument('--hip-index',type=int,required=True);p.add_argument('--vram-build',type=Path);p.add_argument('--coverage',type=int,choices=range(90,96),default=90)
     p=sub.add_parser('_worker',help=argparse.SUPPRESS);p.add_argument('spec',type=Path)
     args=parser.parse_args()
     try:
@@ -597,15 +608,27 @@ def main():
             from validation import stock
             state=stock.load(args.board_state);selected=selected_devices(args.device,'hip')
             if len(selected)!=1 or state.get('binding',{}).get('bdf')!=selected[0]['identity']['bdf']:raise ValueError('selected device does not match board state')
+            lab = args.hip_lab
+            env = None
+            if args.command == 'vram-test' and lab is None:
+                if args.vram_build is None or not args.vram_build.is_dir():
+                    raise ValueError('registered HIP VRAM testing requires an existing --vram-build directory')
+                runtime = runtime_for(root, 'hip')
+                providers = [Path(directory) for directory in runtime['libraries']
+                             if str(Path(directory) / 'libamdhip64.so.7') in runtime['files']]
+                if len(providers) != 1 or providers[0].name != 'lib':
+                    raise ValueError('expected a single verified HIP provider in an isolated lib directory')
+                lab = providers[0].parent
+                env = {key: value for key, value in os.environ.items() if key != 'VEGAREVIVE_HIP_CORE'}
             # Stock runner already enforces device identity, prerequisites,
             # attended operation, cooling, telemetry and numerical evidence.
             command=[sys.executable,'-m','validation.stock','run',str(args.board_state),
-                     'hip' if args.command=='test' else 'vram','--attended','--hip-lab',str(args.hip_lab),
+                     'hip' if args.command=='test' else 'vram','--attended','--hip-lab',str(lab),
                      '--hip-index',str(args.hip_index)]
             if args.command=='vram-test':
                 if args.vram_build is None:raise ValueError('--vram-build directory required')
                 command+=['--vram-build',str(args.vram_build),'--vram-coverage',str(args.coverage)]
-            raise SystemExit(subprocess.call(command,cwd=Path(__file__).resolve().parents[1]))
+            raise SystemExit(subprocess.call(command,cwd=Path(__file__).resolve().parents[1],env=env))
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,ValueError,KeyError,TypeError,ControlError,LabError,subprocess.SubprocessError) as error:parser.exit(2,'VegaRevive: '+str(error)+'\n')
 

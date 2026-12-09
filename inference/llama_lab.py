@@ -116,7 +116,8 @@ def discover_vulkan_group(binary, bdfs):
 
 
 @contextmanager
-def server_session(binary, model, logfile, work, device=None, observer=None, configuration=None):
+def server_session(binary, model, logfile, work, device=None, observer=None, configuration=None,
+                   *, backend='vulkan', workload_env=None):
     # Popen changes cwd to the run directory. Bind caller-relative artifacts
     # before that transition so a relocated SDK can use --bin bin/llama.
     binary=Path(binary).absolute();model=Path(model).absolute()
@@ -124,11 +125,11 @@ def server_session(binary, model, logfile, work, device=None, observer=None, con
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     key = secrets.token_urlsafe(32)
-    env = inference_environment()
+    env = inference_environment() if workload_env is None else workload_env.copy()
     env["LLAMA_API_KEY"] = key
     from .configuration import device_argument
     devices=device if isinstance(device,list) else [device] if device else []
-    device_name=device_argument(devices,configuration or {}) if devices else 'none'
+    device_name=device_argument(devices,configuration or {},backend=backend) if devices else 'none'
     argv = [binary, "--host", "127.0.0.1", "--port", str(port), "--no-webui", "--model", model,
             "--device", device_name, "--gpu-layers", "999" if device else "0",
             "--ctx-size", "256", "--parallel", "1",

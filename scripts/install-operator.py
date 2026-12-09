@@ -25,7 +25,7 @@ def main():
                 relative=path.relative_to(ROOT)
                 if relative.parts[0]=='benchmarks' and len(relative.parts)>2:continue
                 if any(part in ('analysis','reference','original','modified','__pycache__') for part in relative.parts):continue
-                if not path.is_file() or path.is_symlink() or path.suffix not in ('.py','.sh','.json','.cpp','.hpp','.h','.cl','.comp','.txt'):continue
+                if not path.is_file() or path.is_symlink() or path.suffix not in ('.py','.sh','.json','.cpp','.hpp','.h','.cl','.comp','.txt','.cmake'):continue
                 target=source/relative;target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(path,target)
                 target.chmod(0o700 if path.suffix=='.sh' else 0o600)

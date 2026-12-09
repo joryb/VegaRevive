@@ -292,6 +292,25 @@ def process_group_rss(pgid):
     return total
 
 
+def lease_is_fresh(heartbeat, maximum_age_s):
+    try:
+        seen = float(Path(heartbeat).read_text(encoding='ascii'))
+        return finite(seen) and 0 <= time.monotonic() - seen <= maximum_age_s
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def require_live_supervision():
+    try:
+        owner = int(os.environ['VEGAREVIVE_WATCHDOG_PID'])
+        lease = os.environ['VEGAREVIVE_THERMAL_SUPERVISED']
+        age = float(os.environ['VEGAREVIVE_THERMAL_MAX_AGE'])
+    except (KeyError, ValueError) as error:
+        raise ControlError('run this workload through attended validation.stock supervision') from error
+    if os.getppid() != owner or not lease_is_fresh(lease, age):
+        raise ControlError('live attended thermal watchdog lease required')
+
+
 def worker(parent_pid, timeout, command, heartbeat=None, maximum_age_s=None, memory_limit_bytes=0):
     """Independent watchdog kills its owned session if the supervisor disappears."""
     if os.getpid() != os.getpgrp() or os.getppid() != parent_pid:
@@ -302,17 +321,19 @@ def worker(parent_pid, timeout, command, heartbeat=None, maximum_age_s=None, mem
         canceled = True
     for signum in (signal.SIGTERM, signal.SIGINT):
         signal.signal(signum, request_stop)
-    process = subprocess.Popen(command, stdin=subprocess.DEVNULL)
+    env = os.environ.copy()
+    for key in ('VEGAREVIVE_THERMAL_SUPERVISED', 'VEGAREVIVE_THERMAL_MAX_AGE', 'VEGAREVIVE_WATCHDOG_PID'):
+        env.pop(key, None)
+    if heartbeat is not None:
+        if not lease_is_fresh(heartbeat, maximum_age_s):
+            return 2
+        env.update(VEGAREVIVE_THERMAL_SUPERVISED=heartbeat, VEGAREVIVE_THERMAL_MAX_AGE=str(maximum_age_s),
+                   VEGAREVIVE_WATCHDOG_PID=str(os.getpid()))
+    process = subprocess.Popen(command, stdin=subprocess.DEVNULL, env=env)
     started = time.monotonic()
     while process.poll() is None:
         now = time.monotonic()
-        lease_valid = True
-        if heartbeat is not None:
-            try:
-                seen = float(Path(heartbeat).read_text(encoding="ascii"))
-                lease_valid = finite(seen) and 0 <= now - seen <= maximum_age_s
-            except (OSError, ValueError):
-                lease_valid = False
+        lease_valid = heartbeat is None or lease_is_fresh(heartbeat, maximum_age_s)
         over_memory=bool(memory_limit_bytes and process_group_rss(os.getpgrp())>memory_limit_bytes)
         if canceled or over_memory or not lease_valid or os.getppid() != parent_pid or now - started > timeout + 1:
             # The watchdog, numerical target and its children share this new

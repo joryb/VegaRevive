@@ -62,13 +62,16 @@ class OperatorLifecycle(unittest.TestCase):
     def test_mixed_runtime_inventory_matches_backend_and_pci_device(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / 'vr-compute-devices').touch()
+            (Path(tmp) / 'libggml-hip.so').touch()
             runtime = {'bin': tmp, 'libraries': []}
             cards = [{'identity': {'bdf': '0000:04:00.0'}}, {'identity': {'bdf': '0000:02:00.0'}}]
             output = ('Vulkan0\t0000:02:00.0\t800\t1600\n'
                       'ROCm0\t0000:04:00.0\t900\t1600\n'
                       'ROCm1\t0000:02:00.0\t800\t1600\n'
                       'Vulkan1\t0000:04:00.0\t900\t1600\n')
-            with patch.object(cli.subprocess, 'run', return_value=SimpleNamespace(stdout=output)):
+            with (patch.object(cli.subprocess, 'run', return_value=SimpleNamespace(stdout=output)),
+                  patch('control.access.kfd_architecture', return_value='gfx900'),
+                  patch('rocm.inventory.linked_library', return_value={'architectures': {'gfx900': 1}})):
                 self.assertEqual(cli.runtime_names(runtime, 'vulkan', cards), ['Vulkan1', 'Vulkan0'])
                 self.assertEqual(cli.runtime_names(runtime, 'hip', cards), ['ROCm0', 'ROCm1'])
                 missing = [{'identity': {'bdf': '0000:05:00.0'}}]
@@ -78,6 +81,25 @@ class OperatorLifecycle(unittest.TestCase):
             with patch.object(cli.subprocess, 'run', return_value=SimpleNamespace(stdout=duplicate)):
                 with self.assertRaisesRegex(ValueError, 'same device name'):
                     cli.runtime_names(runtime, 'vulkan', cards)
+
+    def test_hip_rejects_gfx900_backend_on_a_gfx902_kfd_node_before_launch(self):
+        from control.access import kfd_architecture
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'libggml-hip.so').touch()
+            node = root / '1'
+            node.mkdir()
+            (node / 'properties').write_text('gfx_target_version 90002\nvendor_id 4098\ndevice_id 5597\n'
+                                             'location_id 2304\ndomain 0\ndrm_render_minor 128\n')
+            card = {'identity': {'bdf': '0000:09:00.0', 'vendor': '0x1002', 'device': '0x15dd'},
+                    'access': {'render': {'minor': 128}}}
+            self.assertEqual(kfd_architecture(card, root), 'gfx902')
+            with (patch('control.access.kfd_architecture', return_value='gfx902'),
+                  patch('rocm.inventory.linked_library', return_value={'architectures': {'gfx900': 125}}),
+                  patch.object(cli.subprocess, 'run') as launch):
+                with self.assertRaisesRegex(ValueError, 'no native gfx902 code objects'):
+                    cli.runtime_names({'bin': tmp, 'libraries': []}, 'hip', [card])
+                launch.assert_not_called()
 
     def test_benchmark_requires_all_gguf_shards_and_starts_with_first(self):
         with tempfile.TemporaryDirectory() as tmp:

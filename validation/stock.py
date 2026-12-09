@@ -264,11 +264,20 @@ def monitoring_intake(directory, state, policy_path, tach):
 def command_for(stage, state, args):
     bdf = state['binding']['bdf']
     if stage == 'inference':
-        if args.llama_bin is None or args.model_cache is None:
-            raise ControlError('explicit pinned llama binary directory and cached tiny models required')
         from uuid import uuid4
-        return [sys.executable,'-m','inference.benchmark',str(args.model_cache),'--bin',str(args.llama_bin),
-                '--backend','vulkan','--pci',bdf,'--output',str(args.directory/('llama-'+uuid4().hex))]
+        backend = getattr(args, 'inference_backend', 'vulkan')
+        if args.model_cache is None:
+            raise ControlError('cached tiny models required')
+        if backend == 'hip':
+            if args.hip_runtime_state is None:
+                raise ControlError('state directory with a registered HIP runtime required')
+            options = ['--hip-runtime-state', str(args.hip_runtime_state.absolute())]
+        else:
+            if args.llama_bin is None:
+                raise ControlError('explicit pinned Vulkan llama binary directory required')
+            options = ['--bin', str(args.llama_bin.absolute())]
+        return [sys.executable, '-m', 'inference.benchmark', str(args.model_cache.absolute()), *options,
+                '--backend', backend, '--pci', bdf, '--output', str(args.directory/('llama-'+uuid4().hex))]
     if stage == 'transfers':
         if args.transfer_binary is None or not args.transfer_sha256 or args.hip_index is None or not args.library_dir:
             raise ControlError('hash-bound transfer executable, isolated libraries and exact index required')
@@ -307,7 +316,7 @@ def command_for(stage, state, args):
     raise ControlError('stage requires its pinned lab; arbitrary commands are not accepted')
 
 
-def numerical_result(stage, report, bdf):
+def numerical_result(stage, report, bdf, *, inference_backend='vulkan'):
     if report.get('status') != 'PASS' or report.get('cleanup', {}).get('status') != 'PASS' or report.get('exit_code') != 0:
         return False
     value = report.get('result')
@@ -328,7 +337,7 @@ def numerical_result(stage, report, bdf):
         import json
         reference=json.loads((PROJECT/'inference/model-lock.json').read_text())
         measurements=value.get('measurements')
-        return (value.get('status')=='PASS' and value.get('scope')=='GPU_NUMERICAL_PASS' and value.get('backend')=='vulkan' and
+        return (value.get('status')=='PASS' and value.get('scope')=='GPU_NUMERICAL_PASS' and value.get('backend')==inference_backend and
                 value.get('device',{}).get('bdf')==bdf and value.get('model',{}).get('sha256')==reference['model']['sha256'] and
                 value.get('hardware_certification')=='NOT_RUN' and isinstance(measurements,list) and len(measurements)>=3 and
                 all(isinstance(r,dict) and r.get('tokens')==reference['expected_tokens']['F32'] for r in measurements))
@@ -389,7 +398,7 @@ def run_stage(directory, state, stage, args, canceled=lambda: False):
         attempt.mkdir(mode=0o700)
         report = supervise(command, max(180, duration + 90), sampler, policy, attempt, canceled=canceled,
                            output_limit=4 * 1024**2 if duration else 256 * 1024)
-        valid = numerical_result(stage, report, device.path.name)
+        valid = numerical_result(stage, report, device.path.name, inference_backend=getattr(args, 'inference_backend', 'vulkan'))
         runs.append({'directory': attempt.name, 'status': report['status'], 'numerical_match': valid,
                      'telemetry_sha256': report['telemetry_sha256'], 'telemetry_file': report['telemetry_file'],
                      'stdout_sha256': report['stdout_sha256'],
@@ -464,6 +473,8 @@ def main():
             sub.add_argument('--vram-build', type=Path)
             sub.add_argument('--vram-coverage',type=int,choices=range(90,96),default=90,metavar='90..95')
             sub.add_argument('--llama-bin', type=Path); sub.add_argument('--model-cache', type=Path)
+            sub.add_argument('--inference-backend', choices=('vulkan', 'hip'), default='vulkan')
+            sub.add_argument('--hip-runtime-state', type=Path)
             sub.add_argument('--transfer-binary', type=Path); sub.add_argument('--transfer-sha256')
             sub.add_argument('--library-dir',type=Path,action='append')
     dual = commands.add_parser('dual-plan')
