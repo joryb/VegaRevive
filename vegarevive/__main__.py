@@ -73,10 +73,18 @@ def acquire_hip(root,args):
     from rocm.community_loader import inspect
     cache=private(args.cache if args.cache else root/'cache')
     image=record('rocm-7.2.1');application=record('llama-7.2.1')
-    needed=sum(r['size'] for r in image['layers']+application['layers'][9:11]
-               if not (cache/(r['digest'][7:]+'.tar.gz')).exists())+5*1024**3
-    if shutil.disk_usage(root).free<needed or shutil.disk_usage(cache).free<needed:
-        raise ValueError('HIP acquisition needs cached locked layers plus about 5GiB extraction/reserve; use --cache on persistent storage with at least '+str((needed+1024**3-1)//1024**3)+'GiB free. No downloads started.')
+    layers={r['digest']:r for r in image['layers']+application['layers'][9:11]}
+    cache_bytes=sum(r['size'] for r in layers.values() if not (cache/(r['digest'][7:]+'.tar.gz')).exists())
+    extraction_bytes=3*1024**3;reserve=2*1024**3
+    if root.stat().st_dev==cache.stat().st_dev:
+        required=cache_bytes+extraction_bytes+reserve
+        admitted=shutil.disk_usage(root).free>=required
+    else:
+        required=extraction_bytes+reserve
+        admitted=(shutil.disk_usage(root).free>=required and shutil.disk_usage(cache).free>=cache_bytes+reserve)
+    if not admitted:
+        raise ValueError('HIP acquisition needs '+str((required+1024**3-1)//1024**3)+
+                         'GiB free on the installation filesystem, and missing locked layers plus 2GiB reserve on --cache. No downloads started.')
     work=private(private(root/'builds')/('hip721-'+secrets.token_hex(6)))
     for i in range(len(image['layers'])):cache_layer('rocm-7.2.1',i,cache)
     stage('rocm-7.2.1',cache,work/'runtime',2*1024**3,selection='compute')
