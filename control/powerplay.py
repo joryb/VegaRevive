@@ -60,6 +60,41 @@ def preview(raw,request):
     return candidate,report
 
 
+def reverse(candidate, report):
+    fields = decode(candidate)
+    if (not isinstance(report, dict) or report.get('bytes') != len(candidate)
+            or report.get('candidate_sha256') != sha256(candidate).hexdigest()):
+        raise RomError('preview does not match the candidate table')
+    changes = report.get('reverse')
+    if not isinstance(changes, list) or not 1 <= len(changes) <= 256:
+        raise RomError('one to 256 reverse byte edits required')
+    restored = bytearray(candidate)
+    previous = len(candidate)
+    for change in changes:
+        if not isinstance(change, dict) or set(change) != {'offset', 'before', 'after'}:
+            raise RomError('invalid reverse byte edit')
+        offset, before, after = (change[key] for key in ('offset', 'before', 'after'))
+        if (any(type(value) is not int for value in (offset, before, after))
+                or not 0 <= offset < previous or not 0 <= after <= 255 or before == after
+                or candidate[offset] != before):
+            raise RomError('reverse byte edits must match the candidate at strictly descending offsets')
+        restored[offset] = after
+        previous = offset
+    original = bytes(restored)
+    if sha256(original).hexdigest() != report.get('source_sha256'):
+        raise RomError('restored table does not match the captured source hash')
+    originals = decode(original)
+    if originals.keys() != fields.keys():
+        raise RomError('table structure changed')
+    edits = [{'path': name, 'expected_raw': old['raw_value'], 'value': fields[name]['raw_value']}
+             for name, old in originals.items() if old['raw_value'] != fields[name]['raw_value']]
+    replayed, expected = preview(original, {'source_sha256': report['source_sha256'],
+                                           'fingerprint': report.get('fingerprint'), 'edits': edits})
+    if replayed != candidate or expected != report:
+        raise RomError('manifest differs from the validated forward and reverse byte changes')
+    return original
+
+
 def capture(bdf,destination):
     from validation.stock import private_directory
     directory=Path(destination).absolute()
@@ -82,6 +117,8 @@ def main():
     p=sub.add_parser('capture');p.add_argument('bdf');p.add_argument('destination',type=Path)
     p=sub.add_parser('inspect');p.add_argument('table',type=Path)
     p=sub.add_parser('preview');p.add_argument('table',type=Path);p.add_argument('request',type=Path);p.add_argument('destination',type=Path)
+    p=sub.add_parser('reverse',help='restore a preview to a new offline table')
+    p.add_argument('table',type=Path);p.add_argument('manifest',type=Path);p.add_argument('destination',type=Path)
     sub.add_parser('apply',help='physical writes disabled in Phase12')
     args=parser.parse_args()
     try:
@@ -90,6 +127,19 @@ def main():
         else:
             with args.table.open('rb') as stream:raw=stream.read(65537)
             if args.action=='inspect':result={'fields':decode(raw),'sha256':sha256(raw).hexdigest(),'hardware_validation':'NOT_RUN','live_upload':'DISABLED'}
+            elif args.action=='reverse':
+                from validation.stock import private_directory
+                with args.manifest.open('rb') as stream:
+                    data = stream.read(256 * 1024 + 1)
+                if len(data) > 256 * 1024:
+                    raise RomError('preview manifest exceeds 256 KiB')
+                manifest = json.loads(data)
+                restored = reverse(raw, manifest)
+                private_directory(args.destination.absolute().parent)
+                with args.destination.open('xb') as stream:
+                    stream.write(restored)
+                result = {'status': 'RESTORED_OFFLINE', 'sha256': sha256(restored).hexdigest(),
+                          'path': str(args.destination), 'live_upload': 'DISABLED'}
             else:
                 candidate,result=preview(raw,json.loads(args.request.read_text()))
                 from validation.stock import private_directory

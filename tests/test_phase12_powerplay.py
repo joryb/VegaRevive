@@ -1,6 +1,6 @@
 from hashlib import sha256
 import unittest
-from control.powerplay import decode,preview
+from control.powerplay import decode,preview,reverse
 from test_phase3_firmware import synthetic_rom,PP
 
 class RamPowerPlay(unittest.TestCase):
@@ -15,6 +15,13 @@ class RamPowerPlay(unittest.TestCase):
         for patch in report['reverse']:
             self.assertEqual(restored[patch['offset']],patch['before']);restored[patch['offset']]=patch['after']
         self.assertEqual(bytes(restored),raw)
+        self.assertEqual(reverse(candidate, report), raw)
+        with self.assertRaises(ValueError):
+            reverse(candidate, {**report, 'reverse': report['reverse'] * 2})
+        with self.assertRaises(ValueError):
+            reverse(candidate, {**report, 'changes': []})
+        with self.assertRaises(ValueError):
+            reverse(raw, report)
         self.assertGreater(len(fields),100)
 
     def test_wrong_revision_hash_original_value_and_voltage_change_rejected(self):
