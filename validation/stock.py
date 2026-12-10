@@ -122,7 +122,8 @@ def load(directory):
                     raise ControlError('collector output or telemetry evidence changed')
                 replay = {'status': run['status'], 'exit_code': 0, 'cleanup': run['cleanup'],
                           'result': document(work / 'stdout.json')}
-                if not numerical_result(key, replay, state['binding']['bdf']):
+                if not numerical_result(key, replay, state['binding']['bdf'],
+                                        inference_backend=result.get('inference_backend', 'vulkan')):
                     raise ControlError('collector evidence does not reproduce its numerical admission')
     if 'backup' in state['passed']:
         original(state)
@@ -337,7 +338,8 @@ def numerical_result(stage, report, bdf, *, inference_backend='vulkan'):
         import json
         reference=json.loads((PROJECT/'inference/model-lock.json').read_text())
         measurements=value.get('measurements')
-        return (value.get('status')=='PASS' and value.get('scope')=='GPU_NUMERICAL_PASS' and value.get('backend')==inference_backend and
+        return (inference_backend in ('hip', 'vulkan') and
+                value.get('status')=='PASS' and value.get('scope')=='GPU_NUMERICAL_PASS' and value.get('backend')==inference_backend and
                 value.get('device',{}).get('bdf')==bdf and value.get('model',{}).get('sha256')==reference['model']['sha256'] and
                 value.get('hardware_certification')=='NOT_RUN' and isinstance(measurements,list) and len(measurements)>=3 and
                 all(isinstance(r,dict) and r.get('tokens')==reference['expected_tokens']['F32'] for r in measurements))
@@ -410,6 +412,7 @@ def run_stage(directory, state, stage, args, canceled=lambda: False):
         break
     return update(directory, state, stage, {'status': status, 'scope': 'GPU_NUMERICAL_PASS' if status == 'PASS' else 'physical_attempt',
                   'duration_requested_s': duration, 'elapsed_s': time.monotonic() - started, 'runs': runs,
+                  **({'inference_backend': getattr(args, 'inference_backend', 'vulkan')} if stage == 'inference' else {}),
                   'failure': failure, 'firmware_sha256': original(state), 'runtime_settings_changed': False,
                   'stability_scope': 'continuous native numerical load with external monitoring; production workload certification remains separate'})
 

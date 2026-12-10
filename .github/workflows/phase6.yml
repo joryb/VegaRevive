@@ -122,6 +122,7 @@ jobs:
             ${{ runner.temp }}/catalog.json
             ${{ runner.temp }}/vr-win-compute/*.json
             ${{ runner.temp }}/vr-win-compute/compile.log
+            ${{ runner.temp }}/vr-win-compute/vr-windows-compute.exe
             ${{ runner.temp }}/onnx-output/*.json
             ${{ runner.temp }}/onnx-output/*.onnx
           if-no-files-found: warn

@@ -54,7 +54,7 @@ def stages_for(state, *, live=True, scope='operator_report'):
     return {'board':state.get('board'),'serial':state.get('serial'),'stages':rows,
             'stock_baseline_complete':stock.plan(state)['stock_baseline_complete'],
             'live_stock_baseline_complete':live and stock.plan(state)['stock_baseline_complete'],
-            'allocated_vram_test':'64MiB only; complete16GiB HBM coverage is NOT_TESTED',
+            'allocated_vram_test':'90–95% of available memory, subject to reserve; full HBM coverage requires physical validation',
             'physical_certification':'NOT_RUN'}
 
 
