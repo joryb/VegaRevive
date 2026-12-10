@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import shutil
 import stat
+import struct
 import subprocess
 import sys
 import tempfile
@@ -77,10 +78,19 @@ def windows_entries(directory, windows_run):
             entries[name] = (ROOT / name, False)
     build = directory / 'vr-windows-compute.exe'
     receipt = json.loads((directory / 'build.json').read_text(encoding='utf-8-sig'))
+    source = (ROOT / 'windows/compute/probe.cpp').read_bytes()
+    source_digests = {sha256(source).hexdigest(), sha256(source.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')).hexdigest()}
     if (build.is_symlink() or not build.is_file() or receipt['status'] != 'BUILD_PASS'
             or receipt['architecture'] != 'x64' or digest(build) != receipt['executable_sha256']
-            or receipt['source_sha256'] != digest(ROOT / 'windows/compute/probe.cpp')):
+            or receipt['source_sha256'] not in source_digests):
         raise ValueError('Windows CI artifact does not match its build and source digests')
+    with build.open('rb') as stream:
+        header = stream.read(64)
+        if len(header) != 64 or header[:2] != b'MZ':
+            raise ValueError('expected a Windows PE executable')
+        stream.seek(struct.unpack_from('<I', header, 60)[0])
+        if stream.read(6) != b'PE\x00\x00\x64\x86':
+            raise ValueError('expected native AMD64 Windows machine code')
     entries['compute/vr-windows-compute.exe'] = (build, True)
     receipt.update(executable='vr-windows-compute.exe', github_actions_run=windows_run)
     entries['compute/build.json'] = (json.dumps(receipt, indent=2).encode(), False)
