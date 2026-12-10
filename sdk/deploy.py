@@ -57,6 +57,9 @@ def verify_files(root, data, *, hashes=True, installed=False):
             continue
         if installed and relative == 'DEPLOYMENT.json' and stat.S_ISREG(mode):
             continue
+        if (installed and stat.S_ISREG(mode) and relative.startswith('lib/vegarevive/')
+                and path.parent.name == '__pycache__' and path.suffix == '.pyc'):
+            continue
         if not stat.S_ISREG(mode) or relative not in data['files']:
             raise ValueError('unexpected deployment payload: ' + relative)
         row = data['files'][relative]
@@ -302,7 +305,12 @@ def workload(action, args):
     from validation import stock
 
     state = cli.private(APP.parent / 'state')
-    binding = stock.load(args.board_state)['binding']
+    if action == 'verify-rocm' and args.collectives:
+        return collectives(state, args.board_state)
+    if len(args.board_state) != 1:
+        raise ValueError('select one qualified board for this test')
+    board = args.board_state[0].absolute()
+    binding = stock.load(board)['binding']
     bdf = (binding or {}).get('bdf', '')
     if not BDF.fullmatch(bdf):
         raise ValueError('board state must first be bound to the live PCI device')
@@ -333,8 +341,44 @@ def workload(action, args):
                 raise ValueError('select a release containing the compiled stability collector')
             options += ['--stability-build', str(build.parent)]
     with cli.runtime_use(state, 'vulkan' if action == 'verify-vulkan' else 'hip'), cli.gpu_workload(state, cards):
-        return subprocess.call([sys.executable, '-m', 'validation.stock', 'run', str(args.board_state),
+        return subprocess.call([sys.executable, '-m', 'validation.stock', 'run', str(board),
                                 stage, '--attended', *options], env=cli_env(), cwd=CORE)
+
+
+def collectives(state, boards):
+    from control.thermal import supervise
+    from validation import stock
+
+    if not 2 <= len(boards) <= 4 or os.geteuid() == 0:
+        raise ValueError('run attended RCCL validation as an operator with two to four Stock board states')
+    addresses = []
+    for board in boards:
+        qualified = stock.load(board)
+        stock.selected_device(qualified)
+        if any(stage not in qualified['passed'] for stage in (*stock.REQUIRED_STOCK, 'vram', 'transfers')):
+            raise ValueError('complete independent Stock, VRAM and transfer qualification first: ' + str(board))
+        addresses.append(qualified['binding']['bdf'])
+    cards = cli.selected_devices(','.join(addresses), 'hip')
+    with cli.runtime_use(state, 'hip'), cli.gpu_workload(state, cards):
+        runtime = cli.runtime_for(state, 'hip')
+        names = cli.runtime_names(runtime, 'hip', cards)
+        sampler, policy = cli.monitoring(boards, cards)
+        binary = bundled_file('share/vegarevive/collectors/rccl-probe')
+        if binary is None or not any(Path(name).name == 'librccl.so.1' for name in runtime['files']):
+            raise ValueError('the compiled RCCL collector and a verified isolated RCCL runtime are required')
+        run = cli.private(cli.private(state / 'benchmarks') / f'rccl-{time.time_ns()}')
+        command = [sys.executable, '-m', 'hip.collectors', str(binary), '--sha256', cli.digest(binary),
+                   '--inherit-supervision', '--output', str(run / 'collector')]
+        for directory in runtime['libraries']:
+            command += ['--library-dir', directory]
+        for name, address in zip(names, addresses):
+            command += ['--device', name.removeprefix('ROCm'), address]
+        result = supervise(command, 180, sampler, policy, run, output_limit=1024**2,
+                           workload_env={**cli_env(), 'PYTHONPATH': str(CORE)})
+        cli.save(run / 'supervision.json', result)
+        print(json.dumps({'status': result['status'], 'devices': addresses, 'output': str(run),
+                          'physical_certification': 'NOT_RUN'}, indent=2))
+        return 0 if result['status'] == 'PASS' and result['cleanup']['status'] == 'PASS' else 2
 
 
 def main():
@@ -351,11 +395,13 @@ def main():
         sub.add_parser(action).add_argument('--output', type=Path)
     for action in ('verify-rocm', 'verify-vulkan', 'stress-test'):
         runner = sub.add_parser(action)
-        runner.add_argument('--board-state', type=Path, required=True)
+        runner.add_argument('--board-state', type=Path, action='append', required=True)
         if action == 'stress-test':
             runner.add_argument('--seconds', type=int, choices=(10, 60, 1800), default=10)
         elif action == 'verify-rocm':
-            runner.add_argument('--transfers', action='store_true')
+            modes = runner.add_mutually_exclusive_group()
+            modes.add_argument('--transfers', action='store_true')
+            modes.add_argument('--collectives', action='store_true')
     for action in ('benchmark-single', 'benchmark-multi'):
         runner = sub.add_parser(action)
         runner.add_argument('--devices', required=True)
