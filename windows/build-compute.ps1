@@ -1,6 +1,6 @@
 # Build only. No driver installation, registry changes or system-wide setup.
 [CmdletBinding()]
-param([Parameter(Mandatory=$true)][string]$OutputDirectory, [switch]$WithPinnedDirectML)
+param([Parameter(Mandatory=$true)][string]$OutputDirectory, [switch]$WithPinnedDirectML, [switch]$RuntimeOnly)
 $ErrorActionPreference = "Stop"
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw "A Windows x64 SDK and MSVC toolchain are required." }
 $sourceRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
@@ -9,6 +9,8 @@ if ($destination -eq $sourceRoot -or $destination.StartsWith($sourceRoot + [IO.P
     throw "Choose an artifact directory outside the source checkout."
 }
 if (Test-Path -LiteralPath $destination) { throw "Choose a new artifact directory." }
+$null = New-Item -ItemType Directory -Path $destination
+if (-not $RuntimeOnly) {
 if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
     $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio/Installer/vswhere.exe"
     if (-not (Test-Path -LiteralPath $vswhere -PathType Leaf)) { throw "MSVC discovery is unavailable." }
@@ -57,7 +59,6 @@ if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
     }
 }
 $compiler = (Get-Command cl.exe -ErrorAction Stop).Source
-$null = New-Item -ItemType Directory -Path $destination
 $source = Join-Path $PSScriptRoot "compute/probe.cpp"
 $binary = Join-Path $destination "vr-windows-compute.exe"
 $arguments = @("/nologo", "/std:c++17", "/EHsc", "/W4", "/O2", "/MT", "/utf-8", "/DUNICODE", "/D_UNICODE",
@@ -73,8 +74,9 @@ try {
         throw "Windows collector compilation failed ($code)."
     }
 } finally { Pop-Location }
+}
 $runtimeReport = $null
-if ($WithPinnedDirectML) {
+if ($WithPinnedDirectML -or $RuntimeOnly) {
     $lock = Get-Content -LiteralPath (Join-Path $PSScriptRoot "compute/runtime-lock.json") -Raw | ConvertFrom-Json
     $archive = Join-Path $destination "directml.nupkg"
     Invoke-WebRequest -Uri $lock.url -OutFile $archive
@@ -93,6 +95,10 @@ if ($WithPinnedDirectML) {
         }
     } finally { $zip.Dispose() }
     $runtimeReport = @{path=(Join-Path $destination "DirectML.dll"); sha256=$lock.member_sha256; version=$lock.version}
+}
+if ($RuntimeOnly) {
+    $runtimeReport | ConvertTo-Json
+    return
 }
 $report = [ordered]@{
     schema=1; status="BUILD_PASS"; scope="Windows x64 native collector build"

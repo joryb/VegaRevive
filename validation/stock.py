@@ -300,12 +300,29 @@ def command_for(stage, state, args):
         if args.hip_index is None or args.hip_index < 0:
             raise ControlError('explicit nonnegative HIP index required')
         if args.hip_lab is not None:
+            from sdk.deploy import bundled_file
+            native = bundled_file('share/vegarevive/collectors/gfx900-smoke') if stage == 'hip' else None
+            if native is not None and not (args.hip_lab / 'root/usr').is_dir():
+                if any(key.startswith('HSA_OVERRIDE_GFX_VERSION') for key in os.environ):
+                    raise ControlError('native HIP validation requires unset architecture overrides')
+                libraries = args.hip_lab.absolute() / 'lib'
+                if not (libraries / 'libamdhip64.so.7').is_file():
+                    raise ControlError('a staged HIP 7 runtime is required with the bundled numerical probe')
+                return ['/usr/bin/env', 'LD_LIBRARY_PATH=' + str(libraries), str(native),
+                        str(args.hip_index), bdf]
             return [sys.executable, '-m', 'rocm.lab', 'validate-device', str(args.hip_lab),
                     '--hip-index', str(args.hip_index), '--pci', bdf]
         if stage == 'blas':
             raise ControlError('rocBLAS/hipBLAS validation requires the pinned HIP lab')
         return [str(PROJECT / 'hip/run-smoke.sh'), str(args.hip_index), bdf]
     if stage == 'vulkan':
+        from sdk.deploy import bundled_file
+        binary = bundled_file('share/vegarevive/vulkan/probe')
+        if binary is not None:
+            shader = bundled_file('share/vegarevive/vulkan/probe.spv')
+            if shader is None:
+                raise ControlError('bundled Vulkan probe is missing its validated shader')
+            return [str(binary), str(shader), bdf]
         return [str(PROJECT / 'kernels/run-vulkan-probe.sh'), bdf]
     if stage == 'opencl':
         return [sys.executable, '-m', 'compute.opencl_probe', '--pci', bdf]

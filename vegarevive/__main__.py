@@ -268,24 +268,29 @@ def runtime_for(root,backend):
 
 
 def uninstall(root, backend):
-    registration = root / ('runtime-' + backend + '.json')
     with lock(root), runtime_use(root, backend, removing=True):
         if any(job['backend'] == backend for job in running_jobs(root)):
             raise ValueError('runtime is in use; stop its servers before uninstalling')
-        if not registration.exists():
-            return {'status': 'NOT_INSTALLED', 'backend': backend}
-        runtime = read(registration)
-        binary = Path(runtime['bin'])
-        owned = root / 'runtimes'
-        if (runtime.get('backend') != backend or binary.parent != owned or owned.is_symlink()
-                or binary.is_symlink() or not re.fullmatch(backend + r'-[0-9a-f]{12}', binary.name)):
-            raise ValueError('runtime is outside the managed installation directory')
-        if binary.exists():
-            private(owned)
-            if not binary.is_dir() or binary.stat().st_uid != os.geteuid():
-                raise ValueError('expected an owned runtime directory')
-            shutil.rmtree(binary)
-        registration.unlink()
+        return remove_registered_runtime(root, backend)
+
+
+def remove_registered_runtime(root, backend):
+    """Remove the owned executable copy with the operator and runtime locks held."""
+    registration = root / ('runtime-' + backend + '.json')
+    if not registration.exists():
+        return {'status': 'NOT_INSTALLED', 'backend': backend}
+    runtime = read(registration)
+    binary = Path(runtime['bin'])
+    owned = root / 'runtimes'
+    if (runtime.get('backend') != backend or binary.parent != owned or owned.is_symlink()
+            or binary.is_symlink() or not re.fullmatch(backend + r'-[0-9a-f]{12}', binary.name)):
+        raise ValueError('runtime is outside the managed installation directory')
+    if binary.exists():
+        private(owned)
+        if not binary.is_dir() or binary.stat().st_uid != os.geteuid():
+            raise ValueError('expected an owned runtime directory')
+        shutil.rmtree(binary)
+    registration.unlink()
     return {'status': 'UNINSTALLED', 'backend': backend}
 
 
