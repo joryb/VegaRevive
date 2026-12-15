@@ -44,6 +44,113 @@ https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aea
 https://github.com/DrBearJew/ComfyUI-INT8-Fast-ROCM-ConvRot/tree/7e28a7e373f1ae3ff2101826ea57225c216ea98c
 https://github.com/chinokikiss/minimax-h3-2xt4/tree/35b830b3c68aa5da0428daf5b9e7811b41664023
 
+## Phase 13 H3 findings, 2026-12-15
+
+Implementation [4b2142b](https://github.com/joryb/VegaRevive/commit/4b2142b2d85b0c19a52ca71414ca722d8911a4be) on `phase-13-h3`, based on Phase 12 commit `1be2906`.
+
+**The Vulkan engine executed numerical operations on a physical gfx902 GPU.
+H3 generation on MI25 remains blocked.** No weights were downloaded, no H3
+clip was generated and there are no inference speed, synchronization quality
+or multi-GPU scaling results. No failing H3 operation on gfx900 has been isolated.
+
+### Development machine
+
+| Observation | Value at test time |
+|---|---|
+| Host | Ubuntu 24.04, kernel 7.0.0-44-generic, Ryzen 5 PRO 2400GE |
+| Adapter | Raven Ridge Radeon Vega 11, gfx902, 1002:15dd rev d6, 0000:09:00.0 |
+| Firmware and driver | SWBRT34978.001, amdgpu, Mesa RADV, renderD128 accessible |
+| Link as reported by sysfs | 8.0 GT/s ×16 on the APU host. X99 topology remains unknown |
+| Memory | 1 GiB dedicated VRAM plus shared memory, 6.7 GiB system RAM, 4 GiB swap |
+| Storage | About 862 MiB free on the project volume and 1.8 GiB on root after build cleanup |
+| Sensor snapshots | 62–68 °C, active core 400 MHz and memory 1333 MHz at sampling. No power1_cap reading |
+| Vulkan capabilities reported by GGML | Wave64, FP16, 64 KiB shared memory. No BF16, FP4, integer dot or matrix cores reported |
+| HIP | Current user lacks KFD access. No physical HIP test this session |
+
+The workstation with two MI25s was unavailable. No firmware, drivers or
+thermal settings changed. No architecture override was used.
+
+### Engine and numerical checks
+
+The [pinned upstream release](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1248-c48ce01)
+uses sd.cpp `c48ce0100162b7ee95638844b5d21602b5f7f4fc` and GGML
+`5db9ef67837ac4595b7d1470ef8070bf6c69b0f3`. CPU and Vulkan Ubuntu
+binaries passed SHA-256 verification and enumerated devices. The Vulkan ZIP
+digest is `1941732181fdeef66f864571ccbb2959dccc5eb9099307fba202a01e906bc79f`.
+The temporary installation was under `/tmp/vr-h3-vk-1000/verified`.
+Use the installer below to reproduce it.
+
+| Check | Evidence |
+|---|---|
+| PCI-bound Vulkan arithmetic | PASS, 64 elements on gfx902 using the dedicated APU smoke build |
+| GGML FP16 weights × FP32 inputs | PASS, 32 × 64 by 64 × 8, 256 outputs, maximum absolute error 0, tolerance 0.001 |
+| GGML softmax | PASS, 256 outputs, maximum absolute error 4.7666486e-09, tolerance 0.0001 |
+| HIP softmax | Compiled softmax.cu.o with the isolated TheRock SDK. LLVM identified amdgcn-amd-amdhsa--gfx900. No execution |
+| Targeted tests | 7 ComfyUI tests and 2 local queue/media tests passed. Full regression suite was not rerun for this branch |
+| HTTP smoke | Unauthenticated list returned 403, authenticated enqueue 202 and list 200. The job failed admission on the development host |
+| Media integrity | FFmpeg test pattern with tone passed, black clip rejected. No generated dialogue tested |
+
+The [GGML probe](../inference/h3_probe.cpp) uses the engine's backend directly,
+compares against a CPU reference and rejects nonfinite values. It cannot
+establish correctness of the diffusion model. The [Vulkan installer](../inference/install-h3-vulkan.sh)
+uses a matching PCI enumeration helper. The probe was compiled and run
+separately before its compilation step was added to the installer.
+
+The Vulkan source build needed SPIR-V headers in the compiler include path.
+After fixing that, I stopped the single-worker build when compiler memory
+exceeded 3 GiB and available RAM fell below 700 MiB. The isolated HIP SDK
+resolved the initial missing ROCm root error. Full HIP linking and a matched
+HIP versus Vulkan generation benchmark remain open. Local logs were saved
+outside Git in `../vr-h3-build/{vk,hip,hip2,kernel}.log`.
+
+### Selected sd.cpp model set
+
+The [model lock](../inference/h3-lock.json) records byte counts, immutable
+revisions and expected SHA-256 values from repository metadata. File contents
+have yet to be downloaded and verified. The first four files form one job.
+
+| Component | File | Bytes |
+|---|---|---:|
+| Diffusion | minimax_h3_fl2va_pruned-Q4_K_M.gguf | 11,420,663,904 |
+| Text encoder | qwen3vl_32b_minimax_h3-Q4_K_M.gguf | 18,218,065,024 |
+| Video VAE | minimax_h3_video_vae_fp16.safetensors | 5,207,808,496 |
+| Audio VAE | minimax_h3_audio_vae_fp32.safetensors | 605,254,808 |
+| Alternative diffusion | minimax_h3_ref2va_pruned-Q4_K_M.gguf | 11,420,663,904 |
+
+FL2VA totals 35,451,792,232 bytes. Keeping both diffusion variants totals
+46,872,456,136 bytes. The encoder alone exceeds one 16 GiB allocation.
+The [upstream H3 guide](https://github.com/leejet/stable-diffusion.cpp/blob/c48ce0100162b7ee95638844b5d21602b5f7f4fc/docs/models/minimax_h3.md)
+informed this selection. Neither alternative ComfyUI GGUF conversions nor
+distilled LoRAs were validated. [ComfyUI issue 16160](https://github.com/Comfy-Org/ComfyUI/issues/16160)
+was open at review. The fallback attention path remains unverified.
+
+### What to measure next
+
+Start with a single qualified card, 864 × 480, 107 frames at 24 fps
+(4.46 seconds), 20 steps and seed 42. Inspect raw logs, memory pressure,
+thermals, video continuity and sound alignment before expanding the workload.
+Repeat with identical inputs on two qualified cards. The first is assigned
+diffusion and the second text encoding and VAE. The actual audio VAE placement
+needs confirmation. No tensor split, pooled VRAM or speedup is established.
+For a larger workstation, 64 GiB host RAM and 80 GB free SSD space are
+planning estimates. Three-card placement is outside the current runner.
+
+The [runner](../inference/h3.py) and [queue](../inference/h3_api.py) record
+elapsed time, sampled device peaks, a compressed thermal trace, engine logs,
+JSON and Markdown results. Per-stage latency, process-specific GPU attribution,
+peak host RSS reporting and model-level NaN detection remain incomplete.
+Successful media checks require decoded audio and video, expected frame count
+and size, timing within tolerance, audible signal and no sustained near-black
+output. Human review is still needed for dialogue and semantic synchronization.
+No stock qualification or license gate should be bypassed.
+
+Reproduce the targeted tests from the checkout with FFmpeg installed.
+
+```bash
+python3 -m unittest discover -s tests -p test_phase7_comfy.py
+python3 -m unittest discover -s tests -p test_h3_local.py
+```
+
 ## Local sd.cpp preview
 
 From the phase-13-h3 checkout on Ubuntu 24.04 x86-64 use Python 3.12,
