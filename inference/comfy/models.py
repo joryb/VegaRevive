@@ -10,14 +10,21 @@ from .planner import lock
 
 def acquire(directory,names,*,download_models=False,license_reviewed=False,budget_bytes=0):
     if download_models is not True or license_reviewed is not True:raise ValueError('explicit model-download opt-in and independent license review required')
-    source=lock()['model'];records={r['path']:r for r in source['files']}
+    return acquire_pinned(lock()["model"],directory,names,budget_bytes,license_reviewed=license_reviewed,download_models=download_models)
+
+
+def acquire_pinned(source,directory,names,budget_bytes,*,license_reviewed,download_models):
+    if license_reviewed is not True or download_models is not True:raise ValueError("explicit approval required")
+    records={r['path']:r for r in source['files']}
     if not isinstance(names,list) or not names or len(set(names))!=len(names) or set(names)-records.keys():raise ValueError('unique pinned model filenames required')
     total=sum(records[n]['bytes'] for n in names)
     if type(budget_bytes) is not int or budget_bytes<total:raise ValueError('explicit byte budget is below the requested checkpoint total')
     directory=Path(directory).absolute()
     if any(p.is_symlink() for p in (directory,*directory.parents)):raise ValueError('model cache must not traverse symlinks')
     directory.mkdir(parents=True,mode=0o700,exist_ok=True)
-    if shutil.disk_usage(directory).free<total+1024**3:raise ValueError('insufficient disk reserve; no model download started')
+    remaining_bytes=sum(max(0,records[n]['bytes']-max(
+        (p.stat().st_size for p in (directory/n,directory/(n+'.partial')) if p.is_file()),default=0)) for n in names)
+    if remaining_bytes and shutil.disk_usage(directory).free<remaining_bytes+1024**3:raise ValueError('insufficient disk reserve; no model download started')
     completed=[]
     for name in names:
         row=records[name];path=directory/name

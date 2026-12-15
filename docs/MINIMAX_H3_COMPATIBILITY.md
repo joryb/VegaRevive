@@ -43,3 +43,48 @@ https://github.com/Comfy-Org/ComfyUI/tree/46cae1dcdc9aa948ab48af9a894005fb48956f
 https://huggingface.co/Comfy-Org/MiniMax-H3/tree/4b53a35191437de05370da548e59aeabe2a5a09a
 https://github.com/DrBearJew/ComfyUI-INT8-Fast-ROCM-ConvRot/tree/7e28a7e373f1ae3ff2101826ea57225c216ea98c
 https://github.com/chinokikiss/minimax-h3-2xt4/tree/35b830b3c68aa5da0428daf5b9e7811b41664023
+
+## Local sd.cpp preview
+
+From the phase-13-h3 checkout on Ubuntu 24.04 x86-64 use Python 3.12,
+FFmpeg with libx264 and AAC, curl, git, unzip, g++, Mesa RADV and Vulkan.
+Use the same private state directory as the LLM service for GPU reservations.
+Replace the board directory with the completed stock qualification directory.
+
+```bash
+bash inference/install-h3-vulkan.sh "$HOME/h3-vulkan"
+opts=(--engine "$HOME/h3-vulkan/sd-cli" --backend vulkan --devices 0 --board-state "$HOME/stock-A" --models "$HOME/models/h3")
+python3 -m inference.h3 check "${opts[@]}"
+```
+
+Only continue if independently eligible under https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+and after confirming storage for 35,451,792,232 bytes plus output and reserves.
+
+```bash
+python3 -m inference.h3 fetch "${opts[@]}" --license-reviewed
+echo '{"prompt":"A red canoe crosses a lake. Gentle splashing sounds in rhythm with each stroke.","frames":107,"width":864,"height":480,"steps":20,"seed":42}' > lake.json
+python3 -m inference.h3 generate "${opts[@]}" --license-reviewed --job lake.json
+export VEGA_H3_TOKEN=$(openssl rand -hex 32)
+python3 -m inference.h3 serve "${opts[@]}" --license-reviewed
+```
+
+Use Bearer authentication on 127.0.0.1:8793. POST JSON to /jobs, GET /jobs
+or /jobs/ID, DELETE /jobs/ID to cancel and GET /jobs/ID/video for MP4.
+Optional first and last images use local paths in CLI jobs or base64 PNG
+in API jobs. For reference conditioning fetch with --model ref2va and
+specify model ref2va and reference in the job. Use the same hardware
+configuration when resuming a queue. Review stderr.log and telemetry in
+the private h3 job directory before retrying errors. Avoid concurrent
+worker launches with different state directories.
+
+One card uses disk residency by default. For two independently qualified
+cards use --devices 0,1 with two --board-state arguments. The second
+handles te and vae. VRAM budgets are per device. Larger cards can try
+higher vram up to 15 GiB. Increase --ram only with adequate host RAM.
+Timing and audio-level checks cannot prove dialogue synchronization.
+GPU busy samples alone do not identify the submitting process.
+
+For source builds use bash inference/build-h3.sh vulkan /path/to/work
+with CMake, Ninja, Vulkan headers, spirv-headers and glslc, or hip with
+ROCM_PATH pointing to a complete gfx900 HIP SDK. CPU is diagnostic only.
+Full source builds, MI25 generation and dual GPU placement remain unverified.
