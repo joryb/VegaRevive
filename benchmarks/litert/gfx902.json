@@ -1,0 +1,71 @@
+{
+  "status": "PARTIALLY VERIFIED",
+  "hardware": "Raven Ridge gfx902 1002:15dd Ubuntu 24.04",
+  "adapter": "AMD Radeon Vega 11 Graphics (RADV RAVEN), arch=gcn-5, vendor=amd, backend=Vulkan, adapterType=Integrated GPU",
+  "runtime": "litert-lm 0.20.1",
+  "model": {
+    "repository": "litert-community/Qwen3-0.6B",
+    "commit": "8d42ab5f1db14cad987fac57aeb17d070f9e180d",
+    "files": [
+      {
+        "path": "Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm",
+        "bytes": 343490560,
+        "sha256": "bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0"
+      }
+    ]
+  },
+  "context": 256,
+  "seed": 7,
+  "top_k": 1,
+  "thinking": false,
+  "max_output_tokens": 12,
+  "physical_mi25": "NOT TESTED",
+  "samples": [
+    {
+      "prompt": "What is 2+2? Answer with just the number.",
+      "text": "2 + 2 = 4.",
+      "init_time_in_second": 2.369823502,
+      "time_to_first_token_in_second": 0.30238270275,
+      "last_prefill_token_count": 25,
+      "last_prefill_tokens_per_second": 90.04036898716087,
+      "last_decode_token_count": 9,
+      "last_decode_tokens_per_second": 40.437591714423725,
+      "backend": "webgpu",
+      "model": "smoke",
+      "context": 256,
+      "bdf": "0000:09:00.0",
+      "peak_rss_kib": 401420,
+      "drm_engine_delta_ns": 489885030
+    },
+    {
+      "prompt": "What is 3+5? Answer with just the number.",
+      "text": "3 + 5 = 8.",
+      "init_time_in_second": 2.369823502,
+      "time_to_first_token_in_second": 0.25016283025,
+      "last_prefill_token_count": 25,
+      "last_prefill_tokens_per_second": 108.9554635826169,
+      "last_decode_token_count": 9,
+      "last_decode_tokens_per_second": 48.282867043511935,
+      "backend": "webgpu",
+      "model": "smoke",
+      "context": 256,
+      "bdf": "0000:09:00.0",
+      "peak_rss_kib": 401420,
+      "drm_engine_delta_ns": 435194577
+    }
+  ],
+  "sampled_max_temperature_mC": 65000,
+  "scope": "Process fdinfo, shared engine. Short functional checks. No sustained load or power data.",
+  "cpu_reference": {
+    "answer": "2.",
+    "status": "incorrect",
+    "prompt": "What is 2+2? Answer with just the number.",
+    "threads": 2,
+    "init_time_in_second": 5.93061557,
+    "time_to_first_token_in_second": 4.0337332355,
+    "last_prefill_token_count": 25.0,
+    "last_prefill_tokens_per_second": 6.26438211927483,
+    "last_decode_token_count": 3.0,
+    "last_decode_tokens_per_second": 23.300974674333737
+  }
+}
