@@ -1,0 +1,46 @@
+{
+  "smoke": {
+    "repository": "litert-community/Qwen3-0.6B",
+    "commit": "8d42ab5f1db14cad987fac57aeb17d070f9e180d",
+    "files": [
+      {
+        "path": "Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm",
+        "bytes": 343490560,
+        "sha256": "bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0"
+      }
+    ]
+  },
+  "q2": {
+    "repository": "litert-community/Qwen4-35B-A3B",
+    "commit": "ea07e48a981f3ae0cc70a1e9117094fe9583276a",
+    "files": [
+      {
+        "path": "qwen4-35b-a3b-q2.litertlm",
+        "bytes": 21993537536,
+        "sha256": "d3fe1ebdecf0c0c317bb3044d8df3db90b491957f538f251a5eb436513f5153e"
+      }
+    ]
+  },
+  "q3": {
+    "repository": "litert-community/Qwen4-35B-A3B",
+    "commit": "ea07e48a981f3ae0cc70a1e9117094fe9583276a",
+    "files": [
+      {
+        "path": "qwen4-35b-a3b-q3.litertlm",
+        "bytes": 26758283264,
+        "sha256": "ed6b2aef49b0e546fb302340f5e456ea6b00421c5b3de255b9995f74d41f72bc"
+      }
+    ]
+  },
+  "q4": {
+    "repository": "litert-community/Qwen4-35B-A3B",
+    "commit": "ea07e48a981f3ae0cc70a1e9117094fe9583276a",
+    "files": [
+      {
+        "path": "qwen4-35b-a3b.litertlm",
+        "bytes": 29401530368,
+        "sha256": "48c14c7ed34af31dad12f683ed4231dbd2018e60471e3298e41312c3772d6c81"
+      }
+    ]
+  }
+}
