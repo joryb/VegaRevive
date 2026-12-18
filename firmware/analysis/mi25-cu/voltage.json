@@ -1,0 +1,141 @@
+{
+  "brown": {
+    "object_sha256": {
+      "type1_mode3": "e1245826f94a70519fc3204e29409ddfe36ccf5f0fe2565c96508fb1f97bd8c2",
+      "type1_mode7": "9919b5215e742dbd9809dbacad15c26bba82d23ffe9fb01d2d7c808db2cd7d86",
+      "type4_mode3": "c0f6cfa1e864352a59645df2209fa56c8f42a7940daa94123f4b785254cb033e",
+      "type2_mode7": "f3cade9ae81712f796d7c5462f3b5191838ddbd4314848f5cd89523ac0c108f8",
+      "type10_mode3": "b261e0a94402b9707b34c1cfa5052b7ff4c074d9105e1b908c819a89fd794054"
+    },
+    "VDDC_bytes": 190,
+    "regulator_id": "0x1a",
+    "i2c_id": "0x6",
+    "slave_address_raw": "0x60"
+  },
+  "green": {
+    "object_sha256": {
+      "type1_mode3": "2861e1a2f69c72d368711ab1847d6f5401d71a5ba4e0c53a178c688f96139772",
+      "type1_mode7": "9919b5215e742dbd9809dbacad15c26bba82d23ffe9fb01d2d7c808db2cd7d86",
+      "type4_mode3": "c0f6cfa1e864352a59645df2209fa56c8f42a7940daa94123f4b785254cb033e",
+      "type2_mode7": "f3cade9ae81712f796d7c5462f3b5191838ddbd4314848f5cd89523ac0c108f8",
+      "type10_mode3": "b261e0a94402b9707b34c1cfa5052b7ff4c074d9105e1b908c819a89fd794054"
+    },
+    "VDDC_bytes": 202,
+    "regulator_id": "0x8",
+    "i2c_id": "0x6",
+    "slave_address_raw": "0x60",
+    "changes_from_brown": [
+      {
+        "brown_index": 16,
+        "brown": [
+          "0x94=0x55"
+        ],
+        "candidate": [
+          "0x94=0x96"
+        ]
+      },
+      {
+        "brown_index": 43,
+        "brown": [
+          "0x75=0xe3"
+        ],
+        "candidate": [
+          "0xe8=0x04",
+          "0x71=0x00",
+          "0x72=0x00",
+          "0x24=0x80"
+        ]
+      }
+    ]
+  },
+  "WX-AMD": {
+    "object_sha256": {
+      "type1_mode3": "6ff926e135f2b8696b62332fddd2587989d3a8bdcd445b4d7857e6b249ad5e11",
+      "type1_mode7": "9919b5215e742dbd9809dbacad15c26bba82d23ffe9fb01d2d7c808db2cd7d86",
+      "type4_mode3": "c0f6cfa1e864352a59645df2209fa56c8f42a7940daa94123f4b785254cb033e",
+      "type2_mode7": "f3cade9ae81712f796d7c5462f3b5191838ddbd4314848f5cd89523ac0c108f8",
+      "type10_mode3": "b261e0a94402b9707b34c1cfa5052b7ff4c074d9105e1b908c819a89fd794054"
+    },
+    "VDDC_bytes": 202,
+    "regulator_id": "0x1a",
+    "i2c_id": "0x6",
+    "slave_address_raw": "0x60",
+    "changes_from_brown": [
+      {
+        "brown_index": 16,
+        "brown": [
+          "0x94=0x55"
+        ],
+        "candidate": [
+          "0x94=0x7b"
+        ]
+      },
+      {
+        "brown_index": 18,
+        "brown": [
+          "0x93=0xa0"
+        ],
+        "candidate": [
+          "0x93=0x85"
+        ]
+      },
+      {
+        "brown_index": 43,
+        "brown": [
+          "0x75=0xe3"
+        ],
+        "candidate": [
+          "0x30=0x00",
+          "0x31=0x00",
+          "0x32=0x0f",
+          "0x33=0xf0"
+        ]
+      }
+    ]
+  },
+  "WX-HP": {
+    "object_sha256": {
+      "type1_mode3": "b1f3dde2bafa52ac564b1cd39acd5ec0b62794d275e26dd12a9c9aee6d090680",
+      "type1_mode7": "9919b5215e742dbd9809dbacad15c26bba82d23ffe9fb01d2d7c808db2cd7d86",
+      "type4_mode3": "c0f6cfa1e864352a59645df2209fa56c8f42a7940daa94123f4b785254cb033e",
+      "type2_mode7": "f3cade9ae81712f796d7c5462f3b5191838ddbd4314848f5cd89523ac0c108f8",
+      "type10_mode3": "b261e0a94402b9707b34c1cfa5052b7ff4c074d9105e1b908c819a89fd794054"
+    },
+    "VDDC_bytes": 202,
+    "regulator_id": "0x8",
+    "i2c_id": "0x6",
+    "slave_address_raw": "0x60",
+    "changes_from_brown": [
+      {
+        "brown_index": 16,
+        "brown": [
+          "0x94=0x55"
+        ],
+        "candidate": [
+          "0x94=0x30"
+        ]
+      },
+      {
+        "brown_index": 18,
+        "brown": [
+          "0x93=0xa0"
+        ],
+        "candidate": [
+          "0x93=0x85"
+        ]
+      },
+      {
+        "brown_index": 43,
+        "brown": [
+          "0x75=0xe3"
+        ],
+        "candidate": [
+          "0x30=0x00",
+          "0x31=0x00",
+          "0x32=0x0f",
+          "0x33=0xf0"
+        ]
+      }
+    ]
+  }
+}

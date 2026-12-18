@@ -1,5 +1,7 @@
 # MI25 and WX 9100 firmware comparison
 
+See the [findings log](FINDINGS.md) for power delivery, cooling, and open hardware checks.
+
 The live read-only DRM device queries in [03.txt](03.txt) and [06.txt](06.txt) show 14 and 16 active CUs per shader engine respectively. KFD agrees (224 and 256 SIMDs at four SIMDs per CU). The amdgpu disable_cu parameter was unset.
 
 | Image | VBIOS | PowerTune socket | Display paths | Fan flags | Additional CU routine |

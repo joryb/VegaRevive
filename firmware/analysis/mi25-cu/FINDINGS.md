@@ -1,0 +1,90 @@
+# MI25 workstation findings
+
+## 2026-12-18 · Stock baseline
+
+**Conversion on hold.** Neither board has been flashed. The brown board's
+power delivery capacity is unknown. Keep the green board as a stock reference.
+The [original comparison](README.md) documents CU masks, firmware versions,
+HBM identification, and the limits of the ATOM simulation.
+
+| Image | Active CUs on this host | Socket limit | Raw TDC field | VDDC regulator ID | VDDC object bytes |
+|---|---:|---:|---:|---|---:|
+| Brown MI25 (03:00.0) | 56 | 110 W | 300 | 0x1a | 190 |
+| Green MI25 (06:00.0) | 64 | 260 W | 300 | 0x08 | 202 |
+| AMD WX 9100 | Untested | 170 W | 300 | 0x1a | 202 |
+| HP WX 9100 | Untested | 170 W | 300 | 0x08 | 202 |
+
+The live active, default and maximum power caps agreed with the MI25
+firmware limits. Relative to brown, green's configured limit is 150 W
+higher (+136%) and either WX limit is 60 W higher (+55%). These are
+configured ceilings. Actual draw and sustainable board capacity are separate
+questions. Matching TDC fields establish neither.
+
+Brown's extra CU routine can explain the observed mask under one simulated
+starting condition. Fused or defective units remain possible. The eight
+inactive CUs have no demonstrated operating stability.
+
+## Voltage regulator evidence
+
+The [decoded comparison](voltage.json) uses the
+[Linux v6.8 ATOM object definitions](https://github.com/torvalds/linux/blob/v6.8/drivers/gpu/drm/amd/include/atomfirmware.h#L3469-L3487).
+Four of five objects match byte for byte across all four images. Only
+VDDC mode 3, the core regulator I²C initialization sequence, differs.
+All use I²C ID 0x06 and raw slave address 0x60. Each sequence is distinct,
+even within pairs sharing a regulator ID. Controller model and register
+semantics remain unverified.
+
+| Zero-based brown write index | Brown | Green | AMD WX | HP WX |
+|---|---|---|---|---|
+| 16 | 94=55 | 94=96 | 94=7b | 94=30 |
+| 18 | 93=a0 | 93=a0 | 93=85 | 93=85 |
+| 43 through end | 75=e3 | e8=04, 71=00, 72=00, 24=80 | 30=00, 31=00, 32=0f, 33=f0 | 30=00, 31=00, 32=0f, 33=f0 |
+
+Values are hexadecimal register/data pairs in firmware order. Index 43
+shows the differing suffix, preserving repeated register writes. No live
+registers were accessed. Brown and green have identical GPIO pin lookup
+tables. Brown's UMC and VRAM tables differ from all three candidates
+despite the shared HBM part string. See [table hashes](summary.json).
+
+From the repository root, use the four private images in the same order
+as the original comparison. The decoder verifies each digest.
+
+```sh
+PYTHONPATH=. python3 firmware/analysis/mi25-cu/voltage.py \
+  "$BROWN_ROM" "$GREEN_ROM" "$AMD_WX_ROM" "$HP_WX_ROM" > /tmp/mi25-voltage.json
+diff -u firmware/analysis/mi25-cu/voltage.json /tmp/mi25-voltage.json
+```
+
+## Cooling and power observations
+
+On the ASUS X99-A, BIOS 3801, Ubuntu kernel 6.8.0-155-generic, nct6775
+identified an NCT6791D-compatible chip. ACPI reserved 0x290–0x299 for
+\_GPE.HWM, overlapping 0x295–0x296. The temporary probe was unloaded.
+Only unused GPU fan inputs appeared. External fan RPM remains unverified.
+
+In separate short green-card Qwen 7B Vulkan runs before and after the
+Wathai intake change, peak edge/junction/HBM readings were 42/62/52 °C
+and 28/46/38 °C. Starting edge temperatures also differed (36 vs 22 °C).
+The later Vulkan run completed at 59.92 tokens/s with a 260 W peak sample.
+A separate ROCm run stopped at a 264 W sample. The trace ends there,
+so excursion duration is unknown. These runs do not qualify sustained operation
+or establish brown's power capacity.
+
+## Open evidence checklist
+
+- [ ] Obtain paired front and rear PCB photographs with matching orientation.
+      Record PCB revisions and unpopulated footprints. Redact serial labels.
+- [ ] Compare PWM controller markings, phase doublers, populated power stages,
+      MOSFET part numbers, inductors, shunts and capacitor banks by rail.
+      Confirm phase topology independently of inductor count.
+- [ ] Verify component ratings, cooling contact and controller register meanings.
+      Visible similarities alone cannot qualify a higher power limit.
+- [ ] Identify SPI chips and capacities and verify complete recovery images
+      and a recovery method. The 47,616-byte brown and 64,512-byte green
+      driver images are partial records. Keep raw images private.
+- [ ] Determine whether inactive CUs are physically available and whether
+      stock voltage initialization and power limits can be preserved.
+- [ ] Verify external tachometer mapping before sustained qualification.
+
+Append dated observations with board identity, method, result and remaining
+uncertainty. Preserve the stock baseline when updating the checklist.
