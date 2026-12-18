@@ -1,4 +1,6 @@
 # VegaRevive Phase 1 ROM analysis
+See the [physical MI25 and WX 9100 comparison](mi25-cu/README.md) for the observed compute-unit masks and offline simulation.
+
 
 The WX 9100 ROM and the community MI25 ROM share many Vega 10 tables, but
 they have distinct board configuration, ASIC initialization code and PCI

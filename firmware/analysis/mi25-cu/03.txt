@@ -1,0 +1,5 @@
+/dev/dri/by-path/pci-0000:03:00.0-render PCI 6860 rev 06 chip 1 ext 1 engines 4 arrays 1 max 16 active 56
+SE0 active 3fff inactive c000 count 14
+SE1 active 3fff inactive c000 count 14
+SE2 active 3fff inactive c000 count 14
+SE3 active 3fff inactive c000 count 14
