@@ -127,3 +127,29 @@ SPI flash interface on this boot. The sysfs ROM file size is not evidence
 of physical capacity. No AMDVBFlash utility was installed. No PCI decode,
 binding or register changes were made. Physical chip identification and
 verified full-device readback remain open. Keep the original exports unpadded.
+
+## 2026-12-18 · AMDVBFlash 4.104 EXTERNAL
+
+The [Linux archive](https://www.techpowerup.com/forums/attachments/amdvbflash4-104e-linux-zip.314661/)
+matched the SHA-512 in the [AUR 4.104e recipe](https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=amdvbflash).
+This establishes agreement with the community package. AMD publisher
+authentication remains unverified. Local ELF SHA-256
+`b546512fa572894290057b30cea8af77b2c41dd3a3a9cabb71e4dd24b7b92314`.
+
+Isolated offline file inspection succeeded for both archived images.
+Both report device 6860, subsystem 1002:0C35. Dates are copied as displayed.
+
+| Card | Product field | BIOS version | BIOS date |
+|---|---|---|---|
+| Brown | Vega10 D05133_110W 64Mx128 852e/945m | 016.001.001.000.247666 | 08/11/20 05:24 |
+| Green | Vega10 D05133 64Mx128 852e/945m | 016.001.001.000.000000 | 09/21/17 13:00 |
+
+The brown product string supports an explicit 110 W firmware profile.
+It cannot establish PCB design, original factory programming or VRM capacity.
+
+The help lists adapter information and a size-selectable BIOS save.
+In an isolated inventory run, the program read both PCI configuration and
+resource files, then requested /dev/mem with O_RDWR and O_SYNC for each.
+The sandbox exposed no physical memory device. Inventory returned
+"Adapter not found". SPI identification, capacity and full readback
+remain unverified. No flash command ran.
