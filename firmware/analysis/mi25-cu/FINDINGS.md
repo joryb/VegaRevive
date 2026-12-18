@@ -88,3 +88,20 @@ or establish brown's power capacity.
 
 Append dated observations with board identity, method, result and remaining
 uncertainty. Preserve the stock baseline when updating the checklist.
+
+## 2026-12-18 · Offline CU target experiment
+
+[Model results](model_target.json) show identical VDDC, VDDMEM and VDDCI
+lookup values and GFX voltage indices. The clock schedules differ, so equal
+lookup values cannot establish equal operating voltages at a given frequency.
+No regulator, clock or power settings were changed.
+
+Changing the target from 14 to 16 in a temporary copy of command 3d yielded
+no added user mask writes in the five simulated cases. With identical initial
+masks per engine and no other user masks, modeled totals range from 56 to 64.
+This does not test silicon, firmware acceptance or board stability. No ROM
+was generated. Reproduce from the research branch root with
+
+```sh
+PYTHONPATH=. python3 firmware/analysis/mi25-cu/model_target.py "$BROWN_ROM" "$GREEN_ROM"
+```
