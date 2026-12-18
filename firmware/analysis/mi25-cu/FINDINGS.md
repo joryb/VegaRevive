@@ -79,8 +79,9 @@ or establish brown's power capacity.
       Confirm phase topology independently of inductor count.
 - [ ] Verify component ratings, cooling contact and controller register meanings.
       Visible similarities alone cannot qualify a higher power limit.
-- [ ] Identify SPI chips and capacities and verify complete recovery images
-      and a recovery method. The 47,616-byte brown and 64,512-byte green
+- [x] Identify reported SPI type and capacity and verify repeated full-size reads.
+- [ ] Verify hardware recovery
+      with an independent programmer. The 47,616-byte brown and 64,512-byte green
       driver images cover the declared option ROM only. Keep raw images private.
 - [ ] Determine whether inactive CUs are physically available and whether
       stock voltage initialization and power limits can be preserved.
@@ -153,3 +154,22 @@ resource files, then requested /dev/mem with O_RDWR and O_SYNC for each.
 The sandbox exposed no physical memory device. Inventory returned
 "Adapter not found". SPI identification, capacity and full readback
 remain unverified. No flash command ran.
+
+## 2026-12-18 · Full-capacity readback confirmed
+
+With authorized physical memory access, AMDVBFlash 4.104 EXTERNAL reported
+M25P80 (1024 KiB) and a passing ROM test for each adapter. The earlier
+restricted inventory result is superseded. Three separate saves per board,
+alternating adapters, each returned 1,048,576 bytes. Each triplet was
+byte-identical. Each image starts with the exact archived PCI VBIOS and
+contains additional data beyond it. Keep full dumps private.
+
+| PCI bus | Adapter | Tool checksum | SHA-256 of full image |
+|---|---:|---|---|
+| 03 (brown) | 0 | 0xFE39 | `fb255131838405d2e0d44eef0f6752180f86d376e5fb6a75901c07f973449adb` |
+| 06 (green) | 1 | 0xA28C | `10f3bd093dfc82e1b29f5aec0764122e806df2d0758677cb6f42162c9e29785c` |
+
+Both cards remained bound to amdgpu with original VBIOS versions and
+110 W / 260 W caps. The utility identified the chip type electronically.
+Physical markings, external recovery and acceptance of modified images
+remain unverified. No write, erase, unlock or tuning commands were used.
