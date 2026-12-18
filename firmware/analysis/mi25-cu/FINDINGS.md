@@ -81,7 +81,7 @@ or establish brown's power capacity.
       Visible similarities alone cannot qualify a higher power limit.
 - [ ] Identify SPI chips and capacities and verify complete recovery images
       and a recovery method. The 47,616-byte brown and 64,512-byte green
-      driver images are partial records. Keep raw images private.
+      driver images cover the declared option ROM only. Keep raw images private.
 - [ ] Determine whether inactive CUs are physically available and whether
       stock voltage initialization and power limits can be preserved.
 - [ ] Verify external tachometer mapping before sustained qualification.
@@ -105,3 +105,25 @@ was generated. Reproduce from the research branch root with
 ```sh
 PYTHONPATH=. python3 firmware/analysis/mi25-cu/model_target.py "$BROWN_ROM" "$GREEN_ROM"
 ```
+
+## 2026-12-18 · PCI image and SPI access audit
+
+Three fresh reads per board from amdgpu_vbios matched the respective archived
+images and [SHA-256 values](summary.json) byte for byte. These are repeated
+exports of driver data, not independent reads of the physical flash.
+
+| Board | Export bytes | Header length in 512-byte blocks | PCIR blocks | Last-image flag | Sum mod 256 |
+|---|---:|---:|---:|---|---:|
+| Brown | 47616 | 93 | 93 | Set | 0 |
+| Green | 64512 | 126 | 126 | Set | 0 |
+
+Both exports include the entire declared PCI image. The checksum does not
+establish signature acceptance, chip capacity or contents beyond this image.
+The [Linux 6.8 AMDGPU ROM reader](https://github.com/torvalds/linux/blob/v6.8/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c#L156-L186)
+uses header length on its direct ROM path.
+
+Neither board exposed an assigned PCI expansion ROM range, MTD device or
+SPI flash interface on this boot. The sysfs ROM file size is not evidence
+of physical capacity. No AMDVBFlash utility was installed. No PCI decode,
+binding or register changes were made. Physical chip identification and
+verified full-device readback remain open. Keep the original exports unpadded.
