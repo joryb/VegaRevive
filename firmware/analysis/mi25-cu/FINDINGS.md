@@ -253,3 +253,31 @@ reported success for Stuck Address, Random Value, Compare XOR and Compare
 AND and returned zero. The earlier single 24 GiB run timed out after passing
 the first two checks. This is a sampled system test. Physical DIMM coverage
 is unknown and the remaining RAM and other test patterns are unqualified.
+
+## 2026-12-19 · Can stock AMDGPU isolate the brown card?
+
+No setting of the stock disable_cu module parameter exposes an additional
+brown CU while preserving all green CUs on these two devices. The parameter
+was unset and read-only. No boot or hardware changes were made.
+
+The [parser](https://github.com/torvalds/linux/blob/v6.8/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c#L105-L146)
+selects engine, shader array and CU globally without a PCI device selector.
+The [gfx9 initialization path](https://github.com/torvalds/linux/blob/v6.8/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c#L7174-L7236)
+skips a zero request and replaces the user field for a nonzero request.
+The Ubuntu 6.8.0-155-generic module on disk and loaded module shared build ID
+74347deed7da3cad5ffe18bf7e0f95be4039a4bc. Inspection of the compiled
+gfx_v9_0_get_cu_info confirmed the conditional skip before the active-mask read.
+
+[Offline enumeration](driver_masks.json) covered all 65,536 requests per
+engine. Engines are independent in this model. A nonzero request leaves at
+most 15 active CUs per engine on either board. Zero preserves the existing
+14 brown and 16 green. The resulting arithmetic ceiling of 60 brown CUs
+would cost at least four green CUs. It is not a validated operating point.
+Reproduce with `python3 -I firmware/analysis/mi25-cu/driver_masks.py`.
+
+KFD reported 224 and 256 SIMDs at four per CU. The
+[DRM query](https://github.com/torvalds/linux/blob/v6.8/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c#L915-L921)
+uses cached CU topology. A live register edit could leave that topology stale.
+Both PCI functions advertised only bus reset. No mask change or reset was
+attempted, so restoration is untested. A future isolated experiment would
+need device-specific initialization, consistent topology and verified rollback.

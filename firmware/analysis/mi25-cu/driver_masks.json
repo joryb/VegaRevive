@@ -1,0 +1,35 @@
+{
+  "scope": "offline mask arithmetic only",
+  "engines": [
+    {
+      "engine": 0,
+      "requests_checked": 65536,
+      "requests_preserving_green": 1,
+      "brown_max": 15,
+      "brown_max_preserving_green": 14
+    },
+    {
+      "engine": 1,
+      "requests_checked": 65536,
+      "requests_preserving_green": 1,
+      "brown_max": 15,
+      "brown_max_preserving_green": 14
+    },
+    {
+      "engine": 2,
+      "requests_checked": 65536,
+      "requests_preserving_green": 1,
+      "brown_max": 15,
+      "brown_max_preserving_green": 14
+    },
+    {
+      "engine": 3,
+      "requests_checked": 65536,
+      "requests_preserving_green": 1,
+      "brown_max": 15,
+      "brown_max_preserving_green": 14
+    }
+  ],
+  "brown_max": 60,
+  "brown_max_preserving_green": 56
+}
