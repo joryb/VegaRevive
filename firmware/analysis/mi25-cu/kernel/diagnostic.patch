@@ -1,0 +1,24 @@
+--- a/gfx_v9_0.c
++++ b/gfx_v9_0.c
+@@ -30,0 +31,2 @@
++#include <crypto/sha2.h>
++#include "vr155.h"
+@@ -7310,0 +7313,18 @@
++	/* Diagnostic only. Do not alter topology or write any registers. */
++	if (adev->pdev && adev->bios && adev->bios_size == 47616 &&
++	    adev->gfx.config.max_shader_engines == 4 &&
++	    adev->gfx.config.max_sh_per_se == 1 &&
++	    adev->gfx.config.max_cu_per_sh == 16 && !amdgpu_disable_cu) {
++		const struct pci_dev *p = adev->pdev;
++		unsigned int masks[4];
++		u8 digest[SHA256_DIGEST_SIZE];
++
++		sha256(adev->bios, adev->bios_size, digest);
++		for (i = 0; i < 4; i++)
++			masks[i] = cu_info->bitmap[0][i][0];
++		if (vr155_candidate(pci_name(p), p->vendor, p->device,
++				    p->subsystem_vendor, p->subsystem_device,
++				    p->revision, digest, active_cu_number, masks))
++			dev_info(adev->dev, "VegaRevive dry run: brown MI25 matched, 56 CUs unchanged\n");
++	}
++

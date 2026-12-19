@@ -281,3 +281,15 @@ uses cached CU topology. A live register edit could leave that topology stale.
 Both PCI functions advertised only bus reset. No mask change or reset was
 attempted, so restoration is untested. A future isolated experiment would
 need device-specific initialization, consistent topology and verified rollback.
+
+## 2026-12-19 · Diagnostic build
+
+Built stock and [diagnostic AMDGPU modules](kernel/README.md) off-tree.
+The incremental build took 8.7 seconds after the initial 22-job build.
+The offline selector accepted the brown snapshot and rejected green and
+13 changed inputs. Both builds matched the installed vermagic. The local
+modprobe could not parse this Ubuntu kernel's variable-length symbol
+records. Direct ELF section comparison confirmed stock __versions matched
+the distro module byte for byte. The diagnostic added only sha256 with
+CRC 0xe39b2ea5 matching Module.symvers. No module was installed or loaded.
+These checks do not establish runtime behavior or test inactive CUs.
