@@ -1,8 +1,14 @@
 # MI25 and WX 9100 firmware comparison
 
+**64-CU trial result.** Both cards enumerated 64 CUs. Brown returned
+262,144 correct lane results across all 64 CUs at its stock 110 W limit.
+This is a boot-specific trial. Sustained stability remains unverified.
+
+[Driver source and recovery](kernel/README.md) · [64-CU results](coverage64.txt) · [Telemetry](evidence/README.md)
+
 See the [findings log](FINDINGS.md) for power delivery, cooling, and open hardware checks.
 
-The live read-only DRM device queries in [03.txt](03.txt) and [06.txt](06.txt) show 14 and 16 active CUs per shader engine respectively. KFD agrees (224 and 256 SIMDs at four SIMDs per CU). The amdgpu disable_cu parameter was unset.
+The stock read-only DRM device queries in [03.txt](03.txt) and [06.txt](06.txt) show 14 and 16 active CUs per shader engine respectively. KFD agrees (224 and 256 SIMDs at four SIMDs per CU). The amdgpu disable_cu parameter was unset.
 
 Separate [per-engine register observations](masks.json) show that all eight
 inactive CUs on brown are accounted for by its user mask. Both boards read

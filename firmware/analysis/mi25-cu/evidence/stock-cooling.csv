@@ -1,0 +1,5 @@
+intake,backend,status,tokens_per_sec,peak_W,start_edge_C,start_junction_C,start_HBM_C,peak_edge_C,peak_junction_C,peak_HBM_C,edge_rise_C,junction_rise_C,HBM_rise_C
+previous,Vulkan1,completed,59.8,259.0,36.0,39.0,39.0,42.0,62.0,52.0,6.0,23.0,13.0
+previous,ROCm0,completed,48.87,259.0,36.0,37.0,38.0,42.0,61.0,49.0,6.0,24.0,11.0
+Wathai,Vulkan1,completed,59.92,260.0,22.0,22.0,25.0,28.0,46.0,38.0,6.0,24.0,13.0
+Wathai,ROCm0,stopped at power cutoff,,264.0,22.0,23.0,26.0,28.0,46.0,35.0,6.0,23.0,9.0

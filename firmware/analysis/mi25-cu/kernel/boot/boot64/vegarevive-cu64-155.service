@@ -1,0 +1,17 @@
+[Unit]
+Description=VegaRevive 6.8.0-155 MI25 experimental 64 CU enumeration
+ConditionKernelCommandLine=systemd.wants=vegarevive-cu64-155.service
+ConditionKernelCommandLine=modprobe.blacklist=amdgpu
+ConditionKernelVersion=6.8.0-155-generic
+ConditionPathExists=!/sys/module/amdgpu
+After=systemd-modules-load.service
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/usr/local/lib/vegarevive-cu64-155
+ExecStart=/usr/bin/sha256sum --check SHA256SUMS
+ExecStart=/usr/sbin/modprobe -a drm_display_helper drm_buddy ttm drm_suballoc_helper gpu-sched drm_exec drm_ttm_helper i2c-algo-bit amdxcp video
+ExecStart=/usr/sbin/insmod /usr/local/lib/vegarevive-cu64-155/trial64.ko vegarevive64=1
+RemainAfterExit=yes
+TimeoutStartSec=120

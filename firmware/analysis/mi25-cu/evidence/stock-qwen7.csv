@@ -1,0 +1,7 @@
+run,bus,cap_W,samples,peak_W,count_above_cap,last_sample_W,auto_flash_attention,decode_tps
+ROCm0,03,110,109,5.0,0,4.0,disabled,48.87
+ROCm0,06,260,109,259.0,0,130.0,disabled,48.87
+"Vulkan0,Vulkan1",03,110,71,44.0,0,5.0,enabled,aborted
+"Vulkan0,Vulkan1",06,260,71,266.0,1,266.0,enabled,aborted
+Vulkan1,03,110,100,6.0,0,5.0,enabled,59.8
+Vulkan1,06,260,100,259.0,0,97.0,enabled,59.8

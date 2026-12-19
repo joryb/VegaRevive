@@ -58,3 +58,39 @@ actual silicon. A failed immediate readback attempts to restore all four
 masks and returns an initialization error. A later hang or numerical error
 has no automatic rollback. Boot the stock driver to recover and verify
 stock masks before further use. No workload is included.
+
+## Experimental 64-CU build and boot archive
+
+Start from the same pristine source used for the diagnostic. Apply only
+`trial64.patch`, with `vr155.h` and `vr64.h` beside gfx_v9_0.c. Build as
+above and save the output as trial64.ko. The 64-CU version explicitly
+clears the user mask because the stock helper skips a zero request.
+Run `gcc-13 -Wall -Wextra -Werror test64.c -o test64 && ./test64`
+to exercise mocked selection, readback failures and restoration.
+
+The [private prerelease](https://github.com/joryb/VegaRevive/releases/tag/mi25-cu64-6.8.0-155-20261219)
+holds four compressed, unsigned modules. Verify downloaded files against
+[SHA256SUMS](SHA256SUMS), decompress with `zstd -d *.ko.zst`, then check
+[MODULES.sha256](MODULES.sha256) using `sha256sum -c MODULES.sha256`.
+Keep the original signed Ubuntu driver installed. The included stock.ko is
+a locally compiled reference build. The binaries retain compiler source paths.
+
+| Archive directory | Module | Expected brown / green CUs |
+|---|---|---|
+| [boot-test](boot/boot-test) | diagnostic.ko | 56 / 64 |
+| [boot60](boot/boot60) | trial60.ko | 60 / 64 |
+| [boot64](boot/boot64) | trial64.ko | 64 / 64 |
+
+The [GRUB example](boot/grub.cfg.example) replaces the root UUID with a
+placeholder. PCI mapping, boot parameters, module checksums and firmware
+identity are host-specific. Do not install the example verbatim. These
+services were requested only by the corresponding kernel command lines.
+The verification scripts are archived from the workstation. They expect
+a local prior-boot-id file and a compiled [cu helper](../cu.c) in
+`../../cu-review/cu` relative to the script directory.
+
+For recovery on this workstation, boot **VegaRevive dual MI25 ECAM
+automatic AMDGPU** (vr-ecam-auto). Leave the distribution module and
+ordinary boot entry intact. Check for 56 brown and 64 green CUs after
+stock boot. The experimental modules can taint the kernel, hang the host
+or produce incorrect results. Short checks do not qualify sustained use.

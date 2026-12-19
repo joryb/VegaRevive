@@ -1,5 +1,7 @@
 # VegaRevive
 
+[MI25 driver trials, findings, measurements and recovery](firmware/analysis/mi25-cu/README.md)
+
 Phase 12 adds an operational CLI for runtime installation, device diagnostics,
 local llama.cpp serving, benchmarking and attended Stock qualification. A tiny
 model has executed on the development host's **gfx902 RADV GPU**, with 6/6 layers
