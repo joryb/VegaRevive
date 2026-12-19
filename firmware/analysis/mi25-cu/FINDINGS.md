@@ -173,3 +173,44 @@ Both cards remained bound to amdgpu with original VBIOS versions and
 110 W / 260 W caps. The utility identified the chip type electronically.
 Physical markings, external recovery and acceptance of modified images
 remain unverified. No write, erase, unlock or tuning commands were used.
+
+## 2026-12-19 · Full-image comparison and workstation inventory
+
+All six reads matched the archived hashes. Comparing the brown and green
+images at identical offsets found 597,701 different bytes out of 1,048,576
+(57.00%), including 542,867 at or beyond 128 KiB. Relocation and padding
+contribute to this count. It does not measure functional differences.
+
+| Observation | Brown | Green |
+|---|---:|---:|
+| PSP directory offset | 0x5640 | 0x9a04 |
+| Directory checksum | Pass | Pass |
+| Entries | 24 | 23 |
+| Type 0x13 bytes | 163,840 | 98,304 |
+| Type 0x23 | 16 KiB all zero | 20 KiB with data |
+| Type 0x3e | 4 KiB | Absent |
+| Trailing 0xff bytes | 65,536 | 131,072 |
+
+Comparing bounded ROM-relative candidate ranges by type, six shared entries
+match exactly (0x00, 0x03, 0x07, 0x09, 0x14 and 0x21). The other 17
+shared entries differ. All bytes outside the union of these ranges are
+0x00 or 0xff. Ranges can overlap. Directory checksums do not establish
+signature acceptance, hardware compatibility or which fields are unique
+to a physical board. Keep the brown image intact. Neither a green-image
+transplant nor a change to the brown image has been validated.
+
+[Comparison data](spi_compare.json) records the per-entry digests and
+64 KiB block counts. Reproduce from the research branch root with the
+private directory containing brown1.rom through brown3.rom and green1.rom
+through green3.rom.
+
+```sh
+PYTHONPATH=. python3 firmware/analysis/mi25-cu/spi_compare.py "$SPI_DIR" | cmp - firmware/analysis/mi25-cu/spi_compare.json
+```
+
+SMBIOS reported five 4 GB Corsair modules in A1, B1, B2, C1 and D1 and
+one 16 GB module in D2, all configured at 2133 MT/s. Linux reported
+36,849,064 KiB total usable memory. No memory stability test was run.
+The operator confirmed fan installation. Linux exposed only the two unused
+GPU fan inputs. External RPM and airflow remain unmeasured. Edge readings
+were 24 °C (brown) and 21 °C (green) at inspection, without a load test.
