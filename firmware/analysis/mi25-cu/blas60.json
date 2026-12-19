@@ -1,0 +1,1 @@
+{"status":"PASS","device_index":1,"architecture":"gfx900","checked_elements":1048576,"visible_devices":2,"bdf":"0000:03:00.0","rocblas_sgemm":"PASS","hipblas_sgemm":"PASS"}

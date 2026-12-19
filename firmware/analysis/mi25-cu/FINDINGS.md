@@ -332,3 +332,25 @@ The kernel logged the unsigned module warning. No ACK error, GPU reset
 or ring timeout was observed during inspection. GRUB retained vr-ecam-auto
 with no next entry queued. Enumeration alone cannot establish arithmetic
 correctness, individual CU execution, stability under load or performance.
+
+## 2026-12-19 · Brown 60-CU short arithmetic checks
+
+A single HIP dispatch of 4,096 wave64 blocks ran on 0000:03:00.0.
+The [probe](coverage.cpp) recorded HW_REG_HW_ID for each lane, decoded
+gfx900 shader engine bits 14:13 and CU bits 11:8, and compared 16 rounds
+of unsigned arithmetic and FP32 multiply-adds against an integer CPU
+reference. The FP32 inputs and intermediate sums are exactly representable.
+
+[All 262,144 records matched](coverage60.txt). Every engine reported
+CU IDs 0 through 14. Each newly visible ID 14 executed 68 waves, totaling
+17,408 checked lanes across the four engines. No ID 15 was observed.
+A [separate smoke test](blas60.json) checked 1,048,576 vector elements
+and passed rocBLAS and hipBLAS SGEMM. Only the first probe tracked CU IDs.
+
+Both tests used a 12-second process deadline and sampled both boards with
+25 ms sleeps, stopping on invalid telemetry, temperatures at or above 70 °C
+or a sample exceeding the stock power limit. Highest observed brown
+edge/junction/memory readings were 26/32/27 °C. Short dispatches can
+fall between samples. External fan RPM was unavailable. These checks
+do not establish sustained stability, performance or CU 15 functionality.
+Raw sensor traces are stored locally in the stock evidence check60 folder.
