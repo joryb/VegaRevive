@@ -388,3 +388,26 @@ warning was present. No ACK error, ring timeout, reset or GPU fault was
 seen during inspection. No long-duration or performance claim follows
 from these checks. The one-time GRUB entry cleared, leaving vr-ecam-auto
 as the default. The 64-CU configuration is driver-dependent.
+
+## 2026-12-19 · Short inference comparisons on 64 CU brown
+
+[Measurements](evidence/inference64.csv) matched stock output text in all
+12 runs. The stories260K model used six GPU layers and 64 generated tokens.
+Five fresh runs per backend yielded medians of 1175.33 tokens/s on ROCm
+and 1288.66 on RADV Vulkan, within 0.5% of single stock readings. No
+demonstrated gain. Vulkan was limited to RADV after the GT 730 took
+index zero. PCI addresses and offload counts were checked in server logs.
+Qwen2.5-0.5B used 12 tokens and microbatch 8. ROCm with four GPU layers
+on brown measured 40.90 tokens/s. The 4:21 two-card split measured
+132.02 tokens/s with all 25 layers on GPU. The earlier stock split
+measured 130.07. These are short checks, not sustained benchmarks.
+
+## 2026-12-19 · Green MiniDP experiment staged
+
+Green matched all ten compared HP WX 9100 command tables and all six
+declared HPD and DDC dependencies. Brown matched seven of ten HP commands.
+Both expose zero connectors under their own display tables. The GT 730
+provided the connected DVI-D output. The [manual test](kernel/display/README.md)
+passed offline checks and retains the brown 64 CU option. It is unbooted.
+Actual monitor output, adapter compatibility and headless platform POST
+remain unresolved. The stock boot default and SPI firmware are unchanged.

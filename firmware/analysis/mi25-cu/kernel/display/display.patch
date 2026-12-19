@@ -1,0 +1,9 @@
+--- a/amdgpu_dm.c
++++ b/amdgpu_dm.c
+@@ -1700,0 +1701,3 @@
++#include <crypto/sha2.h>
++#include "vr_green.h"
++
+@@ -1732 +1735 @@
+-		adev->mode_info.atom_context->bios;
++		vr_green_display(adev, adev->mode_info.atom_context->bios);

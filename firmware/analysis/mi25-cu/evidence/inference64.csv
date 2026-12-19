@@ -1,0 +1,13 @@
+case,backend,run,tokens,stock_tps,trial_tps,matches_stock_text,brown_peak_sample_W,green_peak_sample_W,brown_peak_junction_C,green_peak_junction_C
+stories,ROCm1,1,64,1181.14,1164.06,True,23.0,7.0,32.0,24.0
+stories,ROCm1,2,64,1181.14,1175.33,True,23.0,7.0,32.0,25.0
+stories,ROCm1,3,64,1181.14,1184.42,True,24.0,6.0,32.0,24.0
+stories,ROCm1,4,64,1181.14,1158.77,True,24.0,7.0,32.0,25.0
+stories,ROCm1,5,64,1181.14,1176.8,True,24.0,7.0,32.0,25.0
+stories,Vulkan0,1,64,1284.83,1056.44,True,19.0,7.0,31.0,25.0
+stories,Vulkan0,2,64,1284.83,1288.66,True,19.0,6.0,31.0,24.0
+stories,Vulkan0,3,64,1284.83,1273.86,True,18.0,7.0,31.0,25.0
+stories,Vulkan0,4,64,1284.83,1294.66,True,19.0,6.0,32.0,24.0
+stories,Vulkan0,5,64,1284.83,1302.88,True,19.0,7.0,32.0,24.0
+qwen,ROCm1,1,12,42.15,40.9,True,16.0,7.0,33.0,25.0
+qwen,"ROCm1,ROCm0",1,12,130.07,132.02,True,18.0,65.0,33.0,27.0
