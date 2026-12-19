@@ -43,3 +43,18 @@ Keep this work directory for incremental builds. Rerun the build function
 after edits to the extracted files. The module is unsigned. GCC 13.3.0
 had a newer Ubuntu package revision than the kernel compiler. BTF generation
 was skipped because vmlinux was unavailable.
+
+## Experimental 60-CU build
+
+For the trial build, start from the same pristine stock file and use
+trial60.patch in place of diagnostic.patch. Copy both vr155.h and vr60.h
+into the amdgpu directory. The parameter defaults off. The diagnostic
+and trial patches are alternatives. No ROM file is modified.
+
+Run the offline register test with
+`gcc-13 -Wall -Wextra -Werror test60.c -o test60 && ./test60`.
+It simulates register state and injected failures. It cannot check the
+actual silicon. A failed immediate readback attempts to restore all four
+masks and returns an initialization error. A later hang or numerical error
+has no automatic rollback. Boot the stock driver to recover and verify
+stock masks before further use. No workload is included.

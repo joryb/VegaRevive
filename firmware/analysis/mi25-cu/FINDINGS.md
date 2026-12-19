@@ -305,3 +305,13 @@ and 260 W limits. No ACK errors or GPU resets appeared in the boot log.
 The kernel flagged the unsigned external module (OE). GRUB cleared the
 one-time entry and retained vr-ecam-auto as default. This verifies live
 selection only. No inactive CUs were enabled or tested.
+
+## 2026-12-19 · Manual brown-only 60 CU trial staged
+
+GRUB entry vr-cu60-155 uses the trial module with build ID
+5f5db1813dffb5b2b83ba0f066295590f0252d11. The normal vr-ecam-auto default
+was retained and no next entry was queued. Offline selector and mocked
+register tests passed, including failed writes and failed restoration.
+Module symbol versions match the earlier diagnostic. The trial targets
+one additional CU per engine and leaves the existing power configuration
+alone. Hardware behavior, stability and numerical results remain untested.
