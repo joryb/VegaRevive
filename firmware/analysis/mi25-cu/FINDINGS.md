@@ -315,3 +315,20 @@ register tests passed, including failed writes and failed restoration.
 Module symbol versions match the earlier diagnostic. The trial targets
 one additional CU per engine and leaves the existing power configuration
 alone. Hardware behavior, stability and numerical results remain untested.
+
+## 2026-12-19 · Live 60 CU enumeration passed
+
+The manual trial boot loaded the expected module build and logged the brown
+match only. [Live masks](masks60.json) compared with [stock](masks.json)
+show bit 14 newly active on every brown engine. Green remained identical.
+
+| PCI address | User inactive per engine | DRM CUs | KFD SIMDs | rocminfo CUs | Cap | Idle edge / junction / HBM °C |
+|---|---|---:|---:|---:|---:|---|
+| 03:00.0 | 0x8000 | 60 | 240 | 60 | 110 W | 25 / 29 / 26 |
+| 06:00.0 | 0x0000 | 64 | 256 | 64 | 260 W | 23 / 24 / 26 |
+
+Both CC inactive fields stayed zero. Both firmware versions matched stock.
+The kernel logged the unsigned module warning. No ACK error, GPU reset
+or ring timeout was observed during inspection. GRUB retained vr-ecam-auto
+with no next entry queued. Enumeration alone cannot establish arithmetic
+correctness, individual CU execution, stability under load or performance.
