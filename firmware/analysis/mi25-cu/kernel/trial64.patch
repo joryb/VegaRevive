@@ -1,0 +1,40 @@
+--- a/gfx_v9_0.c
++++ b/gfx_v9_0.c
+@@ -30,0 +31,2 @@
++#include <crypto/sha2.h>
++#include "vr155.h"
+@@ -2383 +2385 @@
+-static void gfx_v9_0_constants_init(struct amdgpu_device *adev)
++static int gfx_v9_0_constants_init(struct amdgpu_device *adev)
+@@ -2394 +2396,2 @@
+-	gfx_v9_0_get_cu_info(adev, &adev->gfx.cu_info);
++	if (gfx_v9_0_get_cu_info(adev, &adev->gfx.cu_info))
++		return -EIO;
+@@ -2429,0 +2433 @@
++	return 0;
+@@ -3759 +3763,3 @@
+-	gfx_v9_0_constants_init(adev);
++	r = gfx_v9_0_constants_init(adev);
++	if (r)
++		return r;
+@@ -7244,0 +7251,5 @@
++static bool vr64;
++module_param_named(vegarevive64, vr64, bool, 0444);
++MODULE_PARM_DESC(vegarevive64, "Opt-in brown MI25 64-CU experiment");
++#include "vr64.h"
++
+@@ -7250,0 +7262 @@
++	int trial;
+@@ -7266,0 +7279,6 @@
++	trial = vr64_trial(adev);
++	if (trial < 0) {
++		amdgpu_gfx_select_se_sh(adev, 0xffffffff, 0xffffffff, 0xffffffff, 0);
++		mutex_unlock(&adev->grbm_idx_mutex);
++		return trial;
++	}
+@@ -7307,0 +7326,5 @@
++	if (trial > 0) {
++		if (active_cu_number != 64)
++			return -EIO;
++		dev_info(adev->dev, "VegaRevive: brown MI25 64 CUs enumerated\n");
++	}

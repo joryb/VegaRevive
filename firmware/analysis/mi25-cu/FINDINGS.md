@@ -354,3 +354,14 @@ edge/junction/memory readings were 26/32/27 °C. Short dispatches can
 fall between samples. External fan RPM was unavailable. These checks
 do not establish sustained stability, performance or CU 15 functionality.
 Raw sensor traces are stored locally in the stock evidence check60 folder.
+
+## 2026-12-19 · Brown 64-CU boot candidate
+
+The separate vr-cu64-155 GRUB entry uses module build ID
+4d2dd24688316e2158b6f99e2da5224b41203ab6. The opt-in trial checks the
+stock boot masks and brown firmware digest before explicitly clearing
+the user field on each engine. The standard setter skips zero requests.
+The trial requires a full active mask on every engine. Offline selection,
+mocked register writes, failure and restoration tests passed. The stock
+and 60-CU entries are retained. No firmware, clock or power table was
+changed. Runtime enumeration and CU 15 arithmetic remain unverified.
