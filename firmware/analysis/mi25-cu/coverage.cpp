@@ -8,6 +8,11 @@
 #define HIP(call) do { hipError_t rc = (call); if (rc != hipSuccess) { \
   fprintf(stderr, "%s: %s\n", #call, hipGetErrorString(rc)); return 1; } } while (0)
 
+#ifndef EXPECTED_CUS
+#define EXPECTED_CUS 60
+#endif
+static_assert(EXPECTED_CUS == 60 || EXPECTED_CUS == 64, "Unsupported trial");
+
 struct Sample { unsigned hw, value; float fp; };
 constexpr unsigned N = 4096 * 64;
 
@@ -33,7 +38,7 @@ int main() {
     char address[32]{};
     HIP(hipDeviceGetPCIBusId(address, sizeof(address), device));
     if (strcmp(address, "0000:03:00.0") || strncmp(prop.gcnArchName, "gfx900", 6) ||
-        prop.multiProcessorCount != 60 || prop.warpSize != 64) {
+        prop.multiProcessorCount != EXPECTED_CUS || prop.warpSize != 64) {
         fprintf(stderr, "%s %s %d CUs\n", address, prop.gcnArchName, prop.multiProcessorCount);
         return 1;
     }
@@ -65,11 +70,14 @@ int main() {
         printf("SE%u lanes", se);
         for (unsigned cu = 0; cu < 16; ++cu) {
             printf(" %u", counts[se][cu]);
-            if (cu < 15 && counts[se][cu]) ++seen;
+            if (cu < EXPECTED_CUS / 4) {
+                if (counts[se][cu]) ++seen;
+            } else {
+                errors += counts[se][cu];
+            }
         }
         putchar('\n');
-        errors += counts[se][15];
     }
     printf("%s checked=%u observed=%u errors=%u\n", address, N, seen, errors);
-    return errors ? 1 : (seen == 60 ? 0 : 2);
+    return errors ? 1 : (seen == EXPECTED_CUS ? 0 : 2);
 }

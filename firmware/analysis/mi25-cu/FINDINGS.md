@@ -365,3 +365,26 @@ The trial requires a full active mask on every engine. Offline selection,
 mocked register writes, failure and restoration tests passed. The stock
 and 60-CU entries are retained. No firmware, clock or power table was
 changed. Runtime enumeration and CU 15 arithmetic remain unverified.
+
+## 2026-12-19 · 64-CU boot and brown arithmetic results
+
+The expected trial build loaded and logged a match only on brown.
+[Live registers](masks64.json) agreed before and after the checks. Each
+engine on both boards had active mask 0xffff and zero CC and user inactive
+fields. DRM and rocminfo reported 64 CUs per board. KFD reported 256 SIMDs
+each. Firmware IDs and power caps stayed stock (110 W brown, 260 W green).
+
+Built [the HIP probe](coverage.cpp) for gfx900 with -DEXPECTED_CUS=64.
+[Every brown CU](coverage64.txt) returned 4,096 checked lanes. All 262,144
+integer and FP32 result pairs matched the CPU reference. CU15 across four
+engines accounted for 16,384 lanes. CU14 and CU15 together accounted for
+32,768. The [separate vector and matrix check](blas64.json) passed
+1,048,576 vector elements and both rocBLAS and hipBLAS SGEMM.
+
+The short runs used the same 12-second deadline and sensor checks as the
+60-CU trial. Highest sampled edge, junction and HBM values were 27, 32
+and 27 degrees Celsius. External RPM was unavailable. The unsigned module
+warning was present. No ACK error, ring timeout, reset or GPU fault was
+seen during inspection. No long-duration or performance claim follows
+from these checks. The one-time GRUB entry cleared, leaving vr-ecam-auto
+as the default. The 64-CU configuration is driver-dependent.
