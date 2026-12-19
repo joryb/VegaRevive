@@ -411,3 +411,15 @@ provided the connected DVI-D output. The [manual test](kernel/display/README.md)
 passed offline checks and retains the brown 64 CU option. It is unbooted.
 Actual monitor output, adapter compatibility and headless platform POST
 remain unresolved. The stock boot default and SPI firmware are unchanged.
+
+## 2026-12-19 · X99-A sensor trial
+
+The manual fan test profile loaded nct6775 with lax ACPI resource
+enforcement. NCT6791 appeared at ISA 0x290. Six samples spaced 1.6 s
+apart showed fan1 2749–2836 RPM, fan2 907–941 RPM and fan4 2836–3020
+RPM. Channels 3, 5 and 6 reported zero. No physical header mapping was
+verified. SYSTIN read 24 °C and CPUTIN 35.5 °C. AUXTIN1 held at 102 °C
+with no confirmed physical source. The kernel still warned about concurrent
+ACPI access at 0x295–0x296 and possible instability. No PWM writes or
+load tests were performed. Both GPUs still enumerated 64 CUs with stock
+power caps. The one-time entry cleared and vr-ecam-auto remained default.
