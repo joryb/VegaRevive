@@ -293,3 +293,15 @@ records. Direct ELF section comparison confirmed stock __versions matched
 the distro module byte for byte. The diagnostic added only sha256 with
 CRC 0xe39b2ea5 matching Module.symvers. No module was installed or loaded.
 These checks do not establish runtime behavior or test inactive CUs.
+
+## 2026-12-19 · One-boot live selector test passed
+
+Ubuntu 6.8.0-155-generic loaded diagnostic build
+`73112418282e892e94e8f9092e501e4e9c8cd6a9`. The oneshot service exited
+successfully. Only 0000:03:00.0 logged the VegaRevive match. DRM reported
+56 and 64 active CUs on brown and green respectively. KFD agreed at
+224 and 256 SIMDs. Both retained their stock VBIOS versions and 110 W
+and 260 W limits. No ACK errors or GPU resets appeared in the boot log.
+The kernel flagged the unsigned external module (OE). GRUB cleared the
+one-time entry and retained vr-ecam-auto as default. This verifies live
+selection only. No inactive CUs were enabled or tested.

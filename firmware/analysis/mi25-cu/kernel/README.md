@@ -5,7 +5,7 @@ not alter masks, clocks, power settings or firmware. The shared selector
 checks PCI location, identity, revision, VBIOS digest and topology. The
 kernel wrapper also requires an exact BIOS buffer length, the stock engine
 layout and an unset disable_cu pointer. A longer driver buffer can prevent
-a match. The live kernel path has not been exercised.
+a match. The live selector passed the one-boot test recorded in the findings log.
 
 Run `python3 check.py` on the workstation for the offline predicate test.
 It uses live PCI IDs and VBIOS names, archived hashes and saved masks.
