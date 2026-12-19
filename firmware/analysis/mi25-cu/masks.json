@@ -1,0 +1,84 @@
+{
+  "0000:03:00.0": {
+    "engines": [
+      {
+        "engine": 0,
+        "cc_raw": "0x00000001",
+        "user_raw": "0xc0000000",
+        "cc_inactive": "0x0000",
+        "user_inactive": "0xc000",
+        "active": "0x3fff",
+        "count": 14
+      },
+      {
+        "engine": 1,
+        "cc_raw": "0x00000001",
+        "user_raw": "0xc0000000",
+        "cc_inactive": "0x0000",
+        "user_inactive": "0xc000",
+        "active": "0x3fff",
+        "count": 14
+      },
+      {
+        "engine": 2,
+        "cc_raw": "0x00000001",
+        "user_raw": "0xc0000000",
+        "cc_inactive": "0x0000",
+        "user_inactive": "0xc000",
+        "active": "0x3fff",
+        "count": 14
+      },
+      {
+        "engine": 3,
+        "cc_raw": "0x00000001",
+        "user_raw": "0xc0000000",
+        "cc_inactive": "0x0000",
+        "user_inactive": "0xc000",
+        "active": "0x3fff",
+        "count": 14
+      }
+    ],
+    "total": 56
+  },
+  "0000:06:00.0": {
+    "engines": [
+      {
+        "engine": 0,
+        "cc_raw": "0x00000001",
+        "user_raw": "0x00000000",
+        "cc_inactive": "0x0000",
+        "user_inactive": "0x0000",
+        "active": "0xffff",
+        "count": 16
+      },
+      {
+        "engine": 1,
+        "cc_raw": "0x00000001",
+        "user_raw": "0x00000000",
+        "cc_inactive": "0x0000",
+        "user_inactive": "0x0000",
+        "active": "0xffff",
+        "count": 16
+      },
+      {
+        "engine": 2,
+        "cc_raw": "0x00000001",
+        "user_raw": "0x00000000",
+        "cc_inactive": "0x0000",
+        "user_inactive": "0x0000",
+        "active": "0xffff",
+        "count": 16
+      },
+      {
+        "engine": 3,
+        "cc_raw": "0x00000001",
+        "user_raw": "0x00000000",
+        "cc_inactive": "0x0000",
+        "user_inactive": "0x0000",
+        "active": "0xffff",
+        "count": 16
+      }
+    ],
+    "total": 64
+  }
+}

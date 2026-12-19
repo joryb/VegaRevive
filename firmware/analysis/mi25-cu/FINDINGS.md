@@ -83,7 +83,8 @@ or establish brown's power capacity.
 - [ ] Verify hardware recovery
       with an independent programmer. The 47,616-byte brown and 64,512-byte green
       driver images cover the declared option ROM only. Keep raw images private.
-- [ ] Determine whether inactive CUs are physically available and whether
+- [x] Separate the CC and user inactive masks on both boards.
+- [ ] Establish whether inactive CUs are functional and whether
       stock voltage initialization and power limits can be preserved.
 - [ ] Verify external tachometer mapping before sustained qualification.
 
@@ -214,3 +215,41 @@ one 16 GB module in D2, all configured at 2133 MT/s. Linux reported
 The operator confirmed fan installation. Linux exposed only the two unused
 GPU fan inputs. External RPM and airflow remain unmeasured. Edge readings
 were 24 °C (brown) and 21 °C (green) at inspection, without a load test.
+
+## Separate CU mask fields on stock cards
+
+2026-12-19
+
+Three observations agreed on both idle boards under Ubuntu 6.8.0-155-generic.
+Each row below applies to all four engines, shader array 0. The
+[register readings](masks.json) reproduce the active masks and counts from
+the independent DRM queries on [brown](03.txt) and [green](06.txt).
+
+| Card | CC inactive | User inactive | Active | CUs per engine | Total |
+|---|---|---|---|---:|---:|
+| Brown | 0x0000 | 0xc000 | 0x3fff | 14 | 56 |
+| Green | 0x0000 | 0x0000 | 0xffff | 16 | 64 |
+
+The brown user mask accounts for all eight inactive CUs. Its pattern matches
+the [simulation](model_target.json) with zero initial inactive bits. The
+amdgpu disable_cu parameter was unset. These observations favor a firmware
+mask explanation. They do not trace the boot-time writer, directly measure
+fuses, or demonstrate that the inactive units can run correctly. The cards
+also have different PCI revision IDs (brown 06, green 00).
+
+The [read-only collector](read_masks.py) checks the local kernel, PCI IDs,
+driver, VBIOS and idle status. It opens amdgpu_regs read-only using the
+[banked debugfs interface](https://github.com/torvalds/linux/blob/v6.8/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c#L45-L184).
+The kernel temporarily selects each shader engine and restores broadcast
+selection. No CU mask writes are issued. The high 16 bits of each adjacent
+register are combined according to the
+[gfx9 driver](https://github.com/torvalds/linux/blob/v6.8/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c#L7188-L7202).
+
+## 2026-12-19 · Bounded RAM test
+
+Ubuntu memtester 4.6.0 with MEMTESTER_TEST_MASK=0x43 completed one pass
+on six concurrent 4 GiB locked allocations (24 GiB total). Each worker
+reported success for Stuck Address, Random Value, Compare XOR and Compare
+AND and returned zero. The earlier single 24 GiB run timed out after passing
+the first two checks. This is a sampled system test. Physical DIMM coverage
+is unknown and the remaining RAM and other test patterns are unqualified.
