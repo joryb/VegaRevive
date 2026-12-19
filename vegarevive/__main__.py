@@ -89,7 +89,7 @@ def environment(runtime,backend):
     if any(k.startswith('HSA_OVERRIDE_GFX_VERSION') for k in os.environ):raise ValueError('architecture spoofing is prohibited')
     env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','HOME':str(Path.home()),'OMP_NUM_THREADS':'2',
          'LD_LIBRARY_PATH':':'.join([runtime['bin'],*runtime['libraries']])}
-    if backend=='cpu':env.update(HIP_VISIBLE_DEVICES='',ROCR_VISIBLE_DEVICES='',GGML_VK_VISIBLE_DEVICES='')
+    if backend=='cpu':env.update(MALLOC_ARENA_MAX='2',HIP_VISIBLE_DEVICES='',ROCR_VISIBLE_DEVICES='',GGML_VK_VISIBLE_DEVICES='')
     return env
 
 

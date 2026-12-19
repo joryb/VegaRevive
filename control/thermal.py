@@ -75,8 +75,10 @@ class ThermalPolicy:
             if type(value) is not int or not 0 < value < ceiling:
                 raise ControlError(f"required sensor missing, invalid or at ceiling: {name}")
         power, rpm = sample.get("power_uW"), sample.get("rpm")
-        if type(power) is not int or not 0 < power <= self.power_max_uW:
-            raise ControlError("power telemetry missing, invalid or over reviewed monitoring ceiling")
+        if type(power) is not int or power <= 0:
+            raise ControlError("power telemetry missing or invalid")
+        if power > self.power_max_uW:
+            raise ControlError(f"power {power} uW over reviewed monitoring ceiling {self.power_max_uW} uW")
         if type(rpm) is not int or rpm < self.minimum_rpm:
             raise ControlError("external cooling feedback missing or below reviewed minimum")
         if sample.get("driver_faults") != [] or sample.get("fault_monitor") != "PASS":
@@ -127,6 +129,15 @@ class SysfsSampler:
         self.previous_counters = {}
         if not re.fullmatch(r"/sys/class/hwmon/hwmon[0-9]+/fan[0-9]+_input", str(self.tach)):
             raise ControlError("an independently identified external hwmon tachometer is required")
+        self.tach_identity = self._tach_identity()
+
+    def _tach_identity(self):
+        monitor = self.tach.parent
+        chip = read(monitor / "name")
+        device = monitor / "device"
+        if not chip or chip in {"amdgpu", "nouveau", "radeon"} or (read(device / "class") or "").startswith("0x03"):
+            raise ControlError("external cooling requires a non-GPU tachometer with an identified controller")
+        return chip, self.tach.resolve(strict=True)
 
     def __call__(self):
         started = time.monotonic()
@@ -136,7 +147,10 @@ class SysfsSampler:
         fingerprint = self.device.fingerprint()
         power = self.device.power()
         temperatures = self.device.temperatures()
-        rpm = number(read(self.tach))
+        if self._tach_identity() != self.tach_identity:
+            raise ControlError("external tachometer controller changed")
+        # Read the pinned path even if hwmon numbering changes after the check.
+        rpm = number(read(self.tach_identity[1]))
         faults = self.fault_monitor.sample()
         counters={}
         # Driver-exposed RAS/AER counters are optional observations. When
@@ -156,6 +170,7 @@ class SysfsSampler:
         return {"monotonic": time.monotonic(), "acquisition_started": started,
                 "freshness_source": "read_completion_monotonic", "hardware_sensor_timestamp": "UNAVAILABLE",
                 "fingerprint": fingerprint, "temperatures_mC": temperatures, "rpm": rpm,
+                "tach_controller": self.tach_identity[0], "tach_path": str(self.tach_identity[1]),
                 "sensor_labels": {f"{monitor}/{name}": value for monitor, fields in observed.get("hwmon", {}).items()
                                   for name, value in fields.items() if re.fullmatch(r"(?:temp|power|freq)[0-9]+_label", name)},
                 "power_uW": power.get("value_uW") if isinstance(power, dict) else None,
@@ -218,11 +233,16 @@ def supervise(command, timeout, sampler, policy, directory, canceled=lambda: Fal
             gzip.open(directory / "telemetry.jsonl.gz", "xt", encoding="utf-8") as trace:
         heartbeat = directory / "monitor-heartbeat"
         last_logged = None
+        rejected = None
         def observe():
-            nonlocal last_logged
+            nonlocal last_logged, rejected
             sample = sampler()
             now = time.monotonic()
-            sample = policy.check(sample, now)
+            try:
+                sample = policy.check(sample, now)
+            except ControlError as exc:
+                rejected = {"rejection": str(exc), "sample": sample}
+                raise
             # An independent lease expires even if the next sysfs read blocks
             # while the supervisor is still alive.
             with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as lease:
@@ -264,6 +284,14 @@ def supervise(command, timeout, sampler, policy, directory, canceled=lambda: Fal
             result = cleanup(process) if process is not None else {"status": "PASS", "scope": "no child started", "errors": []}
             if result["status"] != "PASS":
                 status, failure = "FAIL", "workload cleanup did not complete"
+        # Preserve the trigger even between periodic log entries. Never renew
+        # the lease for a rejected reading or delay cleanup to serialize it.
+        if rejected is not None:
+            try:
+                line = json.dumps(rejected, allow_nan=False)
+            except (ValueError, TypeError):
+                line = json.dumps({"rejection": rejected["rejection"], "sample": None})
+            trace.write(line + "\n")
     raw = (directory / "stdout.json").read_bytes()
     parsed = None
     if len(raw) <= MAX_OUTPUT:

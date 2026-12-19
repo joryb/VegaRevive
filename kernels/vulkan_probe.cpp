@@ -43,16 +43,19 @@ struct Resources {
     }
 };
 
+constexpr bool supported_device(uint32_t vendor, uint32_t device) {
+#ifdef VEGAREVIVE_GFX902_SMOKE
+    return vendor == 0x1002 && device == 0x15dd;
+#else
+    return vendor == 0x1002 && (device == 0x6860 || device == 0x6861);
+#endif
+}
+
 bool matches(VkPhysicalDevice gpu, bool fixture, const std::array<unsigned, 4>& bdf) {
     VkPhysicalDeviceProperties properties{};
     vkGetPhysicalDeviceProperties(gpu, &properties);
     if (fixture) return properties.deviceType == VK_PHYSICAL_DEVICE_TYPE_CPU;
-    #ifdef VEGAREVIVE_GFX902_SMOKE
-    // Separate APU smoke build. It cannot select or qualify an MI25.
-    if (properties.vendorID != 0x1002 || properties.deviceID != 0x15dd) return false;
-#else
-    if (properties.vendorID != 0x1002 || (properties.deviceID != 0x6860 && properties.deviceID != 0x6861)) return false;
-#endif
+    if (!supported_device(properties.vendorID, properties.deviceID)) return false;
     uint32_t count = 0;
     VK_CHECK(vkEnumerateDeviceExtensionProperties(gpu, nullptr, &count, nullptr));
     std::vector<VkExtensionProperties> extensions(count);
@@ -68,6 +71,11 @@ bool matches(VkPhysicalDevice gpu, bool fixture, const std::array<unsigned, 4>& 
 }
 
 int main(int argc, char** argv) try {
+    // Check the compiled device filter without creating a Vulkan instance.
+    if (argc == 2 && std::strcmp(argv[1], "--check-mi25-target") == 0) {
+        return supported_device(0x1002, 0x6860) && supported_device(0x1002, 0x6861)
+            && !supported_device(0x1002, 0x15dd) && !supported_device(0x10de, 0x6860) ? 0 : 1;
+    }
     if (argc != 3 && argc != 4) throw std::runtime_error("expected shader SPIR-V, BDF or --cpu-fixture, and optional timed repeats");
     int repeats = 0;
     if (argc == 4) {

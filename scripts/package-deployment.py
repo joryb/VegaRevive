@@ -97,6 +97,18 @@ def windows_entries(directory, windows_run):
     return entries
 
 
+def build_mi25_probe(temporary):
+    """Compile release inputs independently of any development APU smoke build."""
+    probe = temporary / 'vulkan-mi25'
+    probe.mkdir()
+    subprocess.run(['glslc', '--target-env=vulkan1.1', ROOT / 'kernels/vulkan_probe.comp',
+                    '-o', probe / 'probe.spv'], check=True)
+    subprocess.run(['c++', '-std=c++17', '-O2', ROOT / 'kernels/vulkan_probe.cpp',
+                    '-o', probe / 'probe', '-lvulkan'], check=True)
+    subprocess.run([probe / 'probe', '--check-mi25-target'], check=True)
+    return probe
+
+
 def compile_inputs(artifacts, native, temporary):
     llama = artifacts / 'llama-vulkan-c08'
     if git(llama / 'source', 'rev-parse', 'HEAD') != LLAMA or git(llama / 'source', 'status', '--porcelain'):
@@ -118,7 +130,7 @@ def compile_inputs(artifacts, native, temporary):
     shutil.copyfile(llama / 'source/licenses/LICENSE-jsonhpp', system / 'LICENSE-jsonhpp')
     common = 'share/vegarevive/'
     vulkan = {common + 'llama-vulkan/' + k: v for k, v in file_entries(system).items()}
-    probe = artifacts / 'vulkan-gfx902-smoke'
+    probe = build_mi25_probe(temporary)
     vulkan.update({common + 'vulkan/' + name: (probe / name, name == 'probe') for name in ('probe', 'probe.spv')})
     hip = {
         common + 'collectors/gfx900-smoke': (native / 'gfx900-smoke', True),

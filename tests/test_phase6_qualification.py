@@ -3,6 +3,7 @@
 from copy import deepcopy
 from hashlib import sha256
 from importlib import import_module
+import gzip
 import json
 import os
 from pathlib import Path
@@ -12,10 +13,10 @@ import sys
 import tempfile
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from control.sysfs import ControlError
-from control.thermal import ThermalPolicy, KernelFaultMonitor, supervise
+from control.thermal import ThermalPolicy, KernelFaultMonitor, SysfsSampler, supervise
 from validation.stock import (create, load, plan, dual_plan, update, require, backup_intake,
                               original, command_for, numerical_result, private_directory)
 
@@ -38,6 +39,43 @@ def sample():
 
 
 class ThermalQualification(unittest.TestCase):
+    def test_gpu_fan_is_not_an_external_tachometer(self):
+        for chip in ("amdgpu", "nouveau", None):
+            with self.subTest(chip=chip), patch("control.thermal.read", return_value=chip):
+                with self.assertRaisesRegex(ControlError, "non-GPU"):
+                    SysfsSampler(None, "/sys/class/hwmon/hwmon4/fan1_input", None)
+
+    def test_reassigned_tachometer_stops_sampling(self):
+        tach = "/sys/class/hwmon/hwmon4/fan1_input"
+        original = Path("/sys/devices/a/fan1_input")
+        for chip, target in (("other", original), ("nct6775", Path("/sys/devices/b/fan1_input"))):
+            with (
+                self.subTest(chip=chip, target=target),
+                patch("control.access.accessible", return_value=True),
+                patch("control.thermal.read", side_effect=["nct6775", None, chip, None]),
+                patch.object(Path, "resolve", side_effect=[original, target]),
+            ):
+                sampler = SysfsSampler(Mock(), tach, None)
+                with self.assertRaisesRegex(ControlError, "tachometer controller changed"):
+                    sampler()
+
+    def test_cutoff_retains_rejected_sample_outside_accepted_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = iter([90000000, 150000000, 151000000])
+            def collect():
+                return dict(sample(), power_uW=next(rows), power_source="power1_input")
+            run = supervise([sys.executable, "-c", "import time; time.sleep(5)"],
+                            2, collect, policy(), root)
+            self.assertEqual(run["status"], "FAIL")
+            self.assertEqual(run["cleanup"]["status"], "PASS")
+            self.assertEqual(run["recent_samples"][-1]["power_uW"], 150000000)
+            with gzip.open(root / run["telemetry_file"], "rt") as trace:
+                last = json.loads(trace.readlines()[-1])
+            self.assertEqual(last["sample"]["power_uW"], 151000000)
+            self.assertEqual(last["rejection"], run["failure"])
+            self.assertIn("150000000", run["failure"])
+
     def test_missing_stale_invalid_fault_and_disappearing_device_fail_closed(self):
         p = policy()
         good = sample()

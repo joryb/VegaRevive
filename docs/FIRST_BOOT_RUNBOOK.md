@@ -96,6 +96,42 @@ the existing [compute compatibility instructions](COMPUTE_COMPATIBILITY.md).
 No global driver installation occurs in this runbook. Check that the selected
 HIP index maps to the same BDF. Native collectors enforce this mapping.
 
+### Inventory external cooling
+
+From the source tree, record the fan count and connections you observed.
+For example, this command describes five external fans using a mix of
+motherboard and PSU power, with the motherboard headers set to maximum.
+
+```sh
+python3 -m control.cooling --external-fans 5 --connection motherboard \
+  --connection psu --bios-max
+```
+
+The command reads Linux hwmon inputs and makes no hardware changes. GPU
+inputs are reported separately because a passive card may expose a zero
+RPM reading even when external fans are spinning. Other inputs remain
+unassigned until you identify the physical fan behind each signal. A
+splitter may report only one fan. A PSU connection alone provides no
+motherboard RPM signal. The inventory cannot verify speed or authorize a
+workload. Continue with the independent tachometer check below.
+
+#### When only GPU fan inputs appear
+
+On an ASUS X99-A with BIOS 3801 and Ubuntu kernel 6.8.0-155-generic,
+the stock `nct6775` driver detected an NCT6791D-compatible chip. ACPI
+reserved ports `0x290–0x299` for `\_GPE.HWM`, overlapping the driver's
+`0x295–0x296` access. The module loaded without exposing a fan sensor.
+Check the current boot for this pattern with
+`journalctl -k -b --grep='nct6775|conflicts with OpRegion'`.
+
+Keep ACPI resource protection enabled. If no chassis RPM input is
+available, an independent USB fan monitor with Linux hwmon support is
+one option. Verify that its RPM signal comes from the fan cooling the
+selected card. A shared signal cannot establish that all fans are running.
+Rerun the inventory and confirm the mapping before supervised testing.
+
+### Verify monitoring
+
 Create a reviewed monitoring JSON outside the repository. Its required keys
 are shown below. Null values deliberately fail admission and must be replaced
 with independently reviewed abort criteria. Enumerate actual exposed sensors;
@@ -114,7 +150,9 @@ sensors must not be invented.
 }
 ```
 
-The external tachometer path must be identified independently. The kernel
+Identify the external tachometer independently. The sampler rejects GPU
+fan inputs and stops if the controller name or resolved path changes during
+the session. Confirm the physical mapping again after a reboot. The kernel
 journal must be readable without sudo. Arrange missing operating-system
 permissions separately rather than treating unavailable fault monitoring as
 success. Then verify live monitoring before any numerical load.
@@ -130,6 +168,12 @@ paths and the explicitly mapped HIP index. Run only while attending the
 system. Invalid readback, thermal/cooling faults, changed device identity,
 driver faults and lost monitoring abort workloads. Ctrl-C cancels and cleans
 up the owned process/session.
+
+If the policy rejects a sample during supervision, the last line of
+`telemetry.jsonl.gz` records the rejection and the triggering sample after
+cleanup. A sample that cannot be encoded as JSON is recorded as null.
+The accepted sample history excludes this rejected reading. A trace ending
+above a power ceiling cannot establish the duration of the excursion.
 
 ```sh
 HIP_LAB=/path/to/pinned-noble-hipblas-lab
