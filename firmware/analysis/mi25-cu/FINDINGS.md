@@ -454,8 +454,10 @@ boot_vga=0 and registered fb0 with AMDGPU. DP-4 was connected at
 output after driver initialization. Booting without the GT 730 and preboot
 output on the GT 730 were not tested in this run.
 
-### Early MiniDP boot trial (hardware result pending)
+### Early MiniDP boot trial (Linux display confirmed)
 
 On 6.8.0-155-generic the GT 730 owns boot VGA. The working green display profile starts the driver around 15.14 s and registers fb0 around 15.42 s. Separate vr-early-155 duplicates vr-dp-155 with vegarevive_early=1 and a private initramfs. The early-display/vr-hook and vr-early scripts go in hooks/ and scripts/init-premount/ respectively in a private initramfs-tools config. Verified extracted module and 16 firmware files against host, dependency resolution and loader help in merged chroot. The systemd service skips when amdgpu is loaded. Check kernel log for VegaRevive early, GPU initialization and fb0 after testing. No ROM writes.
 
 Separate early-display/build-usb.sh uses GNU EFI, dosfstools and mtools in an empty build directory containing inventory.c. QEMU q35/OVMF boot showed the simulated PCI display and GOP handles. Inventory only, no display initialization. No physical USB tested.
+
+Hardware trial with vegarevive_early=1 confirmed. GT 730 remained boot VGA. Early hook started at 8.975 s, green fb0 registered at 13.275 s (about 2.15 s earlier), brown enumerated 64 CUs at 14.663 s and module load completed at 14.881 s. User saw no GRUB on green. One-shot selection cleared.
