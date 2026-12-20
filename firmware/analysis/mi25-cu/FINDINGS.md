@@ -501,3 +501,12 @@ The power caps and automatic DPM remained unchanged.
 [GPT-OSS-20B and Qwen4-35B-A3B results](inference-8k-20261220/README.md)
 include the dual 1:2 Qwen pass, the 2:3 power stop, matched single-card
 GPT runs and two independent concurrent instances. No hardware changes.
+
+## 2026-12-20 · Qwen4 prefill and sensor display
+
+[Guarded batch trials and fixed-length results](inference-8k-20261220/prefill/README.md)
+cover the partial 64K lookup, power stops and 13/27 split.
+The [X99-A lm-sensors display rules](kernel/wathai/vegarevive-x99a.conf)
+mirror /etc/sensors.d on this machine. They hide unmapped zero-limit
+inputs, absent intrusion switches and passive card fan channels. Use
+`sensors -c /dev/null` for the raw view. Fan control reads sysfs directly.

@@ -1,0 +1,2 @@
+ub,status,prompt_tokens,generated,prefill_tps,generation_tps,brown_peak_W,green_peak_W
+24,PASS,4028,256,91.04,19.32,106.0,214.0

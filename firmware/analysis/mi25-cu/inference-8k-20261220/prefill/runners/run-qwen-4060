@@ -1,0 +1,13 @@
+#!/bin/bash
+# Local attended 8k benchmark. Exits after the tests and saves a new report.
+set -euo pipefail
+cd -- "$(dirname -- "$(realpath -- "$0")")"
+export PYTHONPATH="$(realpath ../kernel-155/exp-tree)"
+unset GGML_VK_DISABLE_GRAPH_REPLAY GGML_VK_DISABLE_ASYNC
+if [[ -e STOP ]] || pgrep -x llama-server >/dev/null; then
+    echo "STOP file or another llama-server is present." >&2
+    exit 1
+fi
+systemctl is-active --quiet vr-wathai
+stage="qwen4060-$(date +%Y%m%d-%H%M%S)"
+exec python3 guard.py "$stage" q4 01 1 longlookup -b 8 -ts 16,25 -ot '^output.*=CPU' -lv 5

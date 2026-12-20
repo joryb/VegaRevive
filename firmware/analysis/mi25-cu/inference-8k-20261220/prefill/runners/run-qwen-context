@@ -1,0 +1,17 @@
+#!/bin/bash
+# Local attended 16K, 32K or 64K retrieval test. Exits after the tests and saves a new report.
+set -euo pipefail
+cd -- "$(dirname -- "$(realpath -- "$0")")"
+export PYTHONPATH="$(realpath ../kernel-155/exp-tree)"
+unset GGML_VK_DISABLE_GRAPH_REPLAY GGML_VK_DISABLE_ASYNC
+if [[ -e STOP ]] || pgrep -x llama-server >/dev/null; then
+    echo "STOP file or another llama-server is present." >&2
+    exit 1
+fi
+systemctl is-active --quiet vr-wathai
+case "${1:-}" in
+ 16|32|64) export VR_CTX=$(($1 * 1024));;
+ *) echo 'Choose 16, 32 or 64' >&2; exit 2;;
+esac
+stage="qwen4060-${1}k-$(date +%Y%m%d-%H%M%S)"
+exec python3 context_guard.py "$stage" q4 01 1 lookup -ts 16,25 -ot '^output.*=CPU'

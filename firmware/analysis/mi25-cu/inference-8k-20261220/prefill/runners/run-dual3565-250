@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd -- "$(dirname -- "$(realpath -- "$0")")"
+export PYTHONPATH="$(realpath ../kernel-155/exp-tree)"
+unset GGML_VK_DISABLE_GRAPH_REPLAY GGML_VK_DISABLE_ASYNC PYTHONOPTIMIZE
+if [[ -e STOP ]] || pgrep -x llama-server >/dev/null; then
+    echo "STOP file or another llama-server is present." >&2
+    exit 1
+fi
+systemctl is-active --quiet vr-wathai
+export VR_CTX=${1:?context} VR_TEST_TOKENS=${2:?test-length} VR_BATCH=${3:?batch}
+ub=${4:?ubatch}
+for arg in "$@"; do [[ $arg =~ ^[1-9][0-9]*$ ]] || exit 2; done
+stage="dual3565_250-$VR_CTX-$VR_TEST_TOKENS-$VR_BATCH-$ub-$(date +%Y%m%d-%H%M%S)"
+exec python3 dual3565_250_guard.py "$stage" q4 01 "$ub" lookup -ts 139,271 -ot '^output.*=CPU'
