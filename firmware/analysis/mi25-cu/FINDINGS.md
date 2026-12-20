@@ -435,3 +435,11 @@ No link training failures were observed in the kernel log. The GT 730
 was still installed. This establishes Linux display output on this setup.
 Display at POST, GRUB and cold boot without the GT 730 remain untested.
 The stock default does not request the green display module.
+
+## 2026-12-20 · Working MiniDP entry selected as default
+
+The generated GRUB configuration changed only the default from vr-ecam-auto
+to vr-dp-155. Both configuration files passed syntax checks and there was
+no one-time override. The active module build ID and kernel arguments were
+verified against the selected entry. The [boot archive](kernel/display/README.md)
+retains the recovery procedure. No reboot was performed for this change.

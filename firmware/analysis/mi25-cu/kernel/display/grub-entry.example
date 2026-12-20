@@ -1,0 +1,19 @@
+menuentry "VegaRevive green MiniDP TEST + brown 64 CU" --id vr-dp-155 {
+		recordfail
+		load_video
+		gfxmode $linux_gfx_mode
+		insmod gzio
+		if [ x$grub_platform = xxen ]; then insmod xzio; insmod lzopio; fi
+		insmod part_gpt
+		insmod ext2
+		set root='hd0,gpt2'
+		if [ x$feature_platform_search_hint = xy ]; then
+		  search --no-floppy --fs-uuid --set=root --hint-bios=hd0,gpt2 --hint-efi=hd0,gpt2 --hint-baremetal=ahci0,gpt2  REPLACE_WITH_ROOT_UUID
+		else
+		  search --no-floppy --fs-uuid --set=root REPLACE_WITH_ROOT_UUID
+		fi
+		echo	'Loading Linux 6.8.0-155-generic ...'
+		linux	/boot/vmlinuz-6.8.0-155-generic root=UUID=REPLACE_WITH_ROOT_UUID ro  intel_iommu=on iommu=pt pci=realloc=on,use_e820 memmap=256M%0xe0000000-2+5 modprobe.blacklist=amdgpu systemd.wants=vegarevive-dp-155.service
+		echo	'Loading initial ramdisk ...'
+		initrd	/boot/initrd.img-6.8.0-155-generic
+	}
