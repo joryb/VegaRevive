@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+case "$1" in prereqs) exit 0;; esac
+. /usr/share/initramfs-tools/hook-functions
+for mod in drm_display_helper drm_buddy ttm drm_suballoc_helper gpu-sched drm_exec drm_ttm_helper i2c-algo-bit amdxcp video; do
+ manual_add_modules "$mod"
+done
+mkdir -p "$DESTDIR/vr" "$DESTDIR/usr/lib/firmware/amdgpu"
+cp -L /lib/firmware/amdgpu/vega10_*.bin* "$DESTDIR/usr/lib/firmware/amdgpu/"
+cp /usr/local/lib/vegarevive-dp-155/display.ko "$DESTDIR/vr/"
+ln -s /bin/kmod "$DESTDIR/vr/insmod"

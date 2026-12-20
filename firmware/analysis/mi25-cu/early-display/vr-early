@@ -1,0 +1,15 @@
+#!/bin/sh
+case "$1" in prereqs) exit 0;; esac
+case " $(cat /proc/cmdline) " in *" vegarevive_early=1 "*) ;; *) exit 0;; esac
+[ ! -d /sys/module/amdgpu ] || exit 0
+log_vr() { echo "<6>VegaRevive early $*" >/dev/kmsg; }
+log_vr starting
+for mod in drm_display_helper drm_buddy ttm drm_suballoc_helper gpu-sched drm_exec drm_ttm_helper i2c-algo-bit amdxcp video; do
+ modprobe "$mod" || { log_vr "failed dependency $mod"; exit 0; }
+done
+if /vr/insmod /vr/display.ko vegarevive64=1 vegarevive_green_dp=1; then
+ log_vr loaded
+else
+ log_vr "load failed, continuing to systemd"
+fi
+exit 0
