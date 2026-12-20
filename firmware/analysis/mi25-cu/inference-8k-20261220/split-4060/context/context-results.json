@@ -1,0 +1,252 @@
+[
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "qwen4060-16k-20261220-164459",
+    "options": {
+      "-dev": "Vulkan0,Vulkan1",
+      "-c": "16384",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "8",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "layer",
+      "-ts": "16,25",
+      "-fitt": "768"
+    },
+    "offload": [
+      "41/41",
+      "41/41"
+    ],
+    "buffers_MiB": {
+      "Vulkan0": 7748.08,
+      "Vulkan1": 11590.02,
+      "Vulkan_Host": 0.0,
+      "CPU": 0.0,
+      "CPU_Mapped": 12025.22
+    },
+    "result": {
+      "context": 16384,
+      "devices": "Vulkan0,Vulkan1",
+      "blocks": [
+        16,
+        24
+      ],
+      "target": 512,
+      "retrieval_fraction": 0.512,
+      "answer": "956428",
+      "expected": "956428",
+      "records": 1000,
+      "usage": {
+        "completion_tokens": 25,
+        "prompt_tokens": 16060,
+        "total_tokens": 16085,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 16060,
+        "prompt_ms": 356615.339,
+        "prompt_per_token_ms": 22.205189227895392,
+        "prompt_per_second": 45.03451827124015,
+        "predicted_n": 25,
+        "predicted_ms": 1173.721,
+        "predicted_per_token_ms": 48.90504166666667,
+        "predicted_per_second": 20.44778955134994
+      },
+      "correct": true
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          35.0,
+          42.0,
+          39.0
+        ],
+        "peak_W": 49.0,
+        "mean_W": 31.49,
+        "peak_MiB": 7960.1,
+        "median_MHz": 922.0,
+        "busy_pct": 45.6
+      },
+      "06": {
+        "peak_C": [
+          38.0,
+          41.0,
+          42.0
+        ],
+        "peak_W": 91.0,
+        "mean_W": 63.97,
+        "peak_MiB": 11924.9,
+        "median_MHz": 1177.0,
+        "busy_pct": 47.6
+      },
+      "samples": 3366,
+      "rpm": [
+        2700,
+        3300
+      ]
+    },
+    "phases": {
+      "lookup": {
+        "03": {
+          "peak_C": [
+            35.0,
+            42.0,
+            39.0
+          ],
+          "peak_W": 49.0,
+          "mean_W": 32.44,
+          "peak_MiB": 7960.1,
+          "median_MHz": 922.0,
+          "busy_pct": 47.2
+        },
+        "06": {
+          "peak_C": [
+            38.0,
+            41.0,
+            42.0
+          ],
+          "peak_W": 91.0,
+          "mean_W": 65.58,
+          "peak_MiB": 11924.9,
+          "median_MHz": 1177.0,
+          "busy_pct": 49.2
+        },
+        "samples": 3250,
+        "rpm": [
+          2700,
+          3300
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "qwen4060-32k-20261220-165114",
+    "options": {
+      "-dev": "Vulkan0,Vulkan1",
+      "-c": "32768",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "8",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "layer",
+      "-ts": "16,25",
+      "-fitt": "768"
+    },
+    "offload": [
+      "41/41",
+      "41/41"
+    ],
+    "buffers_MiB": {
+      "Vulkan0": 7748.08,
+      "Vulkan1": 11590.02,
+      "Vulkan_Host": 0.0,
+      "CPU": 0.0,
+      "CPU_Mapped": 12025.22
+    },
+    "result": {
+      "context": 32768,
+      "devices": "Vulkan0,Vulkan1",
+      "blocks": [
+        16,
+        24
+      ],
+      "target": 1024,
+      "retrieval_fraction": 0.5059288537549407,
+      "answer": "519809",
+      "expected": "519809",
+      "records": 2024,
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 32444,
+        "total_tokens": 32486,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 32444,
+        "prompt_ms": 739945.336,
+        "prompt_per_token_ms": 22.80684675132536,
+        "prompt_per_second": 43.84648219473337,
+        "predicted_n": 42,
+        "predicted_ms": 2054.838,
+        "predicted_per_token_ms": 50.118,
+        "predicted_per_second": 19.952911129733828
+      },
+      "correct": true
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          36.0,
+          42.0,
+          39.0
+        ],
+        "peak_W": 49.0,
+        "mean_W": 32.21,
+        "peak_MiB": 8132.4,
+        "median_MHz": 922.0,
+        "busy_pct": 46.8
+      },
+      "06": {
+        "peak_C": [
+          38.0,
+          41.0,
+          42.0
+        ],
+        "peak_W": 91.0,
+        "mean_W": 63.77,
+        "peak_MiB": 12177.1,
+        "median_MHz": 1175.0,
+        "busy_pct": 48.1
+      },
+      "samples": 6866,
+      "rpm": [
+        2836,
+        3308
+      ]
+    },
+    "phases": {
+      "lookup": {
+        "03": {
+          "peak_C": [
+            36.0,
+            42.0,
+            39.0
+          ],
+          "peak_W": 49.0,
+          "mean_W": 32.69,
+          "peak_MiB": 8132.4,
+          "median_MHz": 922.0,
+          "busy_pct": 47.6
+        },
+        "06": {
+          "peak_C": [
+            38.0,
+            41.0,
+            42.0
+          ],
+          "peak_W": 91.0,
+          "mean_W": 64.56,
+          "peak_MiB": 12177.1,
+          "median_MHz": 1175.0,
+          "busy_pct": 48.9
+        },
+        "samples": 6747,
+        "rpm": [
+          2836,
+          3308
+        ]
+      }
+    }
+  }
+]
