@@ -489,3 +489,9 @@ abort at a 111 W sample on brown. Sustained full-power use remains unqualified.
 [Measured clocks, VDDGFX and throughput](thermal-20261220/brown-curve/README.md)
 include the operator-reported EVGA SuperNOVA G2 1300 W PSU, a 109 W guard
 stop and a successful one-minute K=3072 repeat. The 110 W cap is unchanged.
+
+## 2026-12-20 · Matched FP32 workloads
+
+[Sixteen single-card tests](thermal-20261220/paired/README.md) found near-equal
+throughput at K=3072 and a 12°C higher peak brown junction temperature.
+The power caps and automatic DPM remained unchanged.
