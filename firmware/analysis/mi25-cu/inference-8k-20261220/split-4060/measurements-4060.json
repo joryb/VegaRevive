@@ -1,0 +1,445 @@
+[
+  {
+    "status": "FAIL",
+    "cleanup": "PASS",
+    "name": "qwen4060-b8",
+    "options": {
+      "-dev": "Vulkan0,Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "8",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "layer",
+      "-ts": "40,60",
+      "-fitt": "768"
+    },
+    "offload": [
+      "41/41"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 11501.88,
+      "Vulkan0": 8232.06,
+      "Vulkan1": 11629.38
+    },
+    "result": null,
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          40.0,
+          52.0,
+          44.0
+        ],
+        "peak_W": 105.0,
+        "mean_W": 38.85,
+        "peak_MiB": 8360.6,
+        "median_MHz": 927.0,
+        "busy_pct": 54.5
+      },
+      "06": {
+        "peak_C": [
+          42.0,
+          54.0,
+          50.0
+        ],
+        "peak_W": 189.0,
+        "mean_W": 71.29,
+        "peak_MiB": 16367.7,
+        "median_MHz": 1183.0,
+        "busy_pct": 52.4
+      },
+      "samples": 1639,
+      "rpm": [
+        2667,
+        3868
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            31.0,
+            39.0,
+            35.0
+          ],
+          "peak_W": 52.0,
+          "mean_W": 36.09,
+          "peak_MiB": 8359.9,
+          "median_MHz": 923.0,
+          "busy_pct": 53.9
+        },
+        "06": {
+          "peak_C": [
+            31.0,
+            36.0,
+            37.0
+          ],
+          "peak_W": 115.0,
+          "mean_W": 68.48,
+          "peak_MiB": 12091.6,
+          "median_MHz": 1177.5,
+          "busy_pct": 49.6
+        },
+        "samples": 56,
+        "rpm": [
+          2678,
+          2960
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 4637.163,
+          "prompt_per_token_ms": 18.11391796875,
+          "prompt_per_second": 55.2061680816482,
+          "predicted_n": 64,
+          "predicted_ms": 1655.684,
+          "predicted_per_token_ms": 26.280698412698413,
+          "predicted_per_second": 38.05073915070751
+        },
+        "truncated": false
+      },
+      "long": {
+        "03": {
+          "peak_C": [
+            36.0,
+            47.0,
+            41.0
+          ],
+          "peak_W": 103.0,
+          "mean_W": 39.99,
+          "peak_MiB": 8360.6,
+          "median_MHz": 927.0,
+          "busy_pct": 58.3
+        },
+        "06": {
+          "peak_C": [
+            38.0,
+            45.0,
+            44.0
+          ],
+          "peak_W": 183.0,
+          "mean_W": 72.47,
+          "peak_MiB": 16367.7,
+          "median_MHz": 1184.0,
+          "busy_pct": 55.6
+        },
+        "samples": 1407,
+        "rpm": [
+          2896,
+          3443
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 8000,
+          "prompt_ms": 149730.927,
+          "prompt_per_token_ms": 18.716365875,
+          "prompt_per_second": 53.429175657210756,
+          "predicted_n": 128,
+          "predicted_ms": 5881.201,
+          "predicted_per_token_ms": 46.30866929133858,
+          "predicted_per_second": 21.59422879782548
+        },
+        "truncated": false
+      },
+      "lookup": {
+        "03": {
+          "peak_C": [
+            40.0,
+            52.0,
+            44.0
+          ],
+          "peak_W": 105.0,
+          "mean_W": 78.18,
+          "peak_MiB": 8360.6,
+          "median_MHz": 1127.0,
+          "busy_pct": 69.2
+        },
+        "06": {
+          "peak_C": [
+            42.0,
+            54.0,
+            50.0
+          ],
+          "peak_W": 189.0,
+          "mean_W": 144.92,
+          "peak_MiB": 16349.8,
+          "median_MHz": 1358.0,
+          "busy_pct": 77.5
+        },
+        "samples": 61,
+        "rpm": [
+          3082,
+          3868
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "qwen16-24",
+    "options": {
+      "-dev": "Vulkan0,Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "8",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "layer",
+      "-ts": "16,25",
+      "-fitt": "768"
+    },
+    "offload": [
+      "41/41",
+      "41/41"
+    ],
+    "buffers_MiB": {
+      "Vulkan0": 7748.08,
+      "Vulkan1": 11590.02,
+      "Vulkan_Host": 0.0,
+      "CPU": 0.0,
+      "CPU_Mapped": 12025.22
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan0,Vulkan1",
+      "short": [
+        256,
+        46.02,
+        64,
+        20.901
+      ],
+      "long": [
+        8000,
+        45.894,
+        128,
+        20.783
+      ],
+      "answer": "197142",
+      "expected": "197142",
+      "records": 488,
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 7868,
+        "total_tokens": 7930,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 7868,
+        "prompt_ms": 171579.502,
+        "prompt_per_token_ms": 21.80725749872903,
+        "prompt_per_second": 45.85629348661939,
+        "predicted_n": 62,
+        "predicted_ms": 2930.916,
+        "predicted_per_token_ms": 48.04780327868853,
+        "predicted_per_second": 20.812606024874132
+      },
+      "correct": true
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          35.0,
+          42.0,
+          39.0
+        ],
+        "peak_W": 49.0,
+        "mean_W": 32.0,
+        "peak_MiB": 7874.0,
+        "median_MHz": 922.0,
+        "busy_pct": 44.7
+      },
+      "06": {
+        "peak_C": [
+          38.0,
+          41.0,
+          42.0
+        ],
+        "peak_W": 91.0,
+        "mean_W": 64.54,
+        "peak_MiB": 11798.7,
+        "median_MHz": 1176.0,
+        "busy_pct": 47.8
+      },
+      "samples": 3397,
+      "rpm": [
+        2727,
+        3300
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            32.0,
+            39.0,
+            36.0
+          ],
+          "peak_W": 46.0,
+          "mean_W": 28.91,
+          "peak_MiB": 7873.3,
+          "median_MHz": 919.0,
+          "busy_pct": 40.6
+        },
+        "06": {
+          "peak_C": [
+            33.0,
+            36.0,
+            37.0
+          ],
+          "peak_W": 84.0,
+          "mean_W": 58.45,
+          "peak_MiB": 11798.1,
+          "median_MHz": 1172.0,
+          "busy_pct": 43.7
+        },
+        "samples": 77,
+        "rpm": [
+          2727,
+          3047
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 5562.809,
+          "prompt_per_token_ms": 21.72972265625,
+          "prompt_per_second": 46.019915477953674,
+          "predicted_n": 64,
+          "predicted_ms": 3014.201,
+          "predicted_per_token_ms": 47.84446031746032,
+          "predicted_per_second": 20.901061342624462
+        },
+        "truncated": false
+      },
+      "long": {
+        "03": {
+          "peak_C": [
+            35.0,
+            42.0,
+            39.0
+          ],
+          "peak_W": 48.0,
+          "mean_W": 32.61,
+          "peak_MiB": 7874.0,
+          "median_MHz": 922.0,
+          "busy_pct": 45.5
+        },
+        "06": {
+          "peak_C": [
+            37.0,
+            41.0,
+            42.0
+          ],
+          "peak_W": 90.0,
+          "mean_W": 66.47,
+          "peak_MiB": 11798.7,
+          "median_MHz": 1176.0,
+          "busy_pct": 50.0
+        },
+        "samples": 1630,
+        "rpm": [
+          2866,
+          3300
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 8000,
+          "prompt_ms": 174314.724,
+          "prompt_per_token_ms": 21.789340499999998,
+          "prompt_per_second": 45.89400032552614,
+          "predicted_n": 128,
+          "predicted_ms": 6110.765,
+          "predicted_per_token_ms": 48.11625984251969,
+          "predicted_per_second": 20.7829952550949
+        },
+        "truncated": false
+      },
+      "lookup": {
+        "03": {
+          "peak_C": [
+            35.0,
+            42.0,
+            39.0
+          ],
+          "peak_W": 49.0,
+          "mean_W": 33.43,
+          "peak_MiB": 7874.0,
+          "median_MHz": 922.0,
+          "busy_pct": 47.3
+        },
+        "06": {
+          "peak_C": [
+            38.0,
+            41.0,
+            42.0
+          ],
+          "peak_W": 91.0,
+          "mean_W": 66.12,
+          "peak_MiB": 11798.7,
+          "median_MHz": 1176.0,
+          "busy_pct": 48.9
+        },
+        "samples": 1576,
+        "rpm": [
+          3033,
+          3300
+        ]
+      }
+    },
+    "assignments": {
+      "0": "Vulkan0",
+      "1": "Vulkan0",
+      "2": "Vulkan0",
+      "3": "Vulkan0",
+      "4": "Vulkan0",
+      "5": "Vulkan0",
+      "6": "Vulkan0",
+      "7": "Vulkan0",
+      "8": "Vulkan0",
+      "9": "Vulkan0",
+      "10": "Vulkan0",
+      "11": "Vulkan0",
+      "12": "Vulkan0",
+      "13": "Vulkan0",
+      "14": "Vulkan0",
+      "15": "Vulkan0",
+      "16": "Vulkan1",
+      "17": "Vulkan1",
+      "18": "Vulkan1",
+      "19": "Vulkan1",
+      "20": "Vulkan1",
+      "21": "Vulkan1",
+      "22": "Vulkan1",
+      "23": "Vulkan1",
+      "24": "Vulkan1",
+      "25": "Vulkan1",
+      "26": "Vulkan1",
+      "27": "Vulkan1",
+      "28": "Vulkan1",
+      "29": "Vulkan1",
+      "30": "Vulkan1",
+      "31": "Vulkan1",
+      "32": "Vulkan1",
+      "33": "Vulkan1",
+      "34": "Vulkan1",
+      "35": "Vulkan1",
+      "36": "Vulkan1",
+      "37": "Vulkan1",
+      "38": "Vulkan1",
+      "39": "Vulkan1",
+      "40": "Vulkan1"
+    },
+    "override": "^output.*=CPU",
+    "output_buffers": [
+      "tensor output.weight (515 MiB q8_0) buffer type overridden to Vulkan_Host",
+      "tensor output_hc_down.weight (4 MiB bf16) buffer type overridden to Vulkan_Host",
+      "tensor output_hc_norm.weight (0 MiB f32) buffer type overridden to Vulkan_Host",
+      "tensor output_hc_up.weight (4 MiB bf16) buffer type overridden to Vulkan_Host"
+    ]
+  }
+]
