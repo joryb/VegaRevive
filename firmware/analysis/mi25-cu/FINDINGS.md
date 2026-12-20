@@ -443,3 +443,13 @@ to vr-dp-155. Both configuration files passed syntax checks and there was
 no one-time override. The active module build ID and kernel arguments were
 verified against the selected entry. The [boot archive](kernel/display/README.md)
 retains the recovery procedure. No reboot was performed for this change.
+
+## 2026-12-20 · Default reboot with GT 730 installed
+
+After a normal reboot the operator reported a blank MI25 display until
+Ubuntu loaded the driver. GRUB retained vr-dp-155 with no override.
+Linux identified 07:00.0 (GT 730) as boot VGA. Green 06:00.0 had
+boot_vga=0 and registered fb0 with AMDGPU. DP-4 was connected at
+1600 × 900, 60 Hz. Both DRM queries returned 64 CUs. This confirms desktop
+output after driver initialization. Booting without the GT 730 and preboot
+output on the GT 730 were not tested in this run.
