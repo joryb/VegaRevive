@@ -423,3 +423,15 @@ with no confirmed physical source. The kernel still warned about concurrent
 ACPI access at 0x295–0x296 and possible instability. No PWM writes or
 load tests were performed. Both GPUs still enumerated 64 CUs with stock
 power caps. The one-time entry cleared and vr-ecam-auto remained default.
+
+## 2026-12-20 · Green MiniDP visible output confirmed
+
+The operator confirmed a working picture through the MiniDP-to-HDMI
+adapter. On this boot the [green connector snapshot](kernel/display/green-connected.json)
+showed DP-4 connected and enabled with one valid 128-byte EDID block.
+Kernel DRM state mapped DP-4 to active crtc-0 at 1600 × 900, 60 Hz.
+The other five candidate connectors and all GT 730 outputs were disconnected.
+No link training failures were observed in the kernel log. The GT 730
+was still installed. This establishes Linux display output on this setup.
+Display at POST, GRUB and cold boot without the GT 730 remain untested.
+The stock default does not request the green display module.

@@ -1,0 +1,60 @@
+{
+  "test_parameter": "Y",
+  "card": "card1",
+  "connectors": [
+    {
+      "port": "card1-DP-1",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "edid_length": 0,
+      "edid_valid_blocks": false,
+      "modes": []
+    },
+    {
+      "port": "card1-DP-2",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "edid_length": 0,
+      "edid_valid_blocks": false,
+      "modes": []
+    },
+    {
+      "port": "card1-DP-3",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "edid_length": 0,
+      "edid_valid_blocks": false,
+      "modes": []
+    },
+    {
+      "port": "card1-DP-4",
+      "status": "connected",
+      "enabled": "enabled",
+      "edid_length": 128,
+      "edid_valid_blocks": true,
+      "modes": [
+        "1600x900",
+        "1280x1024",
+        "1280x1024",
+        "1440x900",
+        "1280x800"
+      ]
+    },
+    {
+      "port": "card1-DP-5",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "edid_length": 0,
+      "edid_valid_blocks": false,
+      "modes": []
+    },
+    {
+      "port": "card1-DP-6",
+      "status": "disconnected",
+      "enabled": "disabled",
+      "edid_length": 0,
+      "edid_valid_blocks": false,
+      "modes": []
+    }
+  ]
+}
