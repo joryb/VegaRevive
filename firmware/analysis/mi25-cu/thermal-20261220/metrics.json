@@ -1,0 +1,2168 @@
+[
+  {
+    "stage": "brown10b",
+    "slot": "03",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:03:00.0",
+      "hip_index": 1,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 10,
+      "observed_seconds": 10.0005979,
+      "verified_iterations": 8208,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 5.97426623,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.2736,
+    "log_sha256": "4df109b59f6d10f936107d68135e0cc9f2bd0f22e478fdcb960b1d437eca7f48",
+    "summary": {
+      "samples": 70,
+      "mean_C": [
+        27.829,
+        33.486,
+        28.2
+      ],
+      "peak_C": [
+        29.0,
+        35.0,
+        29.0
+      ],
+      "watts": [
+        21.7,
+        26.0
+      ],
+      "rpm": [
+        2561,
+        2700.929,
+        2866
+      ],
+      "busy_pct": 59.5
+    }
+  },
+  {
+    "stage": "dual10",
+    "slot": "03",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:03:00.0",
+      "hip_index": 1,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 10,
+      "observed_seconds": 10.0009811,
+      "verified_iterations": 8223,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 5.98413039,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1814,
+    "log_sha256": "69af777526cf02eedb509ab4ccec471f9bceb558e94b3f419a7ab8c266752479",
+    "summary": {
+      "samples": 68,
+      "mean_C": [
+        28.838,
+        34.559,
+        29.279
+      ],
+      "peak_C": [
+        30.0,
+        36.0,
+        30.0
+      ],
+      "watts": [
+        22.176,
+        26.0
+      ],
+      "rpm": [
+        2571,
+        2761.441,
+        2884
+      ],
+      "busy_pct": 60.397
+    }
+  },
+  {
+    "stage": "dual10",
+    "slot": "06",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:06:00.0",
+      "hip_index": 0,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 10,
+      "observed_seconds": 10.000472,
+      "verified_iterations": 13174,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 3.56215893,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1809,
+    "log_sha256": "2e67c1dcb266d6d02e65abbab9a837f0b52b3baaad2023fe93bafa12cdcc3524",
+    "summary": {
+      "samples": 68,
+      "mean_C": [
+        26.853,
+        29.147,
+        29.5
+      ],
+      "peak_C": [
+        28.0,
+        30.0,
+        30.0
+      ],
+      "watts": [
+        38.912,
+        46.0
+      ],
+      "rpm": [
+        2571,
+        2761.441,
+        2884
+      ],
+      "busy_pct": 36.088
+    }
+  },
+  {
+    "stage": "green10",
+    "slot": "06",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:06:00.0",
+      "hip_index": 0,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 10,
+      "observed_seconds": 10.0007229,
+      "verified_iterations": 13187,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 3.57110867,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1767,
+    "log_sha256": "4b18e219128d8cf60aae8b1800b4e9593c2857cd128c936f206030a30fe94091",
+    "summary": {
+      "samples": 70,
+      "mean_C": [
+        25.386,
+        27.329,
+        27.957
+      ],
+      "peak_C": [
+        27.0,
+        29.0,
+        29.0
+      ],
+      "watts": [
+        38.543,
+        46.0
+      ],
+      "rpm": [
+        2626,
+        2712.429,
+        2866
+      ],
+      "busy_pct": 36.4
+    }
+  },
+  {
+    "stage": "medium10",
+    "slot": "03",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:03:00.0",
+      "hip_index": 1,
+      "inner": 2048,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 10,
+      "observed_seconds": 10.0008928,
+      "verified_iterations": 6386,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 6.80544877,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1786,
+    "log_sha256": "0d3dce389efca973aba0e28c883e141fa48f61a8f1ac87a427ad07869270df78",
+    "summary": {
+      "samples": 70,
+      "mean_C": [
+        32.457,
+        43.071,
+        33.886
+      ],
+      "peak_C": [
+        34.0,
+        46.0,
+        35.0
+      ],
+      "watts": [
+        52.629,
+        62.0
+      ],
+      "rpm": [
+        4066,
+        4263.086,
+        4500
+      ],
+      "busy_pct": 63.471
+    }
+  },
+  {
+    "stage": "medium10",
+    "slot": "06",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:06:00.0",
+      "hip_index": 0,
+      "inner": 2048,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 10,
+      "observed_seconds": 10.0009192,
+      "verified_iterations": 6799,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 6.65370936,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1797,
+    "log_sha256": "7e67428002cf1cfbf7c839cef92a7a2adbc59e4c4b0055cd7caae1403839fc42",
+    "summary": {
+      "samples": 70,
+      "mean_C": [
+        34.043,
+        37.643,
+        35.886
+      ],
+      "peak_C": [
+        35.0,
+        39.0,
+        36.0
+      ],
+      "watts": [
+        61.957,
+        72.0
+      ],
+      "rpm": [
+        4066,
+        4263.086,
+        4500
+      ],
+      "busy_pct": 62.357
+    }
+  },
+  {
+    "stage": "medium60",
+    "slot": "03",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:03:00.0",
+      "hip_index": 1,
+      "inner": 2048,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 60,
+      "observed_seconds": 60.0013817,
+      "verified_iterations": 39082,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 40.7750699,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1816,
+    "log_sha256": "c7c3398ba8e2cf05ff7ebbb2a008cb3dfe5d223f1a5037cb444b66a70396b812",
+    "summary": {
+      "samples": 384,
+      "mean_C": [
+        35.576,
+        46.648,
+        36.974
+      ],
+      "peak_C": [
+        37.0,
+        49.0,
+        38.0
+      ],
+      "watts": [
+        58.263,
+        71.0
+      ],
+      "rpm": [
+        3470,
+        3649.328,
+        4078
+      ],
+      "busy_pct": 68.349
+    }
+  },
+  {
+    "stage": "medium60",
+    "slot": "06",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:06:00.0",
+      "hip_index": 0,
+      "inner": 2048,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 60,
+      "observed_seconds": 60.0006748,
+      "verified_iterations": 40896,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 39.9788637,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1824,
+    "log_sha256": "a88a3c774e5af6fa4ce636945fdffe8801bbe452cf059f3df89ff4b6de1ee22b",
+    "summary": {
+      "samples": 384,
+      "mean_C": [
+        34.391,
+        38.385,
+        36.18
+      ],
+      "peak_C": [
+        36.0,
+        40.0,
+        37.0
+      ],
+      "watts": [
+        66.013,
+        73.0
+      ],
+      "rpm": [
+        3470,
+        3649.328,
+        4078
+      ],
+      "busy_pct": 67.216
+    }
+  },
+  {
+    "stage": "sustained",
+    "slot": "03",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:03:00.0",
+      "hip_index": 1,
+      "inner": 2048,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 1800,
+      "observed_seconds": 1800.0001,
+      "verified_iterations": 1181005,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 1222.68044,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.191,
+    "log_sha256": "9016457bce227d71dd23cb918b9bbf3cdbbd4d027be8d90ade3f28f97c83282e",
+    "summary": {
+      "samples": 11416,
+      "mean_C": [
+        37.698,
+        48.638,
+        39.014
+      ],
+      "peak_C": [
+        39.0,
+        51.0,
+        40.0
+      ],
+      "watts": [
+        59.655,
+        74.0
+      ],
+      "rpm": [
+        3333,
+        3691.718,
+        3846
+      ],
+      "busy_pct": 69.442
+    },
+    "windows": [
+      {
+        "samples": 1898,
+        "mean_C": [
+          37.456,
+          48.396,
+          38.807
+        ],
+        "peak_C": [
+          38.0,
+          51.0,
+          40.0
+        ],
+        "watts": [
+          59.646,
+          72.0
+        ],
+        "rpm": [
+          3333,
+          3682.319,
+          3846
+        ],
+        "busy_pct": 69.279
+      },
+      {
+        "samples": 1899,
+        "mean_C": [
+          37.877,
+          48.667,
+          39.021
+        ],
+        "peak_C": [
+          38.0,
+          50.0,
+          40.0
+        ],
+        "watts": [
+          59.636,
+          73.0
+        ],
+        "rpm": [
+          3580,
+          3704.273,
+          3846
+        ],
+        "busy_pct": 69.539
+      },
+      {
+        "samples": 1905,
+        "mean_C": [
+          37.985,
+          48.87,
+          39.121
+        ],
+        "peak_C": [
+          39.0,
+          51.0,
+          40.0
+        ],
+        "watts": [
+          59.64,
+          73.0
+        ],
+        "rpm": [
+          3571,
+          3711.237,
+          3846
+        ],
+        "busy_pct": 69.475
+      },
+      {
+        "samples": 1899,
+        "mean_C": [
+          37.952,
+          48.875,
+          39.135
+        ],
+        "peak_C": [
+          39.0,
+          51.0,
+          40.0
+        ],
+        "watts": [
+          59.678,
+          73.0
+        ],
+        "rpm": [
+          3580,
+          3707.887,
+          3846
+        ],
+        "busy_pct": 69.499
+      },
+      {
+        "samples": 1901,
+        "mean_C": [
+          37.432,
+          48.513,
+          39.0
+        ],
+        "peak_C": [
+          38.0,
+          50.0,
+          39.0
+        ],
+        "watts": [
+          59.676,
+          72.0
+        ],
+        "rpm": [
+          3562,
+          3670.629,
+          3802
+        ],
+        "busy_pct": 69.435
+      },
+      {
+        "samples": 1909,
+        "mean_C": [
+          37.486,
+          48.511,
+          39.001
+        ],
+        "peak_C": [
+          38.0,
+          50.0,
+          40.0
+        ],
+        "watts": [
+          59.708,
+          74.0
+        ],
+        "rpm": [
+          3562,
+          3673.811,
+          3824
+        ],
+        "busy_pct": 69.498
+      }
+    ],
+    "last_5m_change_C": [
+      0.054,
+      -0.002,
+      0.001
+    ],
+    "progress": [
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 15.000703,
+        "verified_iterations": 9801
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 30.001385,
+        "verified_iterations": 19636
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 45.000376,
+        "verified_iterations": 29476
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 60.000545,
+        "verified_iterations": 39311
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 75.000856,
+        "verified_iterations": 49146
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 90.000988,
+        "verified_iterations": 58989
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 105.000562,
+        "verified_iterations": 68823
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 120.000836,
+        "verified_iterations": 78663
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 135.001071,
+        "verified_iterations": 88504
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 150.000261,
+        "verified_iterations": 98340
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 165.001086,
+        "verified_iterations": 108181
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 180.000116,
+        "verified_iterations": 118017
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 195.001091,
+        "verified_iterations": 127861
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 210.000207,
+        "verified_iterations": 137700
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 225.000385,
+        "verified_iterations": 147535
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 240.001284,
+        "verified_iterations": 157378
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 255.000076,
+        "verified_iterations": 167214
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 270.0005,
+        "verified_iterations": 177054
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 285.001463,
+        "verified_iterations": 186889
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 300.000917,
+        "verified_iterations": 196724
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 315.001103,
+        "verified_iterations": 206561
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 330.000174,
+        "verified_iterations": 216398
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 345.000441,
+        "verified_iterations": 226241
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 360.001339,
+        "verified_iterations": 236078
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 375.000577,
+        "verified_iterations": 245920
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 390.000315,
+        "verified_iterations": 255755
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 405.001304,
+        "verified_iterations": 265595
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 420.000461,
+        "verified_iterations": 275431
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 435.000102,
+        "verified_iterations": 285274
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 450.000423,
+        "verified_iterations": 295116
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 465.000036,
+        "verified_iterations": 304959
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 480.000862,
+        "verified_iterations": 314799
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 495.000782,
+        "verified_iterations": 324642
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 510.000801,
+        "verified_iterations": 334489
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 525.000988,
+        "verified_iterations": 344330
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 540.000589,
+        "verified_iterations": 354172
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 555.000943,
+        "verified_iterations": 364016
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 570.000139,
+        "verified_iterations": 373858
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 585.001285,
+        "verified_iterations": 383703
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 600.000207,
+        "verified_iterations": 393539
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 615.000569,
+        "verified_iterations": 403381
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 630.000746,
+        "verified_iterations": 413223
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 645.000373,
+        "verified_iterations": 423067
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 660.000993,
+        "verified_iterations": 432906
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 675.000302,
+        "verified_iterations": 442754
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 690.00135,
+        "verified_iterations": 452594
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 705.000857,
+        "verified_iterations": 462440
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 720.00102,
+        "verified_iterations": 472285
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 735.000611,
+        "verified_iterations": 482127
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 750.000084,
+        "verified_iterations": 491971
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 765.000127,
+        "verified_iterations": 501816
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 780.000989,
+        "verified_iterations": 511653
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 795.000963,
+        "verified_iterations": 521497
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 810.001281,
+        "verified_iterations": 531345
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 825.001267,
+        "verified_iterations": 541188
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 840.000443,
+        "verified_iterations": 551032
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 855.001461,
+        "verified_iterations": 560877
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 870.001108,
+        "verified_iterations": 570722
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 885.000821,
+        "verified_iterations": 580563
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 900.000978,
+        "verified_iterations": 590402
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 915.001406,
+        "verified_iterations": 600244
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 930.001439,
+        "verified_iterations": 610088
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 945.00057,
+        "verified_iterations": 619930
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 960.001215,
+        "verified_iterations": 629775
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 975.00046,
+        "verified_iterations": 639617
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 990.000482,
+        "verified_iterations": 649455
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1005.000935,
+        "verified_iterations": 659295
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1020.001549,
+        "verified_iterations": 669141
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1035.001248,
+        "verified_iterations": 678985
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1050.001148,
+        "verified_iterations": 688822
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1065.000364,
+        "verified_iterations": 698666
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1080.001146,
+        "verified_iterations": 708508
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1095.000653,
+        "verified_iterations": 718350
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1110.000772,
+        "verified_iterations": 728192
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1125.001316,
+        "verified_iterations": 738032
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1140.000388,
+        "verified_iterations": 747876
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1155.00057,
+        "verified_iterations": 757719
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1170.000555,
+        "verified_iterations": 767561
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1185.00038,
+        "verified_iterations": 777406
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1200.000133,
+        "verified_iterations": 787245
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1215.000965,
+        "verified_iterations": 797087
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1230.00131,
+        "verified_iterations": 806922
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1245.001005,
+        "verified_iterations": 816766
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1260.001373,
+        "verified_iterations": 826609
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1275.000673,
+        "verified_iterations": 836446
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1290.000983,
+        "verified_iterations": 846286
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1305.001444,
+        "verified_iterations": 856132
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1320.001426,
+        "verified_iterations": 865975
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1335.001476,
+        "verified_iterations": 875814
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1350.000333,
+        "verified_iterations": 885660
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1365.00072,
+        "verified_iterations": 895507
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1380.000675,
+        "verified_iterations": 905351
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1395.000205,
+        "verified_iterations": 915197
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1410.00093,
+        "verified_iterations": 925043
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1425.000555,
+        "verified_iterations": 934882
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1440.000501,
+        "verified_iterations": 944731
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1455.000848,
+        "verified_iterations": 954574
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1470.000205,
+        "verified_iterations": 964419
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1485.001411,
+        "verified_iterations": 974264
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1500.000291,
+        "verified_iterations": 984108
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1515.001567,
+        "verified_iterations": 993952
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1530.000348,
+        "verified_iterations": 1003796
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1545.000041,
+        "verified_iterations": 1013641
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1560.001,
+        "verified_iterations": 1023485
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1575.001383,
+        "verified_iterations": 1033324
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1590.001356,
+        "verified_iterations": 1043170
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1605.001315,
+        "verified_iterations": 1053016
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1620.000043,
+        "verified_iterations": 1062860
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1635.000891,
+        "verified_iterations": 1072712
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1650.001317,
+        "verified_iterations": 1082558
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1665.001211,
+        "verified_iterations": 1092401
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1680.000939,
+        "verified_iterations": 1102247
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1695.000986,
+        "verified_iterations": 1112092
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1710.00055,
+        "verified_iterations": 1121937
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1725.001326,
+        "verified_iterations": 1131784
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1740.000542,
+        "verified_iterations": 1141627
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1755.000363,
+        "verified_iterations": 1151475
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1770.000668,
+        "verified_iterations": 1161314
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1785.000421,
+        "verified_iterations": 1171160
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1800.000098,
+        "verified_iterations": 1181005
+      }
+    ]
+  },
+  {
+    "stage": "sustained",
+    "slot": "06",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:06:00.0",
+      "hip_index": 0,
+      "inner": 2048,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 1800,
+      "observed_seconds": 1800.00031,
+      "verified_iterations": 1229792,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 1200.84271,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1893,
+    "log_sha256": "b6be8e7cbaa34e9dedbcaacd207de049fc39effdac5eeba1874fcd0a1a62b50f",
+    "summary": {
+      "samples": 11437,
+      "mean_C": [
+        34.576,
+        38.71,
+        36.448
+      ],
+      "peak_C": [
+        36.0,
+        40.0,
+        37.0
+      ],
+      "watts": [
+        66.742,
+        75.0
+      ],
+      "rpm": [
+        3333,
+        3691.619,
+        3846
+      ],
+      "busy_pct": 68.307
+    },
+    "windows": [
+      {
+        "samples": 1897,
+        "mean_C": [
+          34.6,
+          38.723,
+          36.661
+        ],
+        "peak_C": [
+          36.0,
+          40.0,
+          37.0
+        ],
+        "watts": [
+          66.651,
+          74.0
+        ],
+        "rpm": [
+          3333,
+          3682.212,
+          3846
+        ],
+        "busy_pct": 68.183
+      },
+      {
+        "samples": 1898,
+        "mean_C": [
+          34.68,
+          38.801,
+          36.468
+        ],
+        "peak_C": [
+          36.0,
+          40.0,
+          37.0
+        ],
+        "watts": [
+          66.936,
+          75.0
+        ],
+        "rpm": [
+          3580,
+          3704.239,
+          3846
+        ],
+        "busy_pct": 68.38
+      },
+      {
+        "samples": 1900,
+        "mean_C": [
+          34.687,
+          38.851,
+          36.928
+        ],
+        "peak_C": [
+          36.0,
+          40.0,
+          37.0
+        ],
+        "watts": [
+          66.768,
+          75.0
+        ],
+        "rpm": [
+          3571,
+          3711.181,
+          3846
+        ],
+        "busy_pct": 68.331
+      },
+      {
+        "samples": 1908,
+        "mean_C": [
+          34.692,
+          38.8,
+          36.61
+        ],
+        "peak_C": [
+          36.0,
+          40.0,
+          37.0
+        ],
+        "watts": [
+          66.738,
+          74.0
+        ],
+        "rpm": [
+          3580,
+          3707.781,
+          3846
+        ],
+        "busy_pct": 68.3
+      },
+      {
+        "samples": 1916,
+        "mean_C": [
+          34.416,
+          38.535,
+          36.013
+        ],
+        "peak_C": [
+          36.0,
+          40.0,
+          37.0
+        ],
+        "watts": [
+          66.654,
+          74.0
+        ],
+        "rpm": [
+          3562,
+          3670.589,
+          3802
+        ],
+        "busy_pct": 68.316
+      },
+      {
+        "samples": 1914,
+        "mean_C": [
+          34.386,
+          38.551,
+          36.016
+        ],
+        "peak_C": [
+          36.0,
+          40.0,
+          37.0
+        ],
+        "watts": [
+          66.724,
+          74.0
+        ],
+        "rpm": [
+          3562,
+          3673.74,
+          3824
+        ],
+        "busy_pct": 68.364
+      }
+    ],
+    "last_5m_change_C": [
+      -0.03,
+      0.016,
+      0.003
+    ],
+    "progress": [
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 15.00012,
+        "verified_iterations": 10248
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 30.000264,
+        "verified_iterations": 20501
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 45.000306,
+        "verified_iterations": 30749
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 60.000284,
+        "verified_iterations": 40994
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 75.000233,
+        "verified_iterations": 51246
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 90.00016,
+        "verified_iterations": 61496
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 105.001257,
+        "verified_iterations": 71744
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 120.00029,
+        "verified_iterations": 81988
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 135.001258,
+        "verified_iterations": 92236
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 150.000912,
+        "verified_iterations": 102486
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 165.000155,
+        "verified_iterations": 112734
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 180.001024,
+        "verified_iterations": 122981
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 195.000465,
+        "verified_iterations": 133227
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 210.00143,
+        "verified_iterations": 143480
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 225.000572,
+        "verified_iterations": 153729
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 240.000597,
+        "verified_iterations": 163976
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 255.000345,
+        "verified_iterations": 174224
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 270.000068,
+        "verified_iterations": 184475
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 285.00105,
+        "verified_iterations": 194722
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 300.001432,
+        "verified_iterations": 204966
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 315.000867,
+        "verified_iterations": 215206
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 330.000445,
+        "verified_iterations": 225457
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 345.00042,
+        "verified_iterations": 235702
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 360.000935,
+        "verified_iterations": 245949
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 375.000835,
+        "verified_iterations": 256199
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 390.000601,
+        "verified_iterations": 266450
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 405.000886,
+        "verified_iterations": 276707
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 420.000511,
+        "verified_iterations": 286955
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 435.000084,
+        "verified_iterations": 297210
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 450.001431,
+        "verified_iterations": 307465
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 465.001398,
+        "verified_iterations": 317717
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 480.000659,
+        "verified_iterations": 327963
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 495.001083,
+        "verified_iterations": 338210
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 510.001095,
+        "verified_iterations": 348457
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 525.000126,
+        "verified_iterations": 358706
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 540.000606,
+        "verified_iterations": 368958
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 555.001357,
+        "verified_iterations": 379211
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 570.000149,
+        "verified_iterations": 389460
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 585.001102,
+        "verified_iterations": 399713
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 600.000706,
+        "verified_iterations": 409964
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 615.000107,
+        "verified_iterations": 420198
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 630.000924,
+        "verified_iterations": 430444
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 645.000251,
+        "verified_iterations": 440692
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 660.001344,
+        "verified_iterations": 450933
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 675.000786,
+        "verified_iterations": 461187
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 690.000731,
+        "verified_iterations": 471430
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 705.001355,
+        "verified_iterations": 481674
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 720.001426,
+        "verified_iterations": 491918
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 735.00141,
+        "verified_iterations": 502167
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 750.001035,
+        "verified_iterations": 512413
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 765.00019,
+        "verified_iterations": 522658
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 780.000478,
+        "verified_iterations": 532906
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 795.001386,
+        "verified_iterations": 543157
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 810.00056,
+        "verified_iterations": 553400
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 825.001116,
+        "verified_iterations": 563648
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 840.001314,
+        "verified_iterations": 573898
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 855.001233,
+        "verified_iterations": 584149
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 870.000762,
+        "verified_iterations": 594397
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 885.000606,
+        "verified_iterations": 604643
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 900.000604,
+        "verified_iterations": 614887
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 915.000992,
+        "verified_iterations": 625127
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 930.000187,
+        "verified_iterations": 635371
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 945.001032,
+        "verified_iterations": 645623
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 960.000967,
+        "verified_iterations": 655876
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 975.00097,
+        "verified_iterations": 666123
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 990.001411,
+        "verified_iterations": 676369
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1005.000897,
+        "verified_iterations": 686615
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1020.000756,
+        "verified_iterations": 696863
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1035.000437,
+        "verified_iterations": 707105
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1050.000126,
+        "verified_iterations": 717351
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1065.00029,
+        "verified_iterations": 727597
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1080.000992,
+        "verified_iterations": 737848
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1095.000814,
+        "verified_iterations": 748083
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1110.000552,
+        "verified_iterations": 758326
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1125.000891,
+        "verified_iterations": 768571
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1140.001039,
+        "verified_iterations": 778821
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1155.000115,
+        "verified_iterations": 789067
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1170.000876,
+        "verified_iterations": 799313
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1185.000879,
+        "verified_iterations": 809563
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1200.000914,
+        "verified_iterations": 819809
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1215.000101,
+        "verified_iterations": 830054
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1230.001015,
+        "verified_iterations": 840303
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1245.001126,
+        "verified_iterations": 850549
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1260.001349,
+        "verified_iterations": 860794
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1275.000054,
+        "verified_iterations": 871042
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1290.000878,
+        "verified_iterations": 881295
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1305.000091,
+        "verified_iterations": 891540
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1320.000855,
+        "verified_iterations": 901786
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1335.000132,
+        "verified_iterations": 912038
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1350.001444,
+        "verified_iterations": 922292
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1365.000572,
+        "verified_iterations": 932538
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1380.000672,
+        "verified_iterations": 942787
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1395.000094,
+        "verified_iterations": 953038
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1410.000875,
+        "verified_iterations": 963285
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1425.001361,
+        "verified_iterations": 973533
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1440.000176,
+        "verified_iterations": 983779
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1455.000631,
+        "verified_iterations": 994032
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1470.000614,
+        "verified_iterations": 1004282
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1485.001249,
+        "verified_iterations": 1014534
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1500.000516,
+        "verified_iterations": 1024780
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1515.000095,
+        "verified_iterations": 1035027
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1530.001375,
+        "verified_iterations": 1045278
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1545.00076,
+        "verified_iterations": 1055527
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1560.000506,
+        "verified_iterations": 1065776
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1575.000016,
+        "verified_iterations": 1076027
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1590.001045,
+        "verified_iterations": 1086277
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1605.000564,
+        "verified_iterations": 1096528
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1620.001361,
+        "verified_iterations": 1106783
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1635.000799,
+        "verified_iterations": 1117034
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1650.001226,
+        "verified_iterations": 1127286
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1665.001393,
+        "verified_iterations": 1137534
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1680.000685,
+        "verified_iterations": 1147786
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1695.001346,
+        "verified_iterations": 1158036
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1710.001244,
+        "verified_iterations": 1168286
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1725.001061,
+        "verified_iterations": 1178537
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1740.000711,
+        "verified_iterations": 1188788
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1755.001135,
+        "verified_iterations": 1199036
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1770.000407,
+        "verified_iterations": 1209287
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1785.000302,
+        "verified_iterations": 1219537
+      },
+      {
+        "scope": "GPU_NUMERICAL_PROGRESS",
+        "seconds": 1800.00031,
+        "verified_iterations": 1229792
+      }
+    ]
+  },
+  {
+    "stage": "wide10",
+    "slot": "03",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:03:00.0",
+      "hip_index": 1,
+      "inner": 8192,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 10,
+      "observed_seconds": 10.0015538,
+      "verified_iterations": 3146,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 8.42387248,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1805,
+    "log_sha256": "94349e16a2021726d8bfb65e61bc83f99e756e9f22c8e874a315865c1eec1635",
+    "summary": {
+      "samples": 69,
+      "mean_C": [
+        33.232,
+        49.203,
+        36.971
+      ],
+      "peak_C": [
+        36.0,
+        55.0,
+        40.0
+      ],
+      "watts": [
+        91.087,
+        108.0
+      ],
+      "rpm": [
+        2561,
+        3485.957,
+        4115
+      ],
+      "busy_pct": 76.261
+    }
+  },
+  {
+    "stage": "wide10",
+    "slot": "06",
+    "status": "PASS",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "PASS",
+      "scope": "GPU_NUMERICAL_PASS",
+      "architecture": "gfx900",
+      "bdf": "0000:06:00.0",
+      "hip_index": 0,
+      "inner": 8192,
+      "matrix": 512,
+      "cancelled": false,
+      "requested_seconds": 10,
+      "observed_seconds": 10.0005536,
+      "verified_iterations": 3984,
+      "checked_outputs_per_iteration": 262144,
+      "kernel_submit_and_sync_host_seconds": 8.02563661,
+      "hardware_certification": "NOT_RUN",
+      "thermal_qualification": "EXTERNAL_EVIDENCE_REQUIRED"
+    },
+    "failure": null,
+    "monitor_ok": true,
+    "largest_gap_s": 0.1814,
+    "log_sha256": "e988fd3ce42151f1f6eed1c06912149f6a39ba1f689dfce6da8dd651d332e321",
+    "summary": {
+      "samples": 69,
+      "mean_C": [
+        34.884,
+        48.058,
+        39.42
+      ],
+      "peak_C": [
+        40.0,
+        58.0,
+        45.0
+      ],
+      "watts": [
+        195.71,
+        232.0
+      ],
+      "rpm": [
+        2561,
+        3485.957,
+        4115
+      ],
+      "busy_pct": 72.362
+    }
+  },
+  {
+    "stage": "wide60",
+    "slot": "03",
+    "status": "FAIL",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "FAIL",
+      "reason": "stability workload cancelled; hardware state and thermal evidence require review",
+      "hardware_certification": "NOT_RUN"
+    },
+    "failure": "{'t': 1609.611028528, 'rpm': 5037, 'mode': 1, 'pwm': 235, 'faults': [], '03': [39000, 53000, 43000, 111000000, 110000000, 86], '06': [46000, 63000, 51000, 210000000, 260000000, 81]}",
+    "monitor_ok": false,
+    "largest_gap_s": 0.1786,
+    "log_sha256": "93248b1d81ed37e4285640f9a9bed1f263a706135b76fd82069ac1b3c017118a",
+    "summary": {
+      "samples": 90,
+      "mean_C": [
+        37.122,
+        52.811,
+        41.256
+      ],
+      "peak_C": [
+        39.0,
+        56.0,
+        43.0
+      ],
+      "watts": [
+        94.378,
+        111.0
+      ],
+      "rpm": [
+        4115,
+        4524.356,
+        5037
+      ],
+      "busy_pct": 79
+    }
+  },
+  {
+    "stage": "wide60",
+    "slot": "06",
+    "status": "CANCELED",
+    "cleanup": "PASS",
+    "numeric": {
+      "status": "FAIL",
+      "reason": "stability workload cancelled; hardware state and thermal evidence require review",
+      "hardware_certification": "NOT_RUN"
+    },
+    "failure": "operator cancellation",
+    "monitor_ok": true,
+    "largest_gap_s": 0.1766,
+    "log_sha256": "fb275bdc91d8f3f6f599c3328cbc561a99ce13ed5d35b56eb241c2e11137551f",
+    "summary": {
+      "samples": 90,
+      "mean_C": [
+        42.544,
+        59.056,
+        47.833
+      ],
+      "peak_C": [
+        47.0,
+        64.0,
+        52.0
+      ],
+      "watts": [
+        203.367,
+        232.0
+      ],
+      "rpm": [
+        4115,
+        4524.356,
+        5037
+      ],
+      "busy_pct": 75.422
+    }
+  }
+]

@@ -477,3 +477,9 @@ confirmation. The GPU-based curve is enabled on vr-dp-fans-155. The
 previous display profile remains available as vr-dp-155. See the
 [checkpoint](kernel/wathai/README.md) for measurements, ACPI limitations,
 installed files, the two retained menu entries and recovery instructions.
+
+## 2026-12-20 · Dual thermal run
+
+[30-minute FP32 measurements and load limits](thermal-20261220/README.md)
+record a moderate-load numerical pass on both boards and a separate heavy-load
+abort at a 111 W sample on brown. Sustained full-power use remains unqualified.

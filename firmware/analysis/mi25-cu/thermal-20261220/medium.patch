@@ -1,0 +1,53 @@
+--- a/hip/stability.cpp
++++ b/hip/stability.cpp
+@@ -6,12 +6,13 @@
+ volatile std::sig_atomic_t cancelled=0;
+ void request_stop(int){cancelled=1;}
+
++constexpr unsigned inner=2048;
+ __global__ void tiled_gemm(const float* a,const float* b,float* out,unsigned n){
+     __shared__ float left[16][16],right[16][16];
+     const unsigned x=threadIdx.x,y=threadIdx.y,row=blockIdx.y*16+y,col=blockIdx.x*16+x;
+     float sum=0;
+-    for(unsigned tile=0;tile<n;tile+=16){
+-        left[y][x]=a[row*n+tile+x];right[y][x]=b[(tile+y)*n+col];__syncthreads();
++    for(unsigned tile=0;tile<inner;tile+=16){
++        left[y][x]=a[row*inner+tile+x];right[y][x]=b[(tile+y)*n+col];__syncthreads();
+         for(unsigned k=0;k<16;++k)sum=fmaf(left[y][k],right[k][x],sum);
+         __syncthreads();
+     }
+@@ -40,17 +41,17 @@
+     }
+     if(std::getenv("HSA_OVERRIDE_GFX_VERSION")||selected.devices.size()!=1||!seconds)throw std::runtime_error("native architecture, one exact device and bounded duration required");
+     const size_t count=size_t(n)*n,bytes=count*sizeof(float);
+-    validate_selection(selected.devices[0],3*bytes);
++    validate_selection(selected.devices[0],bytes+2*size_t(n)*inner*sizeof(float));
+     std::signal(SIGTERM,request_stop);std::signal(SIGINT,request_stop);
+-    std::vector<float>a(count),b(count),actual(count);float reference[7][5]{};
+-    for(unsigned row=0;row<n;++row)for(unsigned col=0;col<n;++col){
+-        a[size_t(row)*n+col]=static_cast<int>((row+2*col)%7)+1;
+-        b[size_t(row)*n+col]=static_cast<int>((3*row+col)%5)+1;
++    std::vector<float>a(size_t(n)*inner),b(size_t(n)*inner),actual(count);float reference[7][5]{};
++    for(unsigned row=0;row<n;++row)for(unsigned col=0;col<inner;++col){
++        a[size_t(row)*inner+col]=static_cast<int>((row+2*col)%7)+1;
++        b[size_t(col)*n+row]=static_cast<int>((3*col+row)%5)+1;
+     }
+-    for(unsigned row=0;row<7;++row)for(unsigned col=0;col<5;++col)for(unsigned k=0;k<n;++k)
++    for(unsigned row=0;row<7;++row)for(unsigned col=0;col<5;++col)for(unsigned k=0;k<inner;++k)
+         reference[row][col]+=float(static_cast<int>((row+2*k)%7)+1)*float(static_cast<int>((3*k+col)%5)+1);
+-    Matrices m;HC(hipMalloc(&m.a,bytes));HC(hipMalloc(&m.b,bytes));HC(hipMalloc(&m.out,bytes));
+-    HC(hipMemcpy(m.a,a.data(),bytes,hipMemcpyHostToDevice));HC(hipMemcpy(m.b,b.data(),bytes,hipMemcpyHostToDevice));
++    Matrices m;HC(hipMalloc(&m.a,a.size()*sizeof(float)));HC(hipMalloc(&m.b,b.size()*sizeof(float)));HC(hipMalloc(&m.out,bytes));
++    HC(hipMemcpy(m.a,a.data(),a.size()*sizeof(float),hipMemcpyHostToDevice));HC(hipMemcpy(m.b,b.data(),b.size()*sizeof(float),hipMemcpyHostToDevice));
+     const auto begin=std::chrono::steady_clock::now();double elapsed=0,next_progress=15;size_t iterations=0;double kernel_seconds=0;
+     while(!cancelled && elapsed<seconds){
+         HC(hipMemset(m.out,0xcd,bytes));
+@@ -66,7 +67,7 @@
+     m.close(true);
+     if(cancelled)throw std::runtime_error("stability workload cancelled; hardware state and thermal evidence require review");
+     if(!iterations||!std::isfinite(kernel_seconds)||kernel_seconds<=0)throw std::runtime_error("invalid sustained measurements");
+-    std::printf("{\"status\":\"PASS\",\"scope\":\"GPU_NUMERICAL_PASS\",\"architecture\":\"gfx900\",\"bdf\":%s,\"hip_index\":%d,\"matrix\":%u,"
++    std::printf("{\"status\":\"PASS\",\"scope\":\"GPU_NUMERICAL_PASS\",\"architecture\":\"gfx900\",\"bdf\":%s,\"hip_index\":%d,\"inner\":2048,\"matrix\":%u,"
+                 "\"cancelled\":false,\"requested_seconds\":%d,\"observed_seconds\":%.9g,\"verified_iterations\":%zu,\"checked_outputs_per_iteration\":%zu,"
+                 "\"kernel_submit_and_sync_host_seconds\":%.9g,\"hardware_certification\":\"NOT_RUN\",\"thermal_qualification\":\"EXTERNAL_EVIDENCE_REQUIRED\"}\n",
+                 quoted(selected.devices[0].bdf).c_str(),selected.devices[0].index,n,seconds,elapsed,iterations,count,kernel_seconds);return 0;
