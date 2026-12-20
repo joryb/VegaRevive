@@ -1,0 +1,152 @@
+[
+  {
+    "stage": "2048-a",
+    "status": "PASS",
+    "samples": 50,
+    "core_MHz": [
+      738.0,
+      781.0,
+      801.0
+    ],
+    "memory_MHz": [
+      945.0,
+      945.0,
+      945.0
+    ],
+    "mV": [
+      925.0,
+      925.0,
+      925.0
+    ],
+    "mean_W": 58.12,
+    "peak_W": 69.0,
+    "peak_C": [
+      32.0,
+      45.0,
+      34.0
+    ],
+    "busy": 69.1,
+    "verified": 6489,
+    "effective_GFLOPs": 696.69
+  },
+  {
+    "stage": "3072-a",
+    "status": "PASS",
+    "samples": 51,
+    "core_MHz": [
+      1061.0,
+      1150.0,
+      1175.0
+    ],
+    "memory_MHz": [
+      945.0,
+      945.0,
+      945.0
+    ],
+    "mV": [
+      925.0,
+      925.0,
+      925.0
+    ],
+    "mean_W": 84.76,
+    "peak_W": 95.0,
+    "peak_C": [
+      36.0,
+      52.0,
+      38.0
+    ],
+    "busy": 70,
+    "verified": 6355,
+    "effective_GFLOPs": 1023.5
+  },
+  {
+    "stage": "3072-b",
+    "status": "PASS",
+    "samples": 366,
+    "core_MHz": [
+      1064.0,
+      1155.0,
+      1180.0
+    ],
+    "memory_MHz": [
+      800.0,
+      945.0,
+      945.0
+    ],
+    "mV": [
+      918.0,
+      925.0,
+      925.0
+    ],
+    "mean_W": 85.06,
+    "peak_W": 97.0,
+    "peak_C": [
+      41.0,
+      56.0,
+      43.0
+    ],
+    "busy": 69.5,
+    "verified": 38325,
+    "effective_GFLOPs": 1028.76
+  },
+  {
+    "stage": "4096-a",
+    "status": "FAIL",
+    "samples": 10,
+    "core_MHz": [
+      1079.0,
+      1121.5,
+      1136.0
+    ],
+    "memory_MHz": [
+      800.0,
+      872.5,
+      945.0
+    ],
+    "mV": [
+      925.0,
+      925.0,
+      987.0
+    ],
+    "mean_W": 98.3,
+    "peak_W": 109.0,
+    "peak_C": [
+      37.0,
+      52.0,
+      40.0
+    ],
+    "busy": 75,
+    "verified": null,
+    "effective_GFLOPs": null
+  },
+  {
+    "stage": "512-a",
+    "status": "PASS",
+    "samples": 50,
+    "core_MHz": [
+      300.0,
+      300.0,
+      333.0
+    ],
+    "memory_MHz": [
+      945.0,
+      945.0,
+      945.0
+    ],
+    "mV": [
+      925.0,
+      925.0,
+      925.0
+    ],
+    "mean_W": 23.52,
+    "peak_W": 25.0,
+    "peak_C": [
+      29.0,
+      36.0,
+      30.0
+    ],
+    "busy": 66.1,
+    "verified": 8209,
+    "effective_GFLOPs": 220.34
+  }
+]

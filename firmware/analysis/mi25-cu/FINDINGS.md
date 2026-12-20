@@ -483,3 +483,9 @@ installed files, the two retained menu entries and recovery instructions.
 [30-minute FP32 measurements and load limits](thermal-20261220/README.md)
 record a moderate-load numerical pass on both boards and a separate heavy-load
 abort at a 111 W sample on brown. Sustained full-power use remains unqualified.
+
+## 2026-12-20 · Brown frequency and power sweep
+
+[Measured clocks, VDDGFX and throughput](thermal-20261220/brown-curve/README.md)
+include the operator-reported EVGA SuperNOVA G2 1300 W PSU, a 109 W guard
+stop and a successful one-minute K=3072 repeat. The 110 W cap is unchanged.
