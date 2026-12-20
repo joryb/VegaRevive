@@ -1,5 +1,7 @@
 # VegaRevive
 
+[2026-12-20 workstation checkpoint · MiniDP, GPU cooling and recovery](firmware/analysis/mi25-cu/kernel/wathai/README.md)
+
 [MI25 driver trials, findings, measurements and recovery](firmware/analysis/mi25-cu/README.md)
 
 Phase 12 adds an operational CLI for runtime installation, device diagnostics,

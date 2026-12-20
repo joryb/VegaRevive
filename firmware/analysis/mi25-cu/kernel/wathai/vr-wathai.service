@@ -1,0 +1,20 @@
+[Unit]
+Description=CHA_FAN3 Wathai via PWM4 using both MI25s
+ConditionKernelCommandLine=modules_load=nct6775
+ConditionKernelCommandLine=systemd.wants=vegarevive-dp-155.service
+After=systemd-modules-load.service vegarevive-dp-155.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I /usr/local/lib/vr-wathai/control.py run
+ExecStopPost=/usr/bin/python3 -I /usr/local/lib/vr-wathai/control.py restore
+WatchdogSec=12
+TimeoutStopSec=5
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

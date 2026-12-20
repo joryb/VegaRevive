@@ -461,3 +461,19 @@ On 6.8.0-155-generic the GT 730 owns boot VGA. The working green display profile
 Separate early-display/build-usb.sh uses GNU EFI, dosfstools and mtools in an empty build directory containing inventory.c. QEMU q35/OVMF boot showed the simulated PCI display and GOP handles. Inventory only, no display initialization. No physical USB tested.
 
 Hardware trial with vegarevive_early=1 confirmed. GT 730 remained boot VGA. Early hook started at 8.975 s, green fb0 registered at 13.275 s (about 2.15 s earlier), brown enumerated 64 CUs at 14.663 s and module load completed at 14.881 s. User saw no GRUB on green. One-shot selection cleared.
+
+## 2026-12-20 · Physical UEFI inventory and fan-controlled desktop
+
+The USB inventory ran on the ASUS X99-A. The operator photo shows
+03:00.0 (1002:6860), 07:00.0 (10de:1287) and one GOP path under
+PciRoot(0)/Pci(0x1,0x0)/Pci(0x0,0x0), matching the GT 730. Green
+06:00.0 was absent from the printed list. This limited PCI I/O handle
+scan cannot establish why. Linux enumerated both MI25s. Green DP-4
+became connected and enabled after moving HDMI from the GT 730 and
+the operator confirmed a working picture. No MI25 GOP was demonstrated.
+
+CHA_FAN3 was identified as NCT6791 PWM4 by a timed pulse and audible
+confirmation. The GPU-based curve is enabled on vr-dp-fans-155. The
+previous display profile remains available as vr-dp-155. See the
+[checkpoint](kernel/wathai/README.md) for measurements, ACPI limitations,
+installed files, the two retained menu entries and recovery instructions.

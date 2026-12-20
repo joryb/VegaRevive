@@ -89,8 +89,8 @@ The verification scripts are archived from the workstation. They expect
 a local prior-boot-id file and a compiled [cu helper](../cu.c) in
 `../../cu-review/cu` relative to the script directory.
 
-For recovery on this workstation, boot **VegaRevive dual MI25 ECAM
-automatic AMDGPU** (vr-ecam-auto). Leave the distribution module and
-ordinary boot entry intact. Check for 56 brown and 64 green CUs after
-stock boot. The experimental modules can taint the kernel, hang the host
-or produce incorrect results. Short checks do not qualify sustained use.
+For recovery on this workstation, see the [current boot profiles](wathai/README.md).
+The older vr-ecam-auto entry was removed. Keep the GT 730, distribution
+module and ordinary Ubuntu entry available. The experimental modules can
+taint the kernel, hang the host or produce incorrect results. Short checks
+do not qualify sustained use.

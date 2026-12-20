@@ -23,7 +23,7 @@ The green MI25 drove a visible desktop through MiniDP to HDMI on DP-4
 at 1600 × 900, 60 Hz. Both GPUs reported 64 CUs. See the
 [connector snapshot](green-connected.json) and [findings](../../FINDINGS.md).
 
-On 2026-12-20 the workstation default changed to vr-dp-155. The
+The original display profile vr-dp-155 is now the fallback. The
 [entry example](grub-entry.example) uses a placeholder root UUID.
 The [GRUB setting](99-vegarevive.cfg) depends on that entry existing.
 The service expects display.ko and a checksum file named SHA256SUMS
@@ -32,9 +32,6 @@ for that installed checksum file. The release SHA256SUMS covers compressed
 downloads. This build is pinned to Ubuntu 6.8.0-155-generic and the
 verified board locations. The separate ACPI lax option is absent.
 
-Keep the GT 730 available for preboot access. The stock recovery entry
-vr-ecam-auto uses the distribution driver and needs a separate display
-output. To restore the previous default on this host, set GRUB_DEFAULT
-to vr-ecam-auto in /etc/default/grub.d/99-vegarevive.cfg and run update-grub.
-Automatic cold boot, operation without the GT 730 and firmware-stage
-video output have not been verified.
+Keep the GT 730 available for preboot access. The current default is
+vr-dp-fans-155. See the [workstation checkpoint](../wathai/README.md)
+for both entries and recovery. The earlier vr-ecam-auto entry was retired.

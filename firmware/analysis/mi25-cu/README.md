@@ -1,5 +1,7 @@
 # MI25 and WX 9100 firmware comparison
 
+[2026-12-20 workstation checkpoint · MiniDP, GPU cooling and recovery](kernel/wathai/README.md)
+
 **64-CU trial result.** Both cards enumerated 64 CUs. Brown returned
 262,144 correct lane results across all 64 CUs at its stock 110 W limit.
 This is a boot-specific trial. Sustained stability remains unverified.
