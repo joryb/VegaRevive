@@ -1,0 +1,37 @@
+{
+  "models": [
+    {
+      "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "filename": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+      "size": 10948032
+    },
+    {
+      "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "filename": "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+      "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+      "size": 27989660224
+    },
+    {
+      "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "filename": "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+      "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
+      "size": 4897230240
+    },
+    {
+      "repository": "ggml-org/gpt-oss-20b-GGUF",
+      "revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+      "filename": "gpt-oss-20b-MXFP4.gguf",
+      "size": 12109566624,
+      "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    }
+  ],
+  "runtime": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13548/llama-b13548-bin-ubuntu-vulkan-x64.tar.gz",
+    "commit": "18e1bd7e5",
+    "sha256": "3b18f255cdf52723d85e21328016edaa9ac787f3611d6c5f04588c82a3f498cb"
+  }
+}

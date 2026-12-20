@@ -495,3 +495,9 @@ stop and a successful one-minute K=3072 repeat. The 110 W cap is unchanged.
 [Sixteen single-card tests](thermal-20261220/paired/README.md) found near-equal
 throughput at K=3072 and a 12°C higher peak brown junction temperature.
 The power caps and automatic DPM remained unchanged.
+
+## 2026-12-20 · 8K Vulkan inference
+
+[GPT-OSS-20B and Qwen4-35B-A3B results](inference-8k-20261220/README.md)
+include the dual 1:2 Qwen pass, the 2:3 power stop, matched single-card
+GPT runs and two independent concurrent instances. No hardware changes.

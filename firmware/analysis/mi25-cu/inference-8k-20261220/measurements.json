@@ -1,0 +1,1883 @@
+[
+  {
+    "status": "FAIL",
+    "cleanup": "PASS",
+    "name": "gpt-green",
+    "options": {
+      "-dev": "Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "8",
+      "-b": "256",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "25/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 586.82,
+      "Vulkan1": 10949.35
+    },
+    "result": null,
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          27.0,
+          32.0,
+          28.0
+        ],
+        "peak_W": 6.0,
+        "mean_W": 4.8,
+        "peak_MiB": 8.1,
+        "median_MHz": 896.0,
+        "busy_pct": 0
+      },
+      "06": {
+        "peak_C": [
+          27.0,
+          41.0,
+          37.0
+        ],
+        "peak_W": 263.0,
+        "mean_W": 17.92,
+        "peak_MiB": 11197.8,
+        "median_MHz": 1138.0,
+        "busy_pct": 2.0
+      },
+      "samples": 212,
+      "rpm": [
+        2542,
+        2657
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            27.0,
+            32.0,
+            28.0
+          ],
+          "peak_W": 5.0,
+          "mean_W": 4.63,
+          "peak_MiB": 8.1,
+          "median_MHz": 896.0,
+          "busy_pct": 0
+        },
+        "06": {
+          "peak_C": [
+            27.0,
+            41.0,
+            37.0
+          ],
+          "peak_W": 263.0,
+          "mean_W": 29.68,
+          "peak_MiB": 11197.8,
+          "median_MHz": 1137.0,
+          "busy_pct": 5.7
+        },
+        "samples": 19,
+        "rpm": [
+          2626,
+          2631
+        ]
+      }
+    }
+  },
+  {
+    "status": "FAIL",
+    "cleanup": "PASS",
+    "name": "gpt-green-1",
+    "options": {
+      "-dev": "Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "1",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "25/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 586.82,
+      "Vulkan1": 10949.35
+    },
+    "result": null,
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          27.0,
+          32.0,
+          28.0
+        ],
+        "peak_W": 5.0,
+        "mean_W": 4.55,
+        "peak_MiB": 8.1,
+        "median_MHz": 896.0,
+        "busy_pct": 0
+      },
+      "06": {
+        "peak_C": [
+          27.0,
+          28.0,
+          30.0
+        ],
+        "peak_W": 25.0,
+        "mean_W": 17.91,
+        "peak_MiB": 11192.3,
+        "median_MHz": 1138.0,
+        "busy_pct": 1.0
+      },
+      "samples": 77,
+      "rpm": [
+        2537,
+        2667
+      ]
+    },
+    "phases": {}
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "green-u1",
+    "options": {
+      "-dev": "Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "25/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 586.82,
+      "Vulkan1": 10949.35
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan1",
+      "short": [
+        256,
+        121.385,
+        64,
+        84.379
+      ],
+      "answer": "42"
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          27.0,
+          32.0,
+          28.0
+        ],
+        "peak_W": 5.0,
+        "mean_W": 4.88,
+        "peak_MiB": 8.1,
+        "median_MHz": 896.0,
+        "busy_pct": 0
+      },
+      "06": {
+        "peak_C": [
+          38.0,
+          60.0,
+          50.0
+        ],
+        "peak_W": 257.0,
+        "mean_W": 90.26,
+        "peak_MiB": 11195.9,
+        "median_MHz": 1139.0,
+        "busy_pct": 31.9
+      },
+      "samples": 114,
+      "rpm": [
+        2537,
+        3890
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            27.0,
+            31.0,
+            28.0
+          ],
+          "peak_W": 5.0,
+          "mean_W": 5.0,
+          "peak_MiB": 8.1,
+          "median_MHz": 896.0,
+          "busy_pct": 0
+        },
+        "06": {
+          "peak_C": [
+            36.0,
+            58.0,
+            47.0
+          ],
+          "peak_W": 257.0,
+          "mean_W": 240.42,
+          "peak_MiB": 11195.7,
+          "median_MHz": 1376.5,
+          "busy_pct": 95.6
+        },
+        "samples": 26,
+        "rpm": [
+          2537,
+          2705
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 2108.99,
+          "prompt_per_token_ms": 8.2382421875,
+          "prompt_per_second": 121.38511799486959,
+          "predicted_n": 64,
+          "predicted_ms": 746.631,
+          "predicted_per_token_ms": 11.851285714285714,
+          "predicted_per_second": 84.37903060547981
+        },
+        "truncated": false
+      },
+      "chat": {
+        "03": {
+          "peak_C": [
+            27.0,
+            31.0,
+            28.0
+          ],
+          "peak_W": 5.0,
+          "mean_W": 5.0,
+          "peak_MiB": 8.1,
+          "median_MHz": 896.0,
+          "busy_pct": 0
+        },
+        "06": {
+          "peak_C": [
+            38.0,
+            60.0,
+            50.0
+          ],
+          "peak_W": 253.0,
+          "mean_W": 238.73,
+          "peak_MiB": 11195.9,
+          "median_MHz": 1395.0,
+          "busy_pct": 94
+        },
+        "samples": 11,
+        "rpm": [
+          2705,
+          3890
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "matched-green",
+    "options": {
+      "-dev": "Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-ngl": "18",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "18/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 3609.22,
+      "Vulkan1": 7926.95
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan1",
+      "short": [
+        256,
+        46.629,
+        64,
+        32.084
+      ],
+      "long": [
+        8000,
+        35.557,
+        128,
+        22.029
+      ],
+      "answer": "42"
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          28.0,
+          33.0,
+          28.0
+        ],
+        "peak_W": 6.0,
+        "mean_W": 4.6,
+        "peak_MiB": 8.1,
+        "median_MHz": 896.0,
+        "busy_pct": 0
+      },
+      "06": {
+        "peak_C": [
+          36.0,
+          39.0,
+          38.0
+        ],
+        "peak_W": 91.0,
+        "mean_W": 50.6,
+        "peak_MiB": 8123.7,
+        "median_MHz": 1153.0,
+        "busy_pct": 23.5
+      },
+      "samples": 2150,
+      "rpm": [
+        2591,
+        3040
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            27.0,
+            33.0,
+            28.0
+          ],
+          "peak_W": 5.0,
+          "mean_W": 4.45,
+          "peak_MiB": 8.1,
+          "median_MHz": 896.0,
+          "busy_pct": 0
+        },
+        "06": {
+          "peak_C": [
+            30.0,
+            34.0,
+            34.0
+          ],
+          "peak_W": 89.0,
+          "mean_W": 59.02,
+          "peak_MiB": 8123.1,
+          "median_MHz": 1156.0,
+          "busy_pct": 29.5
+        },
+        "samples": 64,
+        "rpm": [
+          2591,
+          2727
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 5490.088,
+          "prompt_per_token_ms": 21.44565625,
+          "prompt_per_second": 46.62948936337633,
+          "predicted_n": 64,
+          "predicted_ms": 1963.568,
+          "predicted_per_token_ms": 31.16774603174603,
+          "predicted_per_second": 32.08445034753062
+        },
+        "truncated": false
+      },
+      "long": {
+        "03": {
+          "peak_C": [
+            28.0,
+            33.0,
+            28.0
+          ],
+          "peak_W": 6.0,
+          "mean_W": 4.6,
+          "peak_MiB": 8.1,
+          "median_MHz": 896.0,
+          "busy_pct": 0
+        },
+        "06": {
+          "peak_C": [
+            36.0,
+            39.0,
+            38.0
+          ],
+          "peak_W": 91.0,
+          "mean_W": 51.27,
+          "peak_MiB": 8123.6,
+          "median_MHz": 1153.0,
+          "busy_pct": 24.0
+        },
+        "samples": 1993,
+        "rpm": [
+          2721,
+          3040
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 8000,
+          "prompt_ms": 224993.354,
+          "prompt_per_token_ms": 28.124169249999998,
+          "prompt_per_second": 35.556605818676765,
+          "predicted_n": 128,
+          "predicted_ms": 5765.037,
+          "predicted_per_token_ms": 45.393992125984255,
+          "predicted_per_second": 22.029346906186376
+        },
+        "truncated": false
+      },
+      "chat": {
+        "03": {
+          "peak_C": [
+            27.0,
+            32.0,
+            28.0
+          ],
+          "peak_W": 5.0,
+          "mean_W": 4.78,
+          "peak_MiB": 8.1,
+          "median_MHz": 896.0,
+          "busy_pct": 0
+        },
+        "06": {
+          "peak_C": [
+            35.0,
+            38.0,
+            38.0
+          ],
+          "peak_W": 83.0,
+          "mean_W": 60.37,
+          "peak_MiB": 8123.7,
+          "median_MHz": 1157.0,
+          "busy_pct": 30.2
+        },
+        "samples": 27,
+        "rpm": [
+          2928,
+          2941
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "matched-brown",
+    "options": {
+      "-dev": "Vulkan0",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-ngl": "18",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "18/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 3609.22,
+      "Vulkan0": 7926.95
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan0",
+      "short": [
+        256,
+        47.952,
+        64,
+        28.592
+      ],
+      "long": [
+        8000,
+        36.315,
+        128,
+        20.628
+      ],
+      "answer": "42"
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          35.0,
+          43.0,
+          38.0
+        ],
+        "peak_W": 61.0,
+        "mean_W": 34.78,
+        "peak_MiB": 8088.6,
+        "median_MHz": 910.0,
+        "busy_pct": 33.6
+      },
+      "06": {
+        "peak_C": [
+          33.0,
+          34.0,
+          36.0
+        ],
+        "peak_W": 20.0,
+        "mean_W": 15.54,
+        "peak_MiB": 43.2,
+        "median_MHz": 1137.0,
+        "busy_pct": 1.1
+      },
+      "samples": 2116,
+      "rpm": [
+        2738,
+        3300
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            31.0,
+            39.0,
+            34.0
+          ],
+          "peak_W": 61.0,
+          "mean_W": 39.34,
+          "peak_MiB": 8088.0,
+          "median_MHz": 912.0,
+          "busy_pct": 38.3
+        },
+        "06": {
+          "peak_C": [
+            31.0,
+            33.0,
+            33.0
+          ],
+          "peak_W": 18.0,
+          "mean_W": 15.58,
+          "peak_MiB": 43.1,
+          "median_MHz": 1137.0,
+          "busy_pct": 1.0
+        },
+        "samples": 67,
+        "rpm": [
+          2738,
+          3013
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 5338.709,
+          "prompt_per_token_ms": 20.85433203125,
+          "prompt_per_second": 47.95166771592159,
+          "predicted_n": 64,
+          "predicted_ms": 2203.448,
+          "predicted_per_token_ms": 34.975365079365076,
+          "predicted_per_second": 28.591552875311788
+        },
+        "truncated": false
+      },
+      "long": {
+        "03": {
+          "peak_C": [
+            35.0,
+            43.0,
+            38.0
+          ],
+          "peak_W": 60.0,
+          "mean_W": 35.57,
+          "peak_MiB": 8088.5,
+          "median_MHz": 910.0,
+          "busy_pct": 34.6
+        },
+        "06": {
+          "peak_C": [
+            31.0,
+            32.0,
+            32.0
+          ],
+          "peak_W": 20.0,
+          "mean_W": 15.54,
+          "peak_MiB": 43.2,
+          "median_MHz": 1137.0,
+          "busy_pct": 1.1
+        },
+        "samples": 1953,
+        "rpm": [
+          2967,
+          3300
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 8000,
+          "prompt_ms": 220295.263,
+          "prompt_per_token_ms": 27.536907875,
+          "prompt_per_second": 36.314897973997745,
+          "predicted_n": 128,
+          "predicted_ms": 6156.641,
+          "predicted_per_token_ms": 48.47748818897637,
+          "predicted_per_second": 20.628131476238426
+        },
+        "truncated": false
+      },
+      "chat": {
+        "03": {
+          "peak_C": [
+            34.0,
+            43.0,
+            38.0
+          ],
+          "peak_W": 58.0,
+          "mean_W": 36.36,
+          "peak_MiB": 8088.6,
+          "median_MHz": 913.0,
+          "busy_pct": 33.8
+        },
+        "06": {
+          "peak_C": [
+            27.0,
+            28.0,
+            29.0
+          ],
+          "peak_W": 19.0,
+          "mean_W": 15.86,
+          "peak_MiB": 43.1,
+          "median_MHz": 1138.0,
+          "busy_pct": 1.3
+        },
+        "samples": 28,
+        "rpm": [
+          3125,
+          3183
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "brown20",
+    "options": {
+      "-dev": "Vulkan0",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-ngl": "20",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "20/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 2745.68,
+      "Vulkan0": 8790.5
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan0",
+      "short": [
+        256,
+        65.076,
+        64,
+        32.167
+      ],
+      "answer": "42"
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          35.0,
+          46.0,
+          41.0
+        ],
+        "peak_W": 75.0,
+        "mean_W": 30.91,
+        "peak_MiB": 8968.2,
+        "median_MHz": 907.0,
+        "busy_pct": 27.6
+      },
+      "06": {
+        "peak_C": [
+          28.0,
+          29.0,
+          30.0
+        ],
+        "peak_W": 18.0,
+        "mean_W": 15.64,
+        "peak_MiB": 43.1,
+        "median_MHz": 1137.0,
+        "busy_pct": 1.0
+      },
+      "samples": 144,
+      "rpm": [
+        2842,
+        3443
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            35.0,
+            46.0,
+            40.0
+          ],
+          "peak_W": 75.0,
+          "mean_W": 56.96,
+          "peak_MiB": 8968.0,
+          "median_MHz": 919.0,
+          "busy_pct": 57.2
+        },
+        "06": {
+          "peak_C": [
+            28.0,
+            29.0,
+            29.0
+          ],
+          "peak_W": 18.0,
+          "mean_W": 15.6,
+          "peak_MiB": 43.1,
+          "median_MHz": 1137.0,
+          "busy_pct": 1.1
+        },
+        "samples": 50,
+        "rpm": [
+          2842,
+          3443
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 3933.852,
+          "prompt_per_token_ms": 15.366609375,
+          "prompt_per_second": 65.07616453288024,
+          "predicted_n": 64,
+          "predicted_ms": 1958.541,
+          "predicted_per_token_ms": 31.08795238095238,
+          "predicted_per_second": 32.16680171617546
+        },
+        "truncated": false
+      },
+      "chat": {
+        "03": {
+          "peak_C": [
+            35.0,
+            45.0,
+            41.0
+          ],
+          "peak_W": 71.0,
+          "mean_W": 52.29,
+          "peak_MiB": 8968.2,
+          "median_MHz": 918.0,
+          "busy_pct": 50.8
+        },
+        "06": {
+          "peak_C": [
+            27.0,
+            28.0,
+            29.0
+          ],
+          "peak_W": 18.0,
+          "mean_W": 15.52,
+          "peak_MiB": 43.1,
+          "median_MHz": 1137.0,
+          "busy_pct": 0.9
+        },
+        "samples": 21,
+        "rpm": [
+          3308,
+          3443
+        ]
+      }
+    }
+  },
+  {
+    "status": "FAIL",
+    "cleanup": "PASS",
+    "name": "brown21",
+    "options": {
+      "-dev": "Vulkan0",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-ngl": "21",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "21/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 2313.91,
+      "Vulkan0": 9222.27
+    },
+    "result": null,
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          35.0,
+          47.0,
+          41.0
+        ],
+        "peak_W": 106.0,
+        "mean_W": 15.33,
+        "peak_MiB": 9399.4,
+        "median_MHz": 896.0,
+        "busy_pct": 8.5
+      },
+      "06": {
+        "peak_C": [
+          27.0,
+          29.0,
+          29.0
+        ],
+        "peak_W": 18.0,
+        "mean_W": 15.78,
+        "peak_MiB": 43.1,
+        "median_MHz": 1137.0,
+        "busy_pct": 1.1
+      },
+      "samples": 79,
+      "rpm": [
+        2896,
+        3199
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            35.0,
+            47.0,
+            41.0
+          ],
+          "peak_W": 106.0,
+          "mean_W": 81.78,
+          "peak_MiB": 9399.4,
+          "median_MHz": 961.0,
+          "busy_pct": 68.9
+        },
+        "06": {
+          "peak_C": [
+            27.0,
+            28.0,
+            29.0
+          ],
+          "peak_W": 18.0,
+          "mean_W": 16.11,
+          "peak_MiB": 43.1,
+          "median_MHz": 1138.0,
+          "busy_pct": 1.1
+        },
+        "samples": 9,
+        "rpm": [
+          2896,
+          2903
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "parallel1/0",
+    "options": {
+      "-dev": "Vulkan0",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "5",
+      "-tb": "5",
+      "-ngl": "18",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "18/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 3609.22,
+      "Vulkan0": 7926.95
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan0",
+      "short": [
+        256,
+        31.461,
+        64,
+        21.327
+      ]
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          33.0,
+          40.0,
+          36.0
+        ],
+        "peak_W": 61.0,
+        "mean_W": 19.01,
+        "peak_MiB": 8088.0,
+        "median_MHz": 906.0,
+        "busy_pct": 15.1
+      },
+      "06": {
+        "peak_C": [
+          28.0,
+          33.0,
+          33.0
+        ],
+        "peak_W": 82.0,
+        "mean_W": 32.23,
+        "peak_MiB": 8123.1,
+        "median_MHz": 1149.0,
+        "busy_pct": 11.3
+      },
+      "samples": 167,
+      "rpm": [
+        2806,
+        3075
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            33.0,
+            40.0,
+            36.0
+          ],
+          "peak_W": 61.0,
+          "mean_W": 29.15,
+          "peak_MiB": 8088.0,
+          "median_MHz": 907.0,
+          "busy_pct": 27.1
+        },
+        "06": {
+          "peak_C": [
+            28.0,
+            33.0,
+            33.0
+          ],
+          "peak_W": 82.0,
+          "mean_W": 43.74,
+          "peak_MiB": 8123.1,
+          "median_MHz": 1151.0,
+          "busy_pct": 19.2
+        },
+        "samples": 93,
+        "rpm": [
+          2806,
+          3054
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 8137.114,
+          "prompt_per_token_ms": 31.7856015625,
+          "prompt_per_second": 31.460785728207817,
+          "predicted_n": 64,
+          "predicted_ms": 2954.05,
+          "predicted_per_token_ms": 46.88968253968254,
+          "predicted_per_second": 21.326653238773886
+        },
+        "truncated": false
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "parallel1/1",
+    "options": {
+      "-dev": "Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "5",
+      "-tb": "5",
+      "-ngl": "18",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "18/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 3609.22,
+      "Vulkan1": 7926.95
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan1",
+      "short": [
+        256,
+        31.141,
+        64,
+        23.453
+      ]
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          33.0,
+          40.0,
+          36.0
+        ],
+        "peak_W": 61.0,
+        "mean_W": 20.0,
+        "peak_MiB": 8088.0,
+        "median_MHz": 906.0,
+        "busy_pct": 16.5
+      },
+      "06": {
+        "peak_C": [
+          29.0,
+          33.0,
+          33.0
+        ],
+        "peak_W": 93.0,
+        "mean_W": 32.73,
+        "peak_MiB": 8123.1,
+        "median_MHz": 1149.0,
+        "busy_pct": 11.8
+      },
+      "samples": 167,
+      "rpm": [
+        2806,
+        3075
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            33.0,
+            40.0,
+            36.0
+          ],
+          "peak_W": 61.0,
+          "mean_W": 30.67,
+          "peak_MiB": 8088.0,
+          "median_MHz": 907.0,
+          "busy_pct": 29.3
+        },
+        "06": {
+          "peak_C": [
+            29.0,
+            33.0,
+            33.0
+          ],
+          "peak_W": 93.0,
+          "mean_W": 44.54,
+          "peak_MiB": 8123.1,
+          "median_MHz": 1151.0,
+          "busy_pct": 20.3
+        },
+        "samples": 92,
+        "rpm": [
+          2806,
+          3054
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 8220.61,
+          "prompt_per_token_ms": 32.1117578125,
+          "prompt_per_second": 31.141241343403955,
+          "predicted_n": 64,
+          "predicted_ms": 2686.25,
+          "predicted_per_token_ms": 42.638888888888886,
+          "predicted_per_second": 23.452768729641694
+        },
+        "truncated": false
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "lookup-green",
+    "options": {
+      "-dev": "Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-ngl": "22",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "22/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 1882.14,
+      "Vulkan1": 9654.04
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan1",
+      "answer": "197142",
+      "expected": "197142",
+      "records": 863,
+      "usage": {
+        "completion_tokens": 50,
+        "prompt_tokens": 7867,
+        "total_tokens": 7917,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 7867,
+        "prompt_ms": 88431.437,
+        "prompt_per_token_ms": 11.240808058980551,
+        "prompt_per_second": 88.96157596082035,
+        "predicted_n": 50,
+        "predicted_ms": 1275.54,
+        "predicted_per_token_ms": 26.03142857142857,
+        "predicted_per_second": 38.41510262320273
+      },
+      "correct": true
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          29.0,
+          34.0,
+          30.0
+        ],
+        "peak_W": 6.0,
+        "mean_W": 4.48,
+        "peak_MiB": 8.1,
+        "median_MHz": 896.0,
+        "busy_pct": 0
+      },
+      "06": {
+        "peak_C": [
+          49.0,
+          66.0,
+          58.0
+        ],
+        "peak_W": 231.0,
+        "mean_W": 147.24,
+        "peak_MiB": 9883.6,
+        "median_MHz": 1255.0,
+        "busy_pct": 64.0
+      },
+      "samples": 841,
+      "rpm": [
+        2700,
+        5335
+      ]
+    },
+    "phases": {
+      "lookup": {
+        "03": {
+          "peak_C": [
+            29.0,
+            34.0,
+            30.0
+          ],
+          "peak_W": 6.0,
+          "mean_W": 4.51,
+          "peak_MiB": 8.1,
+          "median_MHz": 896.0,
+          "busy_pct": 0
+        },
+        "06": {
+          "peak_C": [
+            49.0,
+            66.0,
+            58.0
+          ],
+          "peak_W": 231.0,
+          "mean_W": 159.65,
+          "peak_MiB": 9883.6,
+          "median_MHz": 1295.0,
+          "busy_pct": 70.1
+        },
+        "samples": 767,
+        "rpm": [
+          2727,
+          5335
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "lookup-brown",
+    "options": {
+      "-dev": "Vulkan0",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-ngl": "18",
+      "-sm": "none",
+      "-fitt": "768"
+    },
+    "offload": [
+      "18/25"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 3609.22,
+      "Vulkan0": 7926.95
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan0",
+      "answer": "197142",
+      "expected": "197142",
+      "records": 863,
+      "usage": {
+        "completion_tokens": 45,
+        "prompt_tokens": 7867,
+        "total_tokens": 7912,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 7867,
+        "prompt_ms": 220738.521,
+        "prompt_per_token_ms": 28.058792551163087,
+        "prompt_per_second": 35.6394523455197,
+        "predicted_n": 45,
+        "predicted_ms": 2142.565,
+        "predicted_per_token_ms": 48.69465909090909,
+        "predicted_per_second": 20.536133092811653
+      },
+      "correct": true
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          35.0,
+          43.0,
+          38.0
+        ],
+        "peak_W": 62.0,
+        "mean_W": 33.72,
+        "peak_MiB": 8088.5,
+        "median_MHz": 909.0,
+        "busy_pct": 32.5
+      },
+      "06": {
+        "peak_C": [
+          39.0,
+          41.0,
+          40.0
+        ],
+        "peak_W": 20.0,
+        "mean_W": 15.5,
+        "peak_MiB": 43.1,
+        "median_MHz": 1137.0,
+        "busy_pct": 1.0
+      },
+      "samples": 2002,
+      "rpm": [
+        2993,
+        3802
+      ]
+    },
+    "phases": {
+      "lookup": {
+        "03": {
+          "peak_C": [
+            35.0,
+            43.0,
+            38.0
+          ],
+          "peak_W": 62.0,
+          "mean_W": 34.72,
+          "peak_MiB": 8088.5,
+          "median_MHz": 909.0,
+          "busy_pct": 33.6
+        },
+        "06": {
+          "peak_C": [
+            37.0,
+            37.0,
+            38.0
+          ],
+          "peak_W": 20.0,
+          "mean_W": 15.5,
+          "peak_MiB": 43.1,
+          "median_MHz": 1137.0,
+          "busy_pct": 1.0
+        },
+        "samples": 1931,
+        "rpm": [
+          2993,
+          3452
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "qwen-dual",
+    "options": {
+      "-dev": "Vulkan0,Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "layer",
+      "-ts": "1,2",
+      "-fitt": "768"
+    },
+    "offload": [
+      "41/41"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 11501.88,
+      "Vulkan0": 6784.37,
+      "Vulkan1": 13077.07
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan0,Vulkan1",
+      "short": [
+        256,
+        65.749,
+        64,
+        40.627
+      ],
+      "answer": "42"
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          31.0,
+          38.0,
+          34.0
+        ],
+        "peak_W": 54.0,
+        "mean_W": 9.03,
+        "peak_MiB": 6887.7,
+        "median_MHz": 896.0,
+        "busy_pct": 7.0
+      },
+      "06": {
+        "peak_C": [
+          32.0,
+          42.0,
+          40.0
+        ],
+        "peak_W": 167.0,
+        "mean_W": 28.29,
+        "peak_MiB": 13615.9,
+        "median_MHz": 1137.0,
+        "busy_pct": 9.0
+      },
+      "samples": 419,
+      "rpm": [
+        2581,
+        3061
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            31.0,
+            38.0,
+            34.0
+          ],
+          "peak_W": 54.0,
+          "mean_W": 36.96,
+          "peak_MiB": 6887.7,
+          "median_MHz": 924.0,
+          "busy_pct": 53.6
+        },
+        "06": {
+          "peak_C": [
+            32.0,
+            42.0,
+            40.0
+          ],
+          "peak_W": 167.0,
+          "mean_W": 106.47,
+          "peak_MiB": 13614.7,
+          "median_MHz": 1309.0,
+          "busy_pct": 61.1
+        },
+        "samples": 49,
+        "rpm": [
+          2641,
+          2980
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 3893.623,
+          "prompt_per_token_ms": 15.20946484375,
+          "prompt_per_second": 65.74853292165163,
+          "predicted_n": 64,
+          "predicted_ms": 1550.692,
+          "predicted_per_token_ms": 24.61415873015873,
+          "predicted_per_second": 40.627023290247195
+        },
+        "truncated": false
+      },
+      "chat": {
+        "03": {
+          "peak_C": [
+            30.0,
+            37.0,
+            34.0
+          ],
+          "peak_W": 47.0,
+          "mean_W": 23.11,
+          "peak_MiB": 6887.7,
+          "median_MHz": 918.0,
+          "busy_pct": 30
+        },
+        "06": {
+          "peak_C": [
+            32.0,
+            40.0,
+            39.0
+          ],
+          "peak_W": 153.0,
+          "mean_W": 74.89,
+          "peak_MiB": 13615.9,
+          "median_MHz": 1206.0,
+          "busy_pct": 50
+        },
+        "samples": 9,
+        "rpm": [
+          2980,
+          2980
+        ]
+      }
+    }
+  },
+  {
+    "status": "PASS",
+    "cleanup": "PASS",
+    "name": "qwen-8k",
+    "options": {
+      "-dev": "Vulkan0,Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "layer",
+      "-ts": "1,2",
+      "-fitt": "768"
+    },
+    "offload": [
+      "41/41"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 11501.88,
+      "Vulkan0": 6784.37,
+      "Vulkan1": 13077.07
+    },
+    "result": {
+      "context": 8192,
+      "devices": "Vulkan0,Vulkan1",
+      "short": [
+        256,
+        63.237,
+        64,
+        38.827
+      ],
+      "long": [
+        8000,
+        58.968,
+        128,
+        18.976
+      ],
+      "answer": "197142",
+      "expected": "197142",
+      "records": 488,
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 7868,
+        "total_tokens": 7930,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 7868,
+        "prompt_ms": 112866.046,
+        "prompt_per_token_ms": 14.344947381799695,
+        "prompt_per_second": 69.71095629592622,
+        "predicted_n": 62,
+        "predicted_ms": 3217.357,
+        "predicted_per_token_ms": 52.74355737704918,
+        "predicted_per_second": 18.959661610446087
+      },
+      "correct": true
+    },
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          36.0,
+          44.0,
+          41.0
+        ],
+        "peak_W": 67.0,
+        "mean_W": 37.35,
+        "peak_MiB": 6888.3,
+        "median_MHz": 926.0,
+        "busy_pct": 52.6
+      },
+      "06": {
+        "peak_C": [
+          49.0,
+          64.0,
+          58.0
+        ],
+        "peak_W": 208.0,
+        "mean_W": 113.19,
+        "peak_MiB": 16367.9,
+        "median_MHz": 1288.0,
+        "busy_pct": 66.5
+      },
+      "samples": 2562,
+      "rpm": [
+        2662,
+        4909
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            31.0,
+            38.0,
+            35.0
+          ],
+          "peak_W": 51.0,
+          "mean_W": 33.61,
+          "peak_MiB": 6887.7,
+          "median_MHz": 923.0,
+          "busy_pct": 49.6
+        },
+        "06": {
+          "peak_C": [
+            34.0,
+            43.0,
+            40.0
+          ],
+          "peak_W": 172.0,
+          "mean_W": 99.82,
+          "peak_MiB": 13614.7,
+          "median_MHz": 1249.0,
+          "busy_pct": 60.9
+        },
+        "samples": 51,
+        "rpm": [
+          2689,
+          3026
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 4048.264,
+          "prompt_per_token_ms": 15.81353125,
+          "prompt_per_second": 63.236982568330525,
+          "predicted_n": 64,
+          "predicted_ms": 1622.564,
+          "predicted_per_token_ms": 25.754984126984127,
+          "predicted_per_second": 38.8274360826445
+        },
+        "truncated": false
+      },
+      "long": {
+        "03": {
+          "peak_C": [
+            34.0,
+            42.0,
+            38.0
+          ],
+          "peak_W": 66.0,
+          "mean_W": 36.8,
+          "peak_MiB": 6888.3,
+          "median_MHz": 925.0,
+          "busy_pct": 52.4
+        },
+        "06": {
+          "peak_C": [
+            43.0,
+            53.0,
+            50.0
+          ],
+          "peak_W": 203.0,
+          "mean_W": 103.48,
+          "peak_MiB": 16367.9,
+          "median_MHz": 1266.0,
+          "busy_pct": 66.8
+        },
+        "samples": 1286,
+        "rpm": [
+          2922,
+          3924
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 8000,
+          "prompt_ms": 135666.607,
+          "prompt_per_token_ms": 16.958325875,
+          "prompt_per_second": 58.96808490242555,
+          "predicted_n": 128,
+          "predicted_ms": 6692.509,
+          "predicted_per_token_ms": 52.69692125984252,
+          "predicted_per_second": 18.976440674192595
+        },
+        "truncated": false
+      },
+      "lookup": {
+        "03": {
+          "peak_C": [
+            36.0,
+            44.0,
+            41.0
+          ],
+          "peak_W": 67.0,
+          "mean_W": 43.49,
+          "peak_MiB": 6888.3,
+          "median_MHz": 931.0,
+          "busy_pct": 61.7
+        },
+        "06": {
+          "peak_C": [
+            49.0,
+            64.0,
+            58.0
+          ],
+          "peak_W": 208.0,
+          "mean_W": 141.26,
+          "peak_MiB": 16360.0,
+          "median_MHz": 1395.0,
+          "busy_pct": 77.0
+        },
+        "samples": 1052,
+        "rpm": [
+          3245,
+          4909
+        ]
+      }
+    }
+  },
+  {
+    "status": "FAIL",
+    "cleanup": "PASS",
+    "name": "qwen23",
+    "options": {
+      "-dev": "Vulkan0,Vulkan1",
+      "-c": "8192",
+      "-np": "1",
+      "-ub": "1",
+      "-b": "32",
+      "-t": "8",
+      "-tb": "12",
+      "-sm": "layer",
+      "-ts": "2,3",
+      "-fitt": "768"
+    },
+    "offload": [
+      "41/41"
+    ],
+    "buffers_MiB": {
+      "CPU_Mapped": 11501.88,
+      "Vulkan0": 8232.06,
+      "Vulkan1": 11629.38
+    },
+    "result": null,
+    "peaks_and_means": {
+      "03": {
+        "peak_C": [
+          39.0,
+          51.0,
+          44.0
+        ],
+        "peak_W": 108.0,
+        "mean_W": 38.96,
+        "peak_MiB": 8360.6,
+        "median_MHz": 928.0,
+        "busy_pct": 53.8
+      },
+      "06": {
+        "peak_C": [
+          42.0,
+          54.0,
+          50.0
+        ],
+        "peak_W": 190.0,
+        "mean_W": 72.3,
+        "peak_MiB": 16367.7,
+        "median_MHz": 1184.0,
+        "busy_pct": 52.7
+      },
+      "samples": 1699,
+      "rpm": [
+        2766,
+        4041
+      ]
+    },
+    "phases": {
+      "short": {
+        "03": {
+          "peak_C": [
+            32.0,
+            39.0,
+            37.0
+          ],
+          "peak_W": 55.0,
+          "mean_W": 37.84,
+          "peak_MiB": 8359.9,
+          "median_MHz": 928.0,
+          "busy_pct": 55.8
+        },
+        "06": {
+          "peak_C": [
+            36.0,
+            39.0,
+            41.0
+          ],
+          "peak_W": 100.0,
+          "mean_W": 72.24,
+          "peak_MiB": 12091.6,
+          "median_MHz": 1182.0,
+          "busy_pct": 53.9
+        },
+        "samples": 55,
+        "rpm": [
+          2766,
+          3089
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 256,
+          "prompt_ms": 4433.932,
+          "prompt_per_token_ms": 17.320046875,
+          "prompt_per_second": 57.73656429552822,
+          "predicted_n": 64,
+          "predicted_ms": 1641.955,
+          "predicted_per_token_ms": 26.062777777777775,
+          "predicted_per_second": 38.368895615287876
+        },
+        "truncated": false
+      },
+      "long": {
+        "03": {
+          "peak_C": [
+            36.0,
+            45.0,
+            41.0
+          ],
+          "peak_W": 82.0,
+          "mean_W": 40.19,
+          "peak_MiB": 8360.6,
+          "median_MHz": 928.0,
+          "busy_pct": 57.7
+        },
+        "06": {
+          "peak_C": [
+            39.0,
+            47.0,
+            46.0
+          ],
+          "peak_W": 160.0,
+          "mean_W": 73.8,
+          "peak_MiB": 16367.7,
+          "median_MHz": 1184.0,
+          "busy_pct": 56.2
+        },
+        "samples": 1400,
+        "rpm": [
+          3068,
+          3638
+        ],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 8000,
+          "prompt_ms": 148330.802,
+          "prompt_per_token_ms": 18.54135025,
+          "prompt_per_second": 53.93350465400977,
+          "predicted_n": 128,
+          "predicted_ms": 6296.196,
+          "predicted_per_token_ms": 49.57634645669291,
+          "predicted_per_second": 20.170909546017946
+        },
+        "truncated": false
+      },
+      "lookup": {
+        "03": {
+          "peak_C": [
+            39.0,
+            51.0,
+            44.0
+          ],
+          "peak_W": 108.0,
+          "mean_W": 65.04,
+          "peak_MiB": 8360.6,
+          "median_MHz": 1036.5,
+          "busy_pct": 68.8
+        },
+        "06": {
+          "peak_C": [
+            42.0,
+            54.0,
+            50.0
+          ],
+          "peak_W": 190.0,
+          "mean_W": 120.88,
+          "peak_MiB": 16351.0,
+          "median_MHz": 1290.0,
+          "busy_pct": 70.9
+        },
+        "samples": 110,
+        "rpm": [
+          3068,
+          4041
+        ]
+      }
+    }
+  }
+]
