@@ -1,0 +1,10 @@
+--- a/comfy_kitchen/backends/eager/quantization.py
++++ b/comfy_kitchen/backends/eager/quantization.py
+@@ -750,4 +750,7 @@
+ def _int8_matmul_accumulate(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
++    if torch.version.hip and a.is_cuda:
++        from vega_mm import exact_mm
++        return exact_mm(a,b)
+     """Multiply INT8 matrices and return INT32 accumulators."""
+     def fast_int8_mm(lhs: torch.Tensor, rhs: torch.Tensor) -> torch.Tensor:
+         if hasattr(torch, "int8_mm"):

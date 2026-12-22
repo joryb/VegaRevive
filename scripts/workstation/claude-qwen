@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -eu
+export PATH="$HOME/.local/bin:$PATH"
+base="$(cd "$(dirname "$(realpath "$0")")" && pwd)"
+export PATH="$base/tools/bin:$base/node/bin:$PATH"
+export CCR_INTERNAL_HOME_DIR="$base/router"
+systemctl --user start qwen3268
+for i in {1..100}; do
+  if [[ -f "$base/chat-ready" ]] && curl --noproxy '*' -fsS --max-time 2 http://127.0.0.1:8080/health >/dev/null; then
+    ccr start --no-open >/dev/null
+    exec ccr qwen -- "$@"
+  fi
+  systemctl --user is-active --quiet qwen3268 || break
+  sleep 1
+done
+echo "Qwen Local failed to become ready. Check systemctl --user status qwen3268." >&2
+exit 1

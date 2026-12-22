@@ -83,8 +83,8 @@ if mode=='guard':
       if now-r['t']>1 or r['faults'] or r['rpm']<2000 or r['mode']!=1 or not 89<=r['pwm']<=255:raise ControlError(str(r))
       for i,(_,cap) in spec.items():
        a,b,c,w,m,u=r[i]
-       if i=="03" and w>=108000000:raise ControlError("108W study stop "+str(r))
-       if w >= {"03":108000000,"06":250000000}[i]:raise ControlError("batch sweep near-limit stop "+i+" "+str(r))
+       if i=="03" and w>=109000000:raise ControlError("109W study stop "+str(r))
+       if w >= {"03":109000000,"06":250000000}[i]:raise ControlError("batch sweep near-limit stop "+i+" "+str(r))
        if not (1000<=min(a,b,c) and max(a,b,c)<70000 and 0<=w<=m==cap*1000000 and 0<=u<=100):raise ControlError(str(r))
       return r
 

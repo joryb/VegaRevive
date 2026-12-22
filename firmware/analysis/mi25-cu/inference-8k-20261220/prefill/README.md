@@ -58,3 +58,22 @@ cancels a run. The software samples about every 100 ms and cannot prevent
 transient excursions. Hardware caps stayed at 110/260 W. The historical
 run-* shell launchers use different thresholds as recorded above.
 Keep raw server logs and generated content local.
+
+The current sweep scripts use a 109 W Brown stop and 250 W Green stop.
+The fixed-length results above were recorded with 108 W and 250 W stops.
+
+## Completed 64K retrieval with vision enabled
+
+On the guarded server, 12 Brown and 28 Green transformer blocks, CPU output,
+batch 8 and microbatch 1, Qwen retrieved the right six-digit code for item
+2048 of 4072. The 65,212-token text prompt had zero cached tokens. The
+server returned 42 tokens in a total wall time of 1,480.25 seconds.
+[Measured timings](live-64k.json) show 44.12 prompt tokens/s and 20.01
+generated tokens/s. Session peaks through completion were 44 W and 102 W.
+The matching Q8_0 projector was loaded on the CPU. The image recognition
+checks were separate from this text retrieval test. This single lookup
+does not establish accuracy for all tasks at the context limit.
+
+Run scripts/workstation/verify_context.py from the active AI directory
+while the guarded server is idle and attended. The single slot will be
+busy for approximately 25 minutes.

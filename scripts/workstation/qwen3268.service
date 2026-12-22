@@ -1,0 +1,8 @@
+[Unit]
+Description=Qwen Local guarded dual MI25 chat
+[Service]
+ExecStart=@APP@/chat3268.py --serve
+WorkingDirectory=@APP@
+KillMode=mixed
+TimeoutStopSec=15
+ExecStopPost=/usr/bin/rm -f @APP@/chat-ready

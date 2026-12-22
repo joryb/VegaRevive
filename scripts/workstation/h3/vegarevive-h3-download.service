@@ -1,0 +1,10 @@
+[Unit]
+Description=Resume and verify ComfyUI H3 weights
+ConditionPathExists=!/srv/host/apps/rea/ComfyUI/.h3-complete
+[Service]
+ExecStart=/srv/host/apps/rea/ComfyUI/download-h3
+ExecStartPost=/usr/bin/touch /srv/host/apps/rea/ComfyUI/.h3-complete
+Type=oneshot
+TimeoutStartSec=infinity
+[Install]
+WantedBy=default.target

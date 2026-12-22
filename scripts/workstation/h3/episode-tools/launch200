@@ -1,0 +1,2 @@
+#!/bin/bash
+systemd-run --user --unit=h3-preview --collect --working-directory="$PWD" -p MemoryMax=29G -p MemorySwapMax=1G -p OOMPolicy=kill /usr/bin/python3 "$PWD/episode-tools/guard200.py" "$@"

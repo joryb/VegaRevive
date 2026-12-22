@@ -2,6 +2,7 @@
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 case "${1:-}" in
+    --workstation) shift; exec python3 "$root/scripts/workstation/workstation.py" "$@" ;;
     --operator-prefix) exec python3 "$root/scripts/install-operator.py" "${2:?new user prefix required}" "${@:3}" ;;
     --plan|--check|--dry-run|--runtime|--rollback|--uninstall|--recover|--verify|--root|--experimental|--bundle|--yes|--cache|--offline|--help)
         PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m sdk.manager "$@" ;;

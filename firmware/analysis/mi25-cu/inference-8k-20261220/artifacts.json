@@ -33,5 +33,12 @@
     "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13548/llama-b13548-bin-ubuntu-vulkan-x64.tar.gz",
     "commit": "18e1bd7e5",
     "sha256": "3b18f255cdf52723d85e21328016edaa9ac787f3611d6c5f04588c82a3f498cb"
+  },
+  "vision": {
+    "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+    "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+    "filename": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+    "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491",
+    "size": 614194208
   }
 }

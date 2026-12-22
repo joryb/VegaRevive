@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+import hashlib,json,subprocess,os,fcntl
+from pathlib import Path
+os.chdir(Path(__file__).resolve().parent)
+lock=open('.h3-lock','a')
+fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+data=json.load(open('h3-files.json'))
+for name,item in data['files'].items():
+ dest=Path('models')/name
+ part=dest.with_suffix('.part')
+ if dest.exists() and dest.stat().st_size<item['size'] and not part.exists(): dest.rename(part)
+ p=dest if dest.exists() else part
+ if not p.exists() or p.stat().st_size<item['size']:
+  print('Downloading',name,flush=True)
+  subprocess.run(['curl','-fsSL','--retry','6','-C','-','-o',str(p),'https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/'+data['revision']+'/'+name],check=True)
+ with p.open('rb') as f:
+  if hashlib.file_digest(f,'sha256').hexdigest()!=item['sha256']: raise SystemExit('Checksum mismatch '+name)
+ if p!=dest:p.rename(dest)
+ print('Verified',name,flush=True)

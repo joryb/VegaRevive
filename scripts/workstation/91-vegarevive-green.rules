@@ -1,0 +1,1 @@
+SUBSYSTEM=="drm", KERNEL=="card[0-9]*", KERNELS=="0000:06:00.0", TAG+="mutter-device-preferred-primary"

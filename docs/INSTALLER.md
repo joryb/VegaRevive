@@ -1,5 +1,7 @@
 # Isolated environment manager
 
+For the separate experimental X99-A installer, see [MI25 workstation restoration](MI25_WORKSTATION.md). The host isolation guarantees below apply only to the environment manager.
+
 The new commands manage user-owned directories and never replace host drivers,
 change boot parameters, install kernel modules or modify global packages.
 The production manifest is blocked. Existing --stage-hip/--stage-vulkan commands

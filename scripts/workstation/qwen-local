@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$(realpath "$0")")"
+case "${1:-open}" in
+stop) systemctl --user stop qwen3268; exit;;
+key) exec zenity --text-info --filename="$PWD/chat3268.key" --title="Private Qwen Local API key — select and copy" --width=610 --height=150;;
+esac
+systemctl --user start qwen3268 || { zenity --error --text='Qwen Local failed to start.'; exit 1; }
+for i in {1..180}; do
+    systemctl --user is-active --quiet qwen3268 || break
+    if [[ -e chat-ready ]] && curl -fsS --max-time 2 http://127.0.0.1:8080/health >/dev/null; then
+        exec xdg-open http://localhost:8080/
+    fi
+    sleep 1
+done
+zenity --error --text='Qwen Local is unavailable. Check the cooling service, power stops and any other llama-server session.'

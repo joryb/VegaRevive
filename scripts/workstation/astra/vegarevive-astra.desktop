@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=VegaRevive Astra
+GenericName=GPU and CPU Monitor
+Comment=Dual MI25 telemetry, thermal history and hardware settings
+Exec=/usr/bin/python3 -B /usr/local/lib/vegarevive-astra/astra.py
+Icon=/usr/local/lib/vegarevive-astra/astra.svg
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=vegarevive-astra

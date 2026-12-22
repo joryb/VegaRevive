@@ -1,0 +1,29 @@
+{
+  "vision": true,
+  "context": 65536,
+  "target": 2048,
+  "records": 4072,
+  "expected": "301326",
+  "answer": "301326",
+  "correct": true,
+  "elapsed": 1480.2529440959988,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 65212,
+    "prompt_ms": 1478156.753,
+    "prompt_per_token_ms": 22.666944013371772,
+    "prompt_per_second": 44.11710724701469,
+    "predicted_n": 42,
+    "predicted_ms": 2049.131,
+    "predicted_per_token_ms": 49.97880487804878,
+    "predicted_per_second": 20.00848164417014
+  },
+  "usage": {
+    "completion_tokens": 42,
+    "prompt_tokens": 65212,
+    "total_tokens": 65254,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

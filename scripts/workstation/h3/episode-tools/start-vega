@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+cd /srv/host/apps/rea/ComfyUI
+export PYTHONPATH="$PWD/episode-tools/vega:$PWD/.rocm/lib/python3.12/site-packages:$PWD/../vegarevive-phase4.LNbGYP/torch-eager/eager/lib/python3.12/site-packages"
+export ROCR_VISIBLE_DEVICES=0
+exec .venv/bin/python main.py --listen 127.0.0.1 --port 8188 --lowvram --cpu-vae --disable-dynamic-vram --disable-auto-launch "$@"

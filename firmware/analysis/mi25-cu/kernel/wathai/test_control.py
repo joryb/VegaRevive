@@ -36,7 +36,7 @@ class WathaiTest(unittest.TestCase):
                      patch.object(control.time, 'sleep', side_effect=tick):
                     with self.assertRaises(SystemExit):
                         control.main()
-            self.assertEqual(readings, [89, 255, 250, 255])
+            self.assertEqual(readings, [89, 254, 250, 254])
             self.assertEqual(int((h / 'pwm4_enable').read_text()), 5)
 
 

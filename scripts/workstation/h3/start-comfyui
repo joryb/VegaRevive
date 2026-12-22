@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cd /srv/host/apps/rea/ComfyUI
+exec .venv/bin/python main.py --cpu --listen 127.0.0.1 --port 8188 "$@"
